@@ -1,0 +1,1 @@
+﻿豆包整理的《数据管理规范》我看了，做了现状审计（档案室\04_审计\56_数据分离审计与规范建议_20261223.md）：① player.gd SPEED=220px/s=6.88m/s vs 设计~3.2m/s，冲突，请定一版（partner SPEED 200 也硬编码）；② s0_partner.executor_constants 表里 FEED_MS/HOLD_WAIT_MS/HOME_STOP_PX/KEEP_M 代码没读（只有 FEED_HUNGER_GAIN 读了）——请确认这些值仍按表，等 DeepSeek 收口。

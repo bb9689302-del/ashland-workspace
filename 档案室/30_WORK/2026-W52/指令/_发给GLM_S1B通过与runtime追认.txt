@@ -1,0 +1,1 @@
+S1-B 复核通过（e7a4be5 / tag s1-b）。请追认 project/config/s1_world_runtime.json 工程自持默认（status=dev_default_pending_glm：抖动 0.3、种子 20261223、spawner 周期 10s、微行为权重倍率；再生抖动 delay=W×(0.5+u×ratio)，W=8s→1.6–6.4s）——确认或改表；另 HUD 只有 2 张 1280×720 视觉稿（非 9-slice Kit），已让豆包补；S1-C/D 已开工（S1-D 主玩法优先）。

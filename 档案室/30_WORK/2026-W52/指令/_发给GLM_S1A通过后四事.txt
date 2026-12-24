@@ -1,0 +1,1 @@
+三事：①S1-A 已通过（3158985）；你的 S1 配置（s0_map/s0_status/s1_world/event_v0/s0_exec_rules/s0_partner/s1_buildings/s1_mood 等）还在工作树没提交——请 git 提交（或让我代提交）。②豆包 readability v0.9 深色勾边与 LAW-1502『明度差≥0.40』冲突；我判以 LAW-1502 亮色勾边为准（DeepSeek 已实现），请让豆包出 v1.0 服从并记规范。③A-072 伴生正/背面把发光眼生成成『紫镜片眼镜』，请拍板接受/改回无框发光。④总控表 S2 再生被 A-069 提前，请补变更记录。host：正常推进 S1、主要玩法铺开。

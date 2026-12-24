@@ -1,0 +1,151 @@
+{
+  "_note": "S1-A 表现层参数表（工程自持，2026-12-23，DeepSeek；LAW-1502 批 S1-A #1/#2/#5/#6/#7/#8）。玩家可见文案按《S0资源名词表 v1》。outline/ao 的具体数值为 pending_art：待豆包 handoff/art_readability_delivery 参数表到位后只改本表值、不改代码；facing.rows_by_facing 待 B1 四向素材（player/partner idle·walk·run + 腐犬 idle·move 三视角）到位后把 sheet_ready 置 true 并填行号，未到位时缺省回退旧 6×5 行。",
+  "schema_version": 1,
+  "facing": {
+    "_note": "8 向输入 → 三视角（down/up/side）+ 左右镜像。side 默认朝右（美术画右向），facing.x<0 → flip_h；abs(y) >= abs(x)*side_ratio → down(y>0)/up(y<0)，否则 side。单次动作（gather/attack/hit）期间方向保持，播完回 base_anim 再取新方向；切向不重置动作计时（_t/_frame 不动）。S1-B 接入（2026-12-23）：player/partner 的 down/up 已有新表（仅 idle/walk 两行），run/gather/attack 缺帧回退旧 6×5 表行；side 复用旧无后缀表；left=flip_h；threat 表未到位仍回退旧表。",
+    "dirs": ["down", "up", "side"],
+    "side_ratio": 1.0,
+    "flip_left": true,
+    "default": "down",
+    "hold_during_once": true,
+    "views": {
+      "player": {
+        "sheet_ready": true,
+        "rows_by_facing": {
+          "down": {"idle": 0, "walk": 1},
+          "up": {"idle": 0, "walk": 1},
+          "side": {"idle": 0, "walk": 1, "run": 2, "gather": 3, "attack": 4}
+        },
+        "tex_by_facing": {
+          "down": "res://assets/jintu/sheets/player_sheet_down.png",
+          "up": "res://assets/jintu/sheets/player_sheet_up.png",
+          "side": ""
+        },
+        "sheet_ready_by_facing": {
+          "down": {"idle": true, "walk": true, "run": false, "gather": false, "attack": false},
+          "up": {"idle": true, "walk": true, "run": false, "gather": false, "attack": false},
+          "side": {"idle": true, "walk": true, "run": true, "gather": true, "attack": true}
+        }
+      },
+      "partner": {
+        "sheet_ready": true,
+        "rows_by_facing": {
+          "down": {"idle": 0, "walk": 1},
+          "up": {"idle": 0, "walk": 1},
+          "side": {"idle": 0, "walk": 1, "run": 2, "gather": 3, "attack": 4}
+        },
+        "tex_by_facing": {
+          "down": "res://assets/jintu/sheets/companion_sheet_down.png",
+          "up": "res://assets/jintu/sheets/companion_sheet_up.png",
+          "side": ""
+        },
+        "sheet_ready_by_facing": {
+          "down": {"idle": true, "walk": true, "run": false, "gather": false, "attack": false},
+          "up": {"idle": true, "walk": true, "run": false, "gather": false, "attack": false},
+          "side": {"idle": true, "walk": true, "run": true, "gather": true, "attack": true}
+        }
+      },
+      "threat": {
+        "sheet_ready": false,
+        "rows_by_facing": {
+          "down": {"idle": 0, "move": 1, "attack": 2, "hit": 3, "death": 4},
+          "up": {"idle": 0, "move": 1, "attack": 2, "hit": 3, "death": 4},
+          "side": {"idle": 0, "move": 1, "attack": 2, "hit": 3, "death": 4}
+        }
+      }
+    }
+  },
+  "outline": {
+    "_note": "常驻 1px 勾边 + 悬停/选中 2px 亮化（LAW-1502 §1.2 / A-069-GLM §9）。按实体类型配色：玩家暖白 / 搭子暖橙 / 敌对红 / 可交互资源淡金 / 建筑 neutral；与灰紫地表 #3A3342 明度差 ≥40%；禁纯黑勾边。描边只改渲染，不放大 click 命中半径。pending_art：精确色值/宽度待豆包参数表。",
+    "enabled": true,
+    "bg_ref": "#3A3342",
+    "min_luma_contrast": 0.40,
+    "forbid_pure_black": true,
+    "base_px": 1.0,
+    "hover_px": 2.0,
+    "outline_alpha": 0.92,
+    "highlight_alpha": 1.0,
+    "colors": {
+      "player": "#FFE9C4",
+      "partner": "#FFB25C",
+      "hostile": "#F2665E",
+      "resource": "#E9D48C",
+      "building": "#A79BB5",
+      "item": "#E9D48C"
+    },
+    "kinds": {
+      "player": "player",
+      "partner": "partner",
+      "threat": "hostile",
+      "resource": "resource",
+      "campfire": "building",
+      "loot_drop": "item",
+      "item": "item"
+    },
+    "sel_outline_color": "#FFF3D8"
+  },
+  "ao": {
+    "_note": "脚底接触 AO：复用 fx/shadow_soft.png（纯灰阶软边），按实体类型定宽，锚点对齐脚底 FEET_OFF，不随逐帧 bbox 抖动（只在 setup 定一次）。pending_art：宽/高比待豆包参数表。",
+    "tex": "res://assets/jintu/fx/shadow_soft.png",
+    "height_ratio": 0.32,
+    "y_offset_px": 1.0,
+    "alpha": 0.85,
+    "width_px": {
+      "player": 44.0,
+      "partner": 44.0,
+      "threat": 44.0,
+      "tree": 92.0,
+      "rock": 40.0,
+      "grass": 26.0,
+      "item": 22.0,
+      "campfire": 34.0,
+      "loot_drop": 24.0
+    }
+  },
+  "hotbar": {
+    "_note": "快捷栏同键二次使用（A-069-GLM §5）：首次=选中；同键 300ms 内二次=对自身使用选中物（食物=吃 / 火把=持握装备）；材料类不可用给提示。合并窗只作用反应层，执行层同帧零延迟。",
+    "double_press_ms": 300,
+    "cant_use_text": "这个不能直接用",
+    "torch_hold_text": "火把已持握",
+    "use_self_verb": "use"
+  },
+  "hud": {
+    "_note": "S1-A #4/#7/#8：HUD 常驻层（四值条+快捷栏+时段进度环+迷你提示区）；dev 入口（模型配置/Token 流水）默认收进 Esc 菜单『开发工具』子页，不常驻 HUD；测试期 settings_show_dev_shortcut=true 可在 Esc 菜单里显示快捷入口开关。",
+    "time_period_day": "白昼",
+    "time_period_night": "夜晚",
+    "dial_color_day": "#F4E2B0",
+    "dial_color_night": "#9FB0D8",
+    "ring_color_day": "#F0C878",
+    "ring_color_night": "#7C8FC4",
+    "ring_radius": 14.0,
+    "ring_width": 3.0,
+    "shiver_tip_text": "在发抖，快生火",
+    "shiver_tip_cooldown_s": 60.0,
+    "temp_state_warm": "温暖",
+    "temp_state_shiver": "发抖",
+    "temp_state_danger": "失温危险",
+    "dev_menu_title": "开发工具",
+    "esc_menu_title": "暂停 / 菜单",
+    "esc_menu_dev_tab": "开发工具",
+    "esc_menu_settings_show_dev": "显示 dev 快捷入口",
+    "settings_show_dev_shortcut_key": "settings.show_dev_shortcut"
+  },
+  "chat": {
+    "_note": "D13b 聊天窗（A-069-GLM §6）：历史面板只显示最近 20 条（玩家/搭子分色气泡），关窗保留本会话历史、新档清空；面板内容不回灌 668 prompt（上下文仍走 D13 浅层轮次）；发送后不自动关；Esc 关；Enter 开关同键；双击历史条目=复制到输入框（不直接发送）。",
+    "history_max": 20,
+    "bubble_player_color": "#D9E8FF",
+    "bubble_partner_color": "#FFD9A8",
+    "waiting_text": "搭子正在想…",
+    "timeout_text": "（它走神了，没接上话）",
+    "timeout_ms": 8000,
+    "panel_max_h": 260.0,
+    "row_h": 26.0,
+    "row_gap": 4.0
+  },
+  "day": {
+    "_note": "日长 480 不改（46 号拍板）：白 300 / 夜 180；入夜压暗改 8s 渐变（禁硬切，原 night_overlay 已是 8s，透出到表以防回退）。",
+    "dusk_fade_s": 8.0,
+    "dawn_fade_s": 8.0,
+    "day_len_s": 480.0
+  }
+}

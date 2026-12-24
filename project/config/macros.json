@@ -1,0 +1,69 @@
+{
+  "_note": "S0 六条写死宏·正式版（策划 GLM 复核定稿 2026-12-21）。原子序列与失败补偿逐字对齐《烬土_阶段施工单_S0》§2.2，dev 最小定义无偏差，确认生效。新增 wheel/f_point/whistle 文案映射=§1.1 D12 非文字指令通路的策划侧定义，供 WP7 消费（均为 0 Token 直连宏）。S1 收口增补（2026-12-24，A-079-GLM）：M_REPAIR 代修宏入表（此前仅 partner.MACRO_SHORT+main 执行器），数值真源=s1_buildings.json::repair，工程实现 main.order_partner_repair 逐字对齐本条。",
+  "version": 3,
+  "stage": "S1",
+  "status": "planner_official",
+  "reviewed_by": "GLM",
+  "reviewed_at": "2026-12-24",
+  "macros": [
+    {
+      "name": "M_FOLLOW",
+      "atoms": ["move_to(player, keep=2.5m)", "wait(0.3s)"],
+      "loop": true,
+      "fail_compensation": "被卡住 2 s：绕行一次，仍失败则 speak_pool(stuck)"
+    },
+    {
+      "name": "M_GATHER",
+      "atoms": ["move_to(node)", "interact(node) x2-3 (0.8s/次 + 0.2s 间隔)", "pickup"],
+      "loop": false,
+      "fail_compensation": "节点消失/不可达：speak_pool(no_target) + 返回 M_FOLLOW"
+    },
+    {
+      "name": "M_ATTACK",
+      "atoms": ["move_to(threat, keep=1.6m)", "attack xN (0.9s/次)"],
+      "loop": false,
+      "fail_compensation": "目标消失：停手 + wait，不追击超过 8 m"
+    },
+    {
+      "name": "M_RETURN",
+      "atoms": ["move_to(home_point)", "wait"],
+      "loop": false,
+      "fail_compensation": "路径不可达：给原因 + 原地待命",
+      "variants_note": "F 指向地面时 M_RETURN 以指向点替代 home_point（move_to(ground_point)→wait），仅此一处参数替换，补偿规则不变"
+    },
+    {
+      "name": "M_FEED",
+      "atoms": ["move_to(player)", "interact(food)"],
+      "loop": false,
+      "fail_compensation": "无食物：speak_pool(no_food)，不假装喂了"
+    },
+    {
+      "name": "M_HOLD",
+      "atoms": ["wait", "面向玩家"],
+      "loop": true,
+      "fail_compensation": "无",
+      "variants_note": "轮盘「停止」= 先打断当前动作再进 M_HOLD；「待命」不打断直接进"
+    },
+    {
+      "name": "M_REPAIR",
+      "trigger": "玩家在受损清单点「代修」下单（main.order_partner_repair，非轮盘项、非搭子自主决策）",
+      "atoms": ["move_to(building, keep=1.5m)", "repair(8s 引导进度，扣料=ceil(缺口材料×0.5)，真源 s1_buildings.repair)", "hp 回满(destroyed/half_logged 清除)", "回 M_FOLLOW"],
+      "loop": false,
+      "priority": "玩家下单任务：可打断 idle 类宏（M_FOLLOW/M_HOLD）；危机响应仍最高——执行中遇袭先自保/反击，危机结束回续代修；受损清单多条按 s1_buildings.repair.priority 序（拒马→围挡→石墙→营火→工作台→储物箱→床→门）",
+      "fail_compensation": "缺料：speak_pool(need_material) 列缺什么，不假装修；目标已满血/已毁：speak_pool(no_target) + 回跟随；不可达：给原因 + 回跟随（代修令保留在受损清单，不自动重试）"
+    }
+  ],
+  "wheel": [
+    {"label": "跟随", "macro": "M_FOLLOW"},
+    {"label": "待命", "macro": "M_HOLD", "interrupt": false},
+    {"label": "回营", "macro": "M_RETURN"},
+    {"label": "停止", "macro": "M_HOLD", "interrupt": true}
+  ],
+  "f_point": [
+    {"label": "孢塔", "macro": "M_GATHER", "target": "node(tree)"},
+    {"label": "焦岩", "macro": "M_GATHER", "target": "node(rock)"},
+    {"label": "腐犬", "macro": "M_ATTACK", "target": "threat"},
+    {"label": "地面", "macro": "M_RETURN", "target": "ground_point"}
+  ],
+  "whistle": {"label": "吹哨召回", "macro": "M_FOLLOW"}
+}

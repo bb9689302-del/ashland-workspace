@@ -1,0 +1,1 @@
+﻿host 看了豆包整理的《数据管理规范》，我审计了现状（档案室\04_审计\56_数据分离审计与规范建议_20261223.md）：executor_constants 的 FEED_MS/HOLD_WAIT_MS/HOME_STOP_PX/KEEP_M 表里有、代码是 const（只有 FEED_HUNGER_GAIN 读了表）；另有 player SPEED 220、partner SPEED 200、macro_runner 一批 const、bag slots 8/12、craft 0.8、eat 1.5、world PLACE_HALF_PX 等硬编码。你先交完 WP9 批3，再做「数据分离收口」（读表 + 硬编码扫描测试，UI/引擎常量白名单）。

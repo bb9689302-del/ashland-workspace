@@ -1,0 +1,1 @@
+﻿S1 设计初核过。收口两件：① ATTACK_DAMAGE 30 vs 技能库 SK-03 的 15 定一版（世界层现 30、2 刀杀犬）；② 执行器缺省常量收进你数值表：FEED_MS 1500、FEED_HUNGER_GAIN 15、HOLD_WAIT_MS 300、HOME_STOP_PX 24、DEFAULT_KEEP_M(1.2/1.4/1.6)。之后 S1 深核或 S2，你判断。

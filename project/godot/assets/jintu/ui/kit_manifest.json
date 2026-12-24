@@ -1,0 +1,551 @@
+{
+  "kit": "20261223_s1_hud_kit",
+  "ver": "v1",
+  "nine_slice": {
+    "panel.png": {
+      "file": "res://assets/jintu/ui/panel.png",
+      "size": [
+        72,
+        72
+      ],
+      "usage": "通用面板/菜单/提示底板（深检修终端）",
+      "patch_margin": {
+        "left": 18,
+        "top": 18,
+        "right": 18,
+        "bottom": 18
+      },
+      "content_margin": [
+        16,
+        14,
+        16,
+        14
+      ],
+      "bytes": 877,
+      "sha256": "fefac4cbbbd4c01fe91bd7ff08ea17e1cb7e7b393ce8398798dcf9cc76117d97"
+    },
+    "panel_inset.png": {
+      "file": "res://assets/jintu/ui/panel_inset.png",
+      "size": [
+        72,
+        72
+      ],
+      "usage": "内凹区/列表/输入条底板",
+      "patch_margin": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "content_margin": [
+        14,
+        12,
+        14,
+        12
+      ],
+      "bytes": 672,
+      "sha256": "b73a1b572992e56a0f6b79333efc45717d1782681b878ed7a7d474c7eda75128"
+    },
+    "slot_normal.png": {
+      "file": "res://assets/jintu/ui/slot_normal.png",
+      "size": [
+        72,
+        60
+      ],
+      "usage": "快捷栏/背包格 普通",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        10,
+        8,
+        10,
+        8
+      ],
+      "bytes": 586,
+      "sha256": "acf18cb63edc3910fcf298e581eaae09dfe087a6f6774d3f3d2134cc8a56d8f9"
+    },
+    "slot_hover.png": {
+      "file": "res://assets/jintu/ui/slot_hover.png",
+      "size": [
+        72,
+        60
+      ],
+      "usage": "格子悬停",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        10,
+        8,
+        10,
+        8
+      ],
+      "bytes": 675,
+      "sha256": "8abb6bea81bfff7678a2b37a0f9b97f9f742d6c91c2e765dc9d04c67ddeea7ba"
+    },
+    "slot_selected.png": {
+      "file": "res://assets/jintu/ui/slot_selected.png",
+      "size": [
+        72,
+        60
+      ],
+      "usage": "选中/当前快捷格（金）",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        10,
+        8,
+        10,
+        8
+      ],
+      "bytes": 951,
+      "sha256": "036b881dd6f9fb5ef5c6f3e1eb37d4e7ba318fddc0cfcc81be27d30c11e95441"
+    },
+    "slot_disabled.png": {
+      "file": "res://assets/jintu/ui/slot_disabled.png",
+      "size": [
+        72,
+        60
+      ],
+      "usage": "锁定/不可用格",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        10,
+        8,
+        10,
+        8
+      ],
+      "bytes": 568,
+      "sha256": "98eb2060a329ea341db2bdf352d63871808fffd7fae768f087c95403e2399e00"
+    },
+    "btn_primary_normal.png": {
+      "file": "res://assets/jintu/ui/btn_primary_normal.png",
+      "size": [
+        160,
+        48
+      ],
+      "usage": "primary 按钮 normal；文字由 Label 叠加",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "bytes": 708,
+      "sha256": "4eba34c34e374cee88ba40ba561ee1c1bb66ed17b3e7df29385cd720bbc6002d"
+    },
+    "btn_primary_hover.png": {
+      "file": "res://assets/jintu/ui/btn_primary_hover.png",
+      "size": [
+        160,
+        48
+      ],
+      "usage": "primary 按钮 hover；文字由 Label 叠加",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "bytes": 715,
+      "sha256": "21af3046ebbba109a54a13783465bd6f18f653efeda35c5f1928fdac7447c41e"
+    },
+    "btn_primary_pressed.png": {
+      "file": "res://assets/jintu/ui/btn_primary_pressed.png",
+      "size": [
+        160,
+        48
+      ],
+      "usage": "primary 按钮 pressed；文字由 Label 叠加",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "bytes": 421,
+      "sha256": "9098ee0d9d4e42a1595b1ef8879abfe9945bef4c91f9199617169d01d1e459a1"
+    },
+    "btn_secondary_normal.png": {
+      "file": "res://assets/jintu/ui/btn_secondary_normal.png",
+      "size": [
+        160,
+        48
+      ],
+      "usage": "secondary 按钮 normal；文字由 Label 叠加",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "bytes": 644,
+      "sha256": "050a9e4b959c01746f20f0db22795661ffe8207c7d5e8d6fee5a1bf47915b478"
+    },
+    "btn_secondary_hover.png": {
+      "file": "res://assets/jintu/ui/btn_secondary_hover.png",
+      "size": [
+        160,
+        48
+      ],
+      "usage": "secondary 按钮 hover；文字由 Label 叠加",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "bytes": 642,
+      "sha256": "5281c71761fbaefb014b32e24f12116c504ea08bb3efc42863d9143e82cfa35a"
+    },
+    "btn_secondary_pressed.png": {
+      "file": "res://assets/jintu/ui/btn_secondary_pressed.png",
+      "size": [
+        160,
+        48
+      ],
+      "usage": "secondary 按钮 pressed；文字由 Label 叠加",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "bytes": 398,
+      "sha256": "31fcc7e3e6f2bed3ba183c5b49bc0cdd76929bbc4b2daf1befa389ec0ac03053"
+    },
+    "btn_danger_normal.png": {
+      "file": "res://assets/jintu/ui/btn_danger_normal.png",
+      "size": [
+        160,
+        48
+      ],
+      "usage": "danger 按钮 normal；文字由 Label 叠加",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "bytes": 696,
+      "sha256": "27e965a7829d8845c5138683843e8a81bac2e8270bc694fcf612f4de9bc500ac"
+    },
+    "btn_danger_hover.png": {
+      "file": "res://assets/jintu/ui/btn_danger_hover.png",
+      "size": [
+        160,
+        48
+      ],
+      "usage": "danger 按钮 hover；文字由 Label 叠加",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "bytes": 697,
+      "sha256": "3b752d4acd62c05616e1060def61a9a75ccf82bd29a9a8e4fe4ab453aa7f24f5"
+    },
+    "btn_danger_pressed.png": {
+      "file": "res://assets/jintu/ui/btn_danger_pressed.png",
+      "size": [
+        160,
+        48
+      ],
+      "usage": "danger 按钮 pressed；文字由 Label 叠加",
+      "patch_margin": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "content_margin": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "bytes": 428,
+      "sha256": "eea323b0bce2a2d67d8d8426d85158fa7e323f3c174f92a2c00ab36008d4348a"
+    },
+    "bar_track.png": {
+      "file": "res://assets/jintu/ui/bar_track.png",
+      "size": [
+        120,
+        14
+      ],
+      "usage": "状态条轨道（内凹）",
+      "patch_margin": {
+        "left": 7,
+        "top": 7,
+        "right": 7,
+        "bottom": 7
+      },
+      "content_margin": [
+        4,
+        3,
+        4,
+        3
+      ],
+      "bytes": 237,
+      "sha256": "05feacdcdb148e7c8ab2f96e23a601fb2cb523f7b0eb7781a02a7b7ccbabacd7"
+    },
+    "bar_fill.png": {
+      "file": "res://assets/jintu/ui/bar_fill.png",
+      "size": [
+        120,
+        14
+      ],
+      "usage": "白色圆角填充，引擎按状态 modulate（hp/hunger/stamina/temp）；受击闪红改 modulate",
+      "patch_margin": {
+        "left": 7,
+        "top": 7,
+        "right": 7,
+        "bottom": 7
+      },
+      "content_margin": [
+        4,
+        3,
+        4,
+        3
+      ],
+      "bytes": 304,
+      "sha256": "7c68eb7c843a6d40743fc7a0e267b387c5a587ce88cac667fb45ed4e74f7cb0a"
+    },
+    "banner_info.png": {
+      "file": "res://assets/jintu/ui/banner_info.png",
+      "size": [
+        380,
+        76
+      ],
+      "usage": "情境 toast/预警横幅；左色条表类型，文字 Label 叠",
+      "patch_margin": {
+        "left": 20,
+        "top": 18,
+        "right": 20,
+        "bottom": 18
+      },
+      "content_margin": [
+        22,
+        14,
+        20,
+        14
+      ],
+      "bytes": 893,
+      "sha256": "2501f571850eccbfdaec8b15ab0c3e5f49c06ab83876dc6f85359c05c2c50830"
+    },
+    "banner_warn.png": {
+      "file": "res://assets/jintu/ui/banner_warn.png",
+      "size": [
+        380,
+        76
+      ],
+      "usage": "情境 toast/预警横幅；左色条表类型，文字 Label 叠",
+      "patch_margin": {
+        "left": 20,
+        "top": 18,
+        "right": 20,
+        "bottom": 18
+      },
+      "content_margin": [
+        22,
+        14,
+        20,
+        14
+      ],
+      "bytes": 897,
+      "sha256": "73e1721ea948cd38e6797789b7bf10462d87f78fb11f010de86509c9b8ec8f77"
+    },
+    "tab_active.png": {
+      "file": "res://assets/jintu/ui/tab_active.png",
+      "size": [
+        132,
+        40
+      ],
+      "usage": "Esc/菜单页签 选中",
+      "patch_margin": {
+        "left": 12,
+        "top": 10,
+        "right": 12,
+        "bottom": 10
+      },
+      "content_margin": [
+        14,
+        8,
+        14,
+        8
+      ],
+      "bytes": 576,
+      "sha256": "ce2768d1a5ee6b2bf31f64f9da1226bf12a8aebed5cb4c151b74cbb9afeaf016"
+    },
+    "tab_inactive.png": {
+      "file": "res://assets/jintu/ui/tab_inactive.png",
+      "size": [
+        132,
+        40
+      ],
+      "usage": "页签 未选",
+      "patch_margin": {
+        "left": 12,
+        "top": 10,
+        "right": 12,
+        "bottom": 10
+      },
+      "content_margin": [
+        14,
+        8,
+        14,
+        8
+      ],
+      "bytes": 490,
+      "sha256": "dd3a8037376ff52aeed4872bc2e7c32beb3929a47fcef14d99d0f318b950cb88"
+    }
+  },
+  "icons": {
+    "toggle_off.png": {
+      "file": "res://assets/jintu/ui/toggle_off.png",
+      "size": [
+        52,
+        28
+      ],
+      "usage": "开关 关（52×28，旋钮内置；不拉伸）",
+      "bytes": 587,
+      "sha256": "6f9902872b97b9a5106e0316caaefc398fa7b70fa749f28fae502170056f5a7c"
+    },
+    "toggle_on.png": {
+      "file": "res://assets/jintu/ui/toggle_on.png",
+      "size": [
+        52,
+        28
+      ],
+      "usage": "开关 开",
+      "bytes": 628,
+      "sha256": "2be9010f9f4808293fab27bf03a0984714fdf03124c6b3a7e6973cb71168aa76"
+    },
+    "icon_hp.png": {
+      "file": "res://assets/jintu/ui/icon_hp.png",
+      "size": [
+        64,
+        64
+      ],
+      "usage": "生命",
+      "bytes": 492,
+      "sha256": "0f396431f7552ea4f8d43b264e7f16a6b9a70be5f5d8a69a8edf146cd7572d20"
+    },
+    "icon_hunger.png": {
+      "file": "res://assets/jintu/ui/icon_hunger.png",
+      "size": [
+        64,
+        64
+      ],
+      "usage": "饥饿",
+      "bytes": 287,
+      "sha256": "52b594a9ae285997a81f62c74efa2bf371a4c4cb630983d01aa857d6b6071ea4"
+    },
+    "icon_stamina.png": {
+      "file": "res://assets/jintu/ui/icon_stamina.png",
+      "size": [
+        64,
+        64
+      ],
+      "usage": "体力",
+      "bytes": 408,
+      "sha256": "b155077a8dad43062b15a7a7cfccd60e80f592a67267451437633f756d484a72"
+    },
+    "icon_temp.png": {
+      "file": "res://assets/jintu/ui/icon_temp.png",
+      "size": [
+        64,
+        64
+      ],
+      "usage": "体温",
+      "bytes": 387,
+      "sha256": "1f35b86a4aa27b3a977391d9c50e84053624b035aef1b2f7ec64162972589a65"
+    },
+    "icon_fire.png": {
+      "file": "res://assets/jintu/ui/icon_fire.png",
+      "size": [
+        64,
+        64
+      ],
+      "usage": "温暖/生火/火把",
+      "bytes": 490,
+      "sha256": "c5df285dfc966097ad9ecf9e7347889178daa0d2496b1c198553dbdc3275d117"
+    },
+    "icon_cold.png": {
+      "file": "res://assets/jintu/ui/icon_cold.png",
+      "size": [
+        64,
+        64
+      ],
+      "usage": "寒冷/失温预警",
+      "bytes": 324,
+      "sha256": "b1f42014991b199b602aca1f254595bfa74053fe86838ba5f41b79c79a571f3a"
+    }
+  },
+  "note": ""
+}

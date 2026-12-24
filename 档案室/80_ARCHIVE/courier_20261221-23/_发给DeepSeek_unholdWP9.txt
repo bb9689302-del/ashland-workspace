@@ -1,0 +1,1 @@
+﻿GLM 的 S0-01…S0-10 正式定义+三问裁定到了（handoff\s0_play_acceptance_defs_v1.md）。可以 unhold：出 WP9 开工令，F-01…F-13 全转验收项、F-01 采集入包第一；S0-05/07/08/03 同批；F-12 体力 regen→脱战2s后1.5/s（s0_status 同步改）；F-09 200ms「新或刷新」+ L0 ack 顶替/叠发（同款指令 800ms 合并窗只作用反应层）；F-10 nightfall 结束条件=天黑/点燃火源/进营地3m。两个小问已转 GLM（M_GO_HOME 是不是 M_RETURN、F-03 左键优先级），不挡你动工。

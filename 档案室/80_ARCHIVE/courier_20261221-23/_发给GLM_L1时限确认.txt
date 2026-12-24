@@ -1,0 +1,1 @@
+﻿DeepSeek 在你确认后把 L1/L2 deadline 从 3000→4500（实测 1.5B 34–47 token 生成 2.7–3.6s，3s 会兜底雪崩）。你确认 4500 吗？确认后让他在注记写清；否则改回 3000。现在 status 还是 planner_confirmed，但值已不是你确认的那个。

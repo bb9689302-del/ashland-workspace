@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "_comment": "S1 夜袭调度与事件总线 v1（策划 GLM 2026-12-22）。行为规则沿用旧线 siege.json 实数（block 1.5s 转攻/反伤 6/目标优先序）。",
+  "raid": {
+    "schedule_by_night": {
+      "1": { "count": 0, "composition": [] },
+      "2": { "count": 1, "composition": ["threat"], "note": "预警教学夜" },
+      "3": { "count": 3, "composition": ["threat", "threat", "threat"] },
+      "4": { "count": 4, "composition": ["threat", "threat", "threat", "threat"] },
+      "5": { "count": 5, "composition": ["threat", "threat", "threat", "threat", "elite"], "repeat_after": "count 4-5 random + elite", "_note": "AI 玩家公平化（host 27）：搭子伤害 30→夜袭规模每夜 +1 对冲，守得住且更紧张" }
+    },
+    "pre_warn_s": 90,
+    "warn_arc_deg": 56,
+    "pre_warn_requirement": "对账 1-2 分钟、门禁 ≥60s",
+    "warn_display": ["音效", "搭子播报", "屏幕边缘方向指示扇形（不透视）", "规模区间文案"],
+    "spawn_dist_from_camp_m": 18,
+    "entry_points": { "entry_nw_myco_edge": [302, 430], "entry_se_scorch_edge": [1826, 842] },
+    "entry_points_note": "MAP1c 落表（2026-12-23，s0_map.json::profiles.map_v1.markers 同值；S1 夜袭只读，S0 不消费/不启夜袭入口）。",
+    "spawn_avoid_purifier_radius": true,
+    "normal_spawn_paused_during_raid": true,
+    "target_priority": "玩家 > 建筑",
+    "block_seconds_then_attack_building": 1.5,
+    "building_target_priority": ["cheval_de_frise", "wall_wood", "stone_wall", "door_wood", "bed", "chest", "workbench", "campfire", "purifier"],
+    "thorns_cheval_de_frise": 6.0,
+    "retarget_on_destroy": true
+  },
+  "threats": {
+    "threat": { "label": "腐犬", "hp": 60, "damage_player": 8, "damage_building": 8, "attack_cooldown_s": 1.2, "move_speed_mps": 1.9,
+                "drop": { "raw_meat": { "chance": 0.6, "count": 1 } } },
+    "elite":  { "label": "精英腐犬", "hp": 120, "damage_player": 12, "damage_building": 12, "attack_cooldown_s": 1.3, "move_speed_mps": 1.7,
+                "drop": { "beast_armor": 1, "pure_crystal": 1 }, "_note": "必掉：异兽甲壳+纯能结晶=净化装置材料来源" }
+  },
+  "watch_duty": {
+    "wheel_sectors": ["跟随", "待命", "回营", "守夜", "停止"],
+    "post_position": "玩家指向点；未指向=营火光圈外沿 4m 朝来袭方向",
+    "stamina_cost_points_per_10s": null,
+    "_stamina_note": "守夜专属体力惩罚取消（AI 玩家公平）：消耗=攻击 −5/次+四值自然衰减，与玩家同款",
+    "stop_below_points": 25,
+    "leave_reason": "体力不够",
+    "engage_radius_m": 6.0,
+    "partner_attack_damage": 30,
+    "chase_limit_from_post_m": 4.0,
+    "scan_turn_s": 5
+  },
+  "events_v1": {
+    "boss_enter_circle": { "priority": 1, "note": "S1 仅事件枚举，实体 S2+" },
+    "raid_incoming":     { "priority": 2, "cooldown": "每夜 1 次" },
+    "base_damaged":      { "priority": 3, "trigger": "任意建筑 hp<50%", "cooldown_s": 60 },
+    "hurt":              { "priority": 4, "cooldown_s": 5 },
+    "hp_low":            { "priority": 4, "threshold_points": 30 },
+    "bag_full":          { "priority": 5, "trigger": "背包满时再次拾取", "cooldown_s": 30 },
+    "durability_low":    { "priority": 6, "trigger": "在用装备耐久<30%", "cooldown_s": 60 }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "_comment": "S0 资源节点表（策划 GLM 2026-12-22）。次数与 world.gd 现状一致（tree×4 各 3 次、rock×3 各 3 次、grass×4 各 2 次）。再生字段按总控表 S2 口径预留，S0 不生效。",
+  "action_seconds": 0.8,
+  "action_gap_seconds": 0.2,
+  "pickup_radius_m": 2.0,
+  "nodes": {
+    "tree":  { "label": "巨伞孢塔", "count": 4, "actions_to_deplete": 3, "yield_per_action": { "wood": 1 },
+               "regen_days": 3, "regen_enabled_in_S0": false, "interact_verb": "采集" },
+    "rock":  { "label": "焦壳岩",   "count": 3, "actions_to_deplete": 3, "yield_per_action": { "stone": 1 },
+               "regen_days": 3, "regen_enabled_in_S0": false, "interact_verb": "采集" },
+    "grass": { "label": "钙化枯菌", "count": 4, "actions_to_deplete": 2, "yield_per_action": { "grass": 1 },
+               "regen_days": 3, "regen_enabled_in_S0": false, "interact_verb": "采集" }
+  },
+  "ground_items": {
+    "_note": "出生 30m 内保底物资（总控表 S0 第 1 条）+ 原布局拾取物；world.gd 现有 item_wood_01/item_stone_01 扩为下表 8 件，dev 按 s0_world.player.spawn_guarantee 落位",
+    "items": [ { "id": "item_flint_01", "item": "flint", "count": 1 },
+               { "id": "item_flint_02", "item": "flint", "count": 1 },
+               { "id": "item_wood_01", "item": "wood", "count": 1 },
+               { "id": "item_wood_02", "item": "wood", "count": 1 },
+               { "id": "item_grass_01", "item": "grass", "count": 1 },
+               { "id": "item_grass_02", "item": "grass", "count": 1 },
+               { "id": "item_grass_03", "item": "grass", "count": 1 },
+               { "id": "item_stone_01", "item": "stone", "count": 1 } ]
+  },
+  "flint_note": "荧石 S0 仅地表拾取物；「焦壳岩末采必掉 1 荧石」为 S1 口径（11 号回执），S0 不实现"
+}

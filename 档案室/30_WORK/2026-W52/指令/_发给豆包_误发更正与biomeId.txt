@@ -1,0 +1,1 @@
+上一条是误发（给 DeepSeek 的 S1 收口三件），请忽略。你这边两件：①GLM A-078 要求 connector biome 用未占用的新 id（建议 8『栈道/堤道』，禁复用 path=7），你 A-077 的 connector_biome 用了 path(7) → 请按 A-078 出新版（biome png 换新 id 颜色 + manifest/版本号更新，ground/walkmask 可不动）；②继续 hound 四向 + player/companion run/gather/attack 缺帧。

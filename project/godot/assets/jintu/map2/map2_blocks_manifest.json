@@ -1,0 +1,643 @@
+{
+  "schema": "map2_blocks_manifest_v1",
+  "date": "2026-12-23",
+  "author": "豆包/art",
+  "status": "candidate v1（未拷入 project/godot、未改代码/配置；接入归 DeepSeek）",
+  "world": {
+    "block_px": [
+      2048,
+      1280
+    ],
+    "block_m": [
+      64,
+      40
+    ],
+    "px_per_m": 32,
+    "grid": [
+      2,
+      2
+    ],
+    "world_px": [
+      4096,
+      2560
+    ],
+    "world_m": [
+      128,
+      80
+    ]
+  },
+  "core_block": {
+    "id": "core",
+    "source": "art/raw/candidates_v2/20261223_map_v1/",
+    "col": 0,
+    "row": 0,
+    "ground_1x": "final/art/jintu/map/map1_ground_baked_2048x1280.png",
+    "walkmask": "final/art/jintu/map/map1_walkmask_512x320.png",
+    "biome_mask": "final/art/jintu/map/map1_biome_mask_512x320.png",
+    "anchors": "final/art/jintu/map/map1_zones.json（原样不动）"
+  },
+  "seam": {
+    "band_px": 64,
+    "band_m": 2.0,
+    "mode": "fog_overlay_centred_on_seam",
+    "fog_color": [
+      14,
+      12,
+      18
+    ],
+    "fog_alpha": 0.82,
+    "fog_material": "art/raw/candidates_v2/20261223_map_v1/final/art/jintu/materials/fog_edge_2048x1280.png（可选用）",
+    "note": "块本身地面不烘焙接缝；由引擎在 x=2048 / y=1280 两条缝上叠 64px 渐变雾带（α 峰值 0.82），核心块文件不动。"
+  },
+  "provenance": {
+    "generator": "image_edit seedream_5.5",
+    "request_px": [
+      2048,
+      1280
+    ],
+    "native_output_px": [
+      1942,
+      1214
+    ],
+    "reference_urls": [
+      "https://aka.doubaocdn.com/s/vEUrkmGqFE"
+    ],
+    "reference_roles": [
+      "ref_map_v1_ground_2048x1280（画风/配色锁定）"
+    ],
+    "outputs": {
+      "myco_forest": "https://aka.doubaocdn.com/s/mmrwFV22Oz",
+      "marsh": "https://aka.doubaocdn.com/s/SvjUYclffV",
+      "scorch_waste": "https://aka.doubaocdn.com/s/d8jVNwwTT3",
+      "fungal_sea_edge": "https://aka.doubaocdn.com/s/xn4MaCoRgA"
+    },
+    "postprocess": "LANCZOS 1942x1214 -> 2048x1280（1x 导入）；2x 母版 4096x2560 = LANCZOS + UnsharpMask(r2.0,55%,2)（非 AI 超分）",
+    "mask_derivation": "美术按 map_v1 同色规则从终稿逐格派生后固化 PNG（land 块全 255；water 块 (B-R>=6)&(G-R>=-3)&max<140 判水，>=300 cells 保留为水体，岸 2m=16 cells 浅水 128，余 0）"
+  },
+  "walk_values": {
+    "0": "blocked",
+    "128": "shallow (speed x0.6)",
+    "255": "land"
+  },
+  "biome_palette": {
+    "deep_water": [
+      26,
+      32,
+      48
+    ],
+    "shallow": [
+      58,
+      86,
+      96
+    ],
+    "camp_ground": [
+      150,
+      128,
+      104
+    ],
+    "mycelium_dense_a": [
+      84,
+      72,
+      118
+    ],
+    "mycelium_wet_b": [
+      72,
+      74,
+      112
+    ],
+    "scorched_open": [
+      96,
+      92,
+      88
+    ],
+    "open_transition": [
+      98,
+      90,
+      100
+    ],
+    "path": [
+      176,
+      148,
+      112
+    ]
+  },
+  "blocks": [
+    {
+      "id": "myco_forest",
+      "name_zh": "菌毯密林",
+      "col": 1,
+      "row": 0,
+      "kind": "land",
+      "grid": [
+        1,
+        1
+      ],
+      "ground_1x": "final/art/jintu/map2/myco_forest_ground_baked_2048x1280.png",
+      "ground_2x_master": "final/art/jintu/map2/myco_forest_ground_master_4096x2560.png",
+      "walkmask": "final/art/jintu/map2/myco_forest_walkmask_512x320.png",
+      "biome_mask": "final/art/jintu/map2/myco_forest_biome_mask_512x320.png",
+      "anchors": {
+        "iron_nodes": [
+          {
+            "id": "iron_node_myco_forest_01",
+            "local_px": [
+              740,
+              820
+            ],
+            "world_px": [
+              2788,
+              820
+            ]
+          }
+        ],
+        "entry_markers": [
+          {
+            "id": "entry_ne_myco_top",
+            "local_px": [
+              1024,
+              60
+            ],
+            "world_px": [
+              3072,
+              60
+            ]
+          }
+        ],
+        "elite_marker": null
+      },
+      "walk_stats": {
+        "land_cells": 163840,
+        "shallow_cells": 0,
+        "blocked_cells": 0,
+        "cell_m": 0.125
+      },
+      "water_detect": {
+        "kind": "land",
+        "waterish_frac": 0.0,
+        "kept_water_cells": 0
+      },
+      "biome_counts": {
+        "deep_water": 0,
+        "shallow": 0,
+        "camp_ground": 0,
+        "mycelium_dense_a": 13573,
+        "mycelium_wet_b": 7105,
+        "scorched_open": 43501,
+        "open_transition": 92069,
+        "path": 7592
+      }
+    },
+    {
+      "id": "marsh",
+      "name_zh": "湖沼湿地",
+      "col": 0,
+      "row": 1,
+      "kind": "water",
+      "grid": [
+        1,
+        1
+      ],
+      "ground_1x": "final/art/jintu/map2/marsh_ground_baked_2048x1280.png",
+      "ground_2x_master": "final/art/jintu/map2/marsh_ground_master_4096x2560.png",
+      "walkmask": "final/art/jintu/map2/marsh_walkmask_512x320.png",
+      "biome_mask": "final/art/jintu/map2/marsh_biome_mask_512x320.png",
+      "anchors": {
+        "iron_nodes": [
+          {
+            "id": "iron_node_marsh_01",
+            "local_px": [
+              676,
+              290
+            ],
+            "world_px": [
+              676,
+              1570
+            ]
+          }
+        ],
+        "entry_markers": [
+          {
+            "id": "entry_sw_marsh_left",
+            "local_px": [
+              60,
+              700
+            ],
+            "world_px": [
+              60,
+              1980
+            ]
+          }
+        ],
+        "elite_marker": null
+      },
+      "walk_stats": {
+        "land_cells": 139525,
+        "shallow_cells": 20597,
+        "blocked_cells": 3718,
+        "cell_m": 0.125
+      },
+      "water_detect": {
+        "kind": "water",
+        "waterish_frac": 0.1662,
+        "kept_water_cells": 23878,
+        "shallow_cells": 20597,
+        "deep_cells": 3718
+      },
+      "biome_counts": {
+        "deep_water": 3718,
+        "shallow": 20597,
+        "camp_ground": 0,
+        "mycelium_dense_a": 17068,
+        "mycelium_wet_b": 10112,
+        "scorched_open": 49913,
+        "open_transition": 56883,
+        "path": 5549
+      }
+    },
+    {
+      "id": "scorch_waste",
+      "name_zh": "焦壳荒地",
+      "col": 1,
+      "row": 1,
+      "kind": "land",
+      "grid": [
+        1,
+        1
+      ],
+      "ground_1x": "final/art/jintu/map2/scorch_waste_ground_baked_2048x1280.png",
+      "ground_2x_master": "final/art/jintu/map2/scorch_waste_ground_master_4096x2560.png",
+      "walkmask": "final/art/jintu/map2/scorch_waste_walkmask_512x320.png",
+      "biome_mask": "final/art/jintu/map2/scorch_waste_biome_mask_512x320.png",
+      "anchors": {
+        "iron_nodes": [
+          {
+            "id": "iron_node_scorch_waste_01",
+            "local_px": [
+              614,
+              256
+            ],
+            "world_px": [
+              2662,
+              1536
+            ]
+          },
+          {
+            "id": "iron_node_scorch_waste_02",
+            "local_px": [
+              1597,
+              1050
+            ],
+            "world_px": [
+              3645,
+              2330
+            ]
+          }
+        ],
+        "entry_markers": [
+          {
+            "id": "entry_se_scorch_right",
+            "local_px": [
+              1988,
+              700
+            ],
+            "world_px": [
+              4036,
+              1980
+            ]
+          }
+        ],
+        "elite_marker": {
+          "id": "elite_scorch_01",
+          "local_px": [
+            1024,
+            640
+          ],
+          "world_px": [
+            3072,
+            1920
+          ]
+        }
+      },
+      "walk_stats": {
+        "land_cells": 163840,
+        "shallow_cells": 0,
+        "blocked_cells": 0,
+        "cell_m": 0.125
+      },
+      "water_detect": {
+        "kind": "land",
+        "waterish_frac": 0.0,
+        "kept_water_cells": 0
+      },
+      "biome_counts": {
+        "deep_water": 0,
+        "shallow": 0,
+        "camp_ground": 0,
+        "mycelium_dense_a": 306,
+        "mycelium_wet_b": 1041,
+        "scorched_open": 148260,
+        "open_transition": 13358,
+        "path": 875
+      }
+    },
+    {
+      "id": "fungal_sea_edge",
+      "name_zh": "菌海边缘（备用件，未落格）",
+      "col": null,
+      "row": null,
+      "kind": "water",
+      "grid": [
+        1,
+        1
+      ],
+      "ground_1x": "final/art/jintu/map2/fungal_sea_edge_ground_baked_2048x1280.png",
+      "ground_2x_master": "final/art/jintu/map2/fungal_sea_edge_ground_master_4096x2560.png",
+      "walkmask": "final/art/jintu/map2/fungal_sea_edge_walkmask_512x320.png",
+      "biome_mask": "final/art/jintu/map2/fungal_sea_edge_biome_mask_512x320.png",
+      "anchors": {
+        "iron_nodes": [],
+        "entry_markers": [],
+        "elite_marker": null
+      },
+      "walk_stats": {
+        "land_cells": 72873,
+        "shallow_cells": 72354,
+        "blocked_cells": 18613,
+        "cell_m": 0.125
+      },
+      "water_detect": {
+        "kind": "water",
+        "waterish_frac": 0.5848,
+        "kept_water_cells": 93019,
+        "shallow_cells": 72354,
+        "deep_cells": 18613
+      },
+      "biome_counts": {
+        "deep_water": 18613,
+        "shallow": 72354,
+        "camp_ground": 0,
+        "mycelium_dense_a": 21541,
+        "mycelium_wet_b": 11659,
+        "scorched_open": 22328,
+        "open_transition": 17334,
+        "path": 11
+      }
+    }
+  ],
+  "iron_nodes_world_px": [
+    {
+      "id": "iron_node_myco_forest_01",
+      "local_px": [
+        740,
+        820
+      ],
+      "world_px": [
+        2788,
+        820
+      ]
+    },
+    {
+      "id": "iron_node_marsh_01",
+      "local_px": [
+        676,
+        290
+      ],
+      "world_px": [
+        676,
+        1570
+      ]
+    },
+    {
+      "id": "iron_node_scorch_waste_01",
+      "local_px": [
+        614,
+        256
+      ],
+      "world_px": [
+        2662,
+        1536
+      ]
+    },
+    {
+      "id": "iron_node_scorch_waste_02",
+      "local_px": [
+        1597,
+        1050
+      ],
+      "world_px": [
+        3645,
+        2330
+      ]
+    }
+  ],
+  "raid_entry_markers_world_px": [
+    {
+      "id": "entry_ne_myco_top",
+      "local_px": [
+        1024,
+        60
+      ],
+      "world_px": [
+        3072,
+        60
+      ]
+    },
+    {
+      "id": "entry_sw_marsh_left",
+      "local_px": [
+        60,
+        700
+      ],
+      "world_px": [
+        60,
+        1980
+      ]
+    },
+    {
+      "id": "entry_se_scorch_right",
+      "local_px": [
+        1988,
+        700
+      ],
+      "world_px": [
+        4036,
+        1980
+      ]
+    }
+  ],
+  "elite_markers_world_px": [
+    {
+      "id": "elite_scorch_01",
+      "local_px": [
+        1024,
+        640
+      ],
+      "world_px": [
+        3072,
+        1920
+      ]
+    }
+  ],
+  "files": [
+    {
+      "rel": "final/art/jintu/map2/myco_forest_ground_baked_2048x1280.png",
+      "bytes": 4437124,
+      "sha256": "7f69f81f86d7531e73ac94b9a0defa9e7f3c3a4f697ff939a6350ba4988667df",
+      "size": [
+        2048,
+        1280
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/myco_forest_ground_master_4096x2560.png",
+      "bytes": 15206755,
+      "sha256": "ee523d4fe3afe0899031fd4ad9974ec79ec1fbb8f68f95ef3568b80bbe7851de",
+      "size": [
+        4096,
+        2560
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/myco_forest_walkmask_512x320.png",
+      "bytes": 1206,
+      "sha256": "267237328a694fe2f934e0b60a47bf0d96760f53dc30519466a0d0aa105cb011",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/myco_forest_biome_mask_512x320.png",
+      "bytes": 30002,
+      "sha256": "cfeb9e8b96915607d285dbd7b735f3e996ce218b23b0d294289b74c198c69112",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/marsh_ground_baked_2048x1280.png",
+      "bytes": 4553448,
+      "sha256": "836983a8bd4e337b7e1dc6d89e11e14b20b3177209d1da884848a0a141964e67",
+      "size": [
+        2048,
+        1280
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/marsh_ground_master_4096x2560.png",
+      "bytes": 15218473,
+      "sha256": "939424f55eb32437a45e035689eb87be9e149561b492de565e8c22e62d388865",
+      "size": [
+        4096,
+        2560
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/marsh_walkmask_512x320.png",
+      "bytes": 4322,
+      "sha256": "df00867e222aa57733fc868f1b857ed4022bcc0d9d2d2784ef746a14d5969a11",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/marsh_biome_mask_512x320.png",
+      "bytes": 37781,
+      "sha256": "430d83ee251702e363506717da3c3ba3f8a53d51488e257474ae29343cc46e12",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/scorch_waste_ground_baked_2048x1280.png",
+      "bytes": 4653628,
+      "sha256": "80b981289827c4199cf9a804c9aaec81dc0ea226097cf4456648f77629c3be28",
+      "size": [
+        2048,
+        1280
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/scorch_waste_ground_master_4096x2560.png",
+      "bytes": 15966170,
+      "sha256": "1bf7cf5bed69bd5125d3b9ebc910bf19a3155d75f7e05d7556298f5d80562f51",
+      "size": [
+        4096,
+        2560
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/scorch_waste_walkmask_512x320.png",
+      "bytes": 1206,
+      "sha256": "267237328a694fe2f934e0b60a47bf0d96760f53dc30519466a0d0aa105cb011",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/scorch_waste_biome_mask_512x320.png",
+      "bytes": 13343,
+      "sha256": "6c939f0871406eec0e3984de15222baeaa162c877128f925a7074f8f049cb355",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/fungal_sea_edge_ground_baked_2048x1280.png",
+      "bytes": 3659952,
+      "sha256": "8ef676ff16782600b3de88292819f4df8e90b18612a6853b1398d1bd2d41fa17",
+      "size": [
+        2048,
+        1280
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/fungal_sea_edge_ground_master_4096x2560.png",
+      "bytes": 11490799,
+      "sha256": "c427f6bd543601b7f2b4828a80d279d320da08b8da6f6f39948bf21f1fa57273",
+      "size": [
+        4096,
+        2560
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/fungal_sea_edge_walkmask_512x320.png",
+      "bytes": 7496,
+      "sha256": "8fc7c95e045a7c5a4ee3595768f952797b6bc60de0cb75466862a8188f2e03d6",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/fungal_sea_edge_biome_mask_512x320.png",
+      "bytes": 27162,
+      "sha256": "9df351364b96ca7665aa8297e3cc646f25f1005cecc3cfcac59e34e306075172",
+      "size": [
+        512,
+        320
+      ],
+      "mode": "RGB"
+    }
+  ]
+}

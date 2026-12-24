@@ -1,0 +1,126 @@
+# S0 交付回执 · WP8（D13 上下文与人设 + 四层通道双槽 + 防「NPC 化」六条 + 6 项量化门槛）
+
+日期：2026-12-22　执行位：工程执行代理（o_000bZHWiXH6）　依据：`handoff/s0_wp8_kickoff_20261222.md`（含末尾「修订 A–F」，审计 40 号）；GLM《烬土_搭子活性系统_v1》（确认一：max_tokens 56；确认二：L1/L2 4500 ms + 两条生效条件）
+
+> **一句话结论（先说不好的）**：离线确定性 **155/0 PASS**、7 项回归 **全过**、3 张实机截图 OK、prompt 硬约束（668 / 前缀恒等 / 池句不进 prompt / 防偷懒词 0）**全过**；但**真 LLM soak（609 s）里 6 项门槛有 2 项 FAIL**：① 门槛 #1「池占比 <15%」按含免责兜底口径 = **1.00 FAIL**（按审计口径「正常返回轮次里抄池违规占比」= 0/12 = 0% PASS）；② GLM 确认二 **条件①（L1/L2 实测兜底率 ≤10%）FAIL：L1 = 5/7 = 71.4%，L2 = 5/9 = 55.6%**（L3 = 2/8 = 25%）。按 host 指示：**不糊，照实记，并在 §6 明写「已触发回滚复审」**；是否把 L1/L2 时限回滚回 3000 ms 或改换机重测，等 GLM / host 裁定。
+
+```
+S0 交付回执（WP8）
+- 可玩包路径：build/stage_S0/（属 WP10，本轮未做）；工程入口 project/godot，主场景 main.tscn 已接线 Aliveness（全表读 project/config/s1_aliveness.json）
+- 门禁材料：project/qa/gates/S0_WP8_20261222/（共 105 文件：离线 wp8_aliveness PASS 155 / FAIL 0；真 LLM soak 609.461 s PASS 14 / FAIL 2；3 张 1280×720 实机截图 + wp8_capture.out.log；regress/ 7 项全过；wp8_soak_*.json 全套；load_sampler.jsonl 301 样本（soak 0–611 s））
+- 失败样本：project/qa/failures/（本批新增 3 份；盘上累计 43 文件＝已跟踪 40 + 本批 3；均不删）
+- 文件 diff：见 §4（本次 `feat(wp8)` 单 commit：106 文件 +68416 / −21）
+- 未做项：WP9+ 未动；未动 art/、build/、project/config/s1_mood.json、pool_sentences.json、s0_* 表值
+- 已知缺陷：15 条＋soak 2 项门槛 FAIL（含复现，见 §6）；GLM 条件① 违约 → 已触发回滚复审
+```
+
+## 1. 对应条目（开工令 §一/§二/§三/§四 + 修订 A–E 逐条 → 实现位置 → 实测证据）
+
+| # | 条目（开工令） | 实现位置 | 实测证据 |
+| --- | --- | --- | --- |
+| 1.1 | **D13-1 人设锚**：读 `persona_anchor.txt` 跳 `#` 注释行；正文 60–80 字；无具名、无机制数值；常驻 system prompt 最前；system 不含注释行、不含 `macros.json` 机制数值 | `systems/dialogue_context.gd`（读表去注释；`build_system_prompt`）＋`bridge/model_gateway.gd::build_system_prompt / build_request`（静态前缀 = 人设锚 + 小抄 + 输出协议） | 离线 PASS：正文 **74 字**（est 111）；无 `#` 注释无空行；无具名（禁「阿禾」等）；0 个数字字符；system prompt 以人设锚正文开头、含全文；不含 `#` 注释；无 `macros.json` 机制数值/内部宏名。soak：`prefix.prefix_est=354`、`prefix_sha256=6e1aa82f…5f52`、`sha_unique=1` |
+| 1.2 | **D13-2 最近 2–4 轮浅层 ≤100 token**：环形留最近 4 轮（user+assistant 成对，每轮 ≤40 token，总 ≤100，超预算丢最旧）；拼进 user prompt「最近对话」段；第 n 轮含 n−1..n−4、不含 n−5；极端长输入裁剪后总 ≤668 且不裁前缀 | `systems/dialogue_context.gd::push_round / build_history / trim`（`history_token_cap=100 / history_max_rounds=4 / history_round_token_cap=40` 全读表） | 离线 PASS：最近对话 4 轮 est=90 ≤100；第 n 轮含 n−1..n−4、**不含 n−5**（「往哪走」被挤出）；`DialogueContext` 环形窗只留 4 轮；4 轮历史下 est=582 ≤668 前缀不变；超长玩家话 est=**668** ≤668、`truncated=true` 丢 3879 字、**前缀字节不变**；历史+超长 → `trim_log = [drop_oldest_round ×2, history_window_trimmed, truncate_user_text]`；soak：builds 36、`cap_max=594`、超 668 = **0**、裁剪记录在 `wp8_prompt_metrics.jsonl` |
+| 1.3 | **D13-3 常识小抄 ≤60 token**：`cheat_sheet.txt` 正文进 system；≤60；含 4 配方（火把/营火）；不含注释 | 同上（`cheat` 段进静态前缀） | 离线 PASS：小抄 est=**52**（40 字）≤60；含「火把=1菌材2菌丝；营火=2菌材2焦壳」；system prompt 含小抄全文；不含 `#` 注释行 |
+| 1.4 | **D13-4 证据**：`wp8_context_budget.json`（每轮 tok_in 估算、窗口轮次、截断日志） | `tests/wp8_aliveness_test.gd` 导出 | `wp8_context_budget.json`：cap 668、prefix 354（anchor 111 + cheat 52 + protocol 190）、history 100/4 轮/40、state 140、**`state_packet_fields=14`**（见 §6-10）、builds 11 条（7 事件标签 + 长输入/清空等），`wp8_prompt_metrics.jsonl` 离线 155 行 |
+| 2.1 | **四层通道 L0/L1/L2/L3**（GLM 活性系统 §1）：L0 反射 0 ms 池/规则；L1 事件真话、L2 主动心跳、L3 玩家搭话 均模型现场生成；时限/配额全读 `s1_aliveness.json` | `systems/aliveness.gd`（`on_event / _new_round / _l2_gate / _submit / _timeout_round / audit_output`）；`bridge/model_gateway.gd`（`submit_text / _submit_built / _on_response / _resubmit_aliveness`，`llm_ready() / is_busy() / in_flight`）；`main.gd` 接线 | 离线 PASS：`Aliveness.configure` errors=[]；hurt → L0 池气泡立即出（`source=event:hurt`）＋ 1 次 L1 提交；L2 门测（全局 45 s、同类 90/90/120 s、玩家回应 60 s 内 ×0.5 → 22.5 s、10 min 窗口 8 次截流、危机 8 s 让路、日预算 25/480 s 日、预算尽 L2 截流 L3 走闸门池）；L3 搭话派发。soak：36 轮派发 = L1 7 / L2 9 / L3 8（+12 轮事后补生成），accepted 12、L1 事件覆盖 whistle 2 / hurt 4 / threat_touch 2 / nightfall 2 / hp_low 2，`l1_llm_ok` = whistle 2 / threat_touch 1 / nightfall 1 / hurt 1 / hp_low 1 |
+| 2.2 | **双槽**：`reflex_slot` + `truth_slot`；`apply_truth` 反射气泡仍在窗口 → 顶替（记 `reflex_to_truth_ms`），否则直接显示；真话最小显示 `min_display_ms=2000`；写台词历史 + evidence | `systems/aliveness.gd`：`_apply_truth / _register_line / _on_rejected / note_late_response / post_queue` | 离线 PASS：`truth_slot` 顶替 `replaced_reflex=true reflex_to_truth_ms=0`（hurt / chat / whistle 三例）；违规与迟到回包**不得顶替**（`run 不复活、不进 pending`）；`wp8_dual_slot.json` 3 例。实机截图：`wp8_cap_02_truth_override.png`（L0「你受伤了，先退后一点！」→ 真话「先退营火边。」`replaced_reflex=true reflex_to_truth_ms=231`）、`wp8_cap_01_reflex_l0.png`、`wp8_cap_03_proactive_l2.png`（L2 r1 chatter temp 0.90 seed 20365982） |
+| 2.3 | **吹哨 G**：L0 池句 0 ms 照旧；事件后**必须再派发一次 L1**；真 LLM 下实测 ≥1 次 | `aliveness.on_event("whistle")` → L1 提交；`ai_ops.whistle_recall` 带 bubble_* | 离线 PASS：吹哨 L0 池气泡（「听到了，这就过来，等我两秒。」`source=whistle:whistle`）→ 再派发 1 次 L1（`layer=L1 kind=whistle event_tag=吹哨召回 no_ack=true`）→ 真话顶替（`truth:whistle`）。soak：L1 whistle 派发 2、**llm_ok 2**（`l1_kinds.whistle=2`、`l1_llm_ok.whistle=2`）；G11 PASS |
+| 2.4 | **偷懒违规（抄池）判定**：模型正常返回但与池句相同或编辑距离 ≤2（len ≥8）→ `violation=lazy_pool` → 重采样（temp +0.15、换 seed，最多 1 次）→ 仍抄记违规 + 扣额度 + 不当真话 | `model_gateway.gd::deliver_model_output → aliveness.audit_output`（后检，非 prompt） | 离线 PASS：池句/近似池句 → `lazy_pool` → 重采样（attempt=1、seed 变、temp 0.9→1.05）→ 新句接受；仍抄 → `violation(lazy_pool, R_LAZY_POOL)`、`source=pool`（不当真话）、`reason_counts[R_LAZY_POOL]=1`、日预算 +1、不进 DialogueContext；`wp8_violations.jsonl` 离线 2 条 mock 违规。soak：**violations = 0**（G6 PASS）、`wp8_soak_violations.json` 空 |
+| 2.5 | **兜底免责 + 分账**：超时/JSON 崩/断网 → 池兜底 + `evt=fallback` 行；evidence 侧每条兜底记 `{reason, ms, post_generated, post_ms}`；后台「事后补生成」（换 seed、不抢气泡、成功标 `post_generated=true`） | `aliveness._on_fallback_requested / _schedule_post_gen / _register_line；gateway fallback 钩子 | 离线 PASS：L3 超 5 s → 分账 `{R_TIMEOUT, ms=5001, timeout_source=layer_deadline}` → 自动排补生成（`parent_round=r18 no_ack=true temp 1.05 seed 变`）→ 成功 `post_generated=true post_ms=0 post_line=「别催我这就来」`、进 post_queue 不抢气泡 → 气泡空出以 `truth_post:chat` 上屏；第 2 次补生成 8 s 超时 → `post_generated=false post_reason=R_TIMEOUT`（不递归）。soak：12 条兜底 **全部完整（100%，G5 PASS）**，`post_generated=true` 9 条（`post_ok=9`），原因 R_TIMEOUT 10 + R_SCHEMA_ACTION_MISSING_KEY 1 + R_RULE_EMPTY_ACTIONS 1 |
+| 3.1 | **数值表 `project/config/s1_aliveness.json`**（键名对应见 §6-1）：N 3–8/10 min、日预算 25/480 s、max_tokens、温度 base 0.9 + 0.05×\|bias\| + 0.1×彩蛋、clamp [0.9,1.15]、seed 每轮换、复读窗 20、3 连违规、复读重采样 2 次 +0.15、同句 600 s、全局 45 s、同类 90/90/120/180/60 s、玩家回应 60 s ×0.5、危机让路 8 s、bias S0 恒 0 | `project/config/s1_aliveness.json`（新建，73 行）+ `systems/aliveness.gd::configure` 全表读 | 离线 PASS（逐项）：bias=0 → 0.9；bias=±5 → 1.15；bias=1 → 0.95；bias=2+彩蛋位 → 1.1；重采样 +0.15 → 1.05 → 1.15 → clamp；`next_seed()` 100 次全不同且 ≠ base；600 s 冷却；45/90/120 s 间隔；22.5 s 减半；8 次窗口截流；prune；crisis_yield 8 s；日预算 25/480 s 日；换日重置。soak：`wp8_prompt_metrics.jsonl` 每轮含 seed/temperature（e.g. r2 seed 20470804 T 1.05 重采样、r1 seed 20365982 T 0.90） |
+| 4.1 | **门槛 #1 正常对话静态池调用率 <15%** | `aliveness.gate_metrics / pool_share`；`tests/wp8_soak_test.gd` G1 / G1b | **审计口径 G1b PASS：violation_rounds/(normal_return+violation) = 0/12 = 0%（<15%）**；**含免责兜底口径 G1 FAIL：pool_substituted/(normal+violation) = 12/(12+0) = 1.00**（band FAIL）。两种口径定义见 §6-4 |
+| 4.2 | **门槛 #2 连续复读 ≤2 连，3 连 = 违规** | `audit_output` repeat n-gram/编辑距离；G2 | 离线 PASS：2 连合法；3 连命中 → 重采样 ×2（1.05 → 1.15）→ 仍复读 → `violation(repeat, R_REPEAT)`、`resample_reasons=[repeat:run3]`、最长同款连击 = 2。soak：`max_same_run=1`（≤2）**PASS**；`R_REPEAT` 出现 1 次：r18 事后补生成轮吐出的「好，回营火」与 600 s 内已接受句同句 → 后检按 `postgen_reject:repeat` 拒收（该补生成台词未上屏、不当真话、不重采样、不计违规：`wp8_soak_violations.json` 为 `{"violations":[],"count":0}`） |
+| 4.3 | **门槛 #3 10 分钟对话不重复** | `_register_line` 同句 600 s；G3 | soak：`sentence_log` 21 条，完全相同句重复 = **0**（`dups=[]`）**PASS** |
+| 4.4 | **门槛 #4 主动台词（模型现场生成）/10 真实分钟 ≥3 且 ≤8** | `_l2_gate` + `proactive_success` 滑窗；G4 | soak：派发 9、**模型现场生成成功 4**（≥3 ✓）、10 min 窗口最大 8（≤8 ✓）**PASS**（明细：r2 / r6 / r7 / r16 有 4 条 `source=llm` 主动）；离线：proactive_success 6/6、窗口 8 截流 PASS |
+| 4.5 | **门槛 #5 兜底记录完整率 100%** | `wp8_soak_fallbacks.json::accounting`；G5 | soak：12/12 完整（reason / ms / post_generated / post_ms 等字段均非空）**PASS**；离线 `wp8_fallback_accounting.json` 4 条完整 |
+| 4.6 | **门槛 #6 偷懒违规次数 0** | `wp8_soak_violations.json`；G6 | soak：**0** **PASS**（离线 2 条是 mock 故意造的违规用例，`offline_violations_simulated=2`） |
+| 4.7 | **GLM 确认二·条件①（host 加测）：L1 / L2 各自实测兜底率 ≤10%，>10% 触发回滚复审** | `layer_stats.per_layer.{L1,L2}.fallback_rate`；`G10_l1_l2_fallback_rate` | **FAIL**：**L1 = 5/7 = 0.714（71.4%）**；**L2 = 5/9 = 0.556（55.6%）**；L3 = 2/8 = 0.25（G10 只判 L1/L2）。→ **已触发回滚复审（§6-2）** |
+| 4.8 | **GLM 确认二·条件②**：换机/换档后按实测 +20% 回收时限 | — | 本机未换机未换档；记入 §6-2 生效条件原文（`_status_note`） |
+| 修A | **防偷懒进网关/代码、零 prompt 成本**：system prompt 禁写「别抄预设/不要复读/禁止重复」；后检四件套（撞池 / 复读 / 同句 600 s / 池占比计数）在 `D6` schema 之后 | `model_gateway.gd::deliver_model_output` 后检；`aliveness.audit_output` | 离线 PASS：`system prompt 无防偷懒/复读规矩：命中=[]`；重采样/违规/扣额全在后检（离线逐条见 2.4）；soak：`anti_lazy_words_in_prompt=0`、`pool_sentences_in_prompt=0`、`violations=0` |
+| 修B | **组装器：固定静态前缀 + 动态尾巴；硬顶 668；超了先丢最旧轮再截尾巴，不许裁前缀** | `dialogue_context.gd` + `model_gateway.gd::build_request` | 离线 PASS：`prefix_sha256 = SHA256(前缀)`；`messages[0]` 与前缀字节恒等；7 种事件标签 prefix_sha256 字节恒等；超长/历史裁剪后前缀字节不变；soak：`sha_unique=1`、`cap_max=594`、超 668 = 0、`rows_over_cap=0` |
+| 修C | **池子不进模型选项**：`pool_sentences.json` 不作 few-shot/选项；prompt 里池句命中 ≥1 即 FAIL；事件走规则表短标签（S0 内置 5 类 + 搭话 + 日常） | `dialogue_context.gd::event_tag_for`（读 `event_labels`）；`G7` | 离线 PASS：池 72 条任一不在前缀（0 命中）；`event_labels` 5 类内置标签 + chat + heartbeat。soak：`pool_sentences_total=72`、`pool_sentences_in_prompt=0`；L1 标签实测 `受击/血低/野狗贴脸/天黑/吹哨召回` |
+| 修D | **分层延迟**：L0 0 ms 规则池；L1/L3 日常短互动；L2 心跳低频（≥45 s、N 3–8、日预算 25），心跳不排队不抢跑（`llm_busy / llm_not_ready` 直接跳过） | `aliveness._l2_gate / _drain_submit_queue / _enqueue_round`；`model_gateway.in_flight / is_busy / llm_ready` | 离线 PASS（单飞队列：`gateway.is_busy()` 时新轮入队不算时限、`llm_not_ready` 心跳跳过）；soak：L2 9 次派发（r1 8.2 s / r4 31.2 / r6 54.3 / r7 77.3 / r9 100.3 / r13 123.3 / r16 146.4 / r17 169.4 / r35 609.1 s）——前 8 次间隔 23 s（玩家发言后 60 s 回应窗把全局 45 s 冷却减半到 22.5 s），169 s 时 10 min 窗口满 8 次 → **per_10min_max 截流生效**，直到 608 s 窗口滑出 r1 才放 r35；没有就绪抢跑（心跳遇 `llm_busy/llm_not_ready` 直接跳过、不排队）；`late_dropped=10`（层时限后迟到回包被丢、不复活） |
+| 修E | **监控留证**：每轮 `wp8_prompt_metrics.jsonl`（round/layer/kind/prompt_tok_est/prefix_sha256/prompt_ms/cache 相关/pool_share 累计/repeat_count/violation）；首 token 延迟分布 p50/p95/max；668 违约 0；池句进 prompt 0；池占比；复读率；违规数 | `aliveness._write_metrics / _resample_reasons`；`tests/wp8_soak_test.gd` 汇总 | `wp8_prompt_metrics.jsonl`（offline 155 行 + soak 36 行）；`wp8_soak_summary.json::latency`：**prompt_ms(首 token) n=22 p50=957 p95=1537 max=1814 ms；wall n=22 p50=3250 p95=4364 max=4905 ms**；`wp8_soak_prompt_scan.json`（见 §3） |
+| 5.1 | **离线确定性测试** `tests/wp8_aliveness_test.gd` | 721 行 | **PASS 155 / FAIL 0**（`wp8_aliveness.out.log`，err 0 B），exit 0 |
+| 5.2 | **真 LLM ≥600 s soak** `tests/wp8_soak_test.gd` | 518 行 | **elapsed 609 461 ms**；**PASS 14 / FAIL 2**（G1、G10）；`wp8_soak.out.log` / `wp8_soak_summary.json` |
+| 5.3 | **实机截图 ≥2** `tests/wp8_capture.gd`（窗口 1280×720） | 106 行 | 3 张 PNG：`wp8_cap_01_reflex_l0.png`、`wp8_cap_02_truth_override.png`、`wp8_cap_03_proactive_l2.png`；`wp8_capture.out.log` 逐条 CAP01–03；err 0 B |
+| 6.1 | **回归**（最终代码上重跑） | — | wp0_smoke **26/0**、wp1_input_test **92/0**、wp4_gate_test **40/0**、wp5_macro_test **105/0**、wp6_fallback_test **148/0**、wp6_5_ai_ops_test **96/0**、wp7_direct_test **43/0**；7 项 stderr 全 0 B；均带 `--evidence=…\regress\<name>` 未碰旧 gate |
+| — | **越界检查** | — | 只动 `project/` 与 `handoff/`；`pool_sentences.json` 未改；`s0_*` 表值未改；`art/`、`build/`、`s1_mood.json` 未纳入本 commit；`git diff --stat -- project/qa` 对已跟踪文件为空 |
+
+### 1.1 framework_log 导出核对
+
+- 离线（`wp8_aliveness.out.log`）：新增行 **29 条全部 11 字段且顺序一致（非法 0）**；`evt=fallback` 5 条（`src=pool actor=partner tok 0/0`）；`evt=model_call` 含 `target=R_LAZY_POOL result=reject`（违规拒收留痕）；**`violation / post_generated / pool_share` 没有写进 framework_log 行**（只在 evidence 侧 JSON）。
+- soak：本进程 LogWriter 计 `framework_log_rows=68`；gateway 自报 `model_call_rows=37`、`fallback_rows=15`、`accepted=21 / rejected=5 / timeout=11 / fallback_hook=15`；`reason_counts={R_TIMEOUT:11, R_SCHEMA_ACTION_MISSING_KEY:1, R_RULE_EMPTY_ACTIONS:1, R_SCHEMA_JSON_PARSE:1, R_REPEAT:1, R_SCHEMA_TYPE:1}`；主线程回调最大 **20.8 ms**（`main_thread_callback_usec_max=20756`，总 204.8 ms），帧内 `process_usec_max=183 µs`。
+- 注：`project/logs/framework_log/2026-12-22.jsonl` 是同一台机共用文件，同机其它 agent/探针进程也会往里写（soak 窗口外可见与本次无关的 `tick / hurt / model_call tok=430` 行）；soak summary 的 `framework_log_rows` 用「当前文件路径 + 开始偏移」截取，只算本进程写的。gateway 统计里 `R_REPEAT=1 / R_SCHEMA_TYPE=1 / R_SCHEMA_JSON_PARSE=1` 来自 r18 复读重采样与 r11/r9 的被拒轮，均**未**计入 `violations`（`violations=0`）。
+
+## 2. 可玩包路径 / 复跑命令
+
+- 可玩包：`build/stage_S0/` 属 WP10，本轮未做；工程入口 `project/godot`，主场景 `scenes/main.tscn`。
+- 复跑命令（PowerShell，`$g="D:\GameDev\tools\Godot\Godot_v4.8-stable_win64_console.exe"`，`$gdir="D:\GameDev\project\ashland\project\godot"`，`$ev="D:\GameDev\project\ashland\project\qa\gates\S0_WP8_20261222"`）：
+  - 导入：`& $g --headless --path $gdir --import`
+  - 离线确定性（约 10 s）：`& $g --headless --path $gdir --script res://tests/wp8_aliveness_test.gd -- --evidence=$ev` → `== WP8 ALIVENESS TEST: PASS（PASS 155 / FAIL 0）==`
+  - **真 LLM soak**（约 11 分钟，需起 llama-server，`--with-llm --with-aliveness`）：`& $g --headless --path $gdir --script res://tests/wp8_soak_test.gd -- --with-llm --with-aliveness --evidence=$ev` → `== WP8 SOAK TEST: FAIL（PASS 14 / FAIL 2，elapsed=609 s）==`（FAIL 为 G1 / G10，见 §1 4.1 / 4.7）
+  - 截图（窗口 1280×720，约 15 s）：`& $g --path $gdir --script res://tests/wp8_capture.gd -- --evidence=$ev`
+  - 回归：各 `tests/<name>.gd --headless --path $gdir --script res://tests/<name>.gd -- --evidence=$ev\regress\<name>`（7 项见 §1 6.1）
+
+## 3. 证据路径（`D:\GameDev\project\ashland\project\qa\gates\S0_WP8_20261222\`，共 105 文件）
+
+- 离线：`wp8_aliveness.out.log`（PASS 155 / FAIL 0）、`wp8_aliveness.err.log`（0 B）、`wp8_context_budget.json`、`wp8_dual_slot.json`、`wp8_fallback_accounting.json`、`wp8_offline_rounds.json`、`wp8_offline_summary.json`、`wp8_prompt_metrics.jsonl`、`wp8_prompt_scan.json`、`wp8_violations.jsonl`
+- soak：`wp8_soak.out.log`（PASS 14 / FAIL 2）、`wp8_soak.err.log`（0 B）、`wp8_soak_summary.json`（passes/fails/failed、elapsed、llm、prefix、latency、counters、gates、layer_stats、gateway、late_dropped、dialogue_ctx、steps_log）、`wp8_soak_gates.json`、`wp8_soak_rounds.json`（36 轮逐轮 attempts：seed / temperature / prompt_ms / predicted_ms / tok_in / tok_out / final_line / violation / source）、`wp8_soak_lines.json`（sentence_log 21 条）、`wp8_soak_fallbacks.json`（12 条分账 + 每轮明细）、`wp8_soak_violations.json`（空）、`wp8_load_snapshot.json`（pre/mid/post）、`load_sampler.jsonl`（301 样本 × 2 s，soak 0–611 s）、`wp8_prompt_metrics.jsonl`、`wp8_soak_prompt_scan.json`
+- 截图：`wp8_cap_01_reflex_l0.png`、`wp8_cap_02_truth_override.png`、`wp8_cap_03_proactive_l2.png`（各 1280×720）+ `wp8_capture.out.log` / `wp8_capture.err.log`（0 B）
+- 回归：`regress\{wp0_smoke, wp1_input_test, wp4_gate_test, wp5_macro_test, wp6_fallback_test, wp6_5_ai_ops_test, wp7_direct_test}\stdout.log|stderr.log`（stderr 全 0 B）+ 各测试自己的 `--evidence=` 文件
+- 失败样本：`project\qa\failures\S0_WP8_run1_testside_red.txt`、`S0_WP8_soak_run1_red.txt`、`S0_WP8_soak_run2_red.txt`
+
+## 4. 文件 diff（相对 HEAD `62ad12a`；`feat(wp8)` 单 commit）
+
+本次 `feat(wp8)` commit：`106 files changed, 68416 insertions(+), 21 deletions(-)`（A 101 / M 5；其中配置/产品代码/测试 16 文件 +2875 / −21，其余为证据、失败样本与本回执）。
+
+- **改动（M 5）**：`project/godot/bridge/model_gateway.gd`（+272/−19：`build_system_prompt`（静态前缀：人设锚+小抄+协议）/ `build_request`（尾巴：事件标签 → 状态包 → 最近对话 → 玩家说；668 硬顶裁剪）/ `prompt_prefix_sha256` / `prompt_metrics` / `in_flight` / `is_busy()` / `llm_ready()` / `_submit_built` `in_flight+1` / `_on_response` 顶部 `in_flight-1`（含迟到丢弃路径）/ `deliver_model_output` 后检挂 `aliveness.audit_output` / `_resubmit_aliveness`）/ `project/godot/bridge/http_client.gd`（+16/−2：`timings` 透传 `prompt_ms / predicted_ms / cache_n` 等）/ `project/godot/main.gd`（+25：Aliveness 节点、DialogueContext、接线 configure/set_enabled、事件转发）/ `project/godot/systems/ai_ops.gd`（+4：whistle 回调带 bubble_*）/ `project/godot/systems/fallback_pool.gd`（+3：`no_ack` 直接 return）
+- **新增代码（A 11）**：`project/config/s1_aliveness.json`（73 行，配置表，**host 两次修订的 status/_status_note/_note 原样入库未回滚**）、`project/godot/systems/aliveness.gd`（1012 行 + .uid）、`project/godot/systems/dialogue_context.gd`（120 行 + .uid）、`project/godot/tests/wp8_aliveness_test.gd`（721 行 + .uid）、`project/godot/tests/wp8_soak_test.gd`（518 行 + .uid）、`project/godot/tests/wp8_capture.gd`（106 行 + .uid）
+- **新增证据/样本**：`project/qa/gates/S0_WP8_20261222/**`（105 文件含 regress 与 3 PNG）、`project/qa/failures/S0_WP8_run1_testside_red.txt`、`S0_WP8_soak_run1_red.txt`、`S0_WP8_soak_run2_red.txt`
+- 本回执：`handoff/s0_dev_receipt_WP8.md`
+- **未越界**：WP9+ 未动；`pool_sentences.json` / `s0_*` 表值未动；`art/`、`build/`、`handoff/art_*`、`comm_*`、`contracts/art_*`、`S0_WP*_reviewer/`、`docs/` 均未 add；`project/config/s1_mood.json`（M，非本单）未 add；`project/godot/tests/wp5_macro_test.gd.uid`（Godot 导入副产物，非本单）未 add。
+
+## 5. 失败样本数量
+
+`project/qa/failures/` 盘上累计 **43 文件**（已跟踪 40 + 本批 3；均不删）。本批新增 3 份：
+
+1. `S0_WP8_run1_testside_red.txt`：离线首跑 PASS 151 / FAIL 4 的 3 项根因与修法（全部测试侧口径）：① 协议 intent 静态扫描误判 → 改为只扫协议白名单枚举；② `aliveness_rounds.json` 缺 `resample_reasons` 字段 → 补字段；③ post_gen meta 缺 `parent_round` → 补 meta 字段。（原始 stdout 被二跑覆盖，按修复记录还原。）
+2. `S0_WP8_soak_run1_red.txt`：**soak 首跑（旧代码，无单飞）110 s 内 accepted=0 / pool_sub=9 全超时**；根因三条：A1 无单飞（InferenceClient 单工作线程串行，L3 与 L2/L3 post_gen 互相排队 → 必超层时限 → 超时排 post_gen 再入队 → 超时雪崩）；A2 未就绪抢跑（心跳在 `port=-1` 时提交 → `R_HTTP_ERROR lat=0`）；A3 `max_tokens=40` 截断（`tok_out=40` → `R_SCHEMA_JSON_PARSE/MISSING_KEY` 2/5）。修法：网关 `in_flight/is_busy/llm_ready` + aliveness `_submit_queue/_drain_submit_queue/queue_max_wait_ms=15000`/`llm_busy|llm_not_ready` + `max_tokens 56` + `L1/L2 4500`。
+3. `S0_WP8_soak_run2_red.txt`：**二跑（单飞后，主机 100% 满载）全部走「主轮 4.5 s 超时 → 补生成 ok」**：load_sampler 82 样本 total_cpu_pct **avg 90.4 / max 100 / min 27**、llama_cpu_pct avg 26%；ok 行 lat 4.2–6.1 s；accepted 0。非产品缺陷，属主机被其它进程抢占；等负载回落后三跑（本回执正式证据）。
+
+## 6. 已知缺陷 / 口径约定（含复现）
+
+1. **`s1_aliveness.json` 由工程代建 → 已被 GLM 两次确认**：2026-12-22 工程按活性系统 v1 §4/§6 代建；GLM 确认一（max_tokens 40→56 批准；「line ≤20 字」取严口径不变），确认二（L1/L2 deadline 3000→4500 批准，附条件①②）；host 已把 `status` 定为 `planner_confirmed`、`_status_note` 写入两条生效条件，`_note` 保留两次确认记录，`grep 待确认 = 0`。**本轮没有再改表内任何已确认数值**（`queue_max_wait_ms=15000` 是工程新增的队列等待上限，未在 GLM 确认单里，属新增键）。「待重确认项清单」目前为**空**（无新改动的已确认值）；**唯一待 GLM 裁定项＝条件① 违约后的回滚复审**（见第 2 条）。键名对应：`channels.{L0,L1,L2,L3}.deadline_ms`、`channels.queue_max_wait_ms`、`proactive.{window_ms,per_10min_min,per_10min_max,global_min_interval_ms,kinds_s0,same_kind_cooldown_ms,player_reply_window_ms,player_reply_cooldown_factor,crisis_yield_ms,heartbeat_poll_ms}`、`daily_budget.{per_day,day_length_s,priority}`、`output.{max_tokens,max_chars}`、`temperature.{base,bias_coef,easter_bonus,clamp_min,clamp_max}`、`bias.s0_value`、`seed.{rotate,fixed_forbidden,base}`、`repeat.*`、`lazy_pool.*`、`truth_slot.min_display_ms`、`fallback.*`、`prompt.{state_token_cap,history_token_cap,history_max_rounds,history_round_token_cap,input_hard_cap}`、`event_labels.*`、`easter.enabled=false`。
+2. **【GLM 确认二·条件① 违约 → 已触发回滚复审】** 本机按最终配置（L1/L2 4500 ms、max_tokens 56、单飞）真 LLM soak 609 s 实测：**L1 兜底率 5/7 = 71.4%，L2 兜底率 5/9 = 55.6%**，均远超 10% 阈值（`wp8_soak_summary.json::layer_stats.per_layer.L1.fallback_rate=0.714285714285714`、`L2.fallback_rate=0.555555555555556`；G10 FAIL）。**触发回滚复审**：L1/L2 时限（3000→4500）是否回滚、或是否按条件②「换机后按实测 +20% 回收」再测，等 GLM / host 裁定；工程侧未再自行调参、未改判据。原因数据（`wp8_soak_rounds.json` + `load_sampler.jsonl`）：这 609 s 窗口主机 `total_cpu_pct` **avg 54.5 / 中位 47.6 / min 20.7 / max 99.9**，301 样本里 ≥80% 的 58 个（19%）；llama-server 只分到 avg 11.5%（max 64.0，该机是 8 逻辑核共用办公本，同机还有其它 agent/进程在跑）。被接受的主轮实测：`prompt_ms` **p50 957 / p95 1537 / max 1814 ms**（每轮历史都在变 → KV 尾部要重算），生成 1.5–3.3 s（15–21 tok/s）→ wall **p50 3250 / p95 4364 / max 4905 ms**；而**事后补生成** 12 次里 9 次成功（同 prompt → cache 命中 `prompt_ms` 仅 100–200 ms，wall 2.5–4.9 s）。也就是说：这台机器上 6 键 JSON（34–50 token）主轮约「一半能进 4.5 s、一半超时」，超时那条再补生成大多能拿到真话（所以门槛 4/5/6 过，门槛 1 含免责口径不过）。**这两项 FAIL 不是判据问题，也不是模型「偷懒」：`violations=0`、审计口径抄池 0/12 = 0%。**
+3. **两种「池占比」口径（门槛 #1 的读法）**：`pool_share()` 定义未改 = `pool_substituted / (normal_return_rounds + violation_rounds)`，**含免责兜底**（超时/JSON 崩由代码用池句顶替也算一次池顶替）→ soak 为 12/(12+0) = **1.00 FAIL**（G1 band FAIL）；审计口径（修订 A 的「模型正常返回轮次里违规抄池占比」）= `violation_rounds / (normal_return_rounds + violation_rounds)` = 0/12 = **0% PASS**（G1b）。两条都写在 `wp8_soak_gates.json`，没有改判据、没有删样本。离线 155/0 里 `gate_metrics.pool_share=0.235`（4/(15+2)）与 `violations=2` 都是 mock 故意造的用例结果，不是真模型数据。
+4. **主轮 vs 补生成的时间账（这台机器）**：主轮 = 新 prompt（历史+状态变了）→ `prompt_ms` ≈ 1.0 s + 生成 34–50 token ≈ 2.0–3.3 s；补生成 = 同一 prompt 重发（cache 命中）→ `prompt_ms` ≈ 100–200 ms + 生成（温度 +0.15）≈ 2.3–3.5 s，时限 8 s。这是「主轮超时 → 补生成拿到真话」成为本机常态的原因；load 30% 空载实测（探针）：墙钟 1.8–2.0 s/40 token（21 tok/s）；负载 40% → 13–15 tok/s；满载 → 10–12 tok/s。线程数不是主因（-t 8 / 6 / 4 / 默认实测 14–15.8 tok/s，噪声全来自他进程抢占）。**另**：`prompt` 尾巴先放状态包后放最近对话（按开工令 §修订 B 顺序），所以每轮历史变化都会冲掉状态包后的 KV；若后续想省这 ~0.8 s，可讨论把「最近对话」挪到「玩家说」之后（会改组装器顺序 + 测试断言，本轮未做，不动）。
+5. **单飞（单在途）机制**：`InferenceClient` 只有 1 个工作线程严格串行 → 在 `ModelGateway` 加 `in_flight / is_busy() / llm_ready()`（`manual_submit` 时 `llm_ready=true` 不受影响）；`aliveness` 新轮先入 `_submit_queue`（`deadline_at_ms=-1` 不计时），`_drain_submit_queue()` 只在 `llm_ready() && !is_busy()` 时放行队头一条并起算层时限；`_process` 顶部先 drain；排队超 `queue_max_wait_ms=15000` 记 `timeout_kind="queue_wait"`；`_l2_gate` 增加 `llm_not_ready / llm_busy` 跳过原因（心跳不排、不抢跑）。`_timeout_round` 记 `timeout_kind`（`queue_wait` / `layer_deadline`）与 `timeout_source` 写入分账。
+6. **事件标签 S0 内置读表**：`event_labels` 表里 5 类已知事件短标签（受击/血低/野狗贴脸/天黑/吹哨召回）+ 搭话 + 日常；GLM 标签表落盘后替换为读表即可（现在也是读 `s1_aliveness.json`，不写死）。
+7. **温度 clamp 0.9 说明**：复核单 39 下界 0.7 是死值（S0 bias=0、无彩蛋）→ 公式 `0.9 + 0.05·|bias| + 0.1·彩蛋位`，clamp [0.9, 1.15]；S0 `bias` 恒 0 → 0.9；重采样 +0.15 → 1.05 → 1.15（clamp）；`next_seed()` 每轮换 seed、重采样换 seed、禁固定。
+8. **`max_tokens 56` 与「≤20 字」**：GLM 表原值 40 → 本机实测 6 键 JSON 合法输出 34–47 token，40 会在 line ≥15 字处截断；GLM 确认一批 56；长度取严口径不变（后检 `_clip_line` 截 20 字，`output.max_chars=20`），两者相权取严。
+9. **soak 脚本口径**：`tests/wp8_soak_test.gd` 直接实例化 `main.tscn`，断言 `manual_submit=false`、`aliveness.enabled && auto_proactive`、`event_v0.enabled && auto_time`；启动 `qa/tools/load_sampler.py`（2 s 间隔）采负载；`await 1200 ms` 后 `alive.clear_clock()` 起 `t0`；steps 时间轴 12–462 s（say×8 含「刚才那句记住没」「往哪边走好」、whistle×2 G 真键、hurt×2、threat_touch、hp_low、nightfall 自然触发）；主循环到 `el≥600000 && steps 空 && delayed 空`；收尾等 `_active` 空 ≤14 s；`quit(0/1)` 按 fails 空否。门槛共 14 条（G1/G1b/G2/G3/G4/G5/G6/G7/G8/G9/G10/G11 + 计时），判定不改、不删样本。
+10. **状态包 14 键 vs 开工令「13 键」**：`wp8_context_budget.json::state_packet_fields=14`——沿用 WP4 `StatePacket.FIELDS` 现有 14 键（未删键，读表/测试同源），开工令修订 B 写「字段固定 13 键」属口径笔误；实测 `state_est=79 ≤140`，两处都以「≤140 token」为准。
+11. **`wp8_soak_summary.json::prefix.cap_max=594`、`rows_over_cap=0`**：36 次 builds 中最大 est 594（上限 668）；离线极端长输入被裁到恰好 668（`truncated=true`，丢 3879 字），前缀字节不变。
+12. **`framework_log` 共用文件**：同机其它 agent 进程也会写 `project/logs/framework_log/2026-12-22.jsonl`（soak 期间可见外来 tick/hurt/model_call 行，如 12:46:12 UTC 约 20 行）；soak 汇总用「开始偏移 + 当前文件」截取本进程行（68 行），不影响计数结论。复核时请看 `wp8_soak_summary.json::framework_log_rows` 而不是全文件行数。
+13. **未跑项**：`wp4_async_test.gd` 未跑（需 LLM/约 165 s，本轮动了 `model_gateway.gd`，但 WP4 的 D6 合规逻辑未改，离线 155/0 的「Gateway 静态前缀自检 / D6 校验 / 网关 ctx 构建」已覆盖前缀改造不影响 D6）；`wp2_*`、`wp3_*` 未跑（未触及对应文件）。
+14. **soak 里的软观察（不作门槛）**：开工令 §一.2「第 2 轮说『刚才那句记住没』类指代，搭子回应能对上」——soak t=132 s 玩家说「刚才那句记住没」→ 模型回「刚才那句记住没，回营火那里。」（r15，L3，source=llm，est 433，accepted）；t=432 s「待会儿回营地」→「等会儿回营地」（r32，source=llm）。历史窗口在 prompt 里的确是 4 轮，但 1.5B 的指代/记忆能力弱，答偏复读式；作事实记录，不判门槛。
+15. **探针与临时文件**：调参期临时探针 `tests/_probe_lat.gd`、`tests/_probe_dump.gd`（已删，含 .uid）；临时文件在 `C:\Users\86182\AppData\Local\Temp\w8\`（`probe3.py / probe4.py / prompt_sample.json / soak_run2.out.log / soak_run2.load_sampler.jsonl / ev_off2\` 等），未入库；`prompt_sample.json` 的真实样本（system 484 字 + user 250 字、est 492、prefix 354）用于核对前缀 sha。**探针/排查时曾 `Stop-Process` 掉旧 probe 的 llama-server 进程**（PID 24764，属自建进程），未动其它进程。soak 拉起的 `load_sampler.py`（`--max-seconds 1500`）在 soak 结束后仍在写 `load_sampler.jsonl`，已停掉（PID 19276）并把文件截回 soak 窗口内的 301 条（0–611 s），与 `wp8_load_snapshot.json` 的 pre/mid/post 对齐。
+
+## 7. 汇总块（真实数字，无占位符）
+
+```
+WP8 汇总（commit feat(wp8)；HEAD 之前 62ad12a）
+- 离线确定性 wp8_aliveness_test：PASS 155 / FAIL 0（err 0 B）｜ 证据 wp8_aliveness.out.log
+- 真 LLM soak：elapsed 609 461 ms ｜ 门槛 PASS 14 / FAIL 2 ｜ 36 轮派发 · accepted 12 · pool_substituted 12 · violations 0 · late_dropped 10
+- 6 门槛：#1 审计口径 0/12=0% PASS（G1b）｜ #1 含免责口径 12/(12+0)=1.00 FAIL（G1）｜ #2 max_same_run=1 PASS ｜ #3 完全相同句 0 PASS ｜ #4 主动模型现场 4（派发 9，窗口 max 8）PASS ｜ #5 兜底完整 12/12=100% PASS ｜ #6 违规 0 PASS
+- GLM 条件①（L1/L2 兜底率 ≤10%）：L1 5/7=71.4% · L2 5/9=55.6% · L3 2/8=25.0% → FAIL，触发回滚复审
+- 分层：L1 派发 7（llm_accept 2）｜ L2 派发 9（llm_accept 4）｜ L3 派发 8（llm_accept 6）｜ 事后补生成 12 轮 9 成功
+- 延迟（被接受轮 n=22 attempt）：prompt_ms p50 957 / p95 1537 / max 1814 ms；wall p50 3250 / p95 4364 / max 4905 ms
+- prompt 硬约束：builds 36 · cap_max 594（≤668）· 超 668 = 0 · prefix_sha 去重 = 1 · 池句进 prompt 0（72 条扫）· 防偷懒词 0
+- soak 负载（load_sampler 301 样本，0–611 s）：total_cpu_pct avg 54.5 / 中位 47.6 / min 20.7 / max 99.9（≥80% 占 19%）；llama avg 11.5 / max 64.0
+- 截图：3 张 1280×720（wp8_cap_01/02/03）+ wp8_capture.out.log（exit 0，err 0 B）
+- 回归（最终代码重跑）：26/0 · 92/0 · 40/0 · 105/0 · 148/0 · 96/0 · 43/0（7 项全过，stderr 全 0 B）
+- 证据：project/qa/gates/S0_WP8_20261222/ 共 105 文件 ｜ 失败样本：本批新增 3 份，盘上累计 43 文件
+- diff（本次 feat(wp8) commit）：106 文件 +68416 / −21（A 101 / M 5）；未动 art/ build/ s1_mood.json pool_sentences.json s0_* 表值
+```

@@ -1,0 +1,1 @@
+豆包 MAP1 美术包到了（handoff\art_map1_delivery_20261223.md；包 art\raw\candidates_v2\20261223_s1_map1_pack）：整图 2048×1280 单图（只画地面）、walkmask/biome mask 256×160（8px=0.25m；walk 0深水/1陆/2浅水×0.6/3湖深/4营地；biome 0水/1普通/2西北密/3西南湿/4南湿/5东焦壳/6营地/7岸带）、zones 多边形、fog_edge/fog_puff、QA 叠加图。她说图到件你即开——请发 MAP1 开工令（按你的双档解耦方案：fixture_wp9 冻结旧回归、map_v1 正式档）。

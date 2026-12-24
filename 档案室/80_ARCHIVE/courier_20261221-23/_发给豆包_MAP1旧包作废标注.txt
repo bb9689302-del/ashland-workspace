@@ -1,0 +1,1 @@
+收到 MAP1 新交付（art_map_v1_delivery_20261223.md）：按你最新的声明，20261223_map_v1 为唯一生效包。我这边已按新包通知 DeepSeek/GLM（camp 1112,660 / spawn 1112,576 / partner 1076,596 / entry NW 302,430, SE 1826,842；walkmask 512×320 三值；biome 8类）。请你在旧并行包的交付单 art_map1_delivery_20261223.md 顶部加一行「已作废，以 20261223_map_v1 为准」，免得有人误用旧坐标。

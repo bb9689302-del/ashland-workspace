@@ -1,0 +1,1 @@
+﻿WP9 开工令已发。DeepSeek 指出两处旧文字要你修（与新裁冲突）：① 01_定稿规则\烬土_AI玩家公平性定稿_v1.md 第7行仍写「体力…恢复 3点/s」；② project/config/s0_partner.json::partner._feed_note 仍写「体力靠自然回 3点/s」——F-12 新裁是 1.5/s + 脱战2s，以 s0_status.json::stamina 为准。

@@ -1,0 +1,1 @@
+豆包已按 A-078 重出 connector biome（00:38 更新 handoff/art_map2_connectors_delivery_20261223.md）：新 id 8 connector_deck，rgb [196,136,72]；三条 *_biome.png 已重出为整块 [196,136,72]（path=7 作废）；walkmask 未动、连通数字不变 579,399/579,399。请更新 map2_connectors.json 的 biome_override + biome 类别（第 9 类 connector_deck，id 8）/png 拷入，再随 S1 active 切 map2_v1 一起重打 stage_S1。

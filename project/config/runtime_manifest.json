@@ -1,0 +1,61 @@
+{
+  "_note": "S0 运行期模型/子进程期望值（config 记录；WP3/D4 启动前按此校验，不匹配拒绝加载、不静默换文件）。runtime/ 下二进制与模型由本机拷入，不入 git（见 project/runtime/.gitignore），以本清单 sha256/字节数为准。",
+  "model": {
+    "source": "D:/GameDev/tools/local-llm/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "target": "project/runtime/models/qwen2.5-1.5b-q4_k_m.gguf",
+    "path_rel_project": "runtime/models/qwen2.5-1.5b-q4_k_m.gguf",
+    "sha256_expected": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "bytes_expected": 1117320736,
+    "copied": true,
+    "copied_at": "2026-12-21",
+    "verified_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "verified_bytes": 1117320736
+  },
+  "server": {
+    "source": "D:/GameDev/tools/local-llm/runtime/llama-b13548-cpu/",
+    "target": "project/runtime/",
+    "copied": true,
+    "copied_at": "2026-12-21",
+    "exe": "llama-server.exe",
+    "exe_sha256": "c2e2e3866b155e9747831aaa19bfd13680b89c3e23436e406ae5ebbb2353a009",
+    "impl_dll_sha256": "afe5027c93f57fd3ee4ff27368b2a11af7ac81c613d13f4b0ad4cdd0f0880773",
+    "build": "version 1.2.0-dev (build 13548, commit 18e1bd7e5), Clang 22.1.8 win-x64, CPU 版（llama-b13548-cpu）",
+    "files_at_runtime_root": 52,
+    "bytes_at_runtime_root": 72720157,
+    "note": "llama-server.exe 为 10 KB 壳，实际实现在 llama-server-impl.dll 及同目录 ggml*/llama*/mtmd/libomp 等 51 个依赖文件；已整目录拷入 project/runtime/。"
+  },
+  "launch": {
+    "cwd": "project/runtime",
+    "argv_template": ["runtime/llama-server.exe", "--model", "runtime/models/qwen2.5-1.5b-q4_k_m.gguf", "--port", "0", "--host", "127.0.0.1", "--ctx-size", "1024", "-ngl", "0", "--no-webui", "-t", "<max(2, 逻辑核数-2)>"],
+    "actual_argv_with_cwd": ["<project>/runtime/llama-server.exe", "--model", "models/qwen2.5-1.5b-q4_k_m.gguf", "--port", "0", "--host", "127.0.0.1", "--ctx-size", "1024", "-ngl", "0", "--no-webui", "-t", "<max(2, 逻辑核数-2)>"],
+    "args_rel_runtime": ["--model", "models/qwen2.5-1.5b-q4_k_m.gguf", "--port", "0", "--host", "127.0.0.1", "--ctx-size", "1024", "-ngl", "0", "--no-webui"],
+    "threads_flag": "-t",
+    "threads_rule": "max(2, 逻辑核数-2)：由 ProcManager.configure() 按本机 OS.get_processor_count() 计算并追加在 args_rel_runtime 之后（8 核→ -t 6；2–3 核→ -t 2）",
+    "thread_priority": "BELOW_NORMAL_PRIORITY_CLASS：supervisor（proc_manager.py）在 Popen 拿到 pid 后经 OpenProcess(PROCESS_SET_INFORMATION)+SetPriorityClass 设置并用 GetPriorityClass 回读确认，结果随 spawned 事件 priority 字段上报；Godot 侧不参与",
+    "path_note": "施工单 §2.3 的 argv_template 以 project/ 为参照写 --model runtime/models/...；因同时要求工作目录=runtime/，实际拉起时 cwd=<project>/runtime 且 --model 取相对 runtime 的 models/qwen2.5-1.5b-q4_k_m.gguf（同一文件，见 actual_argv_with_cwd）。§2.3 原 9 个参数与顺序完全一致；末尾追加资源保护参数 -t max(2,逻辑核数-2)（WP4 返工，D5 复核 FAIL 11/13 定案：复核机 8 核上 llama-server 不限线程吃满全核与 Godot 主线程争抢 → 长帧 27 帧/≥100ms，故限线程并降优先级；§2.3 未禁资源保护参数）。",
+    "ngl_reason": "本机显示为 Intel Iris Xe（无 CUDA/Vulkan 加速卡），使用 CPU 版 llama-server（llama-b13548-cpu）→ -ngl 0。",
+    "console": "CREATE_NEW_CONSOLE + STARTF_USESHOWWINDOW/SW_HIDE（隐藏控制台，无可见窗口，MainWindowHandle=0）"
+  },
+  "supervisor": {
+    "python": "C:/Users/86182/AppData/Local/Programs/Python/Python314/python.exe",
+    "python_version": "3.14.10",
+    "python_overridable_by_env": "ASHLAND_PYTHON",
+    "script": "project/bridge/proc_manager.py",
+    "protocol": "JSON Lines over stdin/stdout (OS.execute_with_pipe)",
+    "job_object": "JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE（监督进程/主进程任一消失 → 内核连带终止 llama-server）",
+    "note": "监督进程只依赖 Python 3 标准库 + Win32 API（ctypes）；本机 Python 位于上列路径。WP10 打包需内置解释器或改原生壳（见 WP3 回执已知缺陷）。"
+  },
+  "token_budget": {
+    "window": 1024,
+    "output_max": 256,
+    "reserved": 100,
+    "input_hard_cap": 668,
+    "s0_input_total": 580
+  },
+  "locked_clarifications": {
+    "log_path": "project/logs/framework_log/YYYY-MM-DD.jsonl",
+    "log_format": "JSON Lines, append only, daily rotate",
+    "static_threshold_ms": 200,
+    "s0_stats": ["hp", "hunger", "stamina", "temp"]
+  }
+}

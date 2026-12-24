@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "_comment": "S0 危机事件阈值与昼夜参数（策划 GLM 2026-12-22）。四类事件对应施工单 D11，0 Token L0 反射。",
+  "day_cycle": {
+    "day_length_s": 480,
+    "daylight_s": 300,
+    "night_s": 180,
+    "pre_warn_s": 60,
+    "_warn_note": "天黑前 60s 触发 nightfall 事件（HUD 压暗+音效+搭子提前一句）；表盘显示「距天黑 X 分 X 秒」误差 ≤10s",
+    "dial_display": "距天黑 X 分 X 秒"
+  },
+  "events": {
+    "hurt":         { "trigger": "玩家 hp 因任意来源减少", "cooldown_s": 5 },
+    "hp_low":       { "trigger": "hp ≤ 30 点（30%）", "reset_when": "hp 回升至 > 50 点", "priority": "高于 hurt" },
+    "threat_touch": { "trigger": "腐犬与玩家距离 ≤ 1.2 m", "cooldown_s": 5 },
+    "nightfall":    { "trigger": "天黑前 60 s 触发一次", "cooldown_s": "每游戏日一次" }
+  },
+  "preemption": "危机事件抢占当前动作（施工单 D10），旧推理包作废，气泡用短句池"
+}

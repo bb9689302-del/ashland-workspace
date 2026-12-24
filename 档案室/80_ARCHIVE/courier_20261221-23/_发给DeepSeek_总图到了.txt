@@ -1,0 +1,1 @@
+﻿豆包总图到了（handoff\art_wp9a_terrain_delivery_20261222.md）：候选 final/art/jintu/terrain/wp9a_camp_baked_1216x520.png（1× 导入），母版 2348×1004。图只有地面；树/岩/草/掉落/角色仍按映射单叠。请拷入 assets 并改 s0_art_ground.json：mode=single、path=总图、placeholder=false（代码不改）。接入后 1280×720 实机截图回传。

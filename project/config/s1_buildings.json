@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "_comment": "S1 建筑数值表（策划 GLM 2026-12-22）。HP/占地/功能/损毁后果/拆返；配方沿用 11 号回执 §4。腐犬对建筑 8 点/1.2s、精英 12 点（s1_raid）。",
+  "grid": { "cell_px": 32, "snap_radius_px": 24, "place_max_dist_from_camp_m": 12, "dismantle_return_ratio": 0.7 },
+  "occlusion": { "alpha_when_occluded": 0.35, "keep_foot_ring": true, "types": ["wall", "canopy", "roof", "cliff"] },
+  "buildings": {
+    "wall_wood":        { "name": "菌木围挡", "hp": 300, "grid": [1, 1], "block": true, "destroyed_effect": "阻挡失效" },
+    "door_wood":        { "name": "菌木门",   "hp": 250, "grid": [1, 1], "block": true, "passable": true, "destroyed_effect": "通行与阻挡均失效" },
+    "stone_wall":       { "name": "石墙",     "hp": 600, "grid": [1, 1], "block": true, "destroyed_effect": "阻挡失效" },
+    "cheval_de_frise":  { "name": "拒马",     "hp": 150, "grid": [1, 1], "block": true, "thorns": 6.0, "destroyed_effect": "反伤失效", "_thorns_note": "怪物每次命中自受 6 点，可致死（旧线 siege.json 实数）" },
+    "campfire":         { "name": "营火",     "hp": 100, "grid": [1, 1], "warm_radius_m": 3.0, "light_radius_m": 4.0, "cook": true, "destroyed_effect": "无光无热不可烤" },
+    "workbench":        { "name": "工作台",   "hp": 300, "grid": [2, 2], "advanced_recipes": true, "destroyed_effect": "高级配方锁定" },
+    "chest":            { "name": "储物箱",   "hp": 200, "grid": [1, 1], "container_slots": 24, "fast_transfer": "shift+左键整堆", "destroyed_effect": "不可存取，内容保留" },
+    "bed":              { "name": "行军床",   "hp": 200, "grid": [1, 2], "nap_seconds": 20, "nap_restore": { "hp": "max", "stamina": "max" }, "nap_rule": "仅白天可睡；夜晚与夜袭期间不可睡（守夜是 S1 核心，禁止跳夜）", "destroyed_effect": "不可睡" },
+    "purifier":         { "name": "净化装置", "hp": 400, "grid": [2, 2], "suppress_radius_cells": 15, "debuff_accum_mult": 0.5, "fuel_seconds_per_crystal": 1440, "_archived_660s_day_fuel_seconds": 1980, "destroyed_effect": "抑刷与减累积全失效", "_fuel_note": "46 号拍板日长锁 480s → 燃料 1440s 定稿；1980s（660s 日口径）归档仅历史参考" }
+  },
+  "repair": {
+    "seconds_per_building": 8,
+    "material_ratio": 0.5,
+    "material_round": "ceil",
+    "priority": ["cheval_de_frise", "wall_wood", "stone_wall", "campfire", "workbench", "chest", "bed", "door_wood"],
+    "partner_can_repair": true,
+    "repair_macro": "M_REPAIR",
+    "hp_after_repair": "max"
+  },
+  "build_guide_order": ["workbench", "campfire", "chest", "wall_wood", "cheval_de_frise", "stone_wall", "bed"],
+  "build_guide_long_term": { "id": "purifier", "note": "长线件不计入基地成型（对账 S1-02 成型 ≤3 游戏日）；材料仅第 5 夜起精英掉落，最早第 8 天晨可造，=S1→S2 桥梁目标" }
+}

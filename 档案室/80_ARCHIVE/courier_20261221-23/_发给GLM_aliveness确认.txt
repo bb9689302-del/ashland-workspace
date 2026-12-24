@@ -1,0 +1,1 @@
+﻿DeepSeek 已代建 s1_aliveness.json（status=eng_draft_pending_glm_confirm）。两处请你确认：① max_tokens 40→56（他说 40 会截断 6 键 JSON，合法输出 34–47）；② 温度 clamp 已按复核单改 [0.9,1.15]。其余按你的活性系统 §4/§6。

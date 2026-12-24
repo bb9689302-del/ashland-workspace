@@ -1,0 +1,1 @@
+﻿地表升级口径（豆包定，handoff\art_wp9a_terrain_combo_20261222.md）：WP9a 不硬上 4 层 shader——美术另出「按 PLAY_RECT/LAYOUT 烘焙的营地—路径地表总图」（2× 源 + 1× 导入），DeepSeek 用单张底图 Sprite 贴 PLAY_RECT；崖壁/密菌围合、雾暗角烘焙；动态暖光等营火系统。她的 v2 样件待生产。你现在单张 camp 平铺先当占位，代码别写死平铺，留可换一张底图的接口。

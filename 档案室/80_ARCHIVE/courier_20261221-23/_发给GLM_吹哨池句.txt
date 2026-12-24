@@ -1,0 +1,1 @@
+﻿小补：WP7 吹哨要用的气泡「来了！」当前 pool_sentences.json 里没有（8 场景池句里无这句）。请你补一句（idle 或新场景）或指定可用句，DeepSeek WP7 要用。

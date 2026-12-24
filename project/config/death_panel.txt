@@ -1,0 +1,12 @@
+# S0 死亡面板 · 正式版（策划 GLM 复核定稿 2026-12-21，替换 dev 最小定义）
+# 口径：三行，{cause}/{missing}/{advice} 由游戏状态填充；
+# S0-03 验收线：5 名没玩过的人 ≥4 人能说出「下次该做什么」→ 对策行必须具体可执行。
+# 键名沿用 dev 版（line1_death_cause / line2_missing / line3_advice），解析端不改。
+line1_death_cause: 你死了：{cause}
+line2_missing: 当时缺的：{missing}
+line3_advice: 下次：{advice}
+
+# —— S0 死因三要素官方映射表（策划定稿，WP9 死亡结算按此填充；缺的只能是「一样」；名词按《S0 资源名词表 v1》）——
+# death_by_threat ｜ 被腐犬咬死 ｜ 当时缺的：一段安全距离 ｜ 下次：看到红圈预警就后撤，血低先退再吃孢果
+# death_by_cold   ｜ 夜里冻僵    ｜ 当时缺的：一处火源    ｜ 下次：天黑前60秒回营地，或先做营火
+# death_by_hunger ｜ 饿到倒下    ｜ 当时缺的：一口吃的    ｜ 下次：饿了马上吃孢果，出门带一份

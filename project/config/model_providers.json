@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "note": "模型 provider 配置（非密钥，可进 repo）。密钥/覆盖值只写 user://model_provider.json（优先级 user:// > 本表）；本表不含任何密钥字段。",
+  "default_provider": "local",
+  "connection_test": {
+    "max_tokens": 8,
+    "prompt": "ping",
+    "note": "测试连接最小请求：只验证连通/鉴权/用量字段，不进 SchemaGate、不驱动搭子"
+  },
+  "providers": {
+    "local": {
+      "label": "本地 llama-server",
+      "base_url": "http://127.0.0.1",
+      "port_from": "proc_manager",
+      "path": "/v1/chat/completions",
+      "timeout_ms": 30000,
+      "body_extras": ["cache_prompt", "seed"],
+      "supports_response_format": true,
+      "requires_key": false,
+      "models": []
+    },
+    "ark": {
+      "label": "火山方舟（Ark）",
+      "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+      "path": "/chat/completions",
+      "timeout_ms": 30000,
+      "body_extras": [],
+      "supports_response_format": true,
+      "requires_key": true,
+      "models": [
+        {"id": "Doubao-Seed-2.1-lite", "label": "Doubao-Seed-2.1-lite", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "Doubao-Seed-2.1-turbo", "label": "Doubao-Seed-2.1-turbo", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "Doubao-Seed-2.1-pro", "label": "Doubao-Seed-2.1-pro", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "Doubao-Seed-2.0-lite", "label": "Doubao-Seed-2.0-lite", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "DeepSeek-V4.1-Flash", "label": "DeepSeek-V4.1-Flash", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "DeepSeek-V4.1-Flash 经济版", "label": "DeepSeek-V4.1-Flash 经济版", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "DeepSeek-V4-Pro 正式版", "label": "DeepSeek-V4-Pro 正式版", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "DeepSeek-V4-Flash 正式版", "label": "DeepSeek-V4-Flash 正式版", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "Kimi-K3.1-Pro", "label": "Kimi-K3.1-Pro", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "GLM-5.4", "label": "GLM-5.4", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"},
+        {"id": "glm-5-3-flash-260828", "label": "GLM-5.3-Flash", "note": "免费额度 500,000（实测 id）"},
+        {"id": "GLM-5.2", "label": "GLM-5.2", "note": "免费额度 500,000；Model ID 以方舟控制台为准，带后缀请用『手填 model id』"}
+      ],
+      "models_note": "12 个已开通模型（各 500,000 免费额度；host 实机实测 2026-12-23 · T-070；未开通的 20 个不填），格式 [{id,label,note}]；除 GLM-5.3-Flash 填实测 id glm-5-3-flash-260828 外，其余 id 用 T-070 名，Model ID 以方舟控制台为准，带后缀请用『手填 model id』；缺省空表时由手填 model id 兜底"
+    }
+  }
+}

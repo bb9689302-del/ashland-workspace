@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "_comment": "S0 物品表（策划 GLM 2026-12-22）。id 沿用现有内部 id；显示名依《S0资源名词表_v1》。仅 S0 存在的 7 件。",
+  "items": {
+    "wood":     { "name": "菌材", "type": "material",  "stack_max": 20, "desc": "巨伞孢塔茎干，燃料/建造主材" },
+    "grass":    { "name": "菌丝", "type": "material",  "stack_max": 20, "desc": "钙化枯菌采出的纤维，绑扎/引火" },
+    "stone":    { "name": "焦壳", "type": "material",  "stack_max": 20, "desc": "焦壳岩碎块，建造/耐烧" },
+    "flint":    { "name": "荧石", "type": "material",  "stack_max": 20, "desc": "含荧光矿屑的碎石，S0 为地表拾取物" },
+    "berry":    { "name": "孢果", "type": "consumable", "stack_max": 20,
+                  "eat_seconds": 1.5, "can_chain_eat": true,
+                  "use_effect": { "hunger": 15 },
+                  "_note": "S0 无口渴项；饥饿增量=执行器 FEED_HUNGER_GAIN 15（2026-12-22 收口定稿，自吃与投喂同源同值，原 12 作废）；S0 唯一食物",
+                  "desc": "食用：饱食 +15" },
+    "torch":    { "name": "火把", "type": "tool", "stack_max": 1, "max_durability": 120,
+                  "light": { "radius_m": 3.0, "color_warm": true },
+                  "temp_effect_c_per_s": 0.04,
+                  "desc": "选中时照亮 3 格暖光，夜间缓体温" },
+    "campfire": { "name": "营火", "type": "building", "stack_max": 5, "place_size_grid": [1, 1],
+                  "place_method": "快捷栏选中后左键点地放置（B=背包界面，不用于放置）",
+                  "light": { "radius_m": 4.0, "warm_center_m": 3.0 },
+                  "temp_effect_c_per_s": 0.12,
+                  "dismantle_return_ratio": 0.7,
+                  "dismantle_return_floor": { "wood": 1, "stone": 1 },
+                  "desc": "快捷栏选中+左键点地放置：3 格内取暖回温，可拆返 70%" }
+  },
+  "bag": { "hotbar_slots": 8, "bag_slots": 12, "auto_stack_same_id": true,
+           "init_contents": { "berry": 2 },
+           "sort_rule": "一键整理：工具/建筑优先占快捷栏，其余按获取时间序填背包；同类自动堆叠" }
+}

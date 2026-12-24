@@ -1,0 +1,419 @@
+{
+  "schema": "map2_connectors_manifest_v1",
+  "date": "2026-12-23",
+  "author": "豆包/art",
+  "status": "art-source v1.1（A-078：biome=id8 connector_deck + no_build_rects；ground/walkmask 同 A-077 未变。DS 工程拷贝、第 9 类注册、禁建校验、active=map2_v1 与重打包以 A-079-GLM/R-074/DS 回执为准，美术不直接改 project/godot 与 project/config）",
+  "manifest_version": "1.1.0",
+  "updated": "2026-12-24",
+  "changelog": [
+    {
+      "ver": "1.0.0",
+      "date": "2026-12-23",
+      "ref": "A-077-ART / commit 5c86b54",
+      "change": "三条 connector（east_ferry/south_causeway/marsh_scorch_bridge）256 足尺 RGBA ground + 64 walkmask(255) + 64 biome(path=7)；合并后可达 579399/579399=100%，8 新锚点+原 2 入口全可达。"
+    },
+    {
+      "ver": "1.1.0",
+      "date": "2026-12-24",
+      "ref": "A-078-ART / A-078-GLM / A-079-GLM / R-074 / commit 5fff854",
+      "change": "biome 由复用 path(id7) 改为独立第 9 类 id8 connector_deck RGB[196,136,72]（三张 biome sha256=96bbd02ca7385bc92b89729f6f36f84abb207d1f03ca0b8b551dfd0ff106f3a9）；新增 no_build_rects 三矩形=禁建红区。ground/walkmask/rect/连通数字不变（walk sha c83aefe1…，连通 579399）。"
+    }
+  ],
+  "supersedes": null,
+  "related": [
+    "handoff/art_map2_blocks_delivery_20261223.md (A-075)",
+    "handoff/art_map2_connectivity_review_20261223.md (A-076)"
+  ],
+  "world": {
+    "world_px": [
+      4096,
+      2560
+    ],
+    "world_m": [
+      128,
+      80
+    ],
+    "px_per_m": 32,
+    "mask_cell_px": 4
+  },
+  "merge_rule": "connector_walk(x,y) != 0 -> use it; else block walkmask; outside any rect -> block walkmask. Priority connector > block. Core map_v1 & A-075 blocks untouched.",
+  "render_rule": "connector ground decal 按 world_rect_px 贴在世界坐标、压在块地面与缝雾带之上(+Z)；PNG 为 RGBA，外缘 8px alpha 羽化。",
+  "walk_values": {
+    "0": "no override / blocked",
+    "255": "land / deck"
+  },
+  "biome_override": {
+    "id": 8,
+    "rgb": [
+      196,
+      136,
+      72
+    ],
+    "class": "connector_deck",
+    "biome_classes_after": [
+      "deep_water",
+      "shallow",
+      "camp_ground",
+      "mycelium_dense_a",
+      "mycelium_wet_b",
+      "scorched_open",
+      "open_transition",
+      "path",
+      "connector_deck"
+    ],
+    "note": "A-078：connector biome 用新 id 8 connector_deck（rgb [196,136,72]），不再复用 path=7；A-077 的 path 值作废。"
+  },
+  "no_build_rects": [
+    [
+      1856,
+      448,
+      256,
+      256
+    ],
+    [
+      777,
+      1088,
+      256,
+      256
+    ],
+    [
+      1920,
+      1360,
+      256,
+      256
+    ]
+  ],
+  "no_build_note": "connector rect 即禁建红区（host R-074 ③）：rect 内禁止放置建筑（0 格可建），叠加提示「栈桥/渡口上不能建」。",
+  "connectors": [
+    {
+      "id": "conn_east_ferry",
+      "kind": "ferry_boardwalk",
+      "name_zh": "东缝渡口栈桥（核心东岸 ↔ 菌毯密林）",
+      "rect_px": [
+        1856,
+        448,
+        256,
+        256
+      ],
+      "src": "raw_conn_east_ferry.png",
+      "note": "横跨 x=2048 竖缝；西端咬入核心东岸浅滩/陆地 (1856..1920)，东端入 myco_forest 西缘 (2048..2112)。",
+      "cell_px": 4,
+      "mask_size": [
+        64,
+        64
+      ],
+      "ground_size": [
+        256,
+        256
+      ],
+      "ground": "final/art/jintu/map2/connectors/conn_east_ferry_ground.png",
+      "walkmask": "final/art/jintu/map2/connectors/conn_east_ferry_walkmask.png",
+      "biome": "final/art/jintu/map2/connectors/conn_east_ferry_biome.png",
+      "seam": "x=2048"
+    },
+    {
+      "id": "conn_south_causeway",
+      "kind": "causeway",
+      "name_zh": "南缝钙化堤道（核心南岸 ↔ 湖沼湿地）",
+      "rect_px": [
+        777,
+        1088,
+        256,
+        256
+      ],
+      "src": "raw_conn_south_causeway.png",
+      "note": "纵跨 y=1280 横缝；北端咬入核心南岸 (y 1088..1136)，南端入 marsh 北缘 (1280..1344)。",
+      "cell_px": 4,
+      "mask_size": [
+        64,
+        64
+      ],
+      "ground_size": [
+        256,
+        256
+      ],
+      "ground": "final/art/jintu/map2/connectors/conn_south_causeway_ground.png",
+      "walkmask": "final/art/jintu/map2/connectors/conn_south_causeway_walkmask.png",
+      "biome": "final/art/jintu/map2/connectors/conn_south_causeway_biome.png",
+      "seam": "y=1280"
+    },
+    {
+      "id": "conn_marsh_scorch_bridge",
+      "kind": "bridge",
+      "name_zh": "沼泽↔焦壳板桥（加宽 1.4m 窄口 → 8m）",
+      "rect_px": [
+        1920,
+        1360,
+        256,
+        256
+      ],
+      "src": "raw_conn_marsh_scorch_bridge.png",
+      "note": "横跨 x=2048 竖缝南段 (y 1360..1616)；原可对接仅 1.38m，加宽为 8m 通道。",
+      "cell_px": 4,
+      "mask_size": [
+        64,
+        64
+      ],
+      "ground_size": [
+        256,
+        256
+      ],
+      "ground": "final/art/jintu/map2/connectors/conn_marsh_scorch_bridge_ground.png",
+      "walkmask": "final/art/jintu/map2/connectors/conn_marsh_scorch_bridge_walkmask.png",
+      "biome": "final/art/jintu/map2/connectors/conn_marsh_scorch_bridge_biome.png",
+      "seam": "x=2048"
+    }
+  ],
+  "connectivity": {
+    "before": {
+      "tag": "before_connectors",
+      "camp_cell": [
+        278,
+        165
+      ],
+      "total_walk_cells": 574906,
+      "reachable_from_camp": 87104,
+      "unreachable_walk_cells": 487802,
+      "coverage_ratio": 0.15151,
+      "blocks": {
+        "core": {
+          "walk_cells": 87104,
+          "reachable_from_camp": 87104
+        },
+        "myco_forest": {
+          "walk_cells": 163840,
+          "reachable_from_camp": 0
+        },
+        "marsh": {
+          "walk_cells": 160122,
+          "reachable_from_camp": 0
+        },
+        "scorch_waste": {
+          "walk_cells": 163840,
+          "reachable_from_camp": 0
+        }
+      },
+      "anchors": {
+        "iron_2788_820": {
+          "walkable": true,
+          "reachable_from_camp": false
+        },
+        "iron_676_1570": {
+          "walkable": true,
+          "reachable_from_camp": false
+        },
+        "iron_2662_1536": {
+          "walkable": true,
+          "reachable_from_camp": false
+        },
+        "iron_3645_2330": {
+          "walkable": true,
+          "reachable_from_camp": false
+        },
+        "entry_3072_60": {
+          "walkable": true,
+          "reachable_from_camp": false
+        },
+        "entry_60_1980": {
+          "walkable": true,
+          "reachable_from_camp": false
+        },
+        "entry_4036_1980": {
+          "walkable": true,
+          "reachable_from_camp": false
+        },
+        "entry_302_430": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "entry_1826_842": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "elite_3072_1920": {
+          "walkable": true,
+          "reachable_from_camp": false
+        }
+      }
+    },
+    "after_connectors": {
+      "tag": "after_connectors",
+      "camp_cell": [
+        278,
+        165
+      ],
+      "total_walk_cells": 579399,
+      "reachable_from_camp": 579399,
+      "unreachable_walk_cells": 0,
+      "coverage_ratio": 1.0,
+      "blocks": {
+        "core": {
+          "walk_cells": 91469,
+          "reachable_from_camp": 91469
+        },
+        "myco_forest": {
+          "walk_cells": 163840,
+          "reachable_from_camp": 163840
+        },
+        "marsh": {
+          "walk_cells": 160250,
+          "reachable_from_camp": 160250
+        },
+        "scorch_waste": {
+          "walk_cells": 163840,
+          "reachable_from_camp": 163840
+        }
+      },
+      "anchors": {
+        "iron_2788_820": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "iron_676_1570": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "iron_2662_1536": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "iron_3645_2330": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "entry_3072_60": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "entry_60_1980": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "entry_4036_1980": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "entry_302_430": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "entry_1826_842": {
+          "walkable": true,
+          "reachable_from_camp": true
+        },
+        "elite_3072_1920": {
+          "walkable": true,
+          "reachable_from_camp": true
+        }
+      }
+    }
+  },
+  "provenance": {
+    "generator": "image_edit seedream_5.5",
+    "native_output_px": [
+      1536,
+      1536
+    ],
+    "reference_urls": [
+      "https://aka.doubaocdn.com/s/vEUrkmGqFE (map_v1 ground style)"
+    ],
+    "outputs": {
+      "conn_east_ferry": "https://aka.doubaocdn.com/s/cL8cbIATJA",
+      "conn_south_causeway": "https://aka.doubaocdn.com/s/ZihnWUDOYP",
+      "conn_marsh_scorch_bridge": "https://aka.doubaocdn.com/s/VwtYUD67Md"
+    },
+    "postprocess": "LANCZOS 1536 -> rect px (256x256), RGBA 外缘 8px alpha 羽化；walkmask/biome 为脚本派生（整矩形 255）"
+  },
+  "files": [
+    {
+      "rel": "final/art/jintu/map2/connectors/conn_east_ferry_ground.png",
+      "bytes": 119184,
+      "sha256": "fe4b9a568034c96851e1f195e13d6fcfb01d7ed625b9cd31e0e6b7744c9efc1e",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "rel": "final/art/jintu/map2/connectors/conn_east_ferry_walkmask.png",
+      "bytes": 122,
+      "sha256": "c83aefe17ef2cb1f712a277e359bbc6045728bca01db485e496261cdbf048673",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "L"
+    },
+    {
+      "rel": "final/art/jintu/map2/connectors/conn_east_ferry_biome.png",
+      "bytes": 185,
+      "sha256": "96bbd02ca7385bc92b89729f6f36f84abb207d1f03ca0b8b551dfd0ff106f3a9",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/connectors/conn_south_causeway_ground.png",
+      "bytes": 159534,
+      "sha256": "79138f057e5abc6e58540f71e81fb6aa017c97630460d93a6d11ccbb55a4ad96",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "rel": "final/art/jintu/map2/connectors/conn_south_causeway_walkmask.png",
+      "bytes": 122,
+      "sha256": "c83aefe17ef2cb1f712a277e359bbc6045728bca01db485e496261cdbf048673",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "L"
+    },
+    {
+      "rel": "final/art/jintu/map2/connectors/conn_south_causeway_biome.png",
+      "bytes": 185,
+      "sha256": "96bbd02ca7385bc92b89729f6f36f84abb207d1f03ca0b8b551dfd0ff106f3a9",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGB"
+    },
+    {
+      "rel": "final/art/jintu/map2/connectors/conn_marsh_scorch_bridge_ground.png",
+      "bytes": 149511,
+      "sha256": "ca72c612cdf24b17dc90d5528dd07d87602ada4c04641d103c60d194066d9405",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "rel": "final/art/jintu/map2/connectors/conn_marsh_scorch_bridge_walkmask.png",
+      "bytes": 122,
+      "sha256": "c83aefe17ef2cb1f712a277e359bbc6045728bca01db485e496261cdbf048673",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "L"
+    },
+    {
+      "rel": "final/art/jintu/map2/connectors/conn_marsh_scorch_bridge_biome.png",
+      "bytes": 185,
+      "sha256": "96bbd02ca7385bc92b89729f6f36f84abb207d1f03ca0b8b551dfd0ff106f3a9",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGB"
+    }
+  ]
+}

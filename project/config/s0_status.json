@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "partner_mirror": true,
+  "_partner_mirror_note": "AI 玩家公平性定稿 v1：搭子与玩家共用本表全部参数（同衰减/同阈值/同致死线），禁止搭子专用放宽参数（2026-12-22 工程侧补录，对应 GLM 定稿 §5）",
+  "_comment": "S0 四项数值正式规则（策划 GLM 2026-12-22 定稿）。替换 godot 内占位（hp/hunger/stamina=100、temp=36.5、无衰减）。单位：点/秒/℃。全部字段为可调参数默认值。",
+  "hp": {
+    "init": 100, "max": 100,
+    "regen_points_per_5s": 1,
+    "regen_conditions": { "hunger_above": 60, "temp_c_at_or_above": 36.0 },
+    "death_at": 0,
+    "hud": "常驻红条，受伤即时变化"
+  },
+  "hunger": {
+    "init": 80, "max": 100,
+    "decay_points_per_s": 0.0222,
+    "_decay_note": "即 1 点/45 秒；满值 80 → 0 约需 60 分钟，S0 单局（15 分钟）仅掉约 20 点",
+    "starvation_hp_loss_points_per_10s": 2,
+    "starvation_note": "hunger=0 时开始扣 hp，死因=death_by_hunger",
+    "hud": "常驻黄条"
+  },
+  "stamina": {
+    "init": 100, "max": 100,
+    "cost_points": { "attack": -5, "forced_attack": -8, "gather": -3 },
+    "regen_points_per_s": 1.5,
+    "regen_delay_after_combat_s": 2.0,
+    "regen_rule": "脱战 2s 后 +1.5/s；攻击/采集动作中不回；<25 禁攻击/采集照旧",
+    "_regen_note": "F-12 裁定（GLM《烬土_S0玩法验收定义_v1》补裁，2026-12-22；原 regen 3/s 作废）：夜战 5 刀 −25 后约 17s 喘息（25/1.5≈16.7s）",
+    "block_below_points": 25,
+    "blocked_actions": ["attack", "forced_attack", "gather"],
+    "blocked_feedback": "体力不够",
+    "hud": "常驻绿条"
+  },
+  "temp": {
+    "init_c": 36.5, "unit": "℃", "min_c": 33.0, "max_c": 37.5,
+    "day_regen_c_per_s": 0.02,
+    "night_decay_c_per_s": -0.025,
+    "torch_held_c_per_s": 0.04,
+    "_torch_note": "夜晚持火把净变化 = -0.025+0.04 = +0.015 ℃/s：微回升，火把=稳定过夜（旧 -0.01 勉强过夜口径作废）",
+    "campfire_radius_m": 3.0,
+    "campfire_c_per_s": 0.12,
+    "_campfire_note": "夜晚营火 3m 内净 +0.095 ℃/s：回温安睡",
+    "frostbite_below_c": 35.0,
+    "frostbite_hp_points_per_10s": -1,
+    "severe_below_c": 34.0,
+    "severe_hp_points_per_s": -0.4,
+    "severe_extra": "视野边缘持续压暗",
+    "death_cause_rule": "死亡瞬间 temp<35.0 ℃ 判定 death_by_cold",
+    "hud": "常驻青条 + 数值 ℃；35.0℃ 触发提示「在发抖，快生火」（一次性，冷却 60s）",
+    "_recalib_note": "2026-12-23 S1 校准（GLM，依据 host 首次实机 11 条③『夜晚掉血太快』）：night_decay -0.05→-0.025（天黑后约 60s 才开始冻伤，警告窗清晰）、severe -1/s→-0.4/s。新账：无火整夜约 -36 hp（冻伤期 4 + 重症期 ~31）→ hp100 活过第 1 夜剩 ~64，连续三夜无火必死（F-07 冻死结算仍可达）；持火把微回升稳过；营火安睡。status: pending_host_confirm（S1 复测后回 confirmed）。"
+  },
+  "movement": {
+    "player_px_s": 110,
+    "partner_px_s": 110,
+    "threat_px_s": 60.8,
+    "_note": "GLM 回执 57（2026-12-23）SPEED 定版：玩家/搭子同速 110 px/s = 3.44 m/s @32 px/m（公平性 mirror；原 player 220 / partner 200 作废）；腐犬 1.9 m/s = 60.8 px/s（与 s0_threat.json::threat.move_speed_mps 同口径，仍慢于玩家）。代码读表，不留 entities 常量；改值只改本表。",
+    "threat_speed_source": "s0_threat.json::threat.move_speed_mps (1.9 m/s × 32 px/m = 60.8 px/s)"
+  }
+}

@@ -1,0 +1,5 @@
+.godot/
+*.tmp
+__pycache__/
+project/logs/framework_log/
+*.pyc

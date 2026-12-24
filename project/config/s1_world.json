@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "_comment": "S1 世界扩容表（策划 GLM 2026-12-22）。在 S0 world.gd 布局基础上扩；id 沿用规则（新节点 iron ore 用 iron_node_01..）。供给测算支撑文档 §节奏代入。",
+  "layout_counts": { "tree": 8, "rock": 6, "grass": 8, "iron_node": 4, "threat_patrol": 2, "ground_items": 4 },
+  "nodes": {
+    "tree": { "label": "巨伞孢塔", "actions_to_deplete": 3, "yield_per_action": { "wood": 1 }, "regen_days": 1, "regen_enabled_in_S1": true },
+    "rock": { "label": "焦壳岩",   "count": 6, "actions_to_deplete": 3, "yield_per_action": { "stone": 1 }, "regen_days": 1, "regen_enabled_in_S1": true },
+    "grass": { "label": "钙化枯菌", "actions_to_deplete": 2, "yield_per_action": { "grass": 1 }, "regen_days": 1, "regen_enabled_in_S1": true },
+    "iron_node": { "label": "锈铁矿", "actions_to_deplete": 3, "yield_per_action": { "raw_iron": 1 }, "regen_days": 2, "regen_enabled_in_S1": true, "verb": "采掘", "recommended_tool": "stone_pickaxe" }
+  },
+  "_regen_note": "2026-12-23 再生提前上 S1（GLM 裁定 A-069-GLM，依据 host 实机 11 条③『可采集物没刷新』）：采尽节点于下一游戏日黎明（day tick）原地复活；iron 2 日（硬通货稀缺性阶梯保留）。原 S2 再生 3–5 日计划作废；中途放弃（未采尽）不复活、保持进度。再生不超撒点上限、同批复活加 ±30% 时间抖动防同时弹出。",
+  "new_items_in_S1": {
+    "raw_iron": { "name": "粗铁", "type": "material", "stack_max": 20 },
+    "beast_armor": { "name": "异兽甲壳", "type": "material", "stack_max": 10 },
+    "pure_crystal": { "name": "纯能结晶", "type": "material", "stack_max": 10 },
+    "raw_meat": { "name": "生肉", "type": "consumable", "stack_max": 20, "use_effect": { "hunger": 18, "poison_chance": 0.35 } },
+    "cooked_meat": { "name": "熟肉", "type": "consumable", "stack_max": 20, "use_effect": { "hunger": 35 } },
+    "_recipe_note": "烤肉=1生肉@营火1.6s；配方沿用旧线 recipe.json 实数与 11 号回执映射"
+  },
+  "supply_check": {
+    "peak_demand": { "wood": 24, "stone": 16, "grass": 14, "raw_iron": 10 },
+    "supply_capacity": { "wood": 24, "stone": 18, "grass": 16, "raw_iron": 12 },
+    "_note": "全部供给 ≥ 需求（rock×6 定稿）：无卡死点；余量 2–6 为容错（玩家路线浪费）；2026-12-23 起再生上 S1（黎明复活），供给为下限口径不因再生改"
+  },
+  "threat_spawn_s1": {
+    "status": "planner_confirmed",
+    "_source": "GLM 回执 A-069-GLM（2026-12-23，依据 host 实机 11 条③『怪物没刷新』）：S0 上限按 MAP2 扩容面积（≈4×）与体感上调；夜袭夜常规补充暂停、营地 keepout 12m、距玩家 ≥15m、同点 ≥120s 沿 S0 不变。",
+    "wander_max": 8,
+    "active_max_screen": 4,
+    "per_day_max": 4,
+    "same_point_interval_s": 120.0,
+    "min_dist_player_m": 15.0,
+    "camp_keepout_m": 12.0,
+    "_note": "昼夜均补；第 1 夜 0（教学夜，S1-04 夜袭表接管夜晚威胁）"
+  }
+}

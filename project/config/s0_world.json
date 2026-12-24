@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "_comment": "S0 世界与初始口径（策划 GLM 2026-12-22）。布局数量与 world.gd LAYOUT 对齐（坐标以代码为准，本表不复制坐标）。",
+  "layout_counts": { "tree": 4, "rock": 3, "grass": 4, "threat": 1, "ground_items": 8 },
+  "player": { "spawn": "world.gd 现出生点", "init_bag": { "berry": 2 }, "init_hotbar": "空 8 格",
+              "spawn_guarantee": "总控表 S0 玩法范围第 1 条：出生 30m 内保底地面物资（荧石×2、菌材×2、菌丝×3，旧词燧石/树枝/草按名词表映射；另保留焦壳×1 地面物），保证不砍树即可合成 1 支火把" },
+  "home_point": { "id": "home_point", "label": "营地", "respawn_s": 3,
+                  "respawn_restore": { "hp": 80, "hunger": 80, "stamina": 100, "temp_c": 36.5 } },
+  "death_rules": {
+    "drop_ratio": 0.5,
+    "_drop_note": "死亡时每种堆叠数量减半（向下取整，0 不掉）",
+    "tombstone_recovery_ratio": 0.7,
+    "tombstone_note": "损失物 70% 落在死亡点墓碑（loot_drop，可拾回），30% 永久损失",
+    "death_causes": ["death_by_threat", "death_by_cold", "death_by_hunger"],
+    "cause_judge": "咬死=死亡瞬间 3m 内有腐犬且近 10s 受过其伤害；冻=temp<35.0℃；饿=hunger=0",
+    "panel": "death_panel.txt 三行 + 映射表（已交付）"
+  },
+  "placement": {
+    "placeable_in_S0": ["campfire"],
+    "outline_grid": [1, 1],
+    "legal_rule": "距营地中心 ≤ 8 m 且与实体无重叠 → 绿；否则红",
+    "dismantle_return_ratio": 0.7,
+    "dismantle_return_floor": { "wood": 1, "stone": 1 },
+    "_return_note": "营火成本 2菌材2焦壳，拆返 floor(2×0.7)=1 菌材 + 1 焦壳",
+    "grid_snap": "S0 不做网格吸附（施工单禁项），仅轮廓与红绿校验"
+  }
+}

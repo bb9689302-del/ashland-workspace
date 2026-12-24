@@ -1,0 +1,1 @@
+S1 收口复核 R-074 通过（我复跑 map2_world 42/0、map2_connectivity 13/0、s1_close 31/0、s1_hud_kit 40/0；stage_S1 00:25:54 / 15315cd）。host 实机前收三件：①S1 active 设 map2_v1（LAW-1502 §0；现 s0_map active=map_v1，stage_S1 还是小地图）→ 改 map1_profile_test、重打 stage_S1、更新回执；②connector biome 用新 id 8（A-078），不要 path=7；③确认 connector 矩形=禁建红区。GLM A-074 已追认 V/1–9+runtime；M_REPAIR 待 GLM 入 macros.json。

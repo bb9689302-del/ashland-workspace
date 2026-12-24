@@ -1,0 +1,69 @@
+{
+  "_note": "S0 动作包校验表（D6 网关唯一真源，WP4 落地）。施工单 §2.4：{v,intent,actions,line,mood,ttl_ms} 六键固定，多一键/缺键整包拒。mood 6 枚举原 config/ 未见定义，WP4 在此落表（待策划复核）。token 预算数字不在此重复，统一读 runtime_manifest.json 的 token_budget。",
+  "version": 1,
+  "stage": "S0",
+  "status": "wp4_gateway_table",
+  "packet_keys": ["v", "intent", "actions", "line", "mood", "ttl_ms"],
+  "packet_version": 1,
+  "ttl_ms": {"min": 1, "max": 3000},
+  "line": {
+    "max_chars": 30,
+    "sentence_end": "。？！?!",
+    "fallback_pool_scene": "idle"
+  },
+  "action_keys": ["verb", "target", "arg"],
+  "intents": ["M_FOLLOW", "M_GATHER", "M_ATTACK", "M_RETURN", "M_FEED", "M_HOLD", "chat"],
+  "macros": ["M_FOLLOW", "M_GATHER", "M_ATTACK", "M_RETURN", "M_FEED", "M_HOLD"],
+  "moods": ["calm", "alert", "happy", "sad", "tired", "hurt"],
+  "_verb_note": "任务口径转述为「10 原子动词」，但施工单 §2.4 与技术路线 §4.2 原文实列 9 个：move_to interact attack pickup equip place drop wait speak_pool。本表按原文列名落 9 个，不私自补第 10 个（模型只能选不能编）；待策划 GLM 确认。",
+  "verbs": {
+    "move_to": {"target": "required", "target_kind": ["any"], "max_dist_m": 0},
+    "interact": {"target": "required", "target_kind": ["resource"], "target_kind_by_intent": {"M_FEED": ["player"]}, "max_dist_m": 2.5},
+    "attack": {"target": "required", "target_kind": ["threat"], "max_dist_m": 8.0},
+    "pickup": {"target": "required", "target_kind": ["item"], "max_dist_m": 2.0},
+    "equip": {"target": "required", "target_kind": ["item"], "max_dist_m": 2.0},
+    "place": {"target": "required", "target_kind": ["item"], "max_dist_m": 2.0},
+    "drop": {"target": "required", "target_kind": ["item"], "max_dist_m": 2.0},
+    "wait": {"target": "forbidden", "target_kind": [], "max_dist_m": 0},
+    "speak_pool": {"target": "forbidden", "target_kind": [], "max_dist_m": 0, "arg_scene_from_pool": true}
+  },
+  "intent_allowed_verbs": {
+    "M_FOLLOW": ["move_to", "wait"],
+    "M_GATHER": ["move_to", "interact", "pickup", "wait", "speak_pool"],
+    "M_ATTACK": ["move_to", "attack", "wait", "speak_pool"],
+    "M_RETURN": ["move_to", "wait"],
+    "M_FEED": ["move_to", "interact", "wait", "speak_pool"],
+    "M_HOLD": ["wait"],
+    "chat": ["wait", "speak_pool", "move_to"]
+  },
+  "non_chat_requires_actions": true,
+  "virtual_anchors": {
+    "home_point": {"kind": "anchor", "pos": [520.0, 548.0]}
+  },
+  "token_estimator": {"cjk_tokens_per_char": 1.5, "ascii_tokens_per_char": 0.35, "other_tokens_per_char": 1.0},
+  "reason_codes": [
+    "R_SCHEMA_JSON_PARSE",
+    "R_SCHEMA_NOT_OBJECT",
+    "R_SCHEMA_MISSING_KEY",
+    "R_SCHEMA_EXTRA_KEY",
+    "R_SCHEMA_VERSION",
+    "R_SCHEMA_TYPE",
+    "R_SCHEMA_ACTION_MISSING_KEY",
+    "R_SCHEMA_ACTION_EXTRA_KEY",
+    "R_SCHEMA_TTL_RANGE",
+    "R_ENUM_INTENT",
+    "R_ENUM_INTENT_UNKNOWN_MACRO",
+    "R_ENUM_VERB",
+    "R_ENUM_MOOD",
+    "R_ENUM_POOL_SCENE",
+    "R_TARGET_REQUIRED",
+    "R_TARGET_NOT_FOUND",
+    "R_RULE_MACRO_VERB",
+    "R_RULE_EMPTY_ACTIONS",
+    "R_RULE_TARGET_FORBIDDEN",
+    "R_RULE_TARGET_KIND",
+    "R_RULE_TOO_FAR",
+    "R_TIMEOUT",
+    "R_HTTP_ERROR"
+  ]
+}

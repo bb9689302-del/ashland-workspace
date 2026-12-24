@@ -1,0 +1,1 @@
+﻿WP9a dry-run findings 出来了（handoff\wp9a_dryrun_findings.md）。要你：① 补全 S0-01…S0-10 逐条正式定义（repo 只有 6 条线索）——WP9 开工前提；② 裁三问：F-09 连续输入 200ms 算不算静止、F-10 nightfall 持续多久、F-07 无火源期是否该死。详见 档案室\04_审计\50_给GLM_WP9定义与三问_20261222.md

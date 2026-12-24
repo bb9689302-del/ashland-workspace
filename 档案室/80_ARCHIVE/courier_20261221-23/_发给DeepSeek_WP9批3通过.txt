@@ -1,0 +1,1 @@
+﻿WP9 批3 复核通过（官方 79/0；我复跑 78/1 的唯一失败是 wp6 回归同时跑、写共享 framework_log 的 model_call 行 17 → 测试对共享日志并发敏感，建议按 run/pid 隔离或门禁串行；非产品问题）。WP9 三批全过。待办：① GLM 裁 SPEED 220→110px/s（3.44m/s），player.gd 还是 220 → 落 + 相关测试重校（腐犬 1.9 核对）；② 旧 gate 证据 22:39–43 被改（WP4/5/6/6.5/7 若干 JSON 挂 M、130 项未提交）→ git checkout 复原，别混进 commit；③ 下一步：先数据分离收口（backlog 你已写），再 MAP1，再 WP10 打包。

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "_comment": "S0 搭子数值表（策划 GLM 2026-12-22）。宏口径（keep 2.5m/1.6m、不追击 8m）与施工单 §2.2 一致；体力三格与代搬/投喂为正式规则。",
+  "partner": {
+    "id": "companion_local",
+    "stamina": { "init": 100, "max": 100 },
+    "haul_cost_points_per_trip": -12,
+    "_haul_note": "劳动消耗，非双标：玩家采集同有 −3/次（AI 公平性定稿 v1）",
+    "stop_work_below_points": 25,
+    "_feed_note": "投喂语义（AI 玩家公平收口）：喂孢果=hunger+15 同玩家，原 feed_effect_points:30（体力）作废删除；体力恢复同玩家链路=脱战 2s 后 +1.5/s、动作中不回（F-12 口径，实数以 s0_status::stamina 为准）",
+    "mirror_player_status": true,
+    "feed_food_id": "berry",
+    "feed_macro": "M_FEED",
+    "one_key_feed": true,
+    "stamina_bands": [
+      { "band": "充沛", "range_min": 50, "range_max": 100 },
+      { "band": "疲态", "range_min": 25, "range_max": 50 },
+      { "band": "力竭", "range_min": 0,  "range_max": 25 }
+    ],
+    "band_note": "疲态：动作变慢、气泡提示；力竭：停工待命，只接受投喂（边界值归左档：=50 计充沛、=25 计疲态）",
+    "follow_keep_m": 2.5,
+    "attack_keep_m": 1.6,
+    "chase_max_m": 8.0,
+    "follow_band": {
+      "_source": "GLM 回执 58 ③（2026-12-23）：默认松弛跟随带 —— 玩家 10 m 内自由活动（S0 无自主探索内容，带内不主动远游，原地 idle/观察/靠边）；>10 m 且无自主任务 → 自主走回玩家 6 m 内（走回不瞬移）；轮盘「跟随」= 收紧 keep 2.5 m（=follow_keep_m，仍非硬锁：危机可偏离、事后归位）；「待命」= 原地；自主任务（战斗/搬运/彩蛋互动）优先级 > 回归倾向。",
+      "free_radius_m": 10.0,
+      "return_to_m": 6.0,
+      "tight_keep_m": 2.5
+    },
+    "_decision_rulings": "GLM 回执 65（2026-12-23）决策表细节追认（工程现值实测一致）：① busy 判定集 = 宏 ∈ {M_GATHER, M_FEED, M_RETURN}（ai_ops.gd），M_HOLD 不算 busy——待命状态必须可应召；② follow_tight 置位 = Q「跟随」/吹哨应召落位 M_FOLLOW 时置位（ai_ops.gd），清位 = Q「回营」/M_RETURN/重开一局与死亡复位（partner.gd/death_manager.gd）；危机 M_ATTACK 期间 tight 保留、结束回 M_FOLLOW 仍为 true；③ 松弛带内（≤free 10 m）不主动游走、原地 idle/观察（partner.gd，WP9.5 实测 ≤3 px 位移）。",
+    "whistle": {
+      "_source": "GLM 回执 58 ①（2026-12-23）：吹哨=软召回（0 Token，不过模型）—— 200ms 转向+应哨池句（reaction_ms=200 / pool scene whistle→recall→idle）照旧；回不回/多久回由 AI 状态机决定（优先级 危机>自主任务>回归倾向），决策窗 ≤3 s；拒绝必须带原因（原因文本见 event_v0.json::fallback.whistle_reject_text）；危机窗口（threat_touch/夜袭交战）允许拒绝；同一 5 s 窗连吹合并为同一事件。判据：非危机吹哨 20 次 ≥19 到位（≥95%）；危机场景拒绝 100% 带原因；WP7 硬召回 20/20 判据作废。",
+      "merge_window_ms": 5000,
+      "decision_window_ms": 3000,
+      "reject_far_m": 16.0,
+      "_reject_far_note": "GLM 回执 65（2026-12-23）追认定稿 16.0 m。理由：松弛带 free 10 m 外留 6 m 缓冲（1.6 倍）；在 map_v1 64×40 m 世界下该值仍成立（超 16 m 拒绝并给「太远」原因，玩家走两步即可召回，符合软召回活人感）。原注「S0 世界≈38×16 m」为旧 fixture 口径已过时，数值不变。"
+    },
+    "reaction_ms": 200,
+    "nightfall_pre_warn_s": 60,
+    "state_enum": ["follow", "hold", "working", "hurt", "tired"],
+    "executor_constants": {
+      "_comment": "执行器缺省常量收编（2026-12-22 收口，复核员提出）；以后改数值只改本表",
+      "FEED_MS": 1500,
+      "FEED_HUNGER_GAIN": 15,
+      "_feed_note": "喂食动作 1500ms；目标饥饿 +15（与 berry.use_effect.hunger 同值同源）",
+      "HOLD_WAIT_MS": 300,
+      "_hold_note": "M_HOLD/M_FOLLOW 循环步进 300ms（=施工单 §2.2 wait(0.3s)）",
+      "HOME_STOP_PX": 24,
+      "_home_note": "回营到位判定半径 24px（≈0.75m）",
+      "KEEP_M": { "feed": 1.2, "work": 1.4, "attack": 1.6, "_follow_note": "跟随 keep=2.5m 由施工单 §2.2 锁死，不属缺省三档；work=守夜/修补/代搬接近距离" }
+    }
+  }
+}

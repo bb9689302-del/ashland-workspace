@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "seq": 2,
+  "t": 1797665821.39,
+  "packet_type": "snapshot",
+  "game_time": {"day": 2, "elapsed": 120.0, "phase": "night", "time_left": 120.0},
+  "players": [
+    {
+      "id": "player", "pos": [320.0, 240.0], "hp": 72.0, "max_hp": 100.0,
+      "hunger": 55.0, "thirst": 48.0, "stamina": 80.0, "energy": 62.0,
+      "level": 2, "xp": 20, "debuffs": [], "in_shelter": false, "selected_item": "stone_axe"
+    }
+  ],
+  "companions": [
+    {"id": "companion_local", "name": "AI 队友", "pos": [360.0, 260.0], "hp": 85.0, "max_hp": 100.0, "stance": "combat", "persona_card": "persona_sunyou"}
+  ],
+  "nearby_entities": [
+    {"id": "monster:36540778048", "kind": "monster", "name": "荒原野犬", "pos": [300.0, 260.0], "distance": 28.3},
+    {"id": "resource:36524000833", "kind": "resource", "name": "古树", "pos": [360.0, 240.0], "distance": 40.0}
+  ],
+  "threats": [
+    {"id": "monster:36540778048", "type": "wasteland_dog", "name": "荒原野犬", "pos": [300.0, 260.0], "distance": 28.3, "hp": 45.0, "damage": 8.0, "aggro": true}
+  ],
+  "visible_resources": [
+    {"id": "resource:36524000833", "resource": "tree", "name": "古树", "pos": [360.0, 240.0], "distance": 40.0, "depleted": false}
+  ],
+  "inventory": {
+    "selected_hotbar": 0,
+    "slots": [
+      {"slot": 0, "id": "stone_axe", "count": 1},
+      {"slot": 1, "id": "raw_meat", "count": 3},
+      {"slot": 2, "id": "fiber", "count": 5},
+      {"slot": 3, "id": "", "count": 0},
+      {"slot": 4, "id": "", "count": 0},
+      {"slot": 5, "id": "", "count": 0},
+      {"slot": 6, "id": "", "count": 0},
+      {"slot": 7, "id": "", "count": 0},
+      {"slot": 8, "id": "", "count": 0},
+      {"slot": 9, "id": "", "count": 0},
+      {"slot": 10, "id": "", "count": 0},
+      {"slot": 11, "id": "", "count": 0},
+      {"slot": 12, "id": "", "count": 0},
+      {"slot": 13, "id": "", "count": 0},
+      {"slot": 14, "id": "", "count": 0},
+      {"slot": 15, "id": "", "count": 0},
+      {"slot": 16, "id": "", "count": 0},
+      {"slot": 17, "id": "", "count": 0},
+      {"slot": 18, "id": "", "count": 0},
+      {"slot": 19, "id": "", "count": 0},
+      {"slot": 20, "id": "", "count": 0},
+      {"slot": 21, "id": "", "count": 0},
+      {"slot": 22, "id": "", "count": 0},
+      {"slot": 23, "id": "", "count": 0}
+    ]
+  },
+  "environment_events": [
+    {"type": "phase_change", "phase": "night", "day": 2},
+    {"type": "player_killsteal", "target": "pollution_predator", "by": "player"}
+  ],
+  "tasks": [],
+  "persona_digest": {
+    "card_id": "persona_sunyou",
+    "display_name": "损友",
+    "identity": "废土里混日子的老油条，嘴上不饶人，关键时刻护短",
+    "expression_limits": ["禁客服腔", "禁作为AI", "禁长篇说教", "禁机械复读"]
+  },
+  "relationship_ledger": {
+    "favor": 58,
+    "grudge": 12,
+    "notable": ["第2天玩家抢了掠食者人头", "第1天玩家救过我一命"]
+  },
+  "drives": {"favor": 58, "patience": 44, "grudge": 12, "slack": 35, "boredom": 62, "greed": 40, "fatigue": 20},
+  "memory_digest": "中期摘要：两天前在污染区边缘搭伙；玩家抢过一次人头（记仇+12）；昨夜一起守营，关系回暖。",
+  "recent_barks": ["那边有货，我先去瞅瞅", "就这？"]
+}

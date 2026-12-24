@@ -1,0 +1,73 @@
+{
+  "_note": "WP8 工程按 GLM《烬土_搭子活性系统_v1》§4/§6 与复核单 39 号代建。所有代码读本表，不留裸常量。2026-12-22 GLM 确认一：全表核对通过；max_tokens 40→56 批准（实测合法输出 34–47，40 截断）；「line ≤20 字」取严口径不变，后检 _clip_line 收口。GLM 确认二（同日）：L1/L2 deadline 3000→4500 批准——依据工程实测（本机 CPU ≈14 tok/s，单轮 2.7–3.6s，3s 时限兜底雪崩会击穿池占比 <15% 门槛）；附加两条：① L1/L2 实际兜底率 >10% 时必须回滚复审（防放宽时限掩盖性能退化）；② 换机/换档后按『实测 +20%』回收时限。危机路径不受影响（L0 反射 200ms 照旧，L1 只补真话）。",
+  "version": 1,
+  "stage": "S0",
+  "status": "planner_confirmed",
+  "_status_note": "2026-12-22 GLM 确认二已批：L1/L2 deadline 4500 ms、max_tokens 56 → planner_confirmed（复核员复核通过）。附两条生效条件：① L1/L2 实际兜底率 >10% 时必须回滚复审；② 换机/换档后按『实测 +20%』回收时限，换机须重测。",
+  "channels": {
+    "queue_max_wait_ms": 15000,
+    "L0": {"deadline_ms": 200, "src": "rule", "token": 0, "note": "池句/规则直连，唯一合法池区（WP6/WP7 已有）"},
+    "L1": {"deadline_ms": 4500, "src": "llm", "note": "工程校准：kickoff §二 表/GLM 活性系统 §1 为 ≤3 s；本机纯 CPU（i5-1155G7，-t 6，Qwen1.5B Q4 ≈14 tok/s）实测 6 键 JSON 合法输出 34–47 token 仅生成就 2.3–3.1 s，加 状态/历史变化后的 tail prompt eval 0.3–0.8 s → 单轮 2.7–3.6 s（soak 首跑 3 s 时限下几乎全超时 → 兜底雪崩）；GLM 确认二已批 4500 ms（附条件：L1/L2 兜底率 >10% 回滚复审；换机后按实测+20% 回收时限），仍在原 L3 5 s 上限内，危机 L0 200ms 路径不受影响"},
+    "L2": {"deadline_ms": 4500, "src": "llm", "note": "同 L1（4500 ms 经 GLM 确认二批准，同附条件：兜底率 >10% 回滚复审、换机按实测+20% 回收；心跳主动不出现在危机窗口；llm_busy / llm_not_ready 时心跳直接跳过不排队）"},
+    "L3": {"deadline_ms": 5000, "src": "llm"}
+  },
+  "proactive": {
+    "window_ms": 600000,
+    "per_10min_min": 3,
+    "per_10min_max": 8,
+    "global_min_interval_ms": 45000,
+    "kinds_s0": ["chatter", "observe", "remind"],
+    "kinds_s0_never_trigger": ["grudge", "easter"],
+    "same_kind_cooldown_ms": {"chatter": 90000, "observe": 90000, "remind": 120000, "grudge": 180000, "easter": 60000},
+    "player_reply_window_ms": 60000,
+    "player_reply_cooldown_factor": 0.5,
+    "crisis_yield_ms": 8000,
+    "heartbeat_poll_ms": 1000
+  },
+  "daily_budget": {
+    "per_day": 25,
+    "day_length_s": 480,
+    "_archived_660s": "46 号拍板日长锁 480s；660s 口径（per_day 34）归档仅历史参考",
+    "priority": ["L0", "L1", "L3", "L2"],
+    "note": "L2 主动受 10 分钟上限与日预算共同约束（先到者）；L1/L3 走预算剩余；预算尽 → L2 截流、L1/L3 优先"
+  },
+  "output": {"max_tokens": 56, "max_chars": 20, "note": "GLM 表定 max_tokens=40；本地 1.5B 实测 6 键 JSON 协议（v/intent/actions/line/mood/ttl_ms）合法输出 34–47 token（信封约 29 + line ≤20 字），40 会在 line 15 字以上时截断 JSON（soak 首跑 R_SCHEMA_JSON_PARSE / R_SCHEMA_MISSING_KEY）→ 工程校准 56，仍远小于总输出上限 256；「≤20 字」由后检 _clip_line 收口（取严口径不变）；max_tokens 56 已经 GLM 确认一批准"},
+  "temperature": {"base": 0.9, "bias_coef": 0.05, "easter_bonus": 0.1, "clamp_min": 0.9, "clamp_max": 1.15},
+  "bias": {"min": -5.0, "max": 5.0, "decay_per_10_game_s": -0.5, "s0_value": 0.0, "note": "S0 bias 恒 0（漂移属 S1）；温度公式按 bias 变量实现并留接口"},
+  "seed": {"rotate": true, "fixed_forbidden": true, "base": 20261222},
+  "repeat": {
+    "history_window": 20,
+    "same_run_max": 2,
+    "violation_run": 3,
+    "resample_max": 2,
+    "resample_temp_step": 0.15,
+    "edit_distance_max": 2,
+    "edit_min_len": 8,
+    "ngram_n": 2,
+    "ngram_overlap_ratio": 0.8,
+    "same_sentence_cooldown_s": 600
+  },
+  "lazy_pool": {"edit_distance_max": 2, "edit_min_len": 8, "resample_max": 1, "resample_temp_step": 0.15},
+  "truth_slot": {"min_display_ms": 2000},
+  "fallback": {"post_generate": true, "post_generate_timeout_ms": 8000, "post_generate_temp_step": 0.15},
+  "prompt": {
+    "state_token_cap": 140,
+    "history_token_cap": 100,
+    "history_max_rounds": 4,
+    "history_round_token_cap": 40,
+    "input_hard_cap": 668,
+    "note": "硬顶 668 与 runtime_manifest.json::token_budget.input_hard_cap 同源校验；静态前缀（人设锚+小抄+输出协议）不裁、不涨"
+  },
+  "event_labels": {
+    "_note": "S0 内置 5 类已知事件短标签（hurt/hp_low/threat_touch/nightfall/whistle）+ 日常/搭话；GLM 标签表落盘后替换为读表（回执 §6）",
+    "hurt": "受击",
+    "hp_low": "血低",
+    "threat_touch": "野狗贴脸",
+    "nightfall": "天黑",
+    "whistle": "吹哨召回",
+    "chat": "搭话",
+    "heartbeat": "日常",
+    "default": "日常"
+  },
+  "easter": {"enabled": false, "note": "S0 不预埋彩蛋代码；冷却表与系数留接口"}
+}

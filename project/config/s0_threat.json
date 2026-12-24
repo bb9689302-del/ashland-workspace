@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "_comment": "S0 威胁表（策划 GLM 2026-12-22）。hp=60 与玩家徒手攻击 30 为现有实数（wp1 断言一致）：2 刀击杀。移速等为可调参数默认值，接入由 DeepSeek 定。",
+  "threat": {
+    "id": "threat", "label": "腐犬",
+    "hp": 60,
+    "player_unarmed_attack": 30,
+    "_player_note": "世界层实数（wp1 断言 HP 60→30）：2 刀杀犬，不改",
+    "partner_attack_damage": 30,
+    "_partner_note": "AI 玩家公平（host 27 号指示）：同玩家伤害 2 刀杀犬，原 15 作废；夜袭规模已 +1 对冲",
+    "kill_hits": 2,
+    "attack_damage_points": 8,
+    "attack_cooldown_s": 1.2,
+    "windup_s": 0.6,
+    "warning_display_s": 0.6,
+    "_warning_note": "红圈预警 ≥0.3s 即可反应（对账 S0-07），定 0.6s",
+    "aggro_radius_m": 4.0,
+    "night_aggro_radius_m": 6.0,
+    "_night_note": "夜晚索敌半径扩大，制造夜袭压力（可调）",
+    "leash_max_m": 8.0,
+    "lose_target_after_s": 5.0,
+    "touch_radius_m": 1.2,
+    "move_speed_mps": 1.9,
+    "_speed_note": "慢于玩家（约 3.2 m/s），可拉开距离逃生；追击型施压靠数量与夜袭半径，不靠速度",
+    "death_yield": { "_note": "S0 无掉落（掉落/经验 S2 起经济梯度再设计）" }
+  }
+}

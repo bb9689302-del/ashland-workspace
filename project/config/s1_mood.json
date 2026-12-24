@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "_comment": "S1 mood 最终映射表 v2（2026-12-22 定稿，复核员拍板需求：豆包出 5 张、代码 6 枚举）。方案：6 枚举=5 张现有 B4 图+补 1 张 mood_sad，合计 6 张 1:1。美术欠件=mood_sad ×1（原计划 2 张减为 1 张）。",
+  "art_inventory": {
+    "existing_5": ["mood_neutral", "mood_happy", "mood_scared", "mood_angry", "mood_sleepy"],
+    "missing_1": ["mood_sad"]
+  },
+  "cooldown_rules": { "min_display_s": 2, "no_repeat_same": true, "preemption": "危机>日常" },
+  "moods": {
+    "calm":  { "art": "mood_neutral", "sfx": "hum",        "trigger": "默认 / 指令完成" },
+    "alert": { "art": "mood_scared",  "sfx": "alert_tone", "trigger": "threat_touch / nightfall / 夜袭预警" },
+    "happy": { "art": "mood_happy",   "sfx": "cheer",      "trigger": "投喂成功 / 击杀敌人 / 修补完成" },
+    "sad":   { "art": "mood_sad",     "sfx": "low_tone",   "trigger": "搭子被打倒 / 玩家死亡复活", "art_missing": true },
+    "tired": { "art": "mood_sleepy",  "sfx": "yawn",       "trigger": "搭子体力<25（与 partner_state.tired 同源）" },
+    "hurt":  { "art": "mood_angry",   "sfx": "pain",       "trigger": "搭子自身受击", "_note": "受击→咬牙眉竖（angry 图复用），不单出 hurt 图" }
+  }
+}

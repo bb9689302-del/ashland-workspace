@@ -1,0 +1,1 @@
+S1 收口到了（C1/C2/C3，stage_S1，R-074 工程侧通过）。你这边两件：①M_REPAIR 仍未进 macros.json（只有 partner.MACRO_SHORT + main 执行器）——请补条目（代修 触发/时长/优先级，照 s1_base.repair_by_partner）；②connector biome id：A-078 要新 id 8『栈道/堤道』，豆包 A-077 用了既有 path=7 → 我已让豆包改，请在 LAW-1212 名词表/口径登记新 biome 名（若定第 9 类）。另：S1 active 应 = map2_v1（LAW-1502 §0）；DS 会改 s0_map active 并重打 stage_S1，你若持该文件请确认。

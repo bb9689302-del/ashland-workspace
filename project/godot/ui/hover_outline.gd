@@ -1,0 +1,115 @@
+class_name HoverOutline
+extends Node2D
+## 悬停预选描边 + 动作图标 + 锁定环 + F 指向线（D2）
+
+const FONT := preload("res://assets/fonts/LXGWWenKai-Regular.ttf")
+
+var hovered: Entity = null
+var locked: Entity = null
+var partner_ref: Entity = null
+var cursor_pos: Vector2 = Vector2.ZERO
+var shift_held: bool = false
+var action_text: String = ""
+
+var _pointer_pos: Vector2 = Vector2.ZERO
+var _pointer_target_id: String = ""
+var _pointer_until_ms: int = 0
+## S1-A #2：当前挂了「悬停/选中 2px 亮化」轮廓的实体（悬停优先，其次锁定；切换时清旧挂新）
+var _hl_entity: Entity = null
+
+func set_state(p_hovered: Entity, p_locked: Entity, p_cursor: Vector2, p_shift: bool = false) -> void:
+	hovered = p_hovered if (p_hovered != null and is_instance_valid(p_hovered)) else null
+	locked = p_locked if (p_locked != null and is_instance_valid(p_locked)) else null
+	cursor_pos = p_cursor
+	shift_held = p_shift
+	action_text = _action_for(hovered)
+	_sync_highlight()
+	queue_redraw()
+
+func _sync_highlight() -> void:
+	var target: Entity = hovered if hovered != null else locked
+	if target != null and not is_instance_valid(target):
+		target = null
+	if target == _hl_entity:
+		return
+	if _hl_entity != null and is_instance_valid(_hl_entity) and _hl_entity.has_method("set_outline_highlight"):
+		_hl_entity.call("set_outline_highlight", false)
+	_hl_entity = target
+	if _hl_entity != null and _hl_entity.has_method("set_outline_highlight"):
+		_hl_entity.call("set_outline_highlight", true)
+
+func get_highlighted_entity() -> Entity:
+	return _hl_entity if (_hl_entity != null and is_instance_valid(_hl_entity)) else null
+
+func set_pointer(p_pos: Vector2, target_id: String, until_ms: int) -> void:
+	_pointer_pos = p_pos
+	_pointer_target_id = target_id
+	_pointer_until_ms = until_ms
+	queue_redraw()
+
+func _action_for(e: Entity) -> String:
+	if e == null:
+		return ""
+	match e.entity_kind:
+		"resource":
+			return "强攻" if shift_held else "采集"
+		"threat":
+			return "攻击"
+		"item":
+			return "强攻" if shift_held else "拾取"
+		_:
+			return "执行"
+
+func _process(_delta: float) -> void:
+	if _pointer_until_ms > 0 and Time.get_ticks_msec() >= _pointer_until_ms:
+		_pointer_until_ms = 0
+		queue_redraw()
+	if (_pointer_until_ms > 0 or hovered != null or locked != null) and partner_ref != null:
+		queue_redraw()
+
+func _draw() -> void:
+	# 锁定环（红）
+	if locked != null and is_instance_valid(locked):
+		var lr := _hit_r(locked) + 12.0
+		draw_arc(locked.pos, lr, 0.0, TAU, 36, Color(0.95, 0.32, 0.28, 0.95), 3.0)
+		draw_line(locked.pos + Vector2(-lr - 8, 0), locked.pos + Vector2(-lr + 6, 0), Color(0.95, 0.32, 0.28), 3.0)
+		draw_line(locked.pos + Vector2(lr - 6, 0), locked.pos + Vector2(lr + 8, 0), Color(0.95, 0.32, 0.28), 3.0)
+		_corner_text("已锁定", locked.pos + Vector2(-24, -lr - 12.0), 14, Color(1.0, 0.55, 0.48))
+	# 悬停预选描边（金）+ 动作图标
+	if hovered != null and is_instance_valid(hovered):
+		var hr := _hit_r(hovered) + 8.0
+		draw_arc(hovered.pos, hr, 0.0, TAU, 36, Color(1.0, 0.86, 0.42, 0.98), 3.0)
+		draw_arc(hovered.pos, hr + 4.0, 0.0, TAU, 36, Color(1.0, 0.86, 0.42, 0.28), 5.0)
+		var badge := hovered.pos + Vector2(hr + 4.0, -hr - 2.0)
+		draw_circle(badge, 22.0, Color(0.10, 0.08, 0.06, 0.95))
+		draw_arc(badge, 22.0, 0.0, TAU, 28, Color(1.0, 0.86, 0.42), 2.0)
+		var fs := 14
+		var tw := FONT.get_string_size(action_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(FONT, badge + Vector2(-tw * 0.5, 5.0), action_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.94, 0.80))
+		# 提示行（目标名 + 按键提示）
+		var tip := "%s ｜ 左键%s%s" % [hovered.display_name(), action_text, " ｜ Shift+左键 强攻" if not shift_held else " ｜ 强攻中"]
+		var tw2 := FONT.get_string_size(tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		var tp := hovered.pos + Vector2(-tw2 * 0.5, hr + 34.0)
+		draw_rect(Rect2(tp.x - 8.0, tp.y - 16.0, tw2 + 16.0, 24.0), Color(0.06, 0.05, 0.04, 0.86))
+		draw_string(FONT, tp, tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.98, 0.94, 0.84))
+	# F 指向线（青）
+	if _pointer_until_ms > 0:
+		var alpha := clampf(float(_pointer_until_ms - Time.get_ticks_msec()) / 500.0, 0.0, 1.0)
+		var from_p := partner_ref.pos if (partner_ref != null and is_instance_valid(partner_ref)) else _pointer_pos
+		var col := Color(0.42, 0.90, 0.95, alpha)
+		draw_dashed_line(from_p, _pointer_pos, col, 3.0, 10.0)
+		draw_arc(_pointer_pos, 16.0, 0.0, TAU, 24, col, 3.0)
+		draw_line(_pointer_pos + Vector2(-22, 0), _pointer_pos + Vector2(22, 0), col, 2.0)
+		draw_line(_pointer_pos + Vector2(0, -22), _pointer_pos + Vector2(0, 22), col, 2.0)
+		var ptxt := "指向：" + (_pointer_target_id if _pointer_target_id != "" else "地面")
+		_corner_text(ptxt, _pointer_pos + Vector2(-30, -30.0), 14, col)
+
+func _hit_r(e: Entity) -> float:
+	if e.has_method("get_hit_radius"):
+		return float(e.call("get_hit_radius"))
+	return 18.0
+
+func _corner_text(txt: String, p: Vector2, fs: int, col: Color) -> void:
+	var tw := FONT.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	draw_rect(Rect2(p.x - 6.0, p.y - fs - 2.0, tw + 12.0, fs + 8.0), Color(0.05, 0.04, 0.035, 0.82))
+	draw_string(FONT, p, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)

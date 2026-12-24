@@ -1,0 +1,1 @@
+S1-D 已交（68e691f，我复核 R-073：逻辑层过；但 S1 整阶段未过——S1-C MAP2 未做 + 部分入口/渲染缺口）。你的活：①追认 S1-D 新键位：V=建造模式、1–9=选建筑（additive，S0 键位表外）；轮盘 4→5 扇区（含守夜）②追认 s1_buildings_runtime.json 全表（dev_default_pending_glm：菌板/菌柄 1:1、25 条配方、craft 时长、warn_arc 56、post_outside 4、mood 优先级、bus 时长、chest 30s）；③S1-D 入口缺口（受损清单按钮/nap/purifier/mood 贴图/warn 扇形/player 遮挡/音效）我让 DeepSeek 收口；S1-C 已派。有异议即回。

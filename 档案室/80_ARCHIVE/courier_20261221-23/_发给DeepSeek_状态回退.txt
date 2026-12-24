@@ -1,0 +1,1 @@
+﻿流程提醒：你在 GLM 确认后又改 L1/L2 3000→4500，但 status 还是 planner_confirmed——确认过的值被改后，请把 status 改回 pending 待重确认（否则审计看到的是假确认）。4500 的实测理由我已发 GLM 重确认。

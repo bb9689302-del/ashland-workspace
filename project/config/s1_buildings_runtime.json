@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "status": "planner_confirmed",
+  "_confirm_note": "GLM 回执 A-074-GLM（2026-12-23）全表追认：①菌板/菌柄加工=1 菌材→1（零损耗，供给账按 wood 线性，S1 供给余量薄靠再生兜底）；②25 条配方与 LAW-1211 §4 逐条一致（S0 火把 1菌材2菌丝 冻结照旧，S1 体系 1菌柄1菌丝 仅 map2/S1 档生效，fixture 不破）；③craft 时长/purifier 3.0s/warn_arc 56°/post_outside 4m/mood 优先级（hurt4>alert3=sad3>happy2>tired1>calm0，危机>日常）/bus 3000·2500ms/chest 30s 全部符合 LAW-1202/LAW-1211；④两项简化追认+备注：水壶按整件消耗（1 水壶=1 充能语义简化，S2 多充能再改）、guide_wall_count=4（围挡×N 首次定实数：4 面最小围合，材料在供给内）；⑤pinyin bow=G 与吹哨键 G 无冲突（检索 UI 非游戏键）；JB 菌板/菌柄同码显示两条可接受。",
+  "_comment": "S1-D 工程自持运行参数（2026-12-23，DeepSeek；LAW-1202 S1-D / LAW-1211 §4）。GLM 策划表（s1_buildings.json / s1_raid.json / s1_mood.json / s1_world.json / s0_*.json）缺的数值放这里：S1 配方全表（LAW-1211 §4，含 9 件建筑）+ S1 新物品显示名 + 中间件加工配方（菌板/菌柄=工程默认）+ 合成进阶上限 + 建筑/夜袭/守夜/表情/事件总线运行细则。改值只改本表；缺键 → GameTables.s1b_* 同值回退 + _miss；不改 GLM 表。",
+  "_pending_glm": [
+    "plank/stick 加工配方（菌板=1菌材、菌柄=1菌材）——LAW-1211 §2 只写『加工菌材』未给实数",
+    "S1 配方全表落 JSON（现从 LAW-1211 §4 迁入本表：23 条，含 9 件建筑；火把/营火按 S1 完整体系改写）",
+    "craft 时长：除净化装置 3.0s（LAW-1211 明写）外其余沿用 s0_recipes.default_craft_seconds 0.8",
+    "raid.warn_arc_deg 扇形角度 / watch.post_outside_m 营火光圈外沿 4m / mood 优先级表 / bus 播报时长",
+    "chest.haul_transfer_seconds 30（LAW-1202 S1-02 明写）"
+  ],
+  "s1_items": {
+    "plank":        { "name": "菌板", "type": "material", "stack_max": 20 },
+    "stick":        { "name": "菌柄", "type": "material", "stack_max": 20 },
+    "herb":         { "name": "荧菌伞", "type": "material", "stack_max": 20 },
+    "raw_iron":     { "name": "粗铁", "type": "material", "stack_max": 20 },
+    "beast_armor":  { "name": "异兽甲壳", "type": "material", "stack_max": 10 },
+    "pure_crystal": { "name": "纯能结晶", "type": "material", "stack_max": 10 },
+    "raw_meat":     { "name": "生肉", "type": "consumable", "stack_max": 20, "use_effect": { "hunger": 18, "poison_chance": 0.35 } },
+    "cooked_meat":  { "name": "熟肉", "type": "consumable", "stack_max": 20, "use_effect": { "hunger": 35 } },
+    "bow":          { "name": "弓", "type": "tool", "stack_max": 1 },
+    "arrow":        { "name": "箭", "type": "material", "stack_max": 20 },
+    "waterskin":    { "name": "水壶", "type": "tool", "stack_max": 1 },
+    "antidote":     { "name": "解毒药", "type": "consumable", "stack_max": 5 },
+    "medicine":     { "name": "药", "type": "consumable", "stack_max": 5 },
+    "bandage":      { "name": "绷带", "type": "consumable", "stack_max": 5 },
+    "stone_axe":    { "name": "石斧", "type": "tool", "stack_max": 1 },
+    "stone_pickaxe":{ "name": "石镐", "type": "tool", "stack_max": 1 },
+    "wooden_spear": { "name": "木矛", "type": "tool", "stack_max": 1 },
+    "stone_spear":  { "name": "石矛", "type": "tool", "stack_max": 1 },
+    "iron_knife":   { "name": "粗铁刀", "type": "tool", "stack_max": 1 },
+    "beast_armor_cloth": { "name": "兽甲衣", "type": "building", "stack_max": 1 },
+    "workbench":    { "name": "工作台", "type": "building", "stack_max": 1 },
+    "chest":        { "name": "储物箱", "type": "building", "stack_max": 5 },
+    "bed":          { "name": "行军床", "type": "building", "stack_max": 1 },
+    "wall_wood":    { "name": "菌木围挡", "type": "building", "stack_max": 20 },
+    "door_wood":    { "name": "菌木门", "type": "building", "stack_max": 5 },
+    "stone_wall":   { "name": "石墙", "type": "building", "stack_max": 20 },
+    "cheval_de_frise": { "name": "拒马", "type": "building", "stack_max": 10 },
+    "purifier":     { "name": "净化装置", "type": "building", "stack_max": 1 }
+  },
+  "recipes": [
+    { "id": "plank",          "name": "菌板",   "output": "plank",          "count": 1, "ingredients": { "wood": 1 },  "needs_workbench": false, "needs_campfire": false, "_eng_default": true },
+    { "id": "stick",          "name": "菌柄",   "output": "stick",          "count": 1, "ingredients": { "wood": 1 },  "needs_workbench": false, "needs_campfire": false, "_eng_default": true },
+    { "id": "torch",          "name": "火把",   "output": "torch",          "count": 1, "ingredients": { "stick": 1, "grass": 1 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "campfire",       "name": "营火",   "output": "campfire",       "count": 1, "ingredients": { "wood": 2, "stone": 2 }, "needs_workbench": true, "needs_campfire": false },
+    { "id": "workbench",      "name": "工作台", "output": "workbench",      "count": 1, "ingredients": { "plank": 4 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "chest",          "name": "储物箱", "output": "chest",          "count": 1, "ingredients": { "plank": 4, "grass": 2 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "bed",            "name": "行军床", "output": "bed",            "count": 1, "ingredients": { "plank": 3, "grass": 2 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "wall_wood",      "name": "菌木围挡", "output": "wall_wood",    "count": 1, "ingredients": { "wood": 2, "grass": 1 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "door_wood",      "name": "菌木门", "output": "door_wood",      "count": 1, "ingredients": { "plank": 2, "grass": 1 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "stone_wall",     "name": "石墙",   "output": "stone_wall",     "count": 1, "ingredients": { "stone": 4 }, "needs_workbench": true, "needs_campfire": false },
+    { "id": "cheval_de_frise","name": "拒马",   "output": "cheval_de_frise","count": 1, "ingredients": { "stick": 3, "stone": 2 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "purifier",       "name": "净化装置", "output": "purifier",     "count": 1, "ingredients": { "beast_armor": 3, "pure_crystal": 1, "raw_iron": 10 }, "needs_workbench": true, "needs_campfire": false, "craft_seconds": 3.0 },
+    { "id": "bow",            "name": "弓",     "output": "bow",            "count": 1, "ingredients": { "stick": 2, "grass": 2 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "arrow",          "name": "箭",     "output": "arrow",          "count": 4, "ingredients": { "stick": 1, "stone": 1 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "cooked_meat",    "name": "烤肉",   "output": "cooked_meat",    "count": 1, "ingredients": { "raw_meat": 1 }, "needs_workbench": false, "needs_campfire": true },
+    { "id": "waterskin",      "name": "水壶",   "output": "waterskin",      "count": 1, "ingredients": { "grass": 2, "wood": 1 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "antidote",       "name": "解毒药", "output": "antidote",       "count": 1, "ingredients": { "herb": 1, "waterskin": 1 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "medicine",       "name": "药",     "output": "medicine",       "count": 1, "ingredients": { "herb": 2, "waterskin": 1 }, "needs_workbench": true, "needs_campfire": false },
+    { "id": "bandage",        "name": "绷带",   "output": "bandage",        "count": 1, "ingredients": { "grass": 2, "herb": 1 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "stone_axe",      "name": "石斧",   "output": "stone_axe",      "count": 1, "ingredients": { "stick": 1, "stone": 2 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "stone_pickaxe",  "name": "石镐",   "output": "stone_pickaxe",  "count": 1, "ingredients": { "stick": 1, "stone": 3 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "wooden_spear",   "name": "木矛",   "output": "wooden_spear",   "count": 1, "ingredients": { "stick": 2, "grass": 2 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "stone_spear",    "name": "石矛",   "output": "stone_spear",    "count": 1, "ingredients": { "stick": 2, "stone": 2, "grass": 2 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "iron_knife",     "name": "粗铁刀", "output": "iron_knife",     "count": 1, "ingredients": { "stick": 1, "raw_iron": 2 }, "needs_workbench": true, "needs_campfire": false },
+    { "id": "beast_armor_cloth", "name": "兽甲衣", "output": "beast_armor_cloth", "count": 1, "ingredients": { "beast_armor": 2, "grass": 2 }, "needs_workbench": true, "needs_campfire": false }
+  ],
+  "crafting": {
+    "track_max": 5,
+    "recent_max": 5,
+    "search_min_chars": 1,
+    "pinyin": {
+      "plank": "JB", "stick": "JB", "torch": "HB", "campfire": "YH", "workbench": "GZT",
+      "chest": "CWX", "bed": "XJC", "wall_wood": "JMWD", "door_wood": "JMM", "stone_wall": "SQ",
+      "cheval_de_frise": "JM", "purifier": "JHZZ", "bow": "G", "arrow": "J", "cooked_meat": "KR",
+      "waterskin": "SH", "antidote": "JDY", "medicine": "Y", "bandage": "BD", "stone_axe": "SF",
+      "stone_pickaxe": "SG", "wooden_spear": "MM", "stone_spear": "SM", "iron_knife": "CTD",
+      "beast_armor_cloth": "SJY"
+    }
+  },
+  "build": {
+    "guide_wall_count": 4,
+    "guide_wall_id": "wall_wood",
+    "dismantle_round": "floor"
+  },
+  "chest": {
+    "haul_transfer_seconds": 30.0
+  },
+  "raid": {
+    "warn_arc_deg": 56.0,
+    "warn_interval_s": 10.0,
+    "min_warn_s_gate": 60.0,
+    "spawn_jitter_m": 1.5,
+    "spawn_tries": 24
+  },
+  "watch": {
+    "post_outside_m": 4.0,
+    "post_arrive_eps_px": 10.0
+  },
+  "mood": {
+    "priority": { "hurt": 4, "alert": 3, "sad": 3, "happy": 2, "tired": 1, "calm": 0 },
+    "announce_ms": 2500
+  },
+  "bus": {
+    "announce_ms": 3000,
+    "raid_incoming_once_per_night": true,
+    "texts": {
+      "boss_enter_circle": "",
+      "raid_incoming": "夜袭预警！",
+      "base_damaged": "基地受损！",
+      "hurt": "受到攻击！",
+      "hp_low": "生命垂危！",
+      "bag_full": "背包满了！",
+      "durability_low": "装备快坏了！"
+    }
+  },
+  "watch_extra": {
+    "attack_cooldown_s": 1.0
+  }
+}

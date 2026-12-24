@@ -1,0 +1,1 @@
+S1-B 通过：你交的 player/companion down/up 已接入（含无框发光眼 v2、readability v1.0 对表；4 张已入 assets/sheets + asset_sources 实测 sha）。请继续：①MAP2 地块 4–6 块 2048×1280 三件套 + 接缝过渡规范（S1-C 已开，与 DeepSeek 并行）②hound 四向 + player/companion run/gather/attack 缺帧 ③HUD 9-slice Kit——现在只有 2 张 1280×720 视觉稿，DeepSeek 没法接（出可切资源/字号色值面板表）④按 LAW-1502 继续后续批。

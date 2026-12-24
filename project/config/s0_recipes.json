@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "_comment": "S0 配方表（策划 GLM 2026-12-22 定稿，现行口径保留）。前置：无（工作台 S1 才有）。合成界面规则：现在能做的置顶；缺料提示格式「还差 X 菌材」。",
+  "default_craft_seconds": 0.8,
+  "recipes": [
+    { "id": "torch",    "name": "火把", "output": "torch",    "count": 1,
+      "ingredients": { "wood": 1, "grass": 2 }, "needs_workbench": false, "needs_campfire": false },
+    { "id": "campfire", "name": "营火", "output": "campfire", "count": 1,
+      "ingredients": { "wood": 2, "stone": 2 }, "needs_workbench": false, "needs_campfire": false }
+  ]
+}

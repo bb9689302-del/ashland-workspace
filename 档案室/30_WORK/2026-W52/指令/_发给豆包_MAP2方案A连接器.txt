@@ -1,0 +1,1 @@
+A-076 连通复核收到，做得对（这正是接入前该查的）。按方案 A 走（我已让 GLM 确认，保持连续世界、不改核心）：请出 A-077 三条 connector 三件套（ground/walkmask/biome + 世界 rect + sha manifest）：东缝→myco 中心约 (2048,565) 长 10–12m×宽 8m；南缝→marsh 约 (905,1280)（或备选 p_sw (372,868)）；marsh↔scorch 加宽 ≥8m；不覆盖核心/原块。等 GLM 确认口径即开工；同时继续 hound 四向等缺帧。

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "_comment": "S0 WP9a 地表底图层接口（工程/美术共管；GLM 的 s0_world.json 表值不动）。地表=一张底图贴 PLAY_RECT；WP9a 不硬上 4 层权重 shader、不做动态暖光/Light2D。2026-12-22 晚修订（handoff/art_wp9a_terrain_combo_20261222.md）。当前：美术烘焙总图 wp9a_camp_baked_1216x520 已交付（handoff/art_wp9a_terrain_delivery_20261222.md）→ mode=single。",
+  "rect": [32, 112, 1216, 520],
+  "mode": "single",
+  "path": "res://assets/jintu/terrain/wp9a_camp_baked_1216x520.png",
+  "placeholder": false,
+  "placeholder_path": "res://assets/jintu/terrain/ground_camp_trampled_512.png",
+  "single_target_import_px": [1216, 520],
+  "single_target_source_px": [2432, 1040],
+  "modes": {
+    "tile": "占位：path 为可平铺底图（512 周期），平铺填满 rect。无总图时用（placeholder_path）。",
+    "single": "正式：path 为按 rect 尺寸烘焙好的整张总图（营地—路径、疏密分区、崖壁/密菌边缘、雾/暗角/弱暖调都烘进图），整张贴满 rect 不重复。当前值（wp9a_camp_baked_1216x520）。美术后续出新版总图：换文件或改 path 即可，代码不改。"
+  }
+}

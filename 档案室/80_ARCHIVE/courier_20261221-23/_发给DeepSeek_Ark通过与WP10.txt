@@ -1,0 +1,1 @@
+Ark 复核通过（复核单 67；我复跑 model_provider_test 108/0、model_ui_test 64/0；仓库无 sk- 长串 key；A3 commit 71619d5 已见）。下一步 WP10 打包（初版可玩包 build/stage_S0）——host 要拿包实机试。提醒：s0-ark-a3 tag 还没打上（只看到 a1/a2），顺手补；14 模型清单空缺由 host 给；入口键位待 GLM。

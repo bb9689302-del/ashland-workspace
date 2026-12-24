@@ -1,0 +1,42 @@
+{
+  "_note": "S0 资源/实体显示名唯一真源（WP4 收口；2026-12-22 按 GLM《烬土_S0资源名词表_v1》定稿同步显示名）。内部 id / 键名 / 实体 id 一律不改（tree/rock/grass/threat/wood/stone/flint/berry/torch/campfire 与实体 id、bag 键均保留），只改玩家可见显示名。美术方向：Gemini 官方美术设计规范（灰紫腐海/菌类/Q版 2–2.5 头身）。火系（火把/营火/营地）保持原名。旧通用词禁词表见名词表 §0-3（11 个词），玩家可见文案 0 命中。代码与测试一律经 ResourceNames 读取，不许硬编码资源显示名。",
+  "version": 2,
+  "stage": "S0",
+  "status": "noun_table_v1_synced",
+  "art_direction": "gemini_spec_v1",
+  "glossary_ref": "烬土_S0资源名词表_v1.md（GLM 2026-12-21 定稿，档案室/01_定稿规则/）",
+  "synced_at": "2026-12-22",
+  "renamed": true,
+  "names": {
+    "tree": "巨伞孢塔",
+    "rock": "焦壳岩",
+    "grass": "菌丝",
+    "threat": "腐犬",
+    "wood": "菌材",
+    "stone": "焦壳",
+    "flint": "荧石",
+    "torch": "火把",
+    "campfire": "营火",
+    "berry": "孢果",
+    "empty": "空"
+  },
+  "entities": {
+    "tree_01": "巨伞孢塔",
+    "tree_02": "巨伞孢塔",
+    "tree_03": "巨伞孢塔",
+    "tree_04": "巨伞孢塔",
+    "rock_01": "焦壳岩",
+    "rock_02": "焦壳岩",
+    "rock_03": "焦壳岩",
+    "grass_01": "钙化枯菌",
+    "grass_02": "钙化枯菌",
+    "grass_03": "钙化枯菌",
+    "grass_04": "钙化枯菌",
+    "threat_01": "腐犬",
+    "item_wood_01": "菌材",
+    "item_stone_01": "焦壳"
+  },
+  "anchors": {
+    "home_point": "营地（回营点）"
+  }
+}

@@ -1,0 +1,1 @@
+HUD 9-slice Kit 收到（A-074），DeepSeek 会接。请继续：①MAP2 4–6 块 2048×1280 三件套 + 接缝过渡规范（S1-C 已派，最优先——现在地图还 64×40m，host 说太小）②hound 四向 + player/companion run/gather/attack 缺帧 ③按 LAW-1502 后续。mood 6 图已用于 S1-D。

@@ -1,0 +1,1 @@
+给 S1/S2 记忆设计参考：档案室\08_记忆星图\ 有《记忆星图》（含游戏内降级版规范 v1.0）。要点：1.5B 不自己多步翻目录，宿主代码预塞 1 条 record + 1 条 insight；memory_cards.json（≤40字、triggers、state_tag、fact、insight）；只在睡觉/下线结算写入，玩家可删写歪的卡。S0 不预埋；对照你的 S1/S2 活性/记忆设计即可，不挡 MAP1。

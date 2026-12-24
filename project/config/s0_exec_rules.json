@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "planner_confirmed",
+  "_comment": "S0 执行器/威胁 AI 工程自持运行规则（s0_data_sep_kickoff_20261223 步骤 3 · B 类：GLM 策划表里没有、原为代码常量 → 新建工程自持表进表）。每条均为 2026-12-23 前代码常量现值（只搬迁不改值）。GLM 回执 65（2026-12-23）逐条追认全部现值定稿：breaker_ms 5000 / no_progress_limit 3 / block_ms 2000 / detour_ms 600 / max_attacks 20 / strike_grace_m 0.6 / arrive_eps_px 4 / progress_eps_px 3 / detour_px 96（账面写 11 条、表内实为 9 条 value 键，账实差已报复核员核对）；自洽性核查：block 2000+detour 600+block 2000=4.6 s < breaker 5000 未误熔断 ✓。缺键 → GameTables 工程缺省回退（与本表同值）+ push_warning + missing_keys 记录。改值只改本表。",
+  "_source": "handoff/s0_data_sep_kickoff_20261223.md 步骤 3（macro breaker_ms/no_progress_limit/block_ms/detour_ms/max_attacks；threat strike_grace_m；tolerance arrive_eps_px/progress_eps_px/detour_px）",
+  "macro": {
+    "breaker_ms": {
+      "value": 5000,
+      "_source": "macro_runner.gd::BREAKER_MS — D7 单次意图执行 > 5 s 熔断（自接包起算，不含模型传输；施工单 §2.4）"
+    },
+    "no_progress_limit": {
+      "value": 3,
+      "_source": "macro_runner.gd::NO_PROGRESS_LIMIT — D7 同宏连续 3 次无进展 → 强制中断 + 兜底 M_HOLD（施工单 §2.4）"
+    },
+    "block_ms": {
+      "value": 2000,
+      "_source": "macro_runner.gd::BLOCK_MS — 施工单 §2.2 M_FOLLOW「被卡住 2 s」看门狗"
+    },
+    "detour_ms": {
+      "value": 600,
+      "_source": "macro_runner.gd::DETOUR_MS — 绕行一次时长 600 ms（施工单 §2.2；2+0.6+2=4.6 s 未触发 3 次无进展）"
+    },
+    "max_attacks": {
+      "value": 20,
+      "_source": "macro_runner.gd::MAX_ATTACKS — attack xN 兜底 20 刀（打到目标 hp≤0 或脱离；防死循环）"
+    }
+  },
+  "threat": {
+    "strike_grace_m": {
+      "value": 0.6,
+      "_source": "threat_ai.gd::STRIKE_GRACE_M — 前摇内目标跑出 (touch_radius_m + 0.6 m) → 落空（工程口径）"
+    }
+  },
+  "tolerance": {
+    "arrive_eps_px": {
+      "value": 4.0,
+      "_source": "macro_runner.gd::ARRIVE_EPS_PX — move_to 到位容差 4 px（dist ≤ keep + 4 px 判到位）"
+    },
+    "progress_eps_px": {
+      "value": 3.0,
+      "_source": "macro_runner.gd::PROGRESS_EPS_PX — 看门狗「有进展」判定：距目标（扣 keep）下降 > 3 px"
+    },
+    "detour_px": {
+      "value": 96.0,
+      "_source": "macro_runner.gd::DETOUR_PX — 绕行侧向位移 96 px（3 m @32 px/m）"
+    }
+  }
+}

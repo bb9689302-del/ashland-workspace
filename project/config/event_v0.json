@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "stage": "S0",
+  "_note": "WP6 · D11 危机事件 v0 + D10 肌肉层抢占 + D9 兜底池 阈值/冷却/反射配置（dev 自持；数值对齐 GLM《s0_events.json》2026-12-22 定稿：hurt cd 5s / hp_low ≤30 进入 >50 复位 / threat_touch ≤1.2m cd 5s / nightfall 天黑前 60s 每游戏日一次 / day 480s daylight 300s night 180s）",
+  "day_cycle": {
+    "day_length_s": 480.0,
+    "daylight_s": 300.0,
+    "night_s": 180.0,
+    "pre_warn_s": 60.0
+  },
+  "events": {
+    "hurt": {
+      "cooldown_s": 5.0,
+      "min_hp_drop": 1.0,
+      "desc": "玩家 hp 单帧净减少 ≥ min_hp_drop 视为一次受伤；5 s 冷却内连续掉血只报一次（去抖）"
+    },
+    "hp_low": {
+      "threshold": 30.0,
+      "reset_above": 50.0,
+      "desc": "hp ≤ 30 进入低血态（一次）；hp 回升到 > 50 才复位，之后可再触发"
+    },
+    "threat_touch": {
+      "radius_m": 1.2,
+      "release_radius_mult": 1.5,
+      "cooldown_s": 5.0,
+      "desc": "任一 threat 与玩家距离 ≤ 1.2 m；持续接触只报 1 次（_touch_active），脱离（> 1.8 m）后再贴且冷却已过才再触发"
+    },
+    "nightfall": {
+      "pre_warn_s": 60.0,
+      "once_per_day": true,
+      "end_conditions": ["daylight_landed", "fire_lit", "home_3m"],
+      "home_radius_m": 3.0,
+      "_end_note": "WP9 批 3 · F-10 修订（工程自持）：event_end 三条件先到即结束 —— ① daylight_landed：天黑落地 tod ≥ daylight_s(300)；② fire_lit：点燃火源（快捷栏选中火把 is_torch_held 或 任一已点燃营火 lit_campfire_count>0）；③ home_3m：玩家进入营地 home_point 3 m 内。气泡到期（bubble_expired）不再结束 nightfall；期内提醒一次 + M_RETURN 一次，可被玩家任意输入打断（interrupt）。",
+      "desc": "游戏日计时到 daylight_s − pre_warn_s = 240 s（天黑前 60 s）触发，每游戏日一次；结束 = 三条件先到 / 玩家输入打断（reflex M_RETURN 让位）"
+    }
+  },
+  "reflex": {
+    "priority": ["hp_low", "threat_touch", "hurt", "nightfall"],
+    "_priority_note": "同帧多事件：高优先级者得气泡+反射并记 result=ok，其余记 result=interrupt（被同帧更高优先级抢占）",
+    "bubble_ms": {"hurt": 1800, "hp_low": 2200, "threat_touch": 1800, "nightfall": 2400},
+    "hurt": {"macro": "M_FOLLOW", "keep_m": 1.2, "face": "player", "desc": "立刻收拢到玩家身边 1.2 m（收紧跟随 keep）+ 转向正对玩家 + 气泡喊话"},
+    "hp_low": {"macro": "M_FOLLOW", "keep_m": 1.2, "face": "player", "desc": "同 hurt（优先级最高，同帧覆盖 hurt 气泡）"},
+    "threat_touch": {"macro": "M_ATTACK", "keep_m": 1.6, "target": "touching_threat", "desc": "立刻迎战：锁定贴身的腐犬，M_ATTACK keep 1.6 m 逼近；威胁脱离/死亡即结束"},
+    "nightfall": {"macro": "M_RETURN", "keep_m": 0.75, "target": "home_point", "desc": "提醒回营：转向营地并起步往 home_point 走"},
+    "end_macro": "M_FOLLOW",
+    "_end_note": "事件结束（气泡时长到 / threat_touch 威胁脱离）→ 回安全默认 M_FOLLOW（写死宏），旧包不复燃"
+  },
+  "fallback": {
+    "macro": "M_FOLLOW",
+    "bubble_ms": 1800,
+    "ack_bubble_ms": 900,
+    "ack_merge_ms": 800,
+    "_ack_note": "WP9 批 3 · F-09：L0 输入回应（input_ack）—— 顶替 + 叠发；同款指令（kind+target）800 ms 合并窗只作用搭子反应层（刷新 ack 计时），游戏执行仍在同帧零延迟完成",
+    "exhausted_text": "我累坏了，干不动了，先喂我点吃的吧。",
+    "_exhausted_note": "WP9 批 3 · S0-09 干不了给原因：搭子力竭（stamina < stop_work_below_points 25）拒接采集/攻击时给的原因文本（工程自持，不写死进代码）；pool_sentences.json 为策划官方池，不增改场景",
+    "whistle_reject_text": {
+      "busy": "手里正干着活，等我收个尾就过去。",
+      "stamina": "我体力见底了，实在走不过来。",
+      "far": "太远了，你先往回走两步再叫我。",
+      "crisis": "正跟它撕咬着呢，腾不出手，你顶住！",
+      "_note": "GLM 回执 58 ①（2026-12-23）吹哨软召回：拒绝必须带原因（手上有活 busy / 体力不够 stamina / 太远 far / 危机 crisis），0 Token。GLM 回执 65（2026-12-23）追认 4 条文本现值定稿（均 10–20 字、对齐人设锚）。边界裁定：本文本定位=网关兜底模板（工程自持区，同 exhausted_text 先例），不并入 pool_sentences（L0 唯一合法池区限反射台词），不占 668 prompt 预算；后续若扩策划池场景再议迁移。"
+    },
+    "scene_by_reason": {"R_TIMEOUT": "idle", "R_HTTP_ERROR": "idle", "DEFAULT": "idle"},
+    "silence_ms": {"ack": 600, "tilt": 600, "sigh": 700, "work": 1200},
+    "_silence_note": "沉默动作三类：tilt=歪头（听不懂/拒包、以及指令提交立回）、sigh=叹气（超时/断网）、work=继续干活（兜底后 0.6~0.7 s 自动接上）"
+  }
+}

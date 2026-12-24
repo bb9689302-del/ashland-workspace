@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "planner_confirmed",
+  "_comment": "S1-B 世界活性工程自持运行参数（2026-12-23，DeepSeek；LAW-1502 批 S1-B）。GLM 策划表（s1_world.json / s1_raid.json / s1_visual.json / s0_*.json）里没有的运行节奏数值放这里：再生抖动系数与种子、刷怪补充器扫描周期、搭子自主微行为（间隔/时长/踱步上限/3m 近身/权重）。改值只改本表；缺键 → GameTables.rt_* 工程缺省回退（与本表同值）+ _miss 记录 + push_warning，不改 GLM 表。",
+  "_confirm_note": "GLM 回执 A-073-GLM（2026-12-23）逐键追认全部现值：①regen 抖动实现=黎明渐变窗内错峰（[0.2,0.8]×W），与 A-069『黎明复活+±30% 抖动防齐弹』口径一致，W 锚定 s1_visual.json::day.dawn_fade_s——**跨表耦合：改 dawn_fade_s 必须同步知会 GLM**；②spawner tick 10s 仅为扫描频率，上限/间隔/keepout 真源在 s1_world.json::threat_spawn_s1；③微行为全部键（含 base_weights/phase/weather/affinity 倍率、walk_speed_mul 0.45、interest_radius 10m）在 A-069 §4 包络内（种子+状态驱动、无固定轮播、不出带、不碰资源），行为倾向合理（夜 pace↑警戒感、雾 turn_observe↑、好感高 turn_observe↑陪伴感）予以追认。",
+  "_source": "LAW-1502 §1 S1-B 三条（再生±30%抖动 / 刷怪补充 / 搭子自主微行为 8–20s·2–4s·≤1.5m·3m 转向）+ A-069-GLM §3a/§3b/§4",
+  "regen": {
+    "_note": "采尽节点于下一游戏日黎明（day tick）原地复活；抖动 = 黎明渐变窗（s1_visual.json::day.dawn_fade_s）中心 ± jitter_ratio × 窗宽（0.5 + u×ratio，u∈[-1,1]）→ 一批节点在 [0.2×W, 0.8×W] 内错峰弹出（W=8 s → 1.6–6.4 s），不会同一帧齐弹；u 由 rng_seed + 节点 id + 复活日决定（同节点同批可复现）。iron 2 日（s1_world.json::nodes.iron_node.regen_days）。",
+    "jitter_ratio": 0.3,
+    "rng_seed": 20261223
+  },
+  "spawner": {
+    "_note": "动态补充器扫描周期（游戏内秒，WorldLife 驱动 ThreatAI.spawn_tick）；上限/间隔/距离/keepout 读 s1_world.json::threat_spawn_s1（合并进 map_threat_spawn_cfg），夜袭夜暂停/教学夜 0 读 s1_raid.json::raid。",
+    "tick_interval_s": 10.0
+  },
+  "partner_micro": {
+    "_note": "搭子自主微行为（表现层，不碰资源）：无指令/无任务/无危机/松弛带内空闲才触发；间隔 8–20 s 随机、单次 2–4 s；行为池 pace（踱步 ≤roam_max_m、不出松弛带）/ turn_observe（转向观察：玩家/营地/最近兴趣点）/ crouch（蹲看）/ scratch_head（挠头）；玩家 player_near_m 内 → 面向玩家；权重 = base_weights × phase_mul × weather_mul × affinity_mul（种子+状态驱动，无固定轮播）。",
+    "seed": 20261223,
+    "interval_min_s": 8.0,
+    "interval_max_s": 20.0,
+    "duration_min_s": 2.0,
+    "duration_max_s": 4.0,
+    "roam_max_m": 1.5,
+    "player_near_m": 3.0,
+    "walk_speed_mul": 0.45,
+    "interest_radius_m": 10.0,
+    "band_margin_px": 2.0,
+    "base_weights": { "pace": 0.40, "turn_observe": 0.25, "crouch": 0.20, "scratch_head": 0.15 },
+    "phase_mul": {
+      "day":   { "pace": 1.0, "turn_observe": 1.0, "crouch": 0.8, "scratch_head": 1.0 },
+      "dusk":  { "pace": 0.9, "turn_observe": 1.1, "crouch": 1.1, "scratch_head": 1.0 },
+      "night": { "pace": 1.3, "turn_observe": 0.8, "crouch": 0.7, "scratch_head": 0.9 }
+    },
+    "weather_mul": {
+      "clear": { "pace": 1.0, "turn_observe": 1.0, "crouch": 1.0, "scratch_head": 1.0 },
+      "fog":   { "pace": 0.7, "turn_observe": 1.4, "crouch": 1.0, "scratch_head": 0.9 },
+      "rain":  { "pace": 0.6, "turn_observe": 1.0, "crouch": 1.3, "scratch_head": 1.1 }
+    },
+    "affinity_mul": {
+      "low":  { "pace": 0.8, "turn_observe": 0.7, "crouch": 1.2, "scratch_head": 1.3 },
+      "mid":  { "pace": 1.0, "turn_observe": 1.0, "crouch": 1.0, "scratch_head": 1.0 },
+      "high": { "pace": 1.1, "turn_observe": 1.4, "crouch": 0.8, "scratch_head": 0.9 }
+    }
+  }
+}

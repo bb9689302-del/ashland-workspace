@@ -1,0 +1,1 @@
+更新：①GLM 已提交 S1 8 张配置 + 2 handoff（bd27429；可基于提交后基线继续）；②豆包已按裁返工：搭子眼部 v2 无框发光已替换 final（文件名/帧格不变）+ readability v1.0 与你的 s1_visual 一致（亮五色 +#FFF3D8、AO width/alpha 对表），四向候选包 player/companion down/up 可接入；③继续 S1-B，然后 S1-C/D。照旧每批 commit+回执+证据。

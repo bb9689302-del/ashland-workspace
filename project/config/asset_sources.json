@@ -1,0 +1,681 @@
+{
+  "_note": "S0 素材来源清单（单向拷入，旧工程只读未改） 2026-12-22 WP9a：按 art_wp9a_vertical_slice_map §1/§3 拷入 12-22 v2 白名单 18 件（group=wp9a_v2_whitelist），只登记白名单；旧暖黄/瘦高方向目录不登记、不进扫描路径。另 1 件 WP9a 烘焙地表总图（art_wp9a_terrain_delivery_20261222：wp9a_camp_baked_1216x520，1× 导入=PLAY_RECT 尺寸）走 s0_art_ground.json mode=single 单张底图接口，占位平铺 ground_camp_trampled_512 保留作回退。",
+  "assets": [
+    {
+      "target": "project/godot/assets/fonts/LXGWWenKai-Regular.ttf",
+      "source": "D:/GameDev/project/ashland/src/assets/fonts/LXGWWenKai-Regular.ttf",
+      "purpose": "中文 UI/世界文字字体",
+      "copied": "2026-12-21",
+      "bytes": 25928940
+    },
+    {
+      "target": "project/godot/assets/jintu/terrain/wp9a_camp_baked_1216x520.png",
+      "source": "art/raw/candidates_v2/20261222_s1_wp9a_terrain_pack/final/art/jintu/terrain/wp9a_camp_baked_1216x520.png",
+      "purpose": "地表烘焙总图 1× 导入（1216×520=PLAY_RECT；营地—路径/疏密分区/边缘密菌·暗角·弱暖调已烘进图）——s0_art_ground.json mode=single 单张底图；母版 2348×1004 在源包 source/ 未拷（Godot 只用 1× 导入）",
+      "group": "wp9a_v2_terrain_baked",
+      "copied": "2026-12-22",
+      "bytes": 1103726
+    },
+    {
+      "target": "project/godot/assets/jintu/terrain/ground_camp_trampled_512.png",
+      "source": "art/raw/candidates_v2/20261222_s1_terrain_depth_pack/final/art/jintu/terrain/ground_camp_trampled_512.png",
+      "purpose": "地表平铺（营地踩踏，512 周期）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 420666
+    },
+    {
+      "target": "project/godot/assets/jintu/props/tree_a_tall_96x144.png",
+      "source": "art/raw/candidates_v2/20261222_s1_tower_terrain_pack/final/art/jintu/props/tree_a_tall_96x144.png",
+      "purpose": "巨伞孢塔 tree 变体 A（高瘦）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 16793
+    },
+    {
+      "target": "project/godot/assets/jintu/props/tree_b_wide_96x144.png",
+      "source": "art/raw/candidates_v2/20261222_s1_tower_terrain_pack/final/art/jintu/props/tree_b_wide_96x144.png",
+      "purpose": "巨伞孢塔 tree 变体 B（宽伞）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 19340
+    },
+    {
+      "target": "project/godot/assets/jintu/props/tree_c_cluster_96x144.png",
+      "source": "art/raw/candidates_v2/20261222_s1_tower_terrain_pack/final/art/jintu/props/tree_c_cluster_96x144.png",
+      "purpose": "巨伞孢塔 tree 变体 C（簇生）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 21149
+    },
+    {
+      "target": "project/godot/assets/jintu/props/rock.png",
+      "source": "art/raw/candidates_v2/20261222_s1_final_scene_pack/final/art/jintu/props/rock.png",
+      "purpose": "焦壳岩 rock",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 4531
+    },
+    {
+      "target": "project/godot/assets/jintu/props/grass.png",
+      "source": "art/raw/candidates_v2/20261222_s1_jintu_pack/final/art/jintu/props/grass.png",
+      "purpose": "钙化枯菌 grass（池内显示名「菌丝」经 resource_names.json）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 12787
+    },
+    {
+      "target": "project/godot/assets/jintu/icons/wood.png",
+      "source": "art/raw/candidates_v2/20261222_s1_jintu_pack/final/art/jintu/icons/wood.png",
+      "purpose": "材料图标·菌材（地面掉落物 + 快捷栏）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 75572
+    },
+    {
+      "target": "project/godot/assets/jintu/icons/stone.png",
+      "source": "art/raw/candidates_v2/20261222_s1_jintu_pack/final/art/jintu/icons/stone.png",
+      "purpose": "材料图标·焦壳（地面掉落物 + 快捷栏）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 60092
+    },
+    {
+      "target": "project/godot/assets/jintu/icons/grass.png",
+      "source": "art/raw/candidates_v2/20261222_s1_jintu_pack/final/art/jintu/icons/grass.png",
+      "purpose": "材料图标·菌丝（快捷栏）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 83845
+    },
+    {
+      "target": "project/godot/assets/jintu/icons/berry.png",
+      "source": "art/raw/candidates_v2/20261222_s1_jintu_pack/final/art/jintu/icons/berry.png",
+      "purpose": "材料图标·孢果（快捷栏）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 69222
+    },
+    {
+      "target": "project/godot/assets/jintu/icons/flint.png",
+      "source": "art/raw/candidates_v2/20261222_s1_jintu_pack/final/art/jintu/icons/flint.png",
+      "purpose": "材料图标·荧石（快捷栏）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 59339
+    },
+    {
+      "target": "project/godot/assets/jintu/sheets/player_sheet.png",
+      "source": "art/raw/candidates_v2/20261222_s1_character_pack/final/art/wl/player_sheet.png",
+      "purpose": "玩家 sheet：432×440，6×5，cell 72×88，锚 (36,84)；行序 idle4/walk6/run6/gather5/attack5",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 137128
+    },
+    {
+      "target": "project/godot/assets/jintu/sheets/companion_sheet.png",
+      "source": "art/raw/candidates_v2/20261222_s1_character_pack/final/art/wl/companion_sheet.png",
+      "purpose": "搭子 sheet：432×440，6×5，cell 72×88，锚 (36,84)；行序 idle4/walk6/run6/gather5/attack5",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 109909
+    },
+    {
+      "target": "project/godot/assets/jintu/sheets/monster_wasteland_dog_sheet.png",
+      "source": "art/raw/candidates_v2/20261222_s1_character_pack/final/art/wl/monster_wasteland_dog_sheet.png",
+      "purpose": "腐犬 sheet：384×240，6×5，cell 64×48，锚 (32,42)；行序 idle4/move6/attack6/hit2/death6",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 58297
+    },
+    {
+      "target": "project/godot/assets/jintu/fx/shadow_soft.png",
+      "source": "art/raw/candidates_v2/20261222_s1_grounding_pack/final/art/m4/shadow_soft.png",
+      "purpose": "接地 AO·通用软阴影（grass/item/human/threat）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 4606
+    },
+    {
+      "target": "project/godot/assets/jintu/fx/shadow_tree.png",
+      "source": "art/raw/candidates_v2/20261222_s1_grounding_pack/final/art/m4/shadow_tree.png",
+      "purpose": "接地 AO·树影（tree）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 5822
+    },
+    {
+      "target": "project/godot/assets/jintu/fx/shadow_rock.png",
+      "source": "art/raw/candidates_v2/20261222_s1_grounding_pack/final/art/m4/shadow_rock.png",
+      "purpose": "接地 AO·岩影（rock）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 2818
+    },
+    {
+      "target": "project/godot/assets/jintu/fx/shadow_building.png",
+      "source": "art/raw/candidates_v2/20261222_s1_grounding_pack/final/art/m4/shadow_building.png",
+      "purpose": "接地 AO·建筑影（WP9a 仅登记未挂节点，留建造链）",
+      "group": "wp9a_v2_whitelist",
+      "copied": "2026-12-22",
+      "bytes": 5545
+    },
+    {
+      "target": "project/godot/assets/jintu/sheets/player_sheet_down.png",
+      "source": "art/raw/candidates_v2/20261223_s1_directional_pack/final/art/jintu/sheets/player_sheet_down.png",
+      "purpose": "四向 B1：player down 视角 idle4+walk6 行(0/1)，432×440，cell 72×88，锚 (36,84)，缺帧 run/gather/attack 回退旧 6×5 表",
+      "group": "s1_directional_b1",
+      "copied": "2026-12-23",
+      "bytes": 63862,
+      "sha256": "d4b47d117d0264e6603df34fcfb2a0ed0a9434968e57c38d39f010252c6dfdac"
+    },
+    {
+      "target": "project/godot/assets/jintu/sheets/player_sheet_up.png",
+      "source": "art/raw/candidates_v2/20261223_s1_directional_pack/final/art/jintu/sheets/player_sheet_up.png",
+      "purpose": "四向 B1：player up 视角 idle4+walk6 行(0/1)，432×440，cell 72×88，锚 (36,84)，缺帧 run/gather/attack 回退旧 6×5 表",
+      "group": "s1_directional_b1",
+      "copied": "2026-12-23",
+      "bytes": 53962,
+      "sha256": "7d0fe0339b82db7a747070b97a447f7946a232122b0cecb02175d4b75010bb15"
+    },
+    {
+      "target": "project/godot/assets/jintu/sheets/companion_sheet_down.png",
+      "source": "art/raw/candidates_v2/20261223_s1_directional_pack/final/art/jintu/sheets/companion_sheet_down.png",
+      "purpose": "四向 B1：companion down 视角 idle4+walk6 行(0/1)，432×440，cell 72×88，锚 (36,84)，缺帧 run/gather/attack 回退旧 6×5 表",
+      "group": "s1_directional_b1",
+      "copied": "2026-12-23",
+      "bytes": 42633,
+      "sha256": "7e2dd3700543d99691622afd41b3e2da1dfed1b445185b92c50933538e3688b9"
+    },
+    {
+      "target": "project/godot/assets/jintu/sheets/companion_sheet_up.png",
+      "source": "art/raw/candidates_v2/20261223_s1_directional_pack/final/art/jintu/sheets/companion_sheet_up.png",
+      "purpose": "四向 B1：companion up 视角 idle4+walk6 行(0/1)，432×440，cell 72×88，锚 (36,84)，缺帧 run/gather/attack 回退旧 6×5 表",
+      "group": "s1_directional_b1",
+      "copied": "2026-12-23",
+      "bytes": 40350,
+      "sha256": "49a4abf170804dd6309208b64cecc4c875ac508de805ec382c0c54daad244751"
+    },
+    {
+      "target": "project/godot/assets/jintu/companion/mood_neutral.png",
+      "source": "art/raw/candidates_v2/20261222_s1_content_push_pack/final/art/companion/mood_neutral.png",
+      "purpose": "S1-D mood 表情图（s1_mood.json v2 1:1：mood_neutral",
+      "group": "s1_d_mood",
+      "copied": "2026-12-23",
+      "bytes": 267647,
+      "sha256": "e9b2baef2e95e7655789b9d44b9a072f285d7bb17a1cc43c9e30d046b035e760"
+    },
+    {
+      "target": "project/godot/assets/jintu/companion/mood_happy.png",
+      "source": "art/raw/candidates_v2/20261222_s1_content_push_pack/final/art/companion/mood_happy.png",
+      "purpose": "S1-D mood 表情图（s1_mood.json v2 1:1：mood_happy",
+      "group": "s1_d_mood",
+      "copied": "2026-12-23",
+      "bytes": 268213,
+      "sha256": "7920d0282c01fa0d3c54a06f8dd110976598a6525de007ee11f6c7e522641d40"
+    },
+    {
+      "target": "project/godot/assets/jintu/companion/mood_scared.png",
+      "source": "art/raw/candidates_v2/20261222_s1_content_push_pack/final/art/companion/mood_scared.png",
+      "purpose": "S1-D mood 表情图（s1_mood.json v2 1:1：mood_scared",
+      "group": "s1_d_mood",
+      "copied": "2026-12-23",
+      "bytes": 301343,
+      "sha256": "4dbd401e29b1dcd7a3b666971176fda4a59246e97aefd2a66e8b185e4092e83d"
+    },
+    {
+      "target": "project/godot/assets/jintu/companion/mood_angry.png",
+      "source": "art/raw/candidates_v2/20261222_s1_content_push_pack/final/art/companion/mood_angry.png",
+      "purpose": "S1-D mood 表情图（s1_mood.json v2 1:1：mood_angry",
+      "group": "s1_d_mood",
+      "copied": "2026-12-23",
+      "bytes": 276467,
+      "sha256": "687f60d50e41e175add0a6cbca6e47871db732af4a866fbf6d07613053d15559"
+    },
+    {
+      "target": "project/godot/assets/jintu/companion/mood_sleepy.png",
+      "source": "art/raw/candidates_v2/20261222_s1_content_push_pack/final/art/companion/mood_sleepy.png",
+      "purpose": "S1-D mood 表情图（s1_mood.json v2 1:1：mood_sleepy",
+      "group": "s1_d_mood",
+      "copied": "2026-12-23",
+      "bytes": 270934,
+      "sha256": "b65b61b97d57534a23414633c845a3806249b03d0fd7d839b6c2af3a0ec6fc89"
+    },
+    {
+      "target": "project/godot/assets/jintu/companion/mood_sad.png",
+      "source": "art/raw/candidates_v2/20261223_s1_mood_sad_pack/final/art/companion/mood_sad.png",
+      "purpose": "S1-D mood 表情图（s1_mood.json v2 1:1：mood_sad",
+      "group": "s1_d_mood",
+      "copied": "2026-12-23",
+      "bytes": 273018,
+      "sha256": "4e32ec6686f17f351a18b41efde56211bbc07fa24600b68c61f3eb67672b2da4"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/myco_forest_ground_baked_2048x1280.png",
+      "source": "art/raw/candidates_v2/20261223_map2_blocks/final/art/jintu/map2/myco_forest_ground_baked_2048x1280.png",
+      "purpose": "S1-C MAP2 myco_forest ground（s1_map2_blocks_v1；[2048, 1280]）",
+      "group": "s1_map2_blocks_v1",
+      "copied": "2026-12-23",
+      "bytes": 4437124,
+      "sha256": "7f69f81f86d7531e73ac94b9a0defa9e7f3c3a4f697ff939a6350ba4988667df"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/myco_forest_walkmask_512x320.png",
+      "source": "art/raw/candidates_v2/20261223_map2_blocks/final/art/jintu/map2/myco_forest_walkmask_512x320.png",
+      "purpose": "S1-C MAP2 myco_forest walkmask（s1_map2_blocks_v1；[512, 320]）",
+      "group": "s1_map2_blocks_v1",
+      "copied": "2026-12-23",
+      "bytes": 1206,
+      "sha256": "267237328a694fe2f934e0b60a47bf0d96760f53dc30519466a0d0aa105cb011"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/myco_forest_biome_mask_512x320.png",
+      "source": "art/raw/candidates_v2/20261223_map2_blocks/final/art/jintu/map2/myco_forest_biome_mask_512x320.png",
+      "purpose": "S1-C MAP2 myco_forest biome（s1_map2_blocks_v1；[512, 320]）",
+      "group": "s1_map2_blocks_v1",
+      "copied": "2026-12-23",
+      "bytes": 30002,
+      "sha256": "cfeb9e8b96915607d285dbd7b735f3e996ce218b23b0d294289b74c198c69112"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/marsh_ground_baked_2048x1280.png",
+      "source": "art/raw/candidates_v2/20261223_map2_blocks/final/art/jintu/map2/marsh_ground_baked_2048x1280.png",
+      "purpose": "S1-C MAP2 marsh ground（s1_map2_blocks_v1；[2048, 1280]）",
+      "group": "s1_map2_blocks_v1",
+      "copied": "2026-12-23",
+      "bytes": 4553448,
+      "sha256": "836983a8bd4e337b7e1dc6d89e11e14b20b3177209d1da884848a0a141964e67"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/marsh_walkmask_512x320.png",
+      "source": "art/raw/candidates_v2/20261223_map2_blocks/final/art/jintu/map2/marsh_walkmask_512x320.png",
+      "purpose": "S1-C MAP2 marsh walkmask（s1_map2_blocks_v1；[512, 320]）",
+      "group": "s1_map2_blocks_v1",
+      "copied": "2026-12-23",
+      "bytes": 4322,
+      "sha256": "df00867e222aa57733fc868f1b857ed4022bcc0d9d2d2784ef746a14d5969a11"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/marsh_biome_mask_512x320.png",
+      "source": "art/raw/candidates_v2/20261223_map2_blocks/final/art/jintu/map2/marsh_biome_mask_512x320.png",
+      "purpose": "S1-C MAP2 marsh biome（s1_map2_blocks_v1；[512, 320]）",
+      "group": "s1_map2_blocks_v1",
+      "copied": "2026-12-23",
+      "bytes": 37781,
+      "sha256": "430d83ee251702e363506717da3c3ba3f8a53d51488e257474ae29343cc46e12"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/scorch_waste_ground_baked_2048x1280.png",
+      "source": "art/raw/candidates_v2/20261223_map2_blocks/final/art/jintu/map2/scorch_waste_ground_baked_2048x1280.png",
+      "purpose": "S1-C MAP2 scorch_waste ground（s1_map2_blocks_v1；[2048, 1280]）",
+      "group": "s1_map2_blocks_v1",
+      "copied": "2026-12-23",
+      "bytes": 4653628,
+      "sha256": "80b981289827c4199cf9a804c9aaec81dc0ea226097cf4456648f77629c3be28"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/scorch_waste_walkmask_512x320.png",
+      "source": "art/raw/candidates_v2/20261223_map2_blocks/final/art/jintu/map2/scorch_waste_walkmask_512x320.png",
+      "purpose": "S1-C MAP2 scorch_waste walkmask（s1_map2_blocks_v1；[512, 320]）",
+      "group": "s1_map2_blocks_v1",
+      "copied": "2026-12-23",
+      "bytes": 1206,
+      "sha256": "267237328a694fe2f934e0b60a47bf0d96760f53dc30519466a0d0aa105cb011"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/scorch_waste_biome_mask_512x320.png",
+      "source": "art/raw/candidates_v2/20261223_map2_blocks/final/art/jintu/map2/scorch_waste_biome_mask_512x320.png",
+      "purpose": "S1-C MAP2 scorch_waste biome（s1_map2_blocks_v1；[512, 320]）",
+      "group": "s1_map2_blocks_v1",
+      "copied": "2026-12-23",
+      "bytes": 13343,
+      "sha256": "6c939f0871406eec0e3984de15222baeaa162c877128f925a7074f8f049cb355"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/connectors/conn_east_ferry_ground.png",
+      "source": "art/raw/candidates_v2/20261223_map2_connectors/final/art/jintu/map2/connectors/conn_east_ferry_ground.png",
+      "purpose": "S1-C MAP2 三渡口 connector overlay v1.1（A-077/A-078；biome id8 connector_deck [196,136,72]，path=7 作废）",
+      "group": "s1_map2_connectors_v1",
+      "copied": "2026-12-23",
+      "bytes": 119184,
+      "sha256": "fe4b9a568034c96851e1f195e13d6fcfb01d7ed625b9cd31e0e6b7744c9efc1e"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/connectors/conn_east_ferry_walkmask.png",
+      "source": "art/raw/candidates_v2/20261223_map2_connectors/final/art/jintu/map2/connectors/conn_east_ferry_walkmask.png",
+      "purpose": "S1-C MAP2 三渡口 connector overlay v1.1（A-077/A-078；biome id8 connector_deck [196,136,72]，path=7 作废）",
+      "group": "s1_map2_connectors_v1",
+      "copied": "2026-12-23",
+      "bytes": 122,
+      "sha256": "c83aefe17ef2cb1f712a277e359bbc6045728bca01db485e496261cdbf048673"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/connectors/conn_east_ferry_biome.png",
+      "source": "art/raw/candidates_v2/20261223_map2_connectors/final/art/jintu/map2/connectors/conn_east_ferry_biome.png",
+      "purpose": "S1-C MAP2 三渡口 connector overlay v1.1（A-077/A-078；biome id8 connector_deck [196,136,72]，path=7 作废）",
+      "group": "s1_map2_connectors_v1",
+      "copied": "2026-12-24",
+      "bytes": 185,
+      "sha256": "96bbd02ca7385bc92b89729f6f36f84abb207d1f03ca0b8b551dfd0ff106f3a9"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/connectors/conn_south_causeway_ground.png",
+      "source": "art/raw/candidates_v2/20261223_map2_connectors/final/art/jintu/map2/connectors/conn_south_causeway_ground.png",
+      "purpose": "S1-C MAP2 三渡口 connector overlay v1.1（A-077/A-078；biome id8 connector_deck [196,136,72]，path=7 作废）",
+      "group": "s1_map2_connectors_v1",
+      "copied": "2026-12-23",
+      "bytes": 159534,
+      "sha256": "79138f057e5abc6e58540f71e81fb6aa017c97630460d93a6d11ccbb55a4ad96"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/connectors/conn_south_causeway_walkmask.png",
+      "source": "art/raw/candidates_v2/20261223_map2_connectors/final/art/jintu/map2/connectors/conn_south_causeway_walkmask.png",
+      "purpose": "S1-C MAP2 三渡口 connector overlay v1.1（A-077/A-078；biome id8 connector_deck [196,136,72]，path=7 作废）",
+      "group": "s1_map2_connectors_v1",
+      "copied": "2026-12-23",
+      "bytes": 122,
+      "sha256": "c83aefe17ef2cb1f712a277e359bbc6045728bca01db485e496261cdbf048673"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/connectors/conn_south_causeway_biome.png",
+      "source": "art/raw/candidates_v2/20261223_map2_connectors/final/art/jintu/map2/connectors/conn_south_causeway_biome.png",
+      "purpose": "S1-C MAP2 三渡口 connector overlay v1.1（A-077/A-078；biome id8 connector_deck [196,136,72]，path=7 作废）",
+      "group": "s1_map2_connectors_v1",
+      "copied": "2026-12-24",
+      "bytes": 185,
+      "sha256": "96bbd02ca7385bc92b89729f6f36f84abb207d1f03ca0b8b551dfd0ff106f3a9"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_ground.png",
+      "source": "art/raw/candidates_v2/20261223_map2_connectors/final/art/jintu/map2/connectors/conn_marsh_scorch_bridge_ground.png",
+      "purpose": "S1-C MAP2 三渡口 connector overlay v1.1（A-077/A-078；biome id8 connector_deck [196,136,72]，path=7 作废）",
+      "group": "s1_map2_connectors_v1",
+      "copied": "2026-12-23",
+      "bytes": 149511,
+      "sha256": "ca72c612cdf24b17dc90d5528dd07d87602ada4c04641d103c60d194066d9405"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_walkmask.png",
+      "source": "art/raw/candidates_v2/20261223_map2_connectors/final/art/jintu/map2/connectors/conn_marsh_scorch_bridge_walkmask.png",
+      "purpose": "S1-C MAP2 三渡口 connector overlay v1.1（A-077/A-078；biome id8 connector_deck [196,136,72]，path=7 作废）",
+      "group": "s1_map2_connectors_v1",
+      "copied": "2026-12-23",
+      "bytes": 122,
+      "sha256": "c83aefe17ef2cb1f712a277e359bbc6045728bca01db485e496261cdbf048673"
+    },
+    {
+      "target": "project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_biome.png",
+      "source": "art/raw/candidates_v2/20261223_map2_connectors/final/art/jintu/map2/connectors/conn_marsh_scorch_bridge_biome.png",
+      "purpose": "S1-C MAP2 三渡口 connector overlay v1.1（A-077/A-078；biome id8 connector_deck [196,136,72]，path=7 作废）",
+      "group": "s1_map2_connectors_v1",
+      "copied": "2026-12-24",
+      "bytes": 185,
+      "sha256": "96bbd02ca7385bc92b89729f6f36f84abb207d1f03ca0b8b551dfd0ff106f3a9"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/panel.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/panel.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 877,
+      "sha256": "fefac4cbbbd4c01fe91bd7ff08ea17e1cb7e7b393ce8398798dcf9cc76117d97"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/panel_inset.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/panel_inset.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 672,
+      "sha256": "b73a1b572992e56a0f6b79333efc45717d1782681b878ed7a7d474c7eda75128"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/slot_normal.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/slot_normal.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 586,
+      "sha256": "acf18cb63edc3910fcf298e581eaae09dfe087a6f6774d3f3d2134cc8a56d8f9"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/slot_hover.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/slot_hover.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 675,
+      "sha256": "8abb6bea81bfff7678a2b37a0f9b97f9f742d6c91c2e765dc9d04c67ddeea7ba"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/slot_selected.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/slot_selected.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 951,
+      "sha256": "036b881dd6f9fb5ef5c6f3e1eb37d4e7ba318fddc0cfcc81be27d30c11e95441"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/slot_disabled.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/slot_disabled.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 568,
+      "sha256": "98eb2060a329ea341db2bdf352d63871808fffd7fae768f087c95403e2399e00"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/btn_primary_normal.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/btn_primary_normal.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 708,
+      "sha256": "4eba34c34e374cee88ba40ba561ee1c1bb66ed17b3e7df29385cd720bbc6002d"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/btn_primary_hover.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/btn_primary_hover.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 715,
+      "sha256": "21af3046ebbba109a54a13783465bd6f18f653efeda35c5f1928fdac7447c41e"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/btn_primary_pressed.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/btn_primary_pressed.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 421,
+      "sha256": "9098ee0d9d4e42a1595b1ef8879abfe9945bef4c91f9199617169d01d1e459a1"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/btn_secondary_normal.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/btn_secondary_normal.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 644,
+      "sha256": "050a9e4b959c01746f20f0db22795661ffe8207c7d5e8d6fee5a1bf47915b478"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/btn_secondary_hover.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/btn_secondary_hover.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 642,
+      "sha256": "5281c71761fbaefb014b32e24f12116c504ea08bb3efc42863d9143e82cfa35a"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/btn_secondary_pressed.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/btn_secondary_pressed.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 398,
+      "sha256": "31fcc7e3e6f2bed3ba183c5b49bc0cdd76929bbc4b2daf1befa389ec0ac03053"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/btn_danger_normal.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/btn_danger_normal.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 696,
+      "sha256": "27e965a7829d8845c5138683843e8a81bac2e8270bc694fcf612f4de9bc500ac"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/btn_danger_hover.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/btn_danger_hover.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 697,
+      "sha256": "3b752d4acd62c05616e1060def61a9a75ccf82bd29a9a8e4fe4ab453aa7f24f5"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/btn_danger_pressed.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/btn_danger_pressed.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 428,
+      "sha256": "eea323b0bce2a2d67d8d8426d85158fa7e323f3c174f92a2c00ab36008d4348a"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/bar_track.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/bar_track.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 237,
+      "sha256": "05feacdcdb148e7c8ab2f96e23a601fb2cb523f7b0eb7781a02a7b7ccbabacd7"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/bar_fill.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/bar_fill.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 304,
+      "sha256": "7c68eb7c843a6d40743fc7a0e267b387c5a587ce88cac667fb45ed4e74f7cb0a"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/banner_info.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/banner_info.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 893,
+      "sha256": "2501f571850eccbfdaec8b15ab0c3e5f49c06ab83876dc6f85359c05c2c50830"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/banner_warn.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/banner_warn.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 897,
+      "sha256": "73e1721ea948cd38e6797789b7bf10462d87f78fb11f010de86509c9b8ec8f77"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/tab_active.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/tab_active.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 576,
+      "sha256": "ce2768d1a5ee6b2bf31f64f9da1226bf12a8aebed5cb4c151b74cbb9afeaf016"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/tab_inactive.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/tab_inactive.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 490,
+      "sha256": "dd3a8037376ff52aeed4872bc2e7c32beb3929a47fcef14d99d0f318b950cb88"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/toggle_off.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/toggle_off.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 587,
+      "sha256": "6f9902872b97b9a5106e0316caaefc398fa7b70fa749f28fae502170056f5a7c"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/toggle_on.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/toggle_on.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 628,
+      "sha256": "2be9010f9f4808293fab27bf03a0984714fdf03124c6b3a7e6973cb71168aa76"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/icon_hp.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/icon_hp.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 492,
+      "sha256": "0f396431f7552ea4f8d43b264e7f16a6b9a70be5f5d8a69a8edf146cd7572d20"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/icon_hunger.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/icon_hunger.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 287,
+      "sha256": "52b594a9ae285997a81f62c74efa2bf371a4c4cb630983d01aa857d6b6071ea4"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/icon_stamina.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/icon_stamina.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 408,
+      "sha256": "b155077a8dad43062b15a7a7cfccd60e80f592a67267451437633f756d484a72"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/icon_temp.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/icon_temp.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 387,
+      "sha256": "1f35b86a4aa27b3a977391d9c50e84053624b035aef1b2f7ec64162972589a65"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/icon_fire.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/icon_fire.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 490,
+      "sha256": "c5df285dfc966097ad9ecf9e7347889178daa0d2496b1c198553dbdc3275d117"
+    },
+    {
+      "target": "project/godot/assets/jintu/ui/icon_cold.png",
+      "source": "art/raw/candidates_v2/20261223_s1_hud_kit/final/assets/jintu/ui/icon_cold.png",
+      "purpose": "S1 HUD 9-slice Kit v1（A-074；s1_hud_kit_v1）",
+      "group": "s1_hud_kit_v1",
+      "copied": "2026-12-23",
+      "bytes": 324,
+      "sha256": "b1f42014991b199b602aca1f254595bfa74053fe86838ba5f41b79c79a571f3a"
+    }
+  ],
+  "not_copied_yet": [
+    "llama-server.exe 及同目录 DLL → project/runtime/（WP3/D4 子进程管理时拷入）",
+    "qwen2.5-1.5b-instruct-q4_k_m.gguf → project/runtime/models/qwen2.5-1.5b-q4_k_m.gguf（WP3/D4 时拷入并校验 sha256）"
+  ]
+}

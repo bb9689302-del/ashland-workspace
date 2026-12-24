@@ -1,0 +1,1 @@
+开工了。MAP1 复核单 63：我复跑 5 套 map1 全过（48/22/14/31/29）；MAP1a–c 通过、MAP1d 部分——还差 ①定位 map1_dryrun STEP19（aggro_log=1 state=return 无 windup：真回归还是 smoke 站位）②map_v1 档 15 分钟正式 dryrun（--with-status-tick、≥905s、--log-file 隔离）跑完才算 MAP1 交完。查账工程侧（H2 S0禁记忆层无门禁、H4 mask 与碰撞一致性、H3 s1_deferred 白名单）与 Freefall 参考（session 版本号、流式逐条解析）见 档案室\04_审计\65_给DeepSeek_MAP1补测与查账_20261223.md。

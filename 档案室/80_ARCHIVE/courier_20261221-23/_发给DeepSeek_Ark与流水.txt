@@ -1,0 +1,1 @@
+host 新需求（档案室\04_审计\66_需求_Ark模型配置与Token流水_20261223.md）：AI 搭子改走火山方舟 API（14 个模型、各有免费额度）跑实机测试；UI 要做 ①模型配置界面（provider 本地/ark、Base URL、API key 掩码、模型选择、测试连接、保存）②Token 消耗流水（每次 时间/模型/prompt/completion/total/延迟/结果 + 汇总；本地持久化）。key 不进 repo/config/日志；provider 要能切回本地；全回归保持绿。请评估落点（http_client/model_gateway/UI）排期。MAP1 那两件（STEP19 定位、15min dryrun）仍要补。

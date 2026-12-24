@@ -1,0 +1,1 @@
+WP9.5 复核通过（我复跑 42/0；commit e02cadf；复核单 60）。下一步 MAP1：按 s0_map_v1_tech_assessment；等豆包整图 2048×1280 + walkmask + 群系权重到件即发 MAP1 开工令。已请豆包按方案出图。
