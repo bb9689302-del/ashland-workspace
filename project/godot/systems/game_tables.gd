@@ -37,6 +37,7 @@ const ENGINE_FILES := {
 	"s1_mood": "s1_mood.json",
 	"buildings_runtime": "s1_buildings_runtime.json",
 	"s1_map2": "s1_map2.json",
+	"s2_weather": "s2_weather.json",
 }
 ## S1-B（LAW-1502 §1）：缺表/缺键时的工程侧缺省回退（= 当前表值；只缺键时用 + _miss，不改 GLM 表）
 const FALLBACK_S1_REGEN_DAYS := {"tree": 1, "rock": 1, "grass": 1, "iron_node": 2}
@@ -98,6 +99,7 @@ var s1_mood_cfg: Dictionary = {}
 var s1b_runtime_cfg: Dictionary = {}
 ## S1-C MAP2（工程自持 s1_map2.json + res://assets/jintu/map2/map2_blocks_manifest.json）
 var s1_map2_cfg: Dictionary = {}
+var s2_weather_cfg: Dictionary = {}
 var map2_manifest: Dictionary = {}
 var map2_manifest_loaded: bool = false
 var _map2_blocks: Array = []
@@ -151,6 +153,7 @@ func load_dir(dir: String) -> bool:
 	s1_mood_cfg = _read_json_opt(ENGINE_FILES["s1_mood"])
 	s1b_runtime_cfg = _read_json_opt(ENGINE_FILES["buildings_runtime"])
 	s1_map2_cfg = _read_json_opt(ENGINE_FILES["s1_map2"])
+	s2_weather_cfg = _read_json_opt(ENGINE_FILES["s2_weather"])
 	_load_map2_manifest()
 	_load_map2_connectors()
 	partner_mirror = bool(status_cfg.get("partner_mirror", false))
@@ -1380,6 +1383,29 @@ func visual_bool(path: Array, fb: bool = false) -> bool:
 func visual_color_hex(path: Array, fb_hex: String = "#FFFFFF") -> Color:
 	var s := visual_str(path, fb_hex)
 	return Color.html(s) if Color.html_is_valid(s) else Color.html(fb_hex)
+
+## S2-B0（A-092-PLAY v1.1 真源）：s2_weather.json 只读访问器（镜像 visual_* 口径；缺键回退 fb + _miss 由读取处记）
+func weather_path(path: Array, fb: Variant = null) -> Variant:
+	var cur: Variant = s2_weather_cfg
+	for k in path:
+		if typeof(cur) != TYPE_DICTIONARY or not (cur as Dictionary).has(k):
+			return fb
+		cur = (cur as Dictionary)[k]
+	return cur if cur != null else fb
+
+func weather_num(path: Array, fb: float = 0.0) -> float:
+	var v: Variant = weather_path(path, fb)
+	if typeof(v) == TYPE_FLOAT or typeof(v) == TYPE_INT:
+		return float(v)
+	return fb
+
+func weather_str(path: Array, fb: String = "") -> String:
+	var v: Variant = weather_path(path, fb)
+	return String(v) if v != null else fb
+
+func weather_bool(path: Array, fb: bool = false) -> bool:
+	var v: Variant = weather_path(path, fb)
+	return bool(v) if typeof(v) == TYPE_BOOL else fb
 
 func map_snapshot() -> Dictionary:
 	var prof := _map_prof()
