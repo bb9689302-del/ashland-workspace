@@ -110,6 +110,8 @@
     "use_self_verb": "use"
   },
   "hud": {
+      "window_title": "烬土 Ashland S1",
+      "window_title_note": "S1 收口欠账：窗口标题（S2 起改本值）；代码只读本键，不改 project.godot config/name（user:// 目录不变）",
     "_note": "S1-A #4/#7/#8：HUD 常驻层（四值条+快捷栏+时段进度环+迷你提示区）；dev 入口（模型配置/Token 流水）默认收进 Esc 菜单『开发工具』子页，不常驻 HUD；测试期 settings_show_dev_shortcut=true 可在 Esc 菜单里显示快捷入口开关。",
     "time_period_day": "白昼",
     "time_period_night": "夜晚",

@@ -164,6 +164,8 @@ func _ready() -> void:
 	#        状态经济（tick + 体力消耗阻挡）真实运行默认开；`--script` 回归脚本默认关（保 wp1/wp5/wp6 既有精确断言确定性），
 	#        `--with-status-tick` 或脚本里显式置 status_ticker.enabled / tables.enforce_stamina_costs = true 可打开（wp6.5 测试即如此）。
 	tables = GameTables.reload_shared()
+	# S1 收口欠账：窗口标题读 s1_visual.json::hud.window_title（不改 project.godot config/name，user:// 目录不变）
+	get_window().title = tables.visual_str(["hud", "window_title"], "烬土 Ashland")
 	var script_mode2 := OS.get_cmdline_args().has("--script")
 	var force_status := OS.get_cmdline_user_args().has("--with-status-tick")
 	macro_runner.tables = tables

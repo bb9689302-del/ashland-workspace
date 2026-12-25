@@ -1,6 +1,6 @@
 # 40_EVIDENCE｜门禁证据索引
 
-> **证据实体在仓库**：`..\project\qa\gates\`（本目录只做索引；证据只追加、不修改；`*_reviewer` 是大肥鱼复跑目录）。
+> **证据实体在 host 主仓**：`..\project\qa\gates\`（本薄仓**不含** gates，只做索引；证据只追加、不修改；`*_reviewer` 是大肥鱼复跑目录）。
 > 版本 / 回执 / 复核三件套见 `00_META\项目台账.md`。
 
 | 阶段 / 主题 | 门禁目录 | 复核 |
@@ -19,3 +19,5 @@
 | **S1 RC2 + stage_S1 重打** | **`S1_RC2_20261224`** | **75** |
 
 另：旧失败样本 `..\project\qa\failures\`（保留）；证据是「只追加」——被回归重写的旧 gate 文件属已知副产物（已在回执注明），不据此回改结论。
+
+> 薄仓说明：公开工作仓只放活跃文件；`project\qa\gates\` 证据实体只存在 host 主仓（D:\GameDev\project\ashland\project\qa\gates\）。复核以主仓为准，本目录作索引。
