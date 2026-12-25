@@ -41,3 +41,7 @@
 - **S1 RC2 可实机**：`stage_S1` build 2026-12-24 01:18:39 / pck `43dcda9c…` / active map2_v1 / 746 文件（R-075）；**待 host 实机复测（11 条 + G1）**。
 - S0：首测 11 条体验问题 → 不重测，直接 S1；S0 未结项；G0 正式门禁未封。
 - 下一步候选：S1 复测后修 → S2；智谱调试 provider（GLM-5.3 key 由 host 掌握）。
+
+## 交付通道（2026-12-26 起）
+- 交付同时写入 host 挂载的工作区文件夹 `zhipu_outbox`（本地 `D:\\GameDev\\zhipu_outbox`）：提案/回执/patch/bundle 都写一份。
+- 薄仓 `main` 现已含：腐犬 down 源件包 `art/raw/candidates_v2/20261224_s1_hound_dirs_pack`（供落 Patch A/B）与最新档案室（不含大肥鱼独立记忆）。

@@ -1,0 +1,60 @@
+{
+  "pack": "20261224_s1_hound_dirs_pack",
+  "batch": "S1-A2 hound 朝向序列 第1批：down idle/move（host 2026-12-24 ②；#36）",
+  "date": "2026-12-24",
+  "author": "豆包/art",
+  "status": "candidate v0.9：仅 down 两行动作，未拷 project/godot、未改 s1_visual.json；DS 接入与实机步态验收为准",
+  "contract": {
+    "actor": "threat / 腐犬（monster_wasteland_dog）",
+    "cell": [64, 48],
+    "anchor": [32, 42],
+    "sheet": [384, 240],
+    "rows": {"0": "idle n=4", "1": "move n=6", "2": "attack n=6(未做)", "3": "hit n=2(未做)", "4": "death n=6(未做)"},
+    "naming": "monster_wasteland_dog_sheet_{down,up}.png；side/left 复用无后缀旧表 + flip_h",
+    "pipeline": "复用 20261222_s1_character_pack/strip_pipeline.py 边缘品红幕布键控+投影分帧+脚底锚定；本批 target_h=30"
+  },
+  "files": [
+    {
+      "file": "final/art/jintu/sheets/monster_wasteland_dog_sheet_down.png",
+      "size": [384, 240],
+      "bytes": 18722,
+      "sha256_16": "887947cbd4ffeff8",
+      "rows_present": [0, 1]
+    },
+    {
+      "file": "qa/hound_down_sheet_x4.png",
+      "size": [1536, 960],
+      "sha256_16": "7743fc79ba3966b2",
+      "note": "x4 网格+脚底锚点 QA；行0 idle4 / 行1 move6"
+    }
+  ],
+  "cuts": {
+    "idle": {"strip": "strips/hound_down_idle_strip_v3.png", "n": 4, "row": 0, "scale": 0.0549, "ref_h": 546.1, "frames_dir": "cutouts/down_idle_v3"},
+    "move": {"strip": "strips/hound_down_move_strip_v1.png", "n": 6, "row": 1, "scale": 0.0644, "ref_h": 466.0, "frames_dir": "cutouts/down_move_v1"}
+  },
+  "provenance": {
+    "generator": "image_edit seedream_5.5",
+    "reference_side_idle": "https://aka.doubaocdn.com/s/1k9t4aGRj8",
+    "reference_side_move": "https://aka.doubaocdn.com/s/yJKL2XAYZ8",
+    "move_v1_selected": "https://aka.doubaocdn.com/s/YxBfyIcZo3",
+    "idle_v3_selected": "https://aka.doubaocdn.com/s/Un11OBnH66",
+    "idle_v1_rejected_sideview": "https://aka.doubaocdn.com/s/cuB4n1UwDO",
+    "idle_v2_rejected_too_side": "https://aka.doubaocdn.com/s/09r4UsnCgM",
+    "note": "v1/v2 偏横向侧影；v3 以前 3/4 纵深站姿成立，与已接入 player_down 的前 3/4 镜头语言一致。均留档勿删。"
+  },
+  "ds_integration": {
+    "config": "project/config/s1_visual.json::facing.views.threat（当前仅 sheet_ready=false + 全5行 rows）",
+    "minimal_patch_note": "美术不直接改工程配置；建议 DS 仅为 down 提供 tex 与 idle/move 行并置 ready，其余动作/方向缺省回退 base 旧表。",
+    "tex_by_facing": {"down": "res://assets/jintu/sheets/monster_wasteland_dog_sheet_down.png"},
+    "rows_by_facing_down": {"idle": 0, "move": 1},
+    "sheet_ready_by_facing_down": {"idle": true, "move": true},
+    "fallback": "attack/hit/death 不写或 ready=false、up 不写 rows/tex → JintuActorSprite._resolve 自动回退 base monster_wasteland_dog_sheet.png；left=flip_h。",
+    "side_flip_caveat": "旧 side 表腐犬头部朝向画面左；facing.flip_left 约定 side 默认右向，DS 接入时核对默认 flip 基线，本批未改旧表。"
+  },
+  "remaining": [
+    "hound up idle/move（背面纵深）；attack/hit/death 的 down/up 后批",
+    "hound side 朝向基线/右向与 flip 核对（必要时出右向重绘，不靠反向镜像损失细节）",
+    "player/companion down/up 追加 run(行2,n6)/gather(行3,n5)/attack(行4,n5)，432×440 锚(36,84)",
+    "zoom1.2 实机步态/滑步/帧漂移 QA（DS 可运行包）；本批仅离线切帧 QA，未宣称实机验收"
+  ]
+}
