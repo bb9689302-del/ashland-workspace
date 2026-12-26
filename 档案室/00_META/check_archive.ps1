@@ -42,3 +42,19 @@ Get-ChildItem $root -Directory | Where-Object { $_.Name -notin @('04_审计','80
   if ($n -gt 30) { Write-Output "  OVER $n : $($_.Name)" }
 }
 Write-Output "  done"
+Write-Output "== 6. 判据层纯净度（draft 不在判据层） =="
+Get-ChildItem (Join-Path $root '01_定稿规则') -File -Filter *.md | ForEach-Object {
+  $head = (Get-Content $_.FullName -Encoding UTF8 -TotalCount 14) -join "`n"
+  if ($head -match '(?m)^status:\s*draft') { Write-Output "  DRAFT $($_.Name)" }
+  if ($head -match '(?m)^status:\s*active' -and $head -match '(?m)^stage:\s*S0\s*$') { Write-Output "  OLD-STAGE S0 ACTIVE $($_.Name)" }
+}
+
+Write-Output "== 7. 待审区（旧外部资料不应滞留） =="
+$pz = Get-ChildItem (Join-Path $root '10_待审区') -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '^(README|_TEMPLATE)' }
+if ($pz) { $pz | ForEach-Object { Write-Output "  PENDING $($_.Name)" } } else { Write-Output "  空" }
+
+Write-Output "== 8. 同主题当前 active 文档（人工确认只留最新版） =="
+Get-ChildItem (Join-Path $root '01_定稿规则') -File -Filter *.md | ForEach-Object {
+  $head = (Get-Content $_.FullName -Encoding UTF8 -TotalCount 14) -join "`n"
+  if ($head -match '(?m)^status:\s*active') { Write-Output "  ACTIVE $($_.Name)" }
+}
