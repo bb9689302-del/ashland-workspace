@@ -1,12 +1,12 @@
 ﻿{
-    "generated_at":  "2026-12-27 01:19:51",
+    "generated_at":  "2026-12-27 01:31:24",
     "root":  "D:\\GameDev\\project\\ashland\\档案室",
     "count":  378,
     "files":  [
                   {
                       "path":  "00_INDEX.md",
-                      "size":  10564,
-                      "mtime":  "2026-12-27 01:19:38"
+                      "size":  5927,
+                      "mtime":  "2026-12-27 01:31:24"
                   },
                   {
                       "path":  "00_META\\check_archive.ps1",
@@ -30,8 +30,8 @@
                   },
                   {
                       "path":  "00_META\\manifest.json",
-                      "size":  87356,
-                      "mtime":  "2026-12-27 00:10:48"
+                      "size":  87570,
+                      "mtime":  "2026-12-27 01:19:51"
                   },
                   {
                       "path":  "00_META\\stage_board.md",
