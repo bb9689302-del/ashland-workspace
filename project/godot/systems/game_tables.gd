@@ -192,6 +192,10 @@ func _status_sec(sec: String) -> Dictionary:
 	return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
 
 func _st_float(sec: String, key: String, fb: float) -> float:
+	# 调校面板覆写（只写内存/user://，不改表）：命中 → 覆写值；未命中 → 回落真源
+	var _tun := TuningOverrides.num("s0_status.%s.%s" % [sec, key])
+	if not is_nan(_tun):
+		return _tun
 	var d := _status_sec(sec)
 	if d.has(key):
 		return float(d[key])
@@ -212,6 +216,10 @@ func feed_hunger_gain() -> float:
 
 ## 玩家攻击伤害 / 搭子攻击伤害（同源，不双标）← s0_threat.json::threat.partner_attack_damage（30）
 func partner_attack_damage() -> float:
+	# 调校面板覆写（不改表）
+	var _tun := TuningOverrides.num("s0_threat.threat.partner_attack_damage")
+	if not is_nan(_tun):
+		return _tun
 	var t: Variant = threat_cfg.get("threat", null)
 	if typeof(t) == TYPE_DICTIONARY and (t as Dictionary).has("partner_attack_damage"):
 		return float((t as Dictionary)["partner_attack_damage"])
@@ -421,6 +429,10 @@ func threat_dict() -> Dictionary:
 	return t if typeof(t) == TYPE_DICTIONARY else {}
 
 func threat_val(key: String, fb: float) -> float:
+	# 调校面板覆写（伤害/攻速/冷却等，不改表）
+	var _tun := TuningOverrides.num("s0_threat.threat.%s" % key)
+	if not is_nan(_tun):
+		return _tun
 	var t := threat_dict()
 	if t.has(key):
 		return float(t[key])
@@ -432,6 +444,10 @@ func threat_hp() -> float:
 
 ## 玩家徒手攻击（世界层实数，wp1 断言 HP 60→30）
 func player_unarmed_attack() -> float:
+	# 调校面板覆写（不改表）
+	var _tun := TuningOverrides.num("s0_threat.threat.player_unarmed_attack")
+	if not is_nan(_tun):
+		return _tun
 	var t := threat_dict()
 	if t.has("player_unarmed_attack"):
 		return float(t["player_unarmed_attack"])
@@ -657,6 +673,10 @@ func partner_exhausted(st: Dictionary) -> bool:
 ## 移动速度 px/s ← s0_status.json::movement.{player,partner,threat}_px_s（GLM 回执 57：110 / 110 / 60.8）
 ## 缺键：工程侧回退 110 / 110 / 60.8 + push_warning + missing_keys（不改 GLM 表）
 func movement_px_s(who: String) -> float:
+	# 调校面板覆写（移速，不改表）
+	var _tun0 := TuningOverrides.num("s0_status.movement.%s_px_s" % who)
+	if not is_nan(_tun0):
+		return _tun0
 	var mv: Variant = status_cfg.get("movement", null)
 	var key := ""
 	var fb := 110.0
@@ -759,6 +779,10 @@ func bag_slots() -> int:
 
 ## 工程自持运行规则 ← s0_exec_rules.json（status=dev_default_pending_glm）：{section: {key: {"value": x, "_source": "…"}}}
 func exec_rule(section: String, key: String, fb: float) -> float:
+	# 调校面板覆写（工程自持规则运行参数，不改表）
+	var _tun := TuningOverrides.num("s0_exec_rules.%s.%s" % [section, key])
+	if not is_nan(_tun):
+		return _tun
 	var sec: Variant = exec_rules_cfg.get(section, null)
 	if typeof(sec) == TYPE_DICTIONARY:
 		var e: Variant = (sec as Dictionary).get(key, null)
@@ -1185,6 +1209,11 @@ func map_threat_spawn_cfg() -> Dictionary:
 	var ov := s1_threat_spawn_overrides()
 	for k in ov.keys():
 		base[k] = ov[k]
+	# 调校面板覆写（刷怪节奏六键，不改表）
+	for k in base.keys():
+		var _tun := TuningOverrides.num("s1_world.threat_spawn_s1.%s" % String(k))
+		if not is_nan(_tun):
+			base[k] = _tun
 	return base
 
 func map_markers() -> Dictionary:
@@ -1220,6 +1249,10 @@ func s1_node_cfg(sub: String) -> Dictionary:
 
 ## 再生天数 ← s1_world.json::nodes.<sub>.regen_days（tree/rock/grass 1、iron_node 2；缺 → 同值回退 + _miss）
 func s1_node_regen_days(sub: String) -> int:
+	# 调校面板覆写（再生天数，不改表）
+	var _tun := TuningOverrides.num("s1_world.nodes.%s.regen_days" % sub)
+	if not is_nan(_tun):
+		return int(round(_tun))
 	var nd := s1_node_cfg(sub)
 	if nd.has("regen_days"):
 		return int(round(float(nd["regen_days"])))
@@ -1318,6 +1351,10 @@ func rt_sec(sec: String) -> Dictionary:
 	return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
 
 func rt_num(sec: String, key: String, fb: float) -> float:
+	# 调校面板覆写（刷怪/微行为 tick 等运行参数，不改表）
+	var _tun := TuningOverrides.num("s1_world_runtime.%s.%s" % [sec, key])
+	if not is_nan(_tun):
+		return _tun
 	var d := rt_sec(sec)
 	if d.has(key) and (typeof(d[key]) == TYPE_FLOAT or typeof(d[key]) == TYPE_INT):
 		return float(d[key])
@@ -1669,6 +1706,10 @@ func _s1_raid_sec() -> Dictionary:
 	return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
 
 func raid_val(key: String, fb: Variant) -> Variant:
+	# 调校面板覆写（夜袭节奏，不改表）
+	var _tun := TuningOverrides.num("s1_raid.raid.%s" % key)
+	if not is_nan(_tun):
+		return _tun
 	var r := _s1_raid_sec()
 	if r.has(key):
 		return r[key]

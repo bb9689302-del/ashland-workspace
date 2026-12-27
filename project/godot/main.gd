@@ -22,6 +22,8 @@ var model_config_ui: ModelConfigUi = null
 var token_ledger_ui: TokenLedgerUi = null
 ## S1-A #8：Esc 菜单（开发工具子页：模型配置 / Token 流水）
 var esc_menu: EscMenu = null
+## C 全局调校面板：仅调试模式创建（默认隐藏，F9 开关；覆写只写内存/user://，不改 config）
+var tuning_panel: TuningPanel = null
 var macro_runner: MacroRunner = null
 var fallback_pool: FallbackPool = null
 var event_v0: EventV0 = null
@@ -132,6 +134,17 @@ func _ready() -> void:
 		add_child(esc_menu)
 	esc_menu.configure(hud, model_config_ui, token_ledger_ui)
 	input_layer.esc_menu = esc_menu
+	# C 全局调校面板（host 2026-12-27）：仅调试模式创建（OS.is_debug_build() 或 --tuning），F9 开关，默认隐藏
+	var tuning_enabled := OS.is_debug_build()
+	for a_tune in OS.get_cmdline_user_args():
+		if String(a_tune) == "--tuning":
+			tuning_enabled = true
+	if tuning_enabled:
+		tuning_panel = get_node_or_null("TuningPanel") as TuningPanel
+		if tuning_panel == null:
+			tuning_panel = TuningPanel.new()
+			tuning_panel.name = "TuningPanel"
+			add_child(tuning_panel)
 	# WP5：D7 宏执行器（macros.json atoms → 六宏原子序列 + 六条失败补偿 + 队首覆写 / 5 s 熔断 / 同宏连续 3 次无进展）
 	macro_runner = get_node_or_null("MacroRunner") as MacroRunner
 	if macro_runner == null:
@@ -242,6 +255,10 @@ func _ready() -> void:
 		world_life.name = "WorldLife"
 		add_child(world_life)
 	world_life.configure(tables, world, api, player, partner, event_v0, threat_ai)
+	# 调校面板日长/白天默认值读取器（面板懒构建，首次 F9 打开时已就绪）
+	if tuning_panel != null:
+		tuning_panel.day_len_provider = Callable(world_life, "_day_len")
+		tuning_panel.daylight_provider = Callable(world_life, "_daylight_s")
 	world_life.set_enabled((not script_mode2) or force_status)
 	# S1-B #3：搭子自主微行为（表现层，不碰资源）；开关同 StatusTicker（--script 默认关，真实运行默认开）
 	partner.micro = PartnerMicro.new()
