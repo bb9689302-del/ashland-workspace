@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "_comment": "T-081 物件层小样真源表（A-098-ENG，host 12-27 15:00）。props=小样样方内独立物件（地面/物件分离：底图只当地表，树/石/墙/巨菇为独立对象，带占地/碰撞/遮挡）。pos_m 单位米（×px_per_m=32 转 px）；footprint_m=[w,h] 占地（米，中心对齐物件脚底锚点）；harvestable=false → 不可采集（无 AO/近距不出名/调暗压背景）。全部数值本表为真源，代码零硬编码；铺全图时按块扩 props 即可。",
+  "active": true,
+  "grid_cell_px": 32,
+  "label_check_interval_s": 0.2,
+  "edge_band_px": 24,
+  "actor_collision_radius_px": 10.0,
+  "world_wall_thickness_px": 32.0,
+  "defaults": {
+    "tree": {
+      "harvestable": true,
+      "blocking": true,
+      "footprint_m": [1.6, 1.6],
+      "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0] }
+    },
+    "grass": {
+      "harvestable": true,
+      "blocking": false,
+      "footprint_m": [0.8, 0.8],
+      "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0] }
+    },
+    "rock": {
+      "harvestable": true,
+      "blocking": true,
+      "footprint_m": [1.4, 1.4],
+      "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0] }
+    },
+    "boulder": {
+      "harvestable": false,
+      "blocking": true,
+      "footprint_m": [2.4, 2.2],
+      "art": "res://assets/jintu/props/rock.png",
+      "visual": { "target_h": 64.0, "ao_alpha": 0.0, "label_near_m": 0.0, "tint": [0.66, 0.64, 0.66] }
+    },
+    "mushroom_big": {
+      "harvestable": false,
+      "blocking": true,
+      "footprint_m": [3.0, 2.6],
+      "art": "res://assets/jintu/props/grass.png",
+      "visual": { "target_h": 72.0, "ao_alpha": 0.0, "label_near_m": 0.0, "tint": [0.74, 0.56, 0.78] }
+    },
+    "wall_wood": {
+      "harvestable": false,
+      "blocking": true,
+      "footprint_m": [3.0, 1.0],
+      "art": "",
+      "visual": { "ao_alpha": 0.35, "label_near_m": 0.0, "tint": [0.9, 0.9, 0.9] }
+    }
+  },
+  "sample_region_px": [1152, 576, 1024, 640],
+  "_region_note": "小样样方：core 块 spawn（1112,576）东南 32×20m；props 落点全部在样方内，撒点守卫（spawn/营地/落水）在 world.gd::_spawn_props 执行并记 props_spawn_log。",
+  "props": [
+    { "id": "prop_tree_01", "sub": "tree", "pos_m": [40.0, 23.0] },
+    { "id": "prop_tree_02", "sub": "tree", "pos_m": [46.5, 28.5] },
+    { "id": "prop_tree_03", "sub": "tree", "pos_m": [52.5, 23.5] },
+    { "id": "prop_grass_01", "sub": "grass", "pos_m": [38.0, 30.0] },
+    { "id": "prop_grass_02", "sub": "grass", "pos_m": [44.0, 33.0] },
+    { "id": "prop_grass_03", "sub": "grass", "pos_m": [49.5, 30.5] },
+    { "id": "prop_rock_01", "sub": "rock", "pos_m": [43.0, 25.5] },
+    { "id": "prop_rock_02", "sub": "rock", "pos_m": [50.0, 27.5] },
+    { "id": "prop_boulder_01", "sub": "boulder", "pos_m": [42.0, 27.5] },
+    { "id": "prop_boulder_02", "sub": "boulder", "pos_m": [55.5, 29.0] },
+    { "id": "prop_mushroom_big_01", "sub": "mushroom_big", "pos_m": [48.0, 35.0] },
+    { "id": "prop_mushroom_big_02", "sub": "mushroom_big", "pos_m": [57.0, 33.0] },
+    { "id": "prop_wall_wood_01", "sub": "wall_wood", "pos_m": [38.5, 36.5] },
+    { "id": "prop_wall_wood_02", "sub": "wall_wood", "pos_m": [44.5, 37.5] }
+  ]
+}

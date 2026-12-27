@@ -1,5 +1,5 @@
 class_name Entity
-extends Node2D
+extends CharacterBody2D
 ## S0 统一实体接口（WP0 / D1）：所有实体（玩家 / 搭子 / 资源 / 威胁 / 掉落物）共用
 ##   id          唯一实体 ID（字符串）
 ##   pos         世界坐标（像素；1 米 = EntityAPI.PX_PER_M 像素）

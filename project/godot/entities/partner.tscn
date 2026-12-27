@@ -2,6 +2,6 @@
 
 [ext_resource type="Script" path="res://entities/partner.gd" id="1_partner"]
 
-[node name="Partner" type="Node2D"]
+[node name="Partner" type="CharacterBody2D"]
 position = Vector2(590, 432)
 script = ExtResource("1_partner")
