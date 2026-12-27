@@ -27,16 +27,16 @@
 | LAW-1103 | 烬土_事件标签与状态收口_v1 | active |
 | LAW-1110 | 烬土_2D表现层与手感实现规范_v1 | draft |
 | LAW-1111 | 烬土_表现层调试路径_v1 | draft |
-| LAW-1201 | 烬土_S0玩法设计_v1 | active |
+| LAW-1201 | 烬土_S0玩法设计_v1 | superseded → LAW-1202（S0 结案） |
 | LAW-1202 | 烬土_S1玩法设计_v1 | active |
 | LAW-1203 | 烬土_玩法对账_分阶段_v3.0 | active |
-| LAW-1204 | 烬土_S0玩法验收定义_v1 | active |
+| LAW-1204 | 烬土_S0玩法验收定义_v1 | superseded → LAW-1202（S0 结案） |
 | LAW-1205 | 烬土_可复用技能库_v1 | active |
 | LAW-1206 | 烬土_阴间玩法_v1 | active |
 | LAW-1207 | 烬土_阴间彩蛋_v1 | active |
 | LAW-1208 | 烬土_小剧场事件系统_v0骨架 | draft |
 | LAW-1209 | 烬土_世界观玩法创意集_v2 | active |
-| LAW-1209-v1 | 烬土_世界观玩法创意集_v1 | **superseded** → LAW-1209 |
+| LAW-1209-v1 | 烬土_世界观玩法创意集_v1 | superseded（已移 80_ARCHIVE）→ LAW-1209 |
 | LAW-1210 | 烬土_AI玩家公平性定稿_v1 | active |
 | LAW-1211 | 烬土_S1建筑物件与资源口径_v1 | active |
 | LAW-1212 | 烬土_S0资源名词表_v1 | active |
@@ -44,9 +44,10 @@
 | LAW-1302 | 烬土（Jintu）实景截图美术质检与返工指令单 | active |
 | LAW-1303 | 烬土_S1造型提示词层_v1 | active |
 | LAW-1401 | 烬土_S0操作规范_v1 | active |
-| LAW-1501 | 烬土_阶段施工单_S0 | active |
+| LAW-1501 | 烬土_阶段施工单_S0 | superseded → LAW-1502（S0 结案） |
 | LAW-1502 | 烬土_阶段施工单_S1 | active |
 | LAW-1601 | 烬土_经验沉淀_v1（持续更新） | active |
+| LAW-1702 | 烬土_临时规避HACK约束_v1 | active |
 
 ## 3. 历史撞号（19 组，引用必须带性质前缀）
 

@@ -58,3 +58,10 @@ Get-ChildItem (Join-Path $root '01_定稿规则') -File -Filter *.md | ForEach-O
   $head = (Get-Content $_.FullName -Encoding UTF8 -TotalCount 14) -join "`n"
   if ($head -match '(?m)^status:\s*active') { Write-Output "  ACTIVE $($_.Name)" }
 }
+
+Write-Output "== 9. 临时代码标记（HACK-WORKAROUND，LAW-1702） =="
+$proj = Join-Path (Split-Path $root -Parent) 'project\godot'
+if (Test-Path $proj) {
+  $hits = Get-ChildItem $proj -Recurse -File -Include '*.gd','*.gdshader','*.cfg' -ErrorAction SilentlyContinue | Select-String -Pattern 'HACK-WORKAROUND' -SimpleMatch -ErrorAction SilentlyContinue
+  if ($hits) { $hits | ForEach-Object { Write-Output "  HACK $($_.Path.Substring($proj.Length+1)):$($_.LineNumber)" } } else { Write-Output "  0 处（当前代码无临时补丁标记）" }
+} else { Write-Output "  (no project/godot)" }
