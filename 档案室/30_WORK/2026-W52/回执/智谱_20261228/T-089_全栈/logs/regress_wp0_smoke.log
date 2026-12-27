@@ -1,0 +1,85 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== WP0 selftest ==
+  [PASS] main.tscn 可加载
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_map.json::profiles.<fixture_wp9>.camera_zoom（回退 1.2）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] map_camera_zoom (res://systems/game_tables.gd:1345)
+         [2] _build_art (res://entities/player.gd:127)
+         [3] _entity_ready_extra (res://entities/player.gd:37)
+         [4] setup_entity (res://entities/base_entity.gd:29)
+         [5] _ready (res://entities/player.gd:30)
+         [6] _run (res://tests/wp0_smoke.gd:42)
+ERROR: Unable to open file: res://.godot/imported/monster_wasteland_dog_sheet_down.png-imported.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/wp0_smoke.gd:42)
+ERROR: Failed loading resource: res://.godot/imported/monster_wasteland_dog_sheet_down.png-imported.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/wp0_smoke.gd:42)
+ERROR: Failed loading resource: res://assets/jintu/sheets/monster_wasteland_dog_sheet_down.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/wp0_smoke.gd:42)
+WARNING: MacroRunner: M_REPAIR 为非 runner 执行的说明性宏（atoms 不可按 atom 文法解析），已跳过注册
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _load_configs (res://systems/macro_runner.gd:216)
+         [1] configure (res://systems/macro_runner.gd:162)
+         [2] _ready (res://main.gd:176)
+         [3] _run (res://tests/wp0_smoke.gd:42)
+  [PASS] EntityAPI 已注册 player_01
+  [PASS] EntityAPI 已注册 partner_01
+  [PASS] 玩家/搭子 entity_kind 正确
+  [PASS] 实体总数 = 2 + 世界物件 20（实际 22）
+  [PASS] 世界物件 20 个（资源11 + 威胁1 + 掉落8，WP9 批 1 · F-02 保底 8 件）
+  [PASS] 全部实体暴露统一接口字段 id / pos / state / action_slot
+  [PASS] 玩家 state 只含 4 项数值：["hp", "hunger", "stamina", "temp"]
+  [PASS] 玩家出生于 SPAWN_PLAYER (640.0, 400.0)
+  [PASS] 搭子出生于 SPAWN_PARTNER (590.0, 432.0)
+  [PASS] 初始 action_slot：玩家空 / 搭子 M_FOLLOW（idle_follow 常驻）
+  [PASS] HUD 显示生命：生命 100
+  [PASS] HUD 显示体温：体温 36.5℃
+  [PASS] WASD InputMap 动作已注册
+  [PASS] D→右 移动 Δ=(33.0, 0.0)（期望沿 (1.0, 0.0)；S0 数据分离 SPEED 110 px/s：300 ms≈33 px，上限 48 排除旧 220）
+  [PASS] A→左 移动 Δ=(-35.0, 0.0)（期望沿 (-1.0, 0.0)；S0 数据分离 SPEED 110 px/s：300 ms≈33 px，上限 48 排除旧 220）
+  [PASS] W→上 移动 Δ=(0.0, -35.0)（期望沿 (0.0, -1.0)；S0 数据分离 SPEED 110 px/s：300 ms≈33 px，上限 48 排除旧 220）
+  [PASS] S→下 移动 Δ=(0.0, 35.0)（期望沿 (0.0, 1.0)；S0 数据分离 SPEED 110 px/s：300 ms≈33 px，上限 48 排除旧 220）
+  [PASS] W+D 斜向移动 Δ=(25.0, -25.0)（110 px/s 斜向 300 ms：每轴≈23 px）
+  [PASS] 左边界钳制 pos.x=50.0 ≥ 50.0
+  [PASS] 移动不影响 hp=100
+  [PASS] 搭子向玩家靠近（位移发生）
+  [PASS] 搭子跟随停在 keep=2.5m 内：d0=527.7 → d1=80.4 px（2.51 m，耗时 4071 ms）
+  [PASS] 搭子 action_slot = M_FOLLOW
+  [PASS] HUD 显示搭子状态（S1-A #8 去内部宏 id 尾巴）：「搭子：跟随」（原「跟随 (M_FOLLOW)」）
+  [PASS] 玩家走开时搭子继续跟随（搭子 x 841 → 927）
+== WP0 SMOKE: PASS（PASS 26 / FAIL 0）==
+[main] _exit_tree → shutdown ProcManager (state=idle pid=-1 port=-1)
+[main] _exit_tree 完成：state=idle llama.pid exists=false

@@ -1,0 +1,62 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== T-089 s2_preset_test（全在/默认/持久化/可选/独立/无provider名/HUD切换/预设界面）==
+-- A. 全在
+  [PASS] persona.json 人设卡 = 6（实测 6）
+  [PASS] 6 卡 id 与真源表一致（无自造；缺：[]）
+  [PASS] 默认人设 = persona_generic（表 default_card）
+  [PASS] companion_skins.json 形象 = 7（实测 7）
+  [PASS] 7 形象 id 与真源表一致（无自造；缺：[]）
+  [PASS] 默认形象 = survivalist（host T-089 口径）
+  [PASS] 7 形象 avatar+front 共 14 张全部在仓（缺失：[]）
+  [PASS] sprite 槽保持 null（战斗 8 向沿用现有，不拿静态 front 冒充动效）
+-- B. 默认 + 持久化
+  [PASS] 首启无档 → fresh
+  [PASS] 默认 persona_generic + survivalist
+  [PASS] 角色名留空 → 人设卡 display_name「AI 队友」
+  [PASS] set_persona 毒舌军师 ok
+  [PASS] set_skin 档案/知识管理 ok
+  [PASS] 角色名去边缘空白
+  [PASS] s2_preset 分节落盘 ok
+  [PASS] 读档 status ok
+  [PASS] persona_id 持久化回读一致
+  [PASS] skin_id 持久化回读一致
+  [PASS] 角色名持久化回读一致
+  [PASS] 自由命名优先于 display_name
+-- C. 全可选 + 独立
+  [PASS] 6 人设卡全部可选
+  [PASS] 7 形象全部可选
+  [PASS] 先人设后形象互不覆盖
+  [PASS] 换人设不动形象（独立）
+  [PASS] 换形象不动人设（独立）
+  [PASS] 非法 persona_id 拒绝
+  [PASS] provider 名作为 skin_id 拒绝（不在 7 形象表）
+  [PASS] 拒绝后现状不变
+-- D. 无 provider 名
+  [PASS] 人设/形象 id+文案+状态串无 provider 名（命中：）
+  [PASS] 言行通道状态 = pending_card_prompt（诚实待接）
+  [PASS] 言行通道文案含「待接」
+  [PASS] persona_id 真实写入状态（非 UI 假选）
+-- E. HUD 切换
+  [PASS] HUD 头像贴图加载（archivist avatar）
+  [PASS] HUD 头像路径 = archivist
+  [PASS] HUD 人设名=自由命名
+  [PASS] HUD 头像贴图加载（scout avatar）
+  [PASS] HUD 头像路径切换 = scout
+  [PASS] HUD 言行状态诚实标注待接
+-- F. PresetUi
+  [PASS] PresetUi open
+  [PASS] 预设界面人设卡 6 张（与人设区同一步）
+  [PASS] 预设界面形象卡 7 张（与形象区同一步）
+  [PASS] 角色名输入框在位
+  [PASS] 打开选中态=当前人设（存档值）
+  [PASS] 打开选中态=当前形象（存档值）
+  [PASS] 点选人设卡选中态变化
+  [PASS] 确认进图 ok
+  [PASS] 确认后 persona+skin 生效
+  [PASS] 确认后角色名生效
+  [PASS] 确认后关闭
+  [PASS] HUD 头像随确认切换 = survivalist
+  [PASS] HUD 人设名随确认切换
+  [PASS] Esc 设置页「搭子预设」可再换（入口打开）
+== s2_preset_test: pass=52 fail=0 ==

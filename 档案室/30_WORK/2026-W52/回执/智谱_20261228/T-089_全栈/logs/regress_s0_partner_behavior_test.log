@@ -1,0 +1,223 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== S0 PARTNER BEHAVIOR TEST（WP9.5 · GLM 回执 58：吹哨软召回 + 松弛跟随带）evidence=/home/z/my-project/game_ws/project/qa/gates/S0_PARTNER_BEHAVIOR_20261223 ==
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_map.json::profiles.<fixture_wp9>.camera_zoom（回退 1.2）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] map_camera_zoom (res://systems/game_tables.gd:1345)
+         [2] _build_art (res://entities/player.gd:127)
+         [3] _entity_ready_extra (res://entities/player.gd:37)
+         [4] setup_entity (res://entities/base_entity.gd:29)
+         [5] _ready (res://entities/player.gd:30)
+         [6] _run (res://tests/s0_partner_behavior_test.gd:199)
+ERROR: Unable to open file: res://.godot/imported/monster_wasteland_dog_sheet_down.png-imported.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/s0_partner_behavior_test.gd:199)
+ERROR: Failed loading resource: res://.godot/imported/monster_wasteland_dog_sheet_down.png-imported.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/s0_partner_behavior_test.gd:199)
+ERROR: Failed loading resource: res://assets/jintu/sheets/monster_wasteland_dog_sheet_down.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/s0_partner_behavior_test.gd:199)
+WARNING: MacroRunner: M_REPAIR 为非 runner 执行的说明性宏（atoms 不可按 atom 文法解析），已跳过注册
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _load_configs (res://systems/macro_runner.gd:216)
+         [1] configure (res://systems/macro_runner.gd:162)
+         [2] _ready (res://main.gd:176)
+         [3] _run (res://tests/s0_partner_behavior_test.gd:199)
+-- A. 读表断言（s0_partner.follow_band / whistle）+ 静态断言
+  [PASS] 读表 s0_partner.partner.follow_band：free_radius_m=10.0 / return_to_m=6.0 / tight_keep_m=2.5（GLM 58 ③）
+  [PASS] 读表 s0_partner.partner.whistle：merge_window_ms=5000 / decision_window_ms=3000 / reject_far_m=16.0（GLM 58 ①）
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_map.json::profiles.<fixture_wp9>.camera_zoom（回退 1.2）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] map_camera_zoom (res://systems/game_tables.gd:1345)
+         [2] map_snapshot (res://systems/game_tables.gd:1618)
+         [3] snapshot (res://systems/game_tables.gd:1627)
+         [4] _run (res://tests/s0_partner_behavior_test.gd:243)
+         [5] _wait (res://tests/s0_partner_behavior_test.gd:68)
+  [PASS] GameTables.snapshot() 含 follow_band / whistle 两节
+  [PASS] 表原件 s0_partner.json::partner.{follow_band,whistle} 6 字段 = 10/6/2.5/5000/3000/16（whistle.reject_far_m 工程默认待 GLM 追认）
+  [PASS] event_v0.json::fallback.whistle_reject_text 4 条原因文本齐全（crisis/stamina/busy/far 均非空）
+  [PASS] 静态：ai_ops 软召回（whistle_soft / reset_whistle_state / _crisis_active / 表 API）+ partner 松弛带（is_slack_following / free / return / tight_keep）+ runner 带内到位
+  [PASS] WARP：S0 不做 —— 六宏无 M_WARP（["M_FOLLOW", "M_GATHER", "M_ATTACK", "M_RETURN", "M_FEED", "M_HOLD"]），S0 无 warp 入口
+-- B. 非危机吹哨真实按 G ×20（5 种前置）：≥19/20 到位（decision_ms ≤ 3000 / 200 ms 可见 / ≤ tight+0.5 m = 3.0 m / 预算）
+  #01 [hold_idle_far] dist0=9.4m decision=0ms vis=0ms arrived=true in 1842ms (budget 4227ms) end=2.96m tight=true
+  #02 [hold_idle_near] dist0=5.0m decision=0ms vis=0ms arrived=true in 565ms (budget 2954ms) end=2.99m tight=true
+  #03 [follow_slack_idle] dist0=8.4m decision=0ms vis=0ms arrived=true in 1566ms (budget 3954ms) end=2.99m tight=true
+  #04 [follow_tight_runner] dist0=7.2m decision=0ms vis=0ms arrived=true in 1214ms (budget 3590ms) end=2.95m tight=true
+  #05 [hold_idle_mid] dist0=6.3m decision=0ms vis=0ms arrived=true in 952ms (budget 3338ms) end=3.00m tight=true
+  #06 [hold_idle_far] dist0=9.4m decision=0ms vis=1ms arrived=true in 1863ms (budget 4227ms) end=2.96m tight=true
+  #07 [hold_idle_near] dist0=5.0m decision=0ms vis=0ms arrived=true in 566ms (budget 2954ms) end=2.99m tight=true
+  #08 [follow_slack_idle] dist0=8.4m decision=0ms vis=1ms arrived=true in 1566ms (budget 3954ms) end=2.99m tight=true
+  #09 [follow_tight_runner] dist0=7.2m decision=0ms vis=1ms arrived=true in 1214ms (budget 3590ms) end=2.95m tight=true
+  #10 [hold_idle_mid] dist0=6.3m decision=0ms vis=0ms arrived=true in 952ms (budget 3338ms) end=3.00m tight=true
+  #11 [hold_idle_far] dist0=9.4m decision=0ms vis=0ms arrived=true in 1849ms (budget 4227ms) end=2.96m tight=true
+  #12 [hold_idle_near] dist0=5.0m decision=1ms vis=1ms arrived=true in 566ms (budget 2955ms) end=2.99m tight=true
+  #13 [follow_slack_idle] dist0=8.4m decision=0ms vis=0ms arrived=true in 1566ms (budget 3954ms) end=2.99m tight=true
+  #14 [follow_tight_runner] dist0=7.2m decision=1ms vis=1ms arrived=true in 1215ms (budget 3591ms) end=2.95m tight=true
+  #15 [hold_idle_mid] dist0=6.3m decision=1ms vis=1ms arrived=true in 953ms (budget 3339ms) end=3.00m tight=true
+  #16 [hold_idle_far] dist0=9.4m decision=0ms vis=0ms arrived=true in 1863ms (budget 4227ms) end=2.96m tight=true
+  #17 [hold_idle_near] dist0=5.0m decision=1ms vis=1ms arrived=true in 566ms (budget 2955ms) end=2.99m tight=true
+  #18 [follow_slack_idle] dist0=8.4m decision=0ms vis=0ms arrived=true in 1559ms (budget 3954ms) end=2.99m tight=true
+  #19 [follow_tight_runner] dist0=7.1m decision=0ms vis=0ms arrived=true in 1200ms (budget 3574ms) end=2.95m tight=true
+  #20 [hold_idle_mid] dist0=6.3m decision=0ms vis=0ms arrived=true in 952ms (budget 3338ms) end=3.00m tight=true
+  [PASS] B 前置覆盖：5 种（["hold_idle_far", "hold_idle_near", "follow_slack_idle", "follow_tight_runner", "hold_idle_mid"]，每种 4 条）
+  [PASS] 非危机吹哨 20 次：到位 20/20（≥ 19/20；到位判据 dist ≤ tight 2.5 m + 0.5 m = 3.0 m，预算 decision_ms + dist0/110×1000 + 1500 ms）
+  [PASS] 200 ms 内可见「转向 + 应哨池句气泡」：20/20
+  [PASS] 决策同步 ≤ 3000 ms（whistle.decision_window_ms）：20/20
+  [PASS] 接受 = execute_direct(M_FOLLOW, where=whistle_soft) + 置 tight 跟随：20/20
+-- C. 危机吹哨 ×20：20/20 拒且 reason=crisis + 气泡（原因句）∈ 原因文本 + 0 execute_direct；另 1 次真 threat_touch 窗口
+  [PASS] 危机吹哨 20 次：拒 20/20，reason=crisis 100%（M_ATTACK 锁定存活威胁；决策表序 ①）
+  [PASS] 危机拒绝气泡 = 原因文本「正跟它撕咬着呢，腾不出手，你顶住！」（source=whistle_reject:crisis）且 ∈ event_v0.whistle_reject_text：20/20
+  [PASS] 危机拒绝 0 execute_direct / 0 新作业 / 不改宏：20/20
+  [PASS] 危机拒绝 ops_log / last_command 记 result=reject + reason=crisis + reason_text 且 log 文本含原因句：20/20
+  [PASS] 真 threat_touch 窗口内吹哨：event active=threat_touch / is_threat_touch_window=true → 拒 crisis（气泡=原因句，0 execute_direct，M_ATTACK 保留）
+-- D. 合法拒绝各 ≥1：stamina（<25）/ busy（M_GATHER 有活）/ far（>16 m）
+  [PASS] D1 stamina：stamina 20 < stop_work_below 25 → 拒 stamina，原因句「我体力见底了，实在走不过来。」（source=whistle_reject:stamina），0 execute_direct、不改宏
+  [PASS] D2 busy：M_GATHER 在跑（active_job_intent 非空）→ 拒 busy，原因句「手里正干着活，等我收个尾就过去。」，不打断（job seq 不变 / 0 新记录 / 0 execute_direct / M_GATHER 保留）
+  [PASS] D3 far：dist 16.88 m > reject_far_m 16 m → 拒 far，原因句「太远了，你先往回走两步再叫我。」（source=whistle_reject:far），0 execute_direct、不改宏
+  [PASS] 合法拒绝原因键 = ["crisis", "stamina", "busy", "far"]；本段 3 条拒绝均带非空原因句（禁无原因拒绝）
+-- E. 5 s 合并窗（whistle.merge_window_ms）：窗内连吹合并 / 过窗再吹 = 新决策
+  [PASS] E1 新事件（M_HOLD 4.7 m 外）→ 接受 M_FOLLOW + tight；job_seq=36
+  [PASS] E2 窗内第 2/3 次吹哨 → result=merged（merged_count 1→2；last_command.merged=true）
+  [PASS] E3 合并不重决策/不改宏/不打断/不重起气泡/不重复 execute_direct：direct_log Δ0、job_seq 不变、bubble_log Δ0、macro/tight 不变
+  [PASS] E4 ops_log 记 merged：共 2 条 merged 条目，末条 result=merged / merged_count=2
+  [PASS] E5 距上次新事件 5101 ms > merge_window_ms 5000 → 新决策（merged=false，merged_count 归 0，execute_direct +1）
+-- F. aliveness：吹哨 ok / reject 均记 reflex_slot（L0）并派发 1 次 L1
+  [PASS] F1 接受：reflex_slot source=whistle:whistle / text=池句，L1 派发 +1（layer=L1 kind=whistle）
+  [PASS] F2 拒绝：reflex_slot source=whistle_reject:crisis / text=原因句，L1 照常派发 +1（0 Token 的 L0 原因句不被吞）
+-- G. 松弛跟随带：5 m / 8 m 原地不动（不主动游走）；11 m 走回 ≤ 6 m 停（滞回）；M_HOLD 原地
+  [PASS] G1 松弛带（S1-B 迁移）：5 m 处自主踱步 5 s 位移 48.00 px（≤1.5 m = 48 px，且 ≥0.5×上限=真走了）并在带内；8 m（滞回带，micro 关）1.2 s 位移 0.00 px（≤3 = 稳态不动）且在带内
+  [PASS] G2 >10 m 走回：11.00 m → 停 5.96 m（≤ return_to_m 6 m，滞回余量 ±0.5 m 内），停后 3 s 位移 0.00 px（≈0，稳停）
+  [PASS] G3 M_HOLD 原地：距玩家 11.00 m 处 0.8 s 位移 0.00 px（≤0.5）
+-- H. 收紧跟随 keep 2.5 m（Q 跟随/吹哨置位）· keep_override 1.2 m 优先 · 清位（待命/回营/F 任务/点地）· 危机保留 · 重开复位
+  [PASS] H1 Q 轮盘「跟随」→ 置 tight：从 9.38 m 收紧到 2.61 m（keep 80.0 px = 2.5 m × 32，容差 +4 px）
+  [PASS] H2 事件 keep_override（1.2 m = 38.4 px）仍优先于 tight 2.5 m：收拢到 1.76 m（≤1.2 m + 6 px）；tight 位保留
+  [PASS] H3 Q「待命」→ 清 tight（宏 M_HOLD，tight=false）
+  [PASS] H4 Q「跟随」置位→tight=true；Q「回营」→ 清位 tight=false（M_RETURN）
+  [PASS] H5 F 指向任务（M_GATHER）→ 清 tight；点地 move_to（ai_ops.op_execute）→ 清 tight，且点地移动已启动
+  [PASS] H6 危机反射 M_ATTACK 与事件结束落位 M_FOLLOW 均保留 tight 原值（true→true→true）
+[DeathManager] 重开一局 #1：entities=22 time_s=0.000 day=1 bag={ "wood": 0, "grass": 0, "stone": 0, "flint": 0, "torch": 0, "campfire": 0, "berry": 2 }
+  [PASS] H7 重开一局（DeathManager.restart_new_game）→ tight=false 复位、M_FOLLOW、吹哨合并窗与计数清空
+-- I. 读表断言：6 字段随表变（临时 config 改值）+ 缺键回退（表值 + missing_keys）
+  [PASS] I1 改表随表变：follow_band 8/5/2.0 + whistle 400/1000/12 → GameTables 6 API 与 partner.follow_*_px() = 256/160/64 px
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_buildings.json::build_guide_order（回退 工作台→营火→储物箱→围挡→拒马→石墙→行军床）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] s1_build_guide_order (res://systems/game_tables.gd:1860)
+         [2] guide_state (res://systems/s1_base.gd:352)
+         [3] _refresh_s1d (res://ui/hud.gd:338)
+         [4] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_buildings_runtime.json::build.guide_wall_count（回退 4.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] s1b_num (res://systems/game_tables.gd:1674)
+         [2] guide_state (res://systems/s1_base.gd:357)
+         [3] _refresh_s1d (res://ui/hud.gd:338)
+         [4] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_raid.json::raid.pre_warn_s（回退 90.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] raid_val (res://systems/game_tables.gd:1885)
+         [2] raid_warn_s (res://systems/game_tables.gd:1889)
+         [3] warn_info (res://systems/raid_scheduler.gd:197)
+         [4] hud_state (res://systems/raid_scheduler.gd:575)
+         [5] _refresh_s1d (res://ui/hud.gd:345)
+         [6] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_raid.json::raid.warn_arc_deg（回退 56.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] raid_val (res://systems/game_tables.gd:1885)
+         [2] raid_warn_arc_deg (res://systems/game_tables.gd:1893)
+         [3] _sync_warn_sector (res://ui/hud.gd:567)
+         [4] _refresh_s1d (res://ui/hud.gd:372)
+         [5] _process (res://ui/hud.gd:296)
+  [PASS] I2 行为随表变：free_radius_m=8 / return_to_m=5 → 9.5 m 处走回并停 4.97 m（≈5 m = 160 px）
+  [PASS] I3 复原：共享表回默认 config（10/6/5000）
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.follow_band.free_radius_m（回退 10.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] _partner_sub_float (res://systems/game_tables.gd:633)
+         [2] partner_follow_free_radius_m (res://systems/game_tables.gd:637)
+         [3] _run (res://tests/s0_partner_behavior_test.gd:834)
+         [4] _frames (res://tests/s0_partner_behavior_test.gd:63)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.follow_band.return_to_m（回退 6.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] _partner_sub_float (res://systems/game_tables.gd:633)
+         [2] partner_follow_return_to_m (res://systems/game_tables.gd:640)
+         [3] _run (res://tests/s0_partner_behavior_test.gd:834)
+         [4] _frames (res://tests/s0_partner_behavior_test.gd:63)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.follow_band.tight_keep_m（回退 2.5）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] _partner_sub_float (res://systems/game_tables.gd:633)
+         [2] partner_follow_tight_keep_m (res://systems/game_tables.gd:643)
+         [3] _run (res://tests/s0_partner_behavior_test.gd:834)
+         [4] _frames (res://tests/s0_partner_behavior_test.gd:63)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.whistle.merge_window_ms（回退 5000.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] _partner_sub_float (res://systems/game_tables.gd:633)
+         [2] partner_whistle_merge_window_ms (res://systems/game_tables.gd:647)
+         [3] _run (res://tests/s0_partner_behavior_test.gd:834)
+         [4] _frames (res://tests/s0_partner_behavior_test.gd:63)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.whistle.decision_window_ms（回退 3000.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] _partner_sub_float (res://systems/game_tables.gd:633)
+         [2] partner_whistle_decision_window_ms (res://systems/game_tables.gd:650)
+         [3] _run (res://tests/s0_partner_behavior_test.gd:834)
+         [4] _frames (res://tests/s0_partner_behavior_test.gd:63)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.whistle.reject_far_m（回退 16.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] _partner_sub_float (res://systems/game_tables.gd:633)
+         [2] partner_whistle_reject_far_m (res://systems/game_tables.gd:653)
+         [3] _run (res://tests/s0_partner_behavior_test.gd:834)
+         [4] _frames (res://tests/s0_partner_behavior_test.gd:63)
+  [PASS] I4 缺键回退：follow_band/whistle 6 字段全缺 → 回退表值 10/6/2.5/5000/3000/16，missing_keys 记 6 条（含 6 条），load_errors=0
+== S0 PARTNER BEHAVIOR TEST: PASS（PASS 42 / FAIL 0）==
+[main] _exit_tree → shutdown ProcManager (state=idle pid=-1 port=-1)
+[main] _exit_tree 完成：state=idle llama.pid exists=false

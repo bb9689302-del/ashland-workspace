@@ -1,0 +1,101 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== MAP2 world framework test ==
+ERROR: Unable to open file: res://.godot/imported/monster_wasteland_dog_sheet_down.png-imported.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/map2_world_test.gd:46)
+ERROR: Failed loading resource: res://.godot/imported/monster_wasteland_dog_sheet_down.png-imported.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/map2_world_test.gd:46)
+ERROR: Failed loading resource: res://assets/jintu/sheets/monster_wasteland_dog_sheet_down.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/map2_world_test.gd:46)
+WARNING: MacroRunner: M_REPAIR 为非 runner 执行的说明性宏（atoms 不可按 atom 文法解析），已跳过注册
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _load_configs (res://systems/macro_runner.gd:216)
+         [1] configure (res://systems/macro_runner.gd:162)
+         [2] _ready (res://main.gd:176)
+         [3] _run (res://tests/map2_world_test.gd:46)
+  [PASS] 世界框 4096×2560（128×80m），实得 [P: (0.0, 0.0), S: (4096.0, 2560.0)]
+  [PASS] 块尺寸 2048×1280，实得 (2048.0, 1280.0)
+  [PASS] 比例尺 32 px/m，实得 32.0
+  [PASS] core 块落 (0,0)=NW，present=true
+  [PASS] myco_forest 落 (1,0)=NE，present=true
+  [PASS] marsh 落 (0,1)=SW，present=true
+  [PASS] scorch_waste 落 (1,1)=SE，present=true
+  [PASS] 备用件 fungal_sea_edge 未落格（col/row=null，present=false）
+  [PASS] 块表 5 条（core + 3 落格 + 1 备用件），实得 5
+  [PASS] 玩家出生点回核心块 (1112,576)，实得 (1112.0, 576.0)
+  [PASS] 搭子出生点回核心块 (1076,596)，实得 (1076.0, 596.0)
+  [PASS] 营地锚点回核心块 (1112,660)，实得 (1112.0, 660.0)
+  [PASS] 核心营地 (1112,660) 陆 255
+  [PASS] 核心块深水 (559,838) 阻 0（map_v1 口径不变）
+  [PASS] myco 铁矿 (2788,820) 陆 255
+  [PASS] scorch 铁矿 (2662,1536) 陆 255
+  [PASS] scorch 铁矿 2 (3645,2330) 陆 255
+  [PASS] marsh 铁矿 (676,1570) 陆 255（落 walk=255）
+  [PASS] marsh 块含陆 / 浅水 / 深水三类（真值扫描：{"blocked":3590,"land":139665,"shallow":20585}）
+  [PASS] 世界外 (-100,-100) 不可走
+  [PASS] 世界外 (5000,3000) 不可走
+  [PASS] resolve_walkable 落点可行走（目标 myco 渡口未通时钳回可行走区），实得 (2788.0, 820.0)
+  [PASS] resolve_walkable 落点在世界框内
+  [PASS] clamp_to_walkable 深水格 (2.0, 1282.0) 就近钳到可行走点 (4.828427, 1284.828)
+  [PASS] 接缝雾带 64px（2m），实得 64.0
+  [PASS] 接缝 fog=true
+  [PASS] 雾色 [14,12,18]，实得 [14.0, 12.0, 18.0]
+  [PASS] 缝心雾 α 0.82，实得 0.82
+  [PASS] 锈铁矿 ×4，实得 4
+  [PASS] 4 个铁矿锚点均在核心块外（NE/SW/SE 方位）
+  [PASS] 夜袭口 5 个（核心原 2 + 新块 3），实得 5
+  [PASS] 精英 elite_scorch_01 (3072,1920)，实得 [{ "id": "elite_scorch_01", "pos": (3072.0, 1920.0) }]
+  [PASS] 块 manifest 已加载
+  [PASS] 已落格三块 walkmask 齐全（无 _miss 块），实得 []
+  [PASS] A-077 三条 connector 就位，实得 3
+  [PASS] connector manifest 已加载
+  [PASS] 三条 connector walkmask 文件齐全（无 _miss）
+  [PASS] map2_v1 biome_classes 9 类（末位 connector_deck），实得 9
+  [PASS] biome_rgb 9 项，第 9 项 [196,136,72]
+  [PASS] biome_id_from_rgb([196,136,72]) == 8（connector_deck，非 path 7）
+  [PASS] conn_east_ferry 中心 (1984,576)：walk=LAND / biome=8 connector_deck（不再解析成 path 7）
+  [PASS] conn_south_causeway 中心 (905,1216)：walk=LAND / biome=8 connector_deck（不再解析成 path 7）
+  [PASS] conn_marsh_scorch_bridge 中心 (2048,1488)：walk=LAND / biome=8 connector_deck（不再解析成 path 7）
+  [PASS] no_build_rects 3 条 = 三条 connector rect（禁建红区），实得 [[P: (1856.0, 448.0), S: (256.0, 256.0)], [P: (777.0, 1088.0), S: (256.0, 256.0)], [P: (1920.0, 1360.0), S: (256.0, 256.0)]]
+  [PASS] MAP2 raid_entry_points() 5 口（夜袭调度实读），实得 5
+  [PASS] MAP2 精英出生点 = manifest elite marker (3072,1920)，实得 (3072.0, 1920.0)
+  [PASS] map2_v1 撒点/刷怪权重第 9 类 = 0（栈道不撒点不刷怪）
+  [PASS] 地面按 5 块记录（含备用件占位）
+  [PASS] ground_draw_info 暴露 connectors 槽位
+  [PASS] entity_api 经 GameTables 访问器读块表 / connector 表
+  [PASS] entity_api 不写死外围块 id
+  [PASS] world.gd 按表遍历块 / connector 渲染
+== MAP2 WORLD: PASS（PASS 52 / FAIL 0）==
+[main] _exit_tree → shutdown ProcManager (state=idle pid=-1 port=-1)
+[main] _exit_tree 完成：state=idle llama.pid exists=false

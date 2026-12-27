@@ -1,0 +1,164 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== WP1 input mapping selftest ==
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_map.json::profiles.<fixture_wp9>.camera_zoom（回退 1.2）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] map_camera_zoom (res://systems/game_tables.gd:1345)
+         [2] _build_art (res://entities/player.gd:127)
+         [3] _entity_ready_extra (res://entities/player.gd:37)
+         [4] setup_entity (res://entities/base_entity.gd:29)
+         [5] _ready (res://entities/player.gd:30)
+         [6] _run (res://tests/wp1_input_test.gd:86)
+ERROR: Unable to open file: res://.godot/imported/monster_wasteland_dog_sheet_down.png-imported.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/wp1_input_test.gd:86)
+ERROR: Failed loading resource: res://.godot/imported/monster_wasteland_dog_sheet_down.png-imported.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/wp1_input_test.gd:86)
+ERROR: Failed loading resource: res://assets/jintu/sheets/monster_wasteland_dog_sheet_down.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] tex (res://systems/jintu_art.gd:65)
+       [1] _apply_frame (res://systems/jintu_actor_sprite.gd:274)
+       [2] setup (res://systems/jintu_actor_sprite.gd:80)
+       [3] _build_art (res://entities/world_object.gd:190)
+       [4] configure (res://entities/world_object.gd:101)
+       [5] _spawn_layout (res://systems/world.gd:278)
+       [6] build (res://systems/world.gd:733)
+       [7] _ready (res://main.gd:81)
+       [8] _run (res://tests/wp1_input_test.gd:86)
+WARNING: MacroRunner: M_REPAIR 为非 runner 执行的说明性宏（atoms 不可按 atom 文法解析），已跳过注册
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _load_configs (res://systems/macro_runner.gd:216)
+         [1] configure (res://systems/macro_runner.gd:162)
+         [2] _ready (res://main.gd:176)
+         [3] _run (res://tests/wp1_input_test.gd:86)
+-- 0. InputMap 键位登记
+  [PASS] 16 个键盘动作与键位表一一对应（WASD/Tab/Space/Q/F/1–8）
+  [PASS] 3 个鼠标动作已登记（左键执行 / Shift+左键强攻 / 右键取消）
+  [PASS] force_attack = 鼠标左键 + Shift
+  [PASS] cancel = 鼠标右键
+  [PASS] HUD 键位提示条包含全部键位
+-- 1. 悬停预选
+  [PASS] 空地面：无预选
+  [PASS] 悬停 tree_01 → hovered_id=tree_01
+  [PASS] 描边目标=tree_01，动作图标=采集
+  [PASS] 悬停 threat_01 → 动作图标=攻击
+  [PASS] 悬停 item_wood_01 → 动作图标=拾取
+  [PASS] 悬停 tree_01 + Shift → 动作图标=强攻
+-- 2. 左键立即执行 / 零延迟
+  [PASS] tree_01 初始 remaining=3
+  [PASS] 左键点击 tree_01 返回前 action_slot=interact/tree_01（同步执行）
+  [PASS] 左键点击后 same-call remaining 3→2
+  [PASS] 命令帧 == 输入帧（6 == 6），零帧延迟
+  [PASS] 单次点击只执行 1 条命令（无重复触发）
+  [PASS] HUD 反馈：▶ 采集 巨伞孢塔（tree_01） 获得 菌材×1（剩 2 次）
+  [PASS] 同帧连点两次：3→2→1→0 已耗尽并被移除（无防抖吞点击）
+  [PASS] 连点两次执行 2 条命令（实际 2）
+  [PASS] 目标耗尽后 hover 自动清空
+  [PASS] 左键点空地面 → player move_to (660,250)
+  [PASS] 点地后玩家向目标移动（y 400.0→361.8）
+  [PASS] 右键取消点地移动与 action_slot
+  [PASS] 取消后玩家停住（Δ=0.00 px）
+-- 3. Shift+左键强制攻击
+  [PASS] Shift+左键 钙化枯菌(grass_01) → attack（不是 interact）
+  [PASS] 命令标记 forced=true
+  [PASS] 钙化枯菌 remaining 2→1（强攻扣耐久）
+  [PASS] HUD 反馈：▶ 强攻 钙化枯菌（grass_01），剩 1
+  [PASS] 再次 Shift+左键：钙化枯菌 被摧毁并移除
+  [PASS] 对照：普通左键 rock_01 → interact（3→2）
+-- 4. 点击物品拾取
+  [PASS] 左键点 0.85m 外菌材 → 拾取（bag.wood 3→4）
+  [PASS] player action_slot=pickup
+-- 5. 空格拾取 2 米内
+  [PASS] 2 米内无物品：空格 → 拒绝（ok=false）
+  [PASS] HUD 反馈：✘ 2 米内没有可拾取的物品
+  [PASS] 2.19 m 外焦壳：空格不拾取（仍在场景）
+  [PASS] 恰好 2.00 m（64 px）：空格拾取成功（bag.stone 1→2）
+  [PASS] last_command=pickup/item_stone_01
+-- 6. Tab 锁定
+  [PASS] 悬停 rock_01 + Tab → locked=rock_01
+  [PASS] 描边层显示锁定环 rock_01
+  [PASS] HUD 锁定显示（S1-A #8 名词表显示名，不裸内部 id）：「锁定：焦壳岩」
+  [PASS] 锁定后点 tree_03 → 实际作用于 rock_01（remaining 2→1）
+  [PASS] 被绕过的 tree_03 未受影响（仍 3）
+  [PASS] 命令来源 via=lock
+  [PASS] 右键 → 解除锁定
+  [PASS] 再按右键 → cancel（取消当前指令）
+  [PASS] 空处 Tab → 无可锁定目标（ok=false）
+  [PASS] HUD 反馈：✘ 没有可锁定的目标
+  [PASS] 再次 Tab → 锁定 rock_01
+  [PASS] Tab 再按 → 解除锁定
+-- 7. Q 轮盘（直连宏，0 Token）
+  [PASS] Q → 轮盘打开
+  [PASS] 轮盘 5 个选项（S1-D 4→5：跟随/待命/回营/守夜/停止）
+  [PASS] 鼠标移到右扇区 → hover=待命(1)
+  [PASS] 左键点选后轮盘关闭
+  [PASS] 选「待命」→ 搭子 M_HOLD
+  [PASS] 命令：wheel/macro=M_HOLD（1 条直连命令）
+  [PASS] HUD 搭子状态（S1-A #8 去内部宏 id）：「搭子：待命」
+  [PASS] Q 再开轮盘
+  [PASS] 右键取消轮盘，搭子宏不变（M_HOLD）
+  [PASS] 鼠标移到下扇区 → hover=回营(2)
+  [PASS] 选「回营」→ 搭子 M_RETURN
+  [PASS] 回营：搭子向营地移动（138.5 → 83.5 px）
+  [PASS] 鼠标移到上扇区 → hover=跟随(0)
+  [PASS] 选「跟随」→ 搭子 M_FOLLOW
+  [PASS] 鼠标移到左上/左扇区 → hover=停止(4)
+  [PASS] 选「停止」→ M_HOLD（target=stop）
+  [PASS] 停止后搭子原地不动（Δ=0.00 px）
+  [PASS] Q 再按 → 关闭轮盘
+  [PASS] 轮盘开时点空处 → 关闭
+-- 8. F 指向
+  [PASS] F 指向 threat_01 → 搭子 M_ATTACK，target=threat_01
+  [PASS] last_command=point/threat_01
+  [PASS] 描边层指针标记激活
+  [PASS] HUD 搭子（S1-A #8 去内部宏 id）：「搭子：迎战」
+  [PASS] 指向怪后搭子开始移动/保持目标
+  [PASS] F 指向 tree_02 → 搭子 M_GATHER，target=tree_02
+  [PASS] 指向巨伞孢塔：搭子走到 1.4m 内（160.9 → 45.4 px = 1.42 m）
+  [PASS] F 指向地面 → point target=''
+  [PASS] 指向地面 → 搭子动作 move_to
+  [PASS] 指向地面后搭子走向该点（368.8 → 319.3 px）
+-- 9. 1–8 快捷栏
+  [PASS] 数字键 1–8 逐个选中对应快捷栏格（selected 0..7，HUD 同步）
+  [PASS] hotbar_changed 信号 8 次，格子映射 1=火把 … 4=菌材 … 8=空
+  [PASS] 快捷栏标签：菌材 / 空（取自 resource_names.json）
+  [PASS] HUD 反馈：▶ 快捷栏 4：菌材
+-- 10. 左键点怪 / Shift+左键强攻
+  [PASS] Shift+左键 腐犬 → 强攻 HP 60→30
+  [PASS] HUD 反馈：▶ 攻击 腐犬（threat_01） HP 60→30
+  [PASS] 左键 腐犬 → 击杀并移除：▶ 攻击 腐犬（threat_01）击杀
+  [PASS] 右键取消玩家当前动作 action_slot=''
+-- 11. WASD 复核
+  [PASS] D 键：x 640.0 → 665.8（110 px/s：250 ms≈27.5 px）
+  [PASS] W 键：y 400.0 → 372.5（110 px/s：250 ms≈27.5 px）
+  [PASS] A 键：x 回退 → 636.5（< x0+30 即已后退 ≥ 帧加速余量）
+  [PASS] S 键：y 372.5 → 401.8（110 px/s：250 ms≈27.5 px）
+-- 12. 零防抖结构检查
+  [PASS] 场景树内无 Timer 节点（点击执行不经过计时器）
+  [PASS] input_map.gd 无 create_timer / Timer / debounce 字样
+== WP1 INPUT TEST: PASS（PASS 92 / FAIL 0）==
+[main] _exit_tree → shutdown ProcManager (state=idle pid=-1 port=-1)
+[main] _exit_tree 完成：state=idle llama.pid exists=false

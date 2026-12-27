@@ -1,0 +1,73 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_status.json::partner_mirror
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] load_dir (res://systems/game_tables.gd:184)
+         [2] reload_shared (res://systems/game_tables.gd:150)
+         [3] _run (res://tests/s1_hud_test.gd:40)
+== S1 HUD TEST ==
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_raid.json::raid.warn_arc_deg（回退 56.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] raid_val (res://systems/game_tables.gd:1885)
+         [2] raid_warn_arc_deg (res://systems/game_tables.gd:1893)
+         [3] _sync_warn_sector (res://ui/hud.gd:567)
+         [4] _refresh_s1d (res://ui/hud.gd:372)
+         [5] _process (res://ui/hud.gd:296)
+-- §1 35℃ 失温提示：文案 / 一次性 / 冷却 / 回升重武装
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_status.json::temp.frostbite_below_c（回退 35.0）
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _miss (res://systems/game_tables.gd:211)
+         [1] _st_float (res://systems/game_tables.gd:225)
+         [2] frostbite_below_c (res://systems/game_tables.gd:572)
+         [3] temp_flash_below (res://ui/hud.gd:55)
+         [4] _refresh_stats (res://ui/hud.gd:732)
+         [5] _run (res://tests/s1_hud_test.gd:64)
+  [PASS] 初始 36.5℃：提示状态 armed
+  [PASS] 初始：提示计数 0
+  [PASS] 初始：提示文案为空
+  [PASS] 降到 34.5℃：提示计数 1（同一次失温只提示一次）
+  [PASS] 提示文案读表 shiver_tip_text：「在发抖，快生火」
+  [PASS] 刚提示：状态 active
+  [PASS] 仍低于阈值：不重复提示（计数仍 1）
+  [PASS] 冷却中：状态 cooldown
+  [PASS] 冷却 60s 后仍失温：可再提示（计数 2）
+  [PASS] 回升 36.5℃：重新武装 armed
+  [PASS] 回升后：提示文案清空
+  [PASS] 回升不增加计数（仍 2）
+  [PASS] 重新武装后再失温：再次提示（计数 3）
+  [PASS] temp 条闪烁状态保留：flashing=true / below=35.0℃
+-- §2 表盘格式（白昼/夜晚 mm:ss）+ 进度环 fraction + 昼夜颜色
+  [PASS] tod=60：时段 day
+  [PASS] tod=60：表盘「白昼 04:00」（剩 240s）
+  [PASS] tod=60：剩余 240s
+  [PASS] tod=60：环 fraction=0.8（240/300）
+  [PASS] 白昼表盘颜色取表 dial_color_day
+  [PASS] tod=360：时段 night
+  [PASS] tod=360：表盘「夜晚 02:00」（剩 120s）
+  [PASS] tod=360：剩余 120s
+  [PASS] tod=360：环 fraction≈0.667（120/180）
+  [PASS] 夜晚表盘颜色取表 dial_color_night
+  [PASS] 环 fraction 随时段推进单调下降（0.944 → 0.722）
+  [PASS] tod=295（天黑前 5s）：边缘压暗 alpha>0（get_edge_dim_alpha 保留）
+  [PASS] tod=100：边缘压暗 alpha=0
+-- §3 玩家可见文案：搭子 / 锁定不带 (M_) 内部 id
+  [PASS] 搭子文案「搭子：跟随」（无 (M_FOLLOW) 尾巴）
+  [PASS] 搭子文案不含 (M_ 内部宏 id
+  [PASS] 锁定名词表命中：「锁定：焦壳岩」（不裸 rock_01）
+  [PASS] 锁定名词表未命中：「锁定：已锁定」
+  [PASS] 解除锁定：「锁定：—」
+  [PASS] HUD 可见文本整体 grep M_：0 命中
+-- §4 反馈行 toast：show_toast / 到期自动回落
+  [PASS] show_toast 写入反馈行
+  [PASS] toast 到期后自动回落（文案清空）
+== S1 HUD TEST: PASS（PASS 35 / FAIL 0）==
+WARNING: 2 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 RID allocations of type 'P11GodotBody2D' were leaked at exit.

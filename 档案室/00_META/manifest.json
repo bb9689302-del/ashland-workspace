@@ -1,7 +1,7 @@
 ﻿{
-    "generated_at":  "2026-12-28 00:33:44",
+    "generated_at":  "2026-12-28 01:50:29",
     "root":  "D:\\GameDev\\project\\ashland\\档案室",
-    "count":  432,
+    "count":  477,
     "files":  [
                   {
                       "path":  "00_INDEX.md",
@@ -30,13 +30,13 @@
                   },
                   {
                       "path":  "00_META\\manifest.json",
-                      "size":  101040,
-                      "mtime":  "2026-12-27 23:07:57"
+                      "size":  101300,
+                      "mtime":  "2026-12-28 00:33:44"
                   },
                   {
                       "path":  "00_META\\stage_board.md",
-                      "size":  6587,
-                      "mtime":  "2026-12-28 00:33:43"
+                      "size":  6844,
+                      "mtime":  "2026-12-28 01:50:29"
                   },
                   {
                       "path":  "00_META\\裁定登记表.md",
@@ -45,8 +45,8 @@
                   },
                   {
                       "path":  "00_META\\进度对账表.md",
-                      "size":  4147,
-                      "mtime":  "2026-12-28 00:33:43"
+                      "size":  4315,
+                      "mtime":  "2026-12-28 01:50:29"
                   },
                   {
                       "path":  "00_META\\项目台账.md",
@@ -237,6 +237,21 @@
                       "path":  "03_复盘与试玩\\S1实机_20261227\\新建 文本文档.txt",
                       "size":  869,
                       "mtime":  "2026-12-27 14:48:42"
+                  },
+                  {
+                      "path":  "03_复盘与试玩\\T-089_预设步骤_20261228\\01_预设界面_默认_AI队友_生存.png",
+                      "size":  672059,
+                      "mtime":  "2026-12-28 01:45:56"
+                  },
+                  {
+                      "path":  "03_复盘与试玩\\T-089_预设步骤_20261228\\02_预设界面_选中_损友_侦察.png",
+                      "size":  675329,
+                      "mtime":  "2026-12-28 01:48:51"
+                  },
+                  {
+                      "path":  "03_复盘与试玩\\T-089_预设步骤_20261228\\03_进图HUD_损友_侦察_生效.png",
+                      "size":  1671383,
+                      "mtime":  "2026-12-28 01:49:38"
                   },
                   {
                       "path":  "03_复盘与试玩\\烬土Ashland_试玩笔记_20261220.md",
@@ -930,8 +945,8 @@
                   },
                   {
                       "path":  "20_决策\\_index.md",
-                      "size":  7576,
-                      "mtime":  "2026-12-28 00:33:43"
+                      "size":  7771,
+                      "mtime":  "2026-12-28 01:50:29"
                   },
                   {
                       "path":  "30_WORK\\2026-W52\\_week_index.md",
@@ -1049,6 +1064,11 @@
                       "mtime":  "2026-12-27 22:38:49"
                   },
                   {
+                      "path":  "30_WORK\\2026-W52\\复核单\\R-083_复核单_T089预设步骤_20261228.md",
+                      "size":  3792,
+                      "mtime":  "2026-12-28 01:50:16"
+                  },
+                  {
                       "path":  "30_WORK\\2026-W52\\回执\\A-068-GLM_S0聊天窗D13a与STT裁定.md",
                       "size":  5385,
                       "mtime":  "2026-12-23 16:21:15"
@@ -1142,6 +1162,136 @@
                       "path":  "30_WORK\\2026-W52\\回执\\A-081-ART_S1A2猎犬down朝向idle_move_20261224.md",
                       "size":  3817,
                       "mtime":  "2026-12-24 00:55:58"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\bark_library.json",
+                      "size":  4746,
+                      "mtime":  "2026-12-19 18:41:11"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\companion_skins.json",
+                      "size":  2551,
+                      "mtime":  "2026-12-20 23:29:50"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\persona.json",
+                      "size":  4487,
+                      "mtime":  "2026-12-19 18:41:11"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\README_预设人设与7搭子形象.md",
+                      "size":  1543,
+                      "mtime":  "2026-12-28 00:31:03"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\archivist_avatar.png",
+                      "size":  52686,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\archivist_front.png",
+                      "size":  260520,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\botanist_avatar.png",
+                      "size":  51606,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\botanist_front.png",
+                      "size":  271488,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\crafter_avatar.png",
+                      "size":  53812,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\crafter_front.png",
+                      "size":  269812,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\explorer_avatar.png",
+                      "size":  50258,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\explorer_front.png",
+                      "size":  261036,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\mechanic_avatar.png",
+                      "size":  52291,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\mechanic_front.png",
+                      "size":  244605,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\scout_avatar.png",
+                      "size":  52489,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\scout_front.png",
+                      "size":  267087,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\survivalist_avatar.png",
+                      "size":  51069,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\skins\\survivalist_front.png",
+                      "size":  252107,
+                      "mtime":  "2026-12-20 00:13:45"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\source_sheets\\1fc25e6b909d2de429c351fa8c6a05a1.jpg",
+                      "size":  334243,
+                      "mtime":  "2026-12-19 23:45:51"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\source_sheets\\20d5de18c5880da02bd12efd0ffc44b5.jpg",
+                      "size":  343265,
+                      "mtime":  "2026-12-19 23:45:51"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\source_sheets\\34610a845e451a27c4b4304971689409.jpg",
+                      "size":  331086,
+                      "mtime":  "2026-12-19 23:45:51"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\source_sheets\\4ee0cc13a0c8a4775cd211e066f57dbb.jpg",
+                      "size":  342096,
+                      "mtime":  "2026-12-19 23:45:51"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\source_sheets\\7c6365acbfe38cc71152da52aad57687.jpg",
+                      "size":  334379,
+                      "mtime":  "2026-12-19 23:45:51"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\source_sheets\\8e37ca9893098cab60449807192fd041.jpg",
+                      "size":  241615,
+                      "mtime":  "2026-12-20 00:22:26"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\source_sheets\\e2317aa604347228f6c6613a8270a5bd.jpg",
+                      "size":  340525,
+                      "mtime":  "2026-12-19 23:45:51"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\source_sheets\\ee941a268d05f65b255ac91ad734d833.jpg",
+                      "size":  306332,
+                      "mtime":  "2026-12-19 23:45:51"
                   },
                   {
                       "path":  "30_WORK\\2026-W52\\回执\\智谱_20261225\\A-082-ENG_S1欠账第一笔回执_20261225.md",
@@ -1307,6 +1457,81 @@
                       "path":  "30_WORK\\2026-W52\\回执\\智谱_20261227\\t081_t082_9ed1e9b-84a1a16.bundle",
                       "size":  38085,
                       "mtime":  "2026-12-27 18:12:39"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\evidence\\s2_preset_test.json",
+                      "size":  36,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\godot_import.log",
+                      "size":  1965,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\hardcode_after_scan.json",
+                      "size":  538546,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\regress_data_separation_test.log",
+                      "size":  25695,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\regress_eco_independence_test.log",
+                      "size":  3924,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\regress_map2_world_test.log",
+                      "size":  6322,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\regress_model_ui_test.log",
+                      "size":  5129,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\regress_s0_partner_behavior_test.log",
+                      "size":  19123,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\regress_s1_hud_test.log",
+                      "size":  4156,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\regress_s2_save_test.log",
+                      "size":  2334,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\regress_wp0_smoke.log",
+                      "size":  5337,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\regress_wp1_input_test.log",
+                      "size":  9199,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\logs\\s2_preset_test.log",
+                      "size":  2834,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\MANIFEST.md",
+                      "size":  7617,
+                      "mtime":  "2026-12-28 01:38:35"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\智谱_20261228\\T-089_全栈\\t089-preset-cumulative_2592014-18fd2ab.bundle",
+                      "size":  2223722,
+                      "mtime":  "2026-12-28 01:38:35"
                   },
                   {
                       "path":  "30_WORK\\2026-W52\\指令\\_发给DeepSeek_A077连接器.txt",
