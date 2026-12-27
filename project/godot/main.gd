@@ -393,7 +393,10 @@ func _setup_map_camera() -> void:
 	map_camera.enabled = true
 	map_camera.make_current()
 	# T-086 A-109-VFX：镜头震动注册（trauma² 衰减，位移读 fx.hit.shake_max_offset_px）
-	FXKit.register_camera(map_camera)
+	# T-086 打回④：--script 回归模式 autoload 不实例化 → FXKit 缺席时静默跳过（优雅回退）
+	var fx: Node = get_node_or_null("/root/FXKit")
+	if fx != null:
+		fx.register_camera(map_camera)
 	_update_map_camera()
 
 func _update_map_camera() -> void:

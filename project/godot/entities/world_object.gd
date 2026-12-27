@@ -193,7 +193,9 @@ func _build_art() -> void:
                 OutlineFx.setup_ao(_shadow, "threat", _feet_off)
                 OutlineFx.apply(_actor, "threat", _actor.scale_s, GameTables.get_shared().map_camera_zoom(), JintuArt.SHEET_HOUND["cell"])
                 # T-086 A-109-VFX：单一接触阴影（腐犬）
-                FXKit.attach_blob_shadow(self, _actor)
+                var fx: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席（--script 回归）时跳过
+                if fx != null:
+                        fx.attach_blob_shadow(self, _actor)
                 _last_pos = pos
                 _has_last_pos = true
                 return
@@ -228,7 +230,9 @@ func _build_art() -> void:
         OutlineFx.apply(_sprite, subkind if subkind in ["campfire", "loot_drop", "item"] else "resource", s, GameTables.get_shared().map_camera_zoom(), t.get_size())
         # T-086 A-109-VFX：可采集物/可交互物 = 接触阴影由 blob 承担（不可采集物无阴影，辨识语义不变）
         if harvestable or subkind in ["campfire", "loot_drop", "item"]:
-                FXKit.attach_blob_shadow(self, _sprite)
+                var fx2: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席（--script 回归）时跳过
+                if fx2 != null:
+                        fx2.attach_blob_shadow(self, _sprite)
 
 func _draw() -> void:
         if _sprite == null and _actor == null:

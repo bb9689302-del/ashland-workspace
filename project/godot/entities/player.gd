@@ -126,7 +126,9 @@ func _build_art() -> void:
         # S1-A #2：常驻 1px 轮廓（玩家暖白）+ 悬停 2px 亮化；只改渲染不改命中
         OutlineFx.apply(_actor, "player", _actor.scale_s, GameTables.get_shared().map_camera_zoom(), JintuArt.SHEET_PLAYER["cell"])
         # T-086 A-109-VFX：单一接触阴影（blob 专用子节点；AO 走 ao_deco 隐藏；闪白走本体材质 flash_amount）
-        FXKit.attach_blob_shadow(self, _actor)
+        var fx: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席（--script 回归）时跳过
+        if fx != null:
+                fx.attach_blob_shadow(self, _actor)
 
 func set_outline_highlight(on: bool) -> void:
         OutlineFx.set_highlight(_actor, on)
@@ -162,7 +164,9 @@ func _process(_delta: float) -> void:
                 if verb == "attack":
                         # T-086 输入缓冲：攻击动作未播完再点 → 入缓冲（播完消费重放，不重置动画）
                         if _actor.get_facing_state()["once_active"]:
-                                FXKit.buffer_input("attack")
+                                var fxb: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席跳过
+                                if fxb != null:
+                                        fxb.buffer_input("attack")
                         else:
                                 _attack_ms = Time.get_ticks_msec()
                                 _actor.play_once("attack", 420)
@@ -172,13 +176,15 @@ func _process(_delta: float) -> void:
         if _attack_ms > 0:
                 var once_on: bool = _actor.get_facing_state()["once_active"]
                 if once_on:
-                        if _moving_frame and FXKit.is_cancellable_into("move")                                         and (Time.get_ticks_msec() - _attack_ms) >= int(FXKit.cancel_window_ratio() * 420.0):
+                        var fxc: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席 → 取消窗口整体跳过（行为回退旧口径）
+                        if _moving_frame and fxc != null and fxc.is_cancellable_into("move") and (Time.get_ticks_msec() - _attack_ms) >= int(fxc.cancel_window_ratio() * 420.0):
                                 _actor.cancel_once()
                                 _attack_ms = 0
                 else:
                         _attack_ms = 0
                         # 输入缓冲消费：attack 播完 → 取最近缓冲重放（表现层转向/挥击，不重复结算伤害）
-                        if FXKit.take_buffered() == "attack":
+                        var fxd: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席跳过
+                        if fxd != null and fxd.take_buffered() == "attack":
                                 _attack_ms = Time.get_ticks_msec()
                                 _actor.play_once("attack", 420)
         _actor.set_facing(facing)

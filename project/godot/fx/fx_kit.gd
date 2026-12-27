@@ -9,10 +9,11 @@
 #   FXKit.knockback_speed() / knockback_friction()   # 击退初速/摩擦（读表，mover 加 velocity 用）
 #   FXKit.buffer_input(action) / take_buffered()     # 输入缓冲（真实时限，读表）
 #   FXKit.cancel_window_ratio() / is_cancellable_into(action)  # 动画取消窗口（读表）
+# T-085 收口（A-108-ENG，方案 B 保持）：_lookup 一处优先 GameTables 真源（res://config/s2_vfx.json，吃 TuningOverrides 覆写，键口径 "s2_vfx.*"）；缺表/缺键回退本文件本地副本；两处都缺记 miss 回退引擎默认（不崩）。
+# T-086 修复（A-110-VFX）：flash/hitstop/telegraph 无树守卫——--script 模式 FXKit 缺席或未入树时静态回退不崩。
 extends Node
 
 const TABLE_PATH := "res://fx/s2_vfx.json"
-# T-085 收口（A-108-ENG，方案 B 保持）：_lookup 一处优先 GameTables 真源（res://config/s2_vfx.json，吃 TuningOverrides 覆写，键口径 "s2_vfx.*"）；缺表/缺键回退本文件本地副本；两处都缺记 miss 回退引擎默认（不崩）。
 
 var _table: Dictionary = {}
 var _miss_log: Dictionary = {}          # 缺键记录（key -> 计数），供回归断言
@@ -40,7 +41,8 @@ func _load_table() -> void:
         _table = parsed
 
 func _lookup(path: Array) -> Variant:
-        # 方案 B：优先 GameTables 真源（吃 TuningOverrides 覆写）；缺键 → 回退本地副本 → 都缺记 miss
+        # 方案 B（A-108-ENG 保持）：优先 GameTables 真源（res://config/s2_vfx.json，吃 TuningOverrides 覆写，键口径 "s2_vfx.*"）；
+        # 缺键 → 回退本文件本地副本 → 两处都缺记 miss 回退引擎默认（不崩）。
         var gt := GameTables.get_shared()
         if gt != null:
                 var gv: Variant = gt.vfx_val(path)
@@ -139,7 +141,12 @@ func flash(sprite: CanvasItem) -> void:
         mat.set_shader_parameter("flash_color", _color(["fx", "hit", "flash_color"], Color.WHITE))
         mat.set_shader_parameter("flash_amount", 1.0)
         # ignore_time_scale=true：顿帧期间闪白计时不受 time_scale 影响变长
-        var t := get_tree().create_timer(dur, true, false, true)
+        # T-086 缺失守卫：--script/headless 测试模式无 SceneTree 时，静态回退直接关闪白（不崩）
+        var tree := get_tree()
+        if tree == null:
+                mat.set_shader_parameter("flash_amount", 0.0)
+                return
+        var t := tree.create_timer(dur, true, false, true)
         t.timeout.connect(_flash_off.bind(mat))
 
 func _flash_off(mat: ShaderMaterial) -> void:
@@ -151,6 +158,9 @@ func hitstop(is_heavy: bool) -> void:
         var dur := _num(["fx", "hit", "hitstop_heavy_s"], 0.07) if is_heavy \
                         else _num(["fx", "hit", "hitstop_light_s"], 0.04)
         var ts := _num(["fx", "hit", "hitstop_time_scale"], 0.05)
+        # T-086 缺失守卫：--script 测试模式无 SceneTree 时跳过顿帧（不改 time_scale，避免无人复位）
+        if get_tree() == null:
+                return
         _hitstop_depth += 1
         Engine.time_scale = ts
         var t := get_tree().create_timer(dur, true, false, true)  # ignore_time_scale=true，否则越长越慢
@@ -233,6 +243,10 @@ func telegraph(node: CanvasItem, warn_s: float = -1.0, biome: String = "wl") -> 
         node.material = mat
         _telegraph_mats.append(mat)
         var total := warn_s if warn_s > 0.0 else _num(["fx", "telegraph", "default_warn_s"], 1.2)
+        # T-086 缺失守卫：不在场景树/无 SceneTree（--script 测试模式）时不建 Tween，静态回退直接置满
+        if not is_inside_tree() or get_tree() == null:
+                _set_fill(1.0, mat)
+                return
         var tw := create_tween()
         tw.tween_method(_set_fill.bind(mat), 0.0, 1.0, total)
 

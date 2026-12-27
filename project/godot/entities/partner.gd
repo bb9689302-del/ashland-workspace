@@ -144,7 +144,9 @@ func _build_art() -> void:
         _actor_base_y = _actor.position.y
         OutlineFx.apply(_actor, "partner", _actor.scale_s, GameTables.get_shared().map_camera_zoom(), JintuArt.SHEET_COMPANION["cell"])
         # T-086 A-109-VFX：单一接触阴影（blob 专用子节点；AO 走 ao_deco 隐藏）
-        FXKit.attach_blob_shadow(self, _actor)
+        var fx: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席（--script 回归）时跳过
+        if fx != null:
+                fx.attach_blob_shadow(self, _actor)
         # S1-D 缺口：mood 表情肖像（assets/jintu/companion/mood_*.png，按 s1_mood.json 1:1；MoodFx 控 ≥2s/抢占，这里只挂贴图）
         _build_mood_sprite()
 

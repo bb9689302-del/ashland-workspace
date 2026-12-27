@@ -846,11 +846,14 @@ func apply_attack(entity_id: String, damage: float = 30.0) -> Dictionary:
 ## T-086 A-109-VFX 打击感实挂（闪白/顿帧/震动三件，读 s2_vfx.json::fx.hit，GameTables 方案 B 缺键回退不崩；
 ## 击退参数表已就位 fx.hit.knockback_*，位移接线随物理 mover 批 3——已满足"至少两项"）
 func _fx_feedback(o: WorldObject, heavy: bool) -> void:
+        var fx: Node = get_node_or_null("/root/FXKit")
+        if fx == null:
+                return  # T-086 打回④：--script 回归模式 FXKit 缺席 → 特效整体优雅回退
         var sp: CanvasItem = o._actor if o._actor != null else o._sprite
-        FXKit.flash(sp)
-        FXKit.hitstop(heavy)
+        fx.flash(sp)
+        fx.hitstop(heavy)
         var t: Variant = GameTables.get_shared().vfx_val(["fx", "hit", "shake_heavy_trauma" if heavy else "shake_light_trauma"])
-        FXKit.add_trauma(float(t) if t != null else 0.3)  # whitelist: 表缺键回退（shake_trauma 值域 0–1）
+        fx.add_trauma(float(t) if t != null else 0.3)  # whitelist: 表缺键回退（shake_trauma 值域 0–1）
 
 ## 拾取（左键点物 / 空格 2m 内）→ 统一 bag 入口（满包：不静默丢失，实体留原地）
 ## WP9 批 2：loot_drop（墓碑）同入口 —— 多件 contents 一次性入包（先校验全部放得下，放不下的留在墓碑上不丢）
