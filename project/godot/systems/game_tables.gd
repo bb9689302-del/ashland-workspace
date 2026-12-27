@@ -41,6 +41,9 @@ const ENGINE_FILES := {
         "s2_props": "s2_props.json",
         "s2_ecos": "s2_ecos.json",
         "s2_vfx": "s2_vfx.json",
+        "persona": "persona.json",
+        "skins": "companion_skins.json",
+        "bark": "bark_library.json",
 }
 ## S1-B（LAW-1502 §1）：缺表/缺键时的工程侧缺省回退（= 当前表值；只缺键时用 + _miss，不改 GLM 表）
 const FALLBACK_S1_REGEN_DAYS := {"tree": 1, "rock": 1, "grass": 1, "iron_node": 2}
@@ -109,6 +112,11 @@ var s2_props_cfg: Dictionary = {}
 var s2_ecos_cfg: Dictionary = {}
 ## A-106-VFX 首批动态效果：config/s2_vfx.json 只读缓存（方案 B 收口，FXKit 经 vfx_val 吃 TuningOverrides）
 var s2_vfx_cfg: Dictionary = {}
+## T-089 搭子预设：config/persona.json（6 核心人设卡，言行/情绪基调）/ config/companion_skins.json（7 形象，纯外观槽）
+## / config/bark_library.json（搭子台词库——T-089 仅入仓备置，言行链路未接线，接通时不得假标注）
+var persona_cfg: Dictionary = {}
+var skins_cfg: Dictionary = {}
+var bark_cfg: Dictionary = {}
 var map2_manifest: Dictionary = {}
 var map2_manifest_loaded: bool = false
 var _map2_blocks: Array = []
@@ -166,6 +174,9 @@ func load_dir(dir: String) -> bool:
         s2_props_cfg = _read_json_opt(ENGINE_FILES["s2_props"])
         s2_ecos_cfg = _read_json_opt(ENGINE_FILES["s2_ecos"])
         s2_vfx_cfg = _read_json_opt(ENGINE_FILES["s2_vfx"])
+        persona_cfg = _read_json_opt(ENGINE_FILES["persona"])
+        skins_cfg = _read_json_opt(ENGINE_FILES["skins"])
+        bark_cfg = _read_json_opt(ENGINE_FILES["bark"])
         _load_map2_manifest()
         _load_map2_connectors()
         partner_mirror = bool(status_cfg.get("partner_mirror", false))
@@ -1561,6 +1572,46 @@ func weather_str(path: Array, fb: String = "") -> String:
 func weather_bool(path: Array, fb: bool = false) -> bool:
         var v: Variant = weather_path(path, fb)
         return bool(v) if typeof(v) == TYPE_BOOL else fb
+
+## ================================================================== T-089 搭子预设表（persona.json / companion_skins.json，工程自持只读）
+## persona 卡（6）：言行/情绪基调（id 命名空间 persona_*）；skin（7）：纯外观槽（id 命名空间职业词，无 provider 名）；
+## 两表独立不硬绑定（companion_skins.json::persona_relation 口径）。缺表/缺键 → 工程侧回退 + _miss，不改真源表。
+
+## persona.json::default_card 缺失时的工程侧回退（= 表当前值 persona_generic）
+const FALLBACK_PERSONA_DEFAULT := "persona_generic"
+## skin 默认档：companion_skins.json 无 default 字段 → host T-089 拍板 survivalist（工程侧常量，非表值）
+const FALLBACK_SKIN_DEFAULT := "survivalist"
+
+func persona_cards() -> Array:
+        var v: Variant = persona_cfg.get("cards", null)
+        return v as Array if typeof(v) == TYPE_ARRAY else []
+
+func persona_card(id: String) -> Dictionary:
+        for c in persona_cards():
+                if typeof(c) == TYPE_DICTIONARY and String((c as Dictionary).get("id", "")) == id:
+                        return c as Dictionary
+        return {}
+
+func persona_default_id() -> String:
+        var s := String(persona_cfg.get("default_card", ""))
+        if s != "":
+                return s
+        _miss("persona.json::default_card（回退 %s）" % FALLBACK_PERSONA_DEFAULT)
+        return FALLBACK_PERSONA_DEFAULT
+
+func skin_map() -> Dictionary:
+        var v: Variant = skins_cfg.get("skins", null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func skin_ids() -> Array:
+        return skin_map().keys()
+
+func skin(id: String) -> Dictionary:
+        var v: Variant = skin_map().get(id, null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func skin_default_id() -> String:
+        return FALLBACK_SKIN_DEFAULT
 
 func map_snapshot() -> Dictionary:
         var prof := _map_prof()

@@ -61,6 +61,8 @@ FILE_CLASS = {
     "ui/hover_outline.gd": ("ui", "悬停描边/指向线表现（纯 UI）"),
     "ui/hud.gd": ("ui", "HUD 布局/字号/配色/表盘节拍（纯 UI；阈值读表）"),
     "ui/model_config_ui.gd": ("ui", "Ark-A2 模型配置窗布局/配色/字号/面板坐标（纯 UI）"),
+    "ui/preset_ui.gd": ("ui", "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"),
+    "systems/persona_state.gd": ("engine", "T-089 搭子预设状态：存档分节键/默认档回退/通道口径（persona/skin 真源在 persona.json 与 companion_skins.json，本文件仅容错回退）"),
     "ui/night_overlay.gd": ("presentation", "夜色/严寒/暖光覆盖层视觉常量（渐隐时长/alpha/环数/音效；纯表现）"),
     "ui/token_ledger_ui.gd": ("ui", "Ark-A2 Token 流水窗布局/配色/字号/行上限/时间戳切分（纯 UI）"),
     "ui/wheel.gd": ("ui", "Q 轮盘几何/配色/扇区（纯 UI）"),
@@ -225,10 +227,10 @@ def main():
     file_count = collections.Counter(e["file"] for e in entries)
     wl = {
         "schema_version": 1,
-        "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23）",
-        "date": "2026-12-23",
+        "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23；T-089 搭子预设改码后复扫重生成 2026-12-28）",
+        "date": "2026-12-28",
         "generated_by": "project/qa/tools/build_data_sep_whitelist.py（输入：project/qa/tools/scan_hardcode.py 扫描 project/godot/**/*.gd 排除 tests）",
-        "scan_basis": "MAP1a–c 改码后工作树（s0_map.json 双档 + GameTables map API + entity_api 行走/坐标换算 + map1_spawner 撒点 + 相机；MAP1 新数值全部读 s0_map.json，白名单仅收 engine/表现/容差类内部常量）",
+        "scan_basis": "T-089 搭子预设改码后工作树（HEAD 2592014 基座 + persona.json/companion_skins.json/bark_library.json 入表 + PersonaState/PresetUi 新系统 + hud/esc_menu/input_map/main 接线；新增数值均为 engine 回退与纯 UI 布局/字号，玩法数值零改动）",
         "scanner_caliber": rescan["scanner_caliber"],
         "class_enum": CLASS_ENUM,
         "stats": {"files_scanned": after["files_scanned"], "hits": after["hits"], "entries": len(entries),

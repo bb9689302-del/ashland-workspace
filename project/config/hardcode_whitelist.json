@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23）",
- "date": "2026-12-23",
+ "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23；T-089 搭子预设改码后复扫重生成 2026-12-28）",
+ "date": "2026-12-28",
  "generated_by": "project/qa/tools/build_data_sep_whitelist.py（输入：project/qa/tools/scan_hardcode.py 扫描 project/godot/**/*.gd 排除 tests）",
- "scan_basis": "T-086 批2 复扫（7f6efe5 对比后：+dirs8/VFX v1.2 接线新回退字面量 fx_kit/actor_sprite/threat_ai/player；A/B 命中 0）",
+ "scan_basis": "T-089 搭子预设改码后工作树（HEAD 2592014 基座 + persona.json/companion_skins.json/bark_library.json 入表 + PersonaState/PresetUi 新系统 + hud/esc_menu/input_map/main 接线；新增数值均为 engine 回退与纯 UI 布局/字号，玩法数值零改动）",
  "scanner_caliber": "逐行去注释（首个不在字符串内的 #）；屏蔽字符串与 Color(/Vector2(/Rect2(/preload(/res:// 片段；数值字面量 = 浮点（含小数点）或 ≥2 位整数，前后不紧邻字母/数字/下划线/点；同行 # whitelist: 记 whitelist_mark",
  "class_enum": [
   "ui",
@@ -13,19 +13,19 @@
   "s1_deferred"
  ],
  "stats": {
-  "files_scanned": 58,
-  "hits": 2099,
-  "entries": 1542,
+  "files_scanned": 60,
+  "hits": 2136,
+  "entries": 1560,
   "by_class": {
-   "engine": 921,
+   "engine": 922,
    "presentation": 279,
    "tolerance": 19,
    "s1_deferred": 48,
-   "ui": 275
+   "ui": 292
   },
   "by_file": {
    "systems/game_tables.gd": 211,
-   "ui/hud.gd": 99,
+   "ui/hud.gd": 100,
    "systems/world.gd": 70,
    "ui/night_overlay.gd": 55,
    "entities/partner.gd": 54,
@@ -37,8 +37,8 @@
    "systems/s1_base.gd": 46,
    "systems/map1_spawner.gd": 44,
    "entities/partner_micro.gd": 39,
+   "fx/fx_kit.gd": 38,
    "systems/threat_ai.gd": 38,
-   "fx/fx_kit.gd": 37,
    "systems/ai_ops.gd": 36,
    "ui/tuning_panel.gd": 33,
    "ui/wheel.gd": 31,
@@ -53,13 +53,14 @@
    "systems/jintu_actor_sprite.gd": 21,
    "bridge/model_gateway.gd": 20,
    "ui/hover_outline.gd": 20,
-   "ui/esc_menu.gd": 18,
+   "ui/esc_menu.gd": 19,
    "ui/model_config_ui.gd": 18,
    "systems/outline_fx.gd": 17,
    "systems/fallback_pool.gd": 16,
    "bridge/proc_manager.gd": 15,
    "systems/jintu_art.gd": 15,
    "ui/bag_ui.gd": 15,
+   "ui/preset_ui.gd": 15,
    "systems/crafting.gd": 14,
    "ui/token_ledger_ui.gd": 12,
    "main.gd": 11,
@@ -1879,6 +1880,13 @@
    "file": "fx/fx_kit.gd",
    "symbol": "dur",
    "value": "0.08",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "flash()",
+   "value": "0.0",
    "class": "engine",
    "reason": "其它工程内部常量"
   },
@@ -8996,6 +9004,13 @@
   },
   {
    "file": "ui/esc_menu.gd",
+   "symbol": "btn_preset",
+   "value": "15",
+   "class": "ui",
+   "reason": "S1-A #8 Esc 菜单布局/配色/字号（纯 UI）"
+  },
+  {
+   "file": "ui/esc_menu.gd",
    "symbol": "btn_settings",
    "value": "15",
    "class": "ui",
@@ -9306,6 +9321,13 @@
    "file": "ui/hud.gd",
    "symbol": "_build_s1d()",
    "value": "22",
+   "class": "ui",
+   "reason": "HUD 布局/字号/配色/表盘节拍（纯 UI；阈值读表）"
+  },
+  {
+   "file": "ui/hud.gd",
+   "symbol": "_build_top_bar()",
+   "value": "12",
    "class": "ui",
    "reason": "HUD 布局/字号/配色/表盘节拍（纯 UI；阈值读表）"
   },
@@ -10344,6 +10366,111 @@
    "value": "1.0",
    "class": "presentation",
    "reason": "夜色/严寒/暖光覆盖层视觉常量（渐隐时长/alpha/环数/音效；纯表现）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_BTN_CM",
+   "value": "10",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_BTN_CM",
+   "value": "16",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_BTN_PM",
+   "value": "12",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_BTN_PM",
+   "value": "14",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_PANEL_CM",
+   "value": "14",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_PANEL_CM",
+   "value": "16",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_PANEL_PM",
+   "value": "18",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "_build_content()",
+   "value": "12",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "_build_content()",
+   "value": "14",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "_build_content()",
+   "value": "18",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "_kit_style()",
+   "value": "0.0",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "b",
+   "value": "14",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "card",
+   "value": "12",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "confirm",
+   "value": "16",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "lbl",
+   "value": "12",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
   },
   {
    "file": "ui/token_ledger_ui.gd",

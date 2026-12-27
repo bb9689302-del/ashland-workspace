@@ -22,6 +22,10 @@ var model_config_ui: ModelConfigUi = null
 var token_ledger_ui: TokenLedgerUi = null
 ## S1-A #8：Esc 菜单（开发工具子页：模型配置 / Token 流水）
 var esc_menu: EscMenu = null
+## T-089：搭子预设（6 核心人设 + 7 形象同一步选；s2_preset 存档分节；HUD 头像/人设名/言行状态随选切换）
+##   persona_id 写状态/存档/HUD 为真接线；言行通道当前锚 = persona_anchor.txt 单锚，卡片文本未入 prompt（诚实标注待接）
+var persona_state: PersonaState = null
+var preset_ui: PresetUi = null
 ## C 全局调校面板：仅调试模式创建（默认隐藏，F9 开关；覆写只写内存/user://，不改 config）
 var tuning_panel: TuningPanel = null
 var macro_runner: MacroRunner = null
@@ -96,7 +100,11 @@ func _ready() -> void:
 	log_writer.write_row("proc", "system", "", "rule", 0, 0, 0, "ok")
 	# B0 存档地基：启动读档（失败/版本不符→回退默认值不崩，warns 留档）；分节由属主系统注册
 	save_manager = SaveManager.new()
+	# T-089：搭子预设分节（s2_preset）注册须先于读档（B0 口径：读档只认已注册节），读档后取回存档覆写（id 失效回退默认）
+	persona_state = PersonaState.new()
+	persona_state.configure(save_manager, GameTables.get_shared())
 	save_manager.load_from_disk()
+	persona_state.restore_from_save()
 	# WP3：子进程管理（D4）—— 模型 sha256 校验 → 拉起 llama-server（隐藏控制台 + cwd=runtime/）→ 握手 → 5 s 心跳
 	proc_manager = ProcManager.new()
 	proc_manager.name = "ProcManager"
@@ -136,6 +144,18 @@ func _ready() -> void:
 		add_child(esc_menu)
 	esc_menu.configure(hud, model_config_ui, token_ledger_ui)
 	input_layer.esc_menu = esc_menu
+	# T-089：搭子预设界面（Esc 设置页「搭子预设」可再换更好）；交互启动自动打开一步选 6+7，确认进图
+	preset_ui = get_node_or_null("PresetUi") as PresetUi
+	if preset_ui == null:
+		preset_ui = PresetUi.new()
+		preset_ui.name = "PresetUi"
+		add_child(preset_ui)
+	preset_ui.configure(persona_state, hud)
+	esc_menu.preset_ui = preset_ui
+	input_layer.preset_ui = preset_ui
+	if not script_mode:
+		persona_state.apply_to_hud(hud)
+		preset_ui.open("startup")
 	# C 全局调校面板（host 2026-12-27）：仅调试模式创建（OS.is_debug_build() 或 --tuning），F9 开关，默认隐藏
 	var tuning_enabled := OS.is_debug_build()
 	for a_tune in OS.get_cmdline_user_args():
@@ -184,6 +204,8 @@ func _ready() -> void:
 	#        状态经济（tick + 体力消耗阻挡）真实运行默认开；`--script` 回归脚本默认关（保 wp1/wp5/wp6 既有精确断言确定性），
 	#        `--with-status-tick` 或脚本里显式置 status_ticker.enabled / tables.enforce_stamina_costs = true 可打开（wp6.5 测试即如此）。
 	tables = GameTables.reload_shared()
+	# T-089：预设状态回填新表实例（persona/skin 校验与展示名读同一份）
+	persona_state.refresh_tables(tables)
 	# S1 收口欠账：窗口标题读 s1_visual.json::hud.window_title（不改 project.godot config/name，user:// 目录不变）
 	get_window().title = tables.visual_str(["hud", "window_title"], "烬土 Ashland")
 	var script_mode2 := OS.get_cmdline_args().has("--script")

@@ -84,6 +84,8 @@ var bag_ui: BagUI = null
 var death: DeathManager = null
 ## S1-A #8：Esc 菜单（main.gd 注入；Esc 开关，菜单打开时世界键鼠挂起）
 var esc_menu: EscMenu = null
+## T-089：搭子预设界面（打开时拦截世界键鼠；Esc 直关由本层调用 close()）
+var preset_ui: PresetUi = null
 var crafting: CraftingModel = null
 ## D13a：最小聊天输入窗（Enter 开关 / 输入态游戏键全部挂起 / 世界不暂停）
 var chat_ui: ChatInputUi = null
@@ -165,6 +167,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 			esc_menu.close()
 			hud.set_feedback("▶ 关闭菜单（Esc）")
+		return
+	# T-089：搭子预设打开时拦截世界键鼠（同 Esc 菜单规则；LineEdit 文本走 GUI 通道）；Esc 直关（未确认选择不落盘，默认档已生效）
+	if preset_ui != null and preset_ui.is_open():
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+			preset_ui.close()
+			hud.set_feedback("▶ 关闭搭子预设（当前选择未确认不生效；Esc 菜单设置页可再换）")
 		return
 	# S0-03 死亡态禁操作：hp=0 立即死亡后，世界键鼠/快捷键/点击全部不响应（死亡面板按钮走 GUI 自己的通道）
 	if death != null and death.is_dead():
