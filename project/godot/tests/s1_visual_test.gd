@@ -132,7 +132,12 @@ func _run() -> void:
 		var srm: Dictionary = sb.get("side", {})
 		check(bool(srm.get("idle", false)) and bool(srm.get("walk", false)) and bool(srm.get("run", false)) and bool(srm.get("gather", false)) and bool(srm.get("attack", false)), "%s side：五动作全 ready（旧 6×5 表）" % vid)
 	var tv: Dictionary = gt.visual_path(["facing", "views", "threat"], {})
-	check(not bool(tv.get("sheet_ready", false)), "threat 仍 sheet_ready=false（未接入新表）")
+	check(bool(tv.get("sheet_ready", false)), "threat sheet_ready=true（S1-A2 腐犬 down 表接入，A-093）")
+	var tt: Dictionary = tv.get("tex_by_facing", {})
+	check(String(tt.get("down", "")).ends_with("monster_wasteland_dog_sheet_down.png"), "threat tex_by_facing.down 指向腐犬 down 表")
+	var tsb: Dictionary = tv.get("sheet_ready_by_facing", {})
+	var tdown: Dictionary = tsb.get("down", {})
+	check(bool(tdown.get("idle", false)) and bool(tdown.get("move", false)) and not bool(tdown.get("attack", true)) and not bool(tdown.get("hit", true)) and not bool(tdown.get("death", true)), "threat down：idle/move ready、attack/hit/death 缺帧")
 	# 素材：4 张新 png 存在且 432×440；cell/anchor 契约
 	var new_sheets := [
 		"res://assets/jintu/sheets/player_sheet_down.png",

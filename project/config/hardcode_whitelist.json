@@ -13,8 +13,8 @@
   "s1_deferred"
  ],
  "stats": {
-  "files_scanned": 52,
-  "hits": 1860,
+  "files_scanned": 55,
+  "hits": 1938,
   "entries": 1387,
   "by_class": {
    "engine": 793,
