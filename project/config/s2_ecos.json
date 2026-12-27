@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "_comment": "T-085 三生态独立体系（占位素材版，2026-12-27）。三套生态（废土荒原/绿洲/变异区）全字段本表内定义：ID 前缀/地面占位色/物件 subs/怪物/掉落/名称/音效键/图鉴 各自独立，禁止跨生态复用 ID 或素材键；跨生态只经 boundary.transition_biomes 过渡带，band 内禁落生态专属物件（world._spawn_eco_props 串戏保护强制）。biome_to_eco 为占位映射（现役掩码色板 s1_map2.json::biome_rgb；掩码重画后只改本表不改代码）。参考 A-097-PLAY/A-098-ART/A-099-PLAN 仅取色卡/密度数值，不扩玩法不新增系统。落点坐标经块掩码（map2_blocks_manifest 四块 512x320）按引擎最近邻口径逐点校验：land + 落点 eco 与 biome→eco 映射一致 + 8 向 band（prop_keepout_band_m=1.0，占位掩码异质度高、菌区 2.0m 无合法落点，掩码重画后回调）+ 距铁节点/入口/锚点 ≥3m；坐标均为掩码网格对齐（0.125m 步进），消除取整漂移。",
+  "_comment": "T-085 三生态独立体系（占位素材版，2026-12-27；A-108-ENG 就地对齐 A-106-PLAY 火花分域口径：生态 id eco_wl/eco_oa/eco_mu、前缀 wl_/oa_/mu_，与 s2_vfx.json::biomes 键名 wl/oa/mu 同源）。三套生态（废土荒原/绿洲/变异区）全字段本表内定义：ID 前缀/地面占位色/物件 subs/怪物/掉落/名称/音效键/图鉴 各自独立，禁止跨生态复用 ID 或素材键；跨生态只经 boundary.transition_biomes 过渡带，band 内禁落生态专属物件（world._spawn_eco_props 串戏保护强制）。biome_to_eco 为占位映射（现役掩码色板 s1_map2.json::biome_rgb；掩码重画后只改本表不改代码）。参考 A-097-PLAY/A-098-ART/A-099-PLAN 仅取色卡/密度数值，不扩玩法不新增系统。落点坐标经块掩码（map2_blocks_manifest 四块 512x320）按引擎最近邻口径逐点校验：land + 落点 eco 与 biome→eco 映射一致 + 8 向 band（prop_keepout_band_m=1.0，占位掩码异质度高、菌区 2.0m 无合法落点，掩码重画后回调）+ 距铁节点/入口/锚点 ≥3m；坐标均为掩码网格对齐（0.125m 步进），消除取整漂移。",
   "active": true,
-  "eco_prefixes": ["wst_", "oas_", "mut_"],
+  "eco_prefixes": ["wl_", "oa_", "mu_"],
   "biome_to_eco": {
-    "scorched_open": "eco_wst",
-    "open_transition": "eco_wst",
-    "path": "eco_wst",
-    "camp_ground": "eco_oas",
-    "shallow": "eco_oas",
-    "mycelium_dense_a": "eco_mut",
-    "mycelium_wet_b": "eco_mut",
+    "scorched_open": "eco_wl",
+    "open_transition": "eco_wl",
+    "path": "eco_wl",
+    "camp_ground": "eco_oa",
+    "shallow": "eco_oa",
+    "mycelium_dense_a": "eco_mu",
+    "mycelium_wet_b": "eco_mu",
     "deep_water": null,
     "connector_deck": null
   },
@@ -22,79 +22,79 @@
     "_rule": "生态专属物件禁入过渡带 band（spawn 时按落点 biome 8 向采样强制 skip）；威胁落点过渡带不设禁（threat_keepout_band_m=0，可游走跨带）。band=1.0m：占位掩码异质度高（map2 四块 open_transition 占比大），2.0m 在菌区无合法落点，掩码重画后回调 2.0m。"
   },
   "ecos": {
-    "eco_wst": {
+    "eco_wl": {
       "label": "废土荒原",
-      "prefix": "wst_",
+      "prefix": "wl_",
       "ground_placeholder_rgb": [168, 142, 66],
       "ground_style": "yellow_sand_ruins",
       "_style_note": "黄色/黄沙废墟风；色卡参考 A-098-ART 焦土块，掩码重画前仅作占位色值登记",
       "props": [
-        { "id": "wst_tree_01", "sub": "wst_tree", "pos_m": [105.875, 69.875], "label": "锈干枯树" },
-        { "id": "wst_tree_02", "sub": "wst_tree", "pos_m": [121.0, 44.125], "label": "锈干枯树" },
-        { "id": "wst_rock_01", "sub": "wst_rock", "pos_m": [98.5, 74.0], "label": "焦岩" },
-        { "id": "wst_relic_01", "sub": "wst_relic", "pos_m": [75.5, 75.625], "label": "废墟残骸" }
+        { "id": "wl_tree_01", "sub": "wl_tree", "pos_m": [105.875, 69.875], "label": "锈干枯树" },
+        { "id": "wl_tree_02", "sub": "wl_tree", "pos_m": [121.0, 44.125], "label": "锈干枯树" },
+        { "id": "wl_rock_01", "sub": "wl_rock", "pos_m": [98.5, 74.0], "label": "焦岩" },
+        { "id": "wl_relic_01", "sub": "wl_relic", "pos_m": [75.5, 75.625], "label": "废墟残骸" }
       ],
       "defaults": {
-        "wst_tree": { "harvestable": true, "blocking": true, "footprint_m": [1.6, 1.6], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [124, 98, 44] } },
-        "wst_rock": { "harvestable": true, "blocking": true, "footprint_m": [1.4, 1.4], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [96, 88, 72] } },
-        "wst_relic": { "harvestable": false, "blocking": true, "footprint_m": [2.0, 2.0], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [86, 74, 58] } }
+        "wl_tree": { "harvestable": true, "blocking": true, "footprint_m": [1.6, 1.6], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [124, 98, 44] } },
+        "wl_rock": { "harvestable": true, "blocking": true, "footprint_m": [1.4, 1.4], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [96, 88, 72] } },
+        "wl_relic": { "harvestable": false, "blocking": true, "footprint_m": [2.0, 2.0], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [86, 74, 58] } }
       },
-      "threat": { "id": "wst_hound", "label": "锈颚犬", "hp": 60.0, "move_speed_mps": 1.9, "aggro_radius_m": 4.0 },
-      "drops": [ { "id": "wst_scrap", "label": "锈铁片", "from_prop": "wst_tree" } ],
-      "sfx": { "ambient": "sfx_wst_ambient_wind", "hit": "sfx_wst_hit_rust" },
+      "threat": { "id": "wl_hound", "label": "锈颚犬", "hp": 60.0, "move_speed_mps": 1.9, "aggro_radius_m": 4.0 },
+      "drops": [ { "id": "wl_scrap", "label": "锈铁片", "from_prop": "wl_tree" } ],
+      "sfx": { "ambient": "sfx_wl_ambient_wind", "hit": "sfx_wl_hit_rust" },
       "codex": [
-        { "id": "wst_codex_wst_tree", "label": "锈干枯树", "kind": "prop" },
-        { "id": "wst_codex_wst_hound", "label": "锈颚犬", "kind": "threat" }
+        { "id": "wl_codex_wl_tree", "label": "锈干枯树", "kind": "prop" },
+        { "id": "wl_codex_wl_hound", "label": "锈颚犬", "kind": "threat" }
       ]
     },
-    "eco_oas": {
+    "eco_oa": {
       "label": "绿洲",
-      "prefix": "oas_",
+      "prefix": "oa_",
       "ground_placeholder_rgb": [96, 142, 88],
       "ground_style": "water_oasis_green",
       "_style_note": "水源+绿植风；marsh 块水岸占位，掩码重画前仅作占位色值登记",
       "props": [
-        { "id": "oas_reed_01", "sub": "oas_reed", "pos_m": [58.25, 49.0], "label": "芦苇" },
-        { "id": "oas_fern_01", "sub": "oas_fern", "pos_m": [50.875, 68.75], "label": "水蕨" },
-        { "id": "oas_stone_01", "sub": "oas_stone", "pos_m": [8.25, 62.0], "label": "卵石" },
-        { "id": "oas_reed_02", "sub": "oas_reed", "pos_m": [24.125, 46.0], "label": "芦苇" }
+        { "id": "oa_reed_01", "sub": "oa_reed", "pos_m": [58.25, 49.0], "label": "芦苇" },
+        { "id": "oa_fern_01", "sub": "oa_fern", "pos_m": [50.875, 68.75], "label": "水蕨" },
+        { "id": "oa_stone_01", "sub": "oa_stone", "pos_m": [8.25, 62.0], "label": "卵石" },
+        { "id": "oa_reed_02", "sub": "oa_reed", "pos_m": [24.125, 46.0], "label": "芦苇" }
       ],
       "defaults": {
-        "oas_reed": { "harvestable": true, "blocking": false, "footprint_m": [0.8, 0.8], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [110, 148, 84] } },
-        "oas_fern": { "harvestable": true, "blocking": false, "footprint_m": [0.8, 0.8], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [92, 138, 78] } },
-        "oas_stone": { "harvestable": true, "blocking": true, "footprint_m": [1.4, 1.4], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [104, 116, 108] } }
+        "oa_reed": { "harvestable": true, "blocking": false, "footprint_m": [0.8, 0.8], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [110, 148, 84] } },
+        "oa_fern": { "harvestable": true, "blocking": false, "footprint_m": [0.8, 0.8], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [92, 138, 78] } },
+        "oa_stone": { "harvestable": true, "blocking": true, "footprint_m": [1.4, 1.4], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [104, 116, 108] } }
       },
-      "threat": { "id": "oas_croak", "label": "绿潭蛙", "hp": 60.0, "move_speed_mps": 1.9, "aggro_radius_m": 4.0 },
-      "drops": [ { "id": "oas_herb", "label": "清凉草", "from_prop": "oas_fern" } ],
-      "sfx": { "ambient": "sfx_oas_ambient_water", "hit": "sfx_oas_hit_splash" },
+      "threat": { "id": "oa_croak", "label": "绿潭蛙", "hp": 60.0, "move_speed_mps": 1.9, "aggro_radius_m": 4.0 },
+      "drops": [ { "id": "oa_herb", "label": "清凉草", "from_prop": "oa_fern" } ],
+      "sfx": { "ambient": "sfx_oa_ambient_water", "hit": "sfx_oa_hit_splash" },
       "codex": [
-        { "id": "oas_codex_oas_reed", "label": "芦苇", "kind": "prop" },
-        { "id": "oas_codex_oas_croak", "label": "绿潭蛙", "kind": "threat" }
+        { "id": "oa_codex_oa_reed", "label": "芦苇", "kind": "prop" },
+        { "id": "oa_codex_oa_croak", "label": "绿潭蛙", "kind": "threat" }
       ]
     },
-    "eco_mut": {
+    "eco_mu": {
       "label": "变异区",
-      "prefix": "mut_",
+      "prefix": "mu_",
       "ground_placeholder_rgb": [104, 88, 124],
       "ground_style": "grey_purple_fungi_forest",
       "_style_note": "灰紫菌类森林风；myco_forest 块色卡占位，掩码重画前仅作占位色值登记",
       "props": [
-        { "id": "mut_cap_01", "sub": "mut_cap", "pos_m": [76.625, 9.625], "label": "紫孢伞" },
-        { "id": "mut_cap_02", "sub": "mut_cap", "pos_m": [108.625, 6.625], "label": "紫孢伞" },
-        { "id": "mut_stalk_01", "sub": "mut_stalk", "pos_m": [70.5, 8.25], "label": "菌杆" },
-        { "id": "mut_crystal_01", "sub": "mut_crystal", "pos_m": [79.0, 4.25], "label": "盐晶簇" }
+        { "id": "mu_cap_01", "sub": "mu_cap", "pos_m": [76.625, 9.625], "label": "紫孢伞" },
+        { "id": "mu_cap_02", "sub": "mu_cap", "pos_m": [108.625, 6.625], "label": "紫孢伞" },
+        { "id": "mu_stalk_01", "sub": "mu_stalk", "pos_m": [70.5, 8.25], "label": "菌杆" },
+        { "id": "mu_crystal_01", "sub": "mu_crystal", "pos_m": [79.0, 4.25], "label": "盐晶簇" }
       ],
       "defaults": {
-        "mut_cap": { "harvestable": true, "blocking": true, "footprint_m": [1.6, 1.6], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [124, 96, 150] } },
-        "mut_stalk": { "harvestable": true, "blocking": false, "footprint_m": [0.8, 0.8], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [138, 120, 152] } },
-        "mut_crystal": { "harvestable": true, "blocking": true, "footprint_m": [1.4, 1.4], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [150, 140, 168] } }
+        "mu_cap": { "harvestable": true, "blocking": true, "footprint_m": [1.6, 1.6], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [124, 96, 150] } },
+        "mu_stalk": { "harvestable": true, "blocking": false, "footprint_m": [0.8, 0.8], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [138, 120, 152] } },
+        "mu_crystal": { "harvestable": true, "blocking": true, "footprint_m": [1.4, 1.4], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [150, 140, 168] } }
       },
-      "threat": { "id": "mut_crawler", "label": "菌斑爬行者", "hp": 60.0, "move_speed_mps": 1.9, "aggro_radius_m": 4.0 },
-      "drops": [ { "id": "mut_spore", "label": "孢子团", "from_prop": "mut_cap" } ],
-      "sfx": { "ambient": "sfx_mut_ambient_drone", "hit": "sfx_mut_hit_spore" },
+      "threat": { "id": "mu_crawler", "label": "菌斑爬行者", "hp": 60.0, "move_speed_mps": 1.9, "aggro_radius_m": 4.0 },
+      "drops": [ { "id": "mu_spore", "label": "孢子团", "from_prop": "mu_cap" } ],
+      "sfx": { "ambient": "sfx_mu_ambient_drone", "hit": "sfx_mu_hit_spore" },
       "codex": [
-        { "id": "mut_codex_mut_cap", "label": "紫孢伞", "kind": "prop" },
-        { "id": "mut_codex_mut_crawler", "label": "菌斑爬行者", "kind": "threat" }
+        { "id": "mu_codex_mu_cap", "label": "紫孢伞", "kind": "prop" },
+        { "id": "mu_codex_mu_crawler", "label": "菌斑爬行者", "kind": "threat" }
       ]
     }
   }

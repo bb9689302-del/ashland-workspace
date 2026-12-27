@@ -23,3 +23,6 @@ window/stretch/aspect="keep"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.07, 0.06, 0.055, 1)
+[autoload]
+
+FXKit="*res://fx/fx_kit.gd"

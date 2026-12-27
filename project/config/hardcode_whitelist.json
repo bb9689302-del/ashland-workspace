@@ -13,12 +13,12 @@
   "s1_deferred"
  ],
  "stats": {
-  "files_scanned": 57,
-  "hits": 2041,
-  "entries": 1499,
+  "files_scanned": 58,
+  "hits": 2075,
+  "entries": 1531,
   "by_class": {
    "engine": 869,
-   "presentation": 285,
+   "presentation": 317,
    "tolerance": 21,
    "s1_deferred": 49,
    "ui": 275
@@ -78,7 +78,8 @@
    "ui/token_ledger_ui.gd": 12,
    "ui/tuning_panel.gd": 33,
    "ui/wheel.gd": 31,
-   "systems/eco_registry.gd": 2
+   "systems/eco_registry.gd": 2,
+   "fx/fx_kit.gd": 32
   }
  },
  "entries": [
@@ -10574,6 +10575,230 @@
    "value": "0.1",
    "class": "presentation",
    "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "<top>",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_clock",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_end_hitstop()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_flash_off()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_process()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.04",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.25",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.5",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "14.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "2.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_trauma",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "a",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "add_trauma()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "add_trauma()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "0.38",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "0.5",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "0.55",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "6.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "decay",
+   "value": "1.6",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "dur",
+   "value": "0.07",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "dur",
+   "value": "0.08",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "flash()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "hitstop()",
+   "value": "0.04",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "max_off",
+   "value": "12.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "style_mode",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "telegraph()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "telegraph()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "total",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "total",
+   "value": "1.2",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "ts",
+   "value": "0.05",
+   "class": "presentation",
+   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
   }
  ]
 }

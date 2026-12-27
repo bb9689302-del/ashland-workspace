@@ -373,7 +373,7 @@ func _spawn_props() -> void:
         queue_redraw()
 
 ## T-085 三生态独立体系（A-106-ENG，占位素材版）：s2_ecos.json 各生态 props 独立生成
-## （废土荒原/绿洲/变异区；ID 前缀 wst_/oas_/mut_ 隔离，名称/产出读各生态独立表）。
+## （废土荒原/绿洲/变异区；ID 前缀 wl_/oa_/mu_ 隔离〔A-106-PLAY 火花分域口径为真源〕，名称/产出读各生态独立表）。
 ## 串戏保护三重门：
 ##   ① 落点 biome→eco 映射（s2_ecos.json::biome_to_eco）必须等于物件所属生态，否则 skip=eco_mismatch；
 ##   ② 落点在过渡带 band（boundary.prop_keepout_band_m）内 skip=transition_band（EcoRegistry 八向采样）；

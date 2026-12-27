@@ -4,7 +4,7 @@ extends SceneTree
 ## 覆盖：
 ##   A 表独立：s2_ecos 启用；三生态齐（前缀互异）；各生态 props/threat/drops/sfx/codex 全带本生态前缀；跨生态零重 ID
 ##   B 映射完备：s1_map2 biome_classes 9 类每类都在 biome_to_eco 有键；值非空则必是三生态之一
-##   C 产出独立：yield_for(wst_tree)→wst_scrap（生态 drops 命中，不经旧资源表）
+##   C 产出独立：yield_for(wl_tree)→wl_scrap（生态 drops 命中，不经旧资源表）
 ##   D 实机（map2_v1）：三生态物件均落地且落点 eco 复核一致；无 eco_mismatch/transition_band skip；spawn_tick rec 带 eco 字段
 
 var passes: int = 0
@@ -51,7 +51,7 @@ func _run() -> void:
         # ---- A. 表独立
         check(tbl.s2_ecos_enabled(), "A s2_ecos 启用且非空")
         var ecos := tbl.s2_ecos_list()
-        check(ecos.has("eco_wst") and ecos.has("eco_oas") and ecos.has("eco_mut"), "A 三生态齐（废土荒原/绿洲/变异区）")
+        check(ecos.has("eco_wl") and ecos.has("eco_oa") and ecos.has("eco_mu"), "A 三生态齐（废土荒原/绿洲/变异区）")
         var prefixes := tbl.s2_ecos_prefixes()
         check(prefixes.size() == 3, "A 前缀清单 = 3 项")
         var pref_ok := true
@@ -114,8 +114,8 @@ func _run() -> void:
         check(val_ok, "B 映射值 = null 或三生态之一")
 
         # ---- C. 产出独立
-        var y_wst := tbl.s2_eco_yield_for("wst_tree")
-        check(y_wst.has("wst_scrap"), "C yield_for(wst_tree) → wst_scrap（生态 drops 独立域）")
+        var y_wst := tbl.s2_eco_yield_for("wl_tree")
+        check(y_wst.has("wl_scrap"), "C yield_for(wl_tree) → wl_scrap（生态 drops 独立域）")
         check(tbl.s2_eco_yield_for("tree").is_empty(), "C 旧 tree 不在生态 drops（不串产）")
 
         # ---- D. 实机（map2_v1）
@@ -156,8 +156,8 @@ func _run() -> void:
         check(mismatch == 0, "D 无串戏：落点 eco 复核零 mismatch")
         check(band == 0, "D 无过渡带违例 skip")
 
-        var y_wst2 := world.yield_for("wst_tree")
-        check(y_wst2.has("wst_scrap"), "D world.yield_for(wst_tree) → wst_scrap（实机接线）")
+        var y_wst2 := world.yield_for("wl_tree")
+        check(y_wst2.has("wl_scrap"), "D world.yield_for(wl_tree) → wl_scrap（实机接线）")
 
         threat_ai.enabled = true
         threat_ai.spawner_enabled = true
@@ -167,7 +167,7 @@ func _run() -> void:
         var rec2 := threat_ai.spawn_tick(Time.get_ticks_msec(), 1, false, cam_center, Vector2(640.0, 360.0))
         check(bool(rec2.get("ok", false)), "D spawn_tick() ok=true")
         check(rec2.has("eco"), "D spawn_tick rec 带 eco 字段（生态怪分派）")
-        var valid_ecos := ["eco_wst", "eco_oas", "eco_mut"]
+        var valid_ecos := ["eco_wl", "eco_oa", "eco_mu"]
         check(valid_ecos.has(String(rec2.get("eco", ""))), "D spawn_tick eco ∈ 三生态（实得 %s）" % String(rec2.get("eco", "")))
 
         print("== passes=%d fails=%d" % [passes, fails.size()])

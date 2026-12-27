@@ -40,6 +40,7 @@ const ENGINE_FILES := {
         "s2_weather": "s2_weather.json",
         "s2_props": "s2_props.json",
         "s2_ecos": "s2_ecos.json",
+        "s2_vfx": "s2_vfx.json",
 }
 ## S1-B（LAW-1502 §1）：缺表/缺键时的工程侧缺省回退（= 当前表值；只缺键时用 + _miss，不改 GLM 表）
 const FALLBACK_S1_REGEN_DAYS := {"tree": 1, "rock": 1, "grass": 1, "iron_node": 2}
@@ -106,6 +107,8 @@ var s2_weather_cfg: Dictionary = {}
 var s2_props_cfg: Dictionary = {}
 ## T-085 三生态独立体系：config/s2_ecos.json 只读缓存（废土荒原/绿洲/变异区，A-106-ENG）
 var s2_ecos_cfg: Dictionary = {}
+## A-106-VFX 首批动态效果：config/s2_vfx.json 只读缓存（方案 B 收口，FXKit 经 vfx_val 吃 TuningOverrides）
+var s2_vfx_cfg: Dictionary = {}
 var map2_manifest: Dictionary = {}
 var map2_manifest_loaded: bool = false
 var _map2_blocks: Array = []
@@ -162,6 +165,7 @@ func load_dir(dir: String) -> bool:
         s2_weather_cfg = _read_json_opt(ENGINE_FILES["s2_weather"])
         s2_props_cfg = _read_json_opt(ENGINE_FILES["s2_props"])
         s2_ecos_cfg = _read_json_opt(ENGINE_FILES["s2_ecos"])
+        s2_vfx_cfg = _read_json_opt(ENGINE_FILES["s2_vfx"])
         _load_map2_manifest()
         _load_map2_connectors()
         partner_mirror = bool(status_cfg.get("partner_mirror", false))
@@ -1126,6 +1130,28 @@ func s2_eco_yield_for(sub: String) -> Dictionary:
                         if String(dd.get("from_prop", "")) == sub and String(dd.get("id", "")) != "":
                                 return {String(dd.get("id", "")): 1}
         return {}
+
+# ===== A-106-VFX 首批动态效果（方案 B 收口，README_INTEGRATION §2.2）：s2_vfx.json 只读访问器 =====
+## vfx_val(["fx","hit","flash_s"]) → 值或 null；FXKit 缺键走自身回退（不崩）。
+## TuningOverrides 覆写键口径："s2_vfx.fx.hit.flash_s"（vfx_val 内查询，优先于表）。
+func vfx_val(path: Array) -> Variant:
+        var cur: Variant = s2_vfx_cfg
+        var key := "s2_vfx"
+        for k in path:
+                key += "." + String(k)
+        var tun := TuningOverrides.num(key)
+        if not is_nan(tun):
+                return tun
+        for k2 in path:
+                if typeof(cur) != TYPE_DICTIONARY or not (cur as Dictionary).has(k2):
+                        return null
+                cur = (cur as Dictionary)[k2]
+        return cur
+
+## vfx_biome("wl"/"oa"/"mu") → biomes 节（含 ambient_tint/telegraph_color/style 等）；缺键 → {}
+func vfx_biome(biome: String) -> Dictionary:
+        var v: Variant = vfx_val(["biomes", biome])
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
 
 func map2_missing() -> Array:
         return _map2_missing.duplicate()
