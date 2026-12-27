@@ -36,6 +36,8 @@ var crafting: CraftingModel = null
 var threat_ai: ThreatAI = null
 ## S1-B #1/#2：世界活性驱动器（资源再生黎明复活 + 刷怪补充器；读 s1_world / s1_raid / s1_world_runtime）
 var world_life: WorldLife = null
+## B0 存档地基（A-090-ENG §二 B0）：分节持久化管理器（标记/设置等属主节随各批注册）；节流写盘+退出终写
+var save_manager: SaveManager = null
 var death_manager: DeathManager = null
 var death_panel: DeathPanel = null
 ## WP9 批 3：S0-01 光与夜（F-06 夜色/严寒晕影/火把营火暖光 + 天黑前 60 s 音效）
@@ -88,6 +90,9 @@ func _ready() -> void:
 	input_layer.telemetry = log_writer
 	hover_outline.partner_ref = partner
 	log_writer.write_row("proc", "system", "", "rule", 0, 0, 0, "ok")
+	# B0 存档地基：启动读档（失败/版本不符→回退默认值不崩，warns 留档）；分节由属主系统注册
+	save_manager = SaveManager.new()
+	save_manager.load_from_disk()
 	# WP3：子进程管理（D4）—— 模型 sha256 校验 → 拉起 llama-server（隐藏控制台 + cwd=runtime/）→ 握手 → 5 s 心跳
 	proc_manager = ProcManager.new()
 	proc_manager.name = "ProcManager"
@@ -382,6 +387,8 @@ func _update_map_camera() -> void:
 	map_camera.global_position = Vector2(cx, cy)
 
 func _process(delta: float) -> void:
+	if save_manager != null:
+		save_manager.tick_autosave(Time.get_ticks_msec())
 	_update_map_camera()
 	_s1d_tick(delta)
 
@@ -535,6 +542,9 @@ func _on_restart_requested() -> void:
 		input_layer.command_executed.emit(input_layer.last_command)
 
 func _exit_tree() -> void:
+	# B0 存档：退出终写一次（节流口径外的保底落盘）
+	if save_manager != null and save_manager.dirty:
+		save_manager.save_to_disk()
 	# 正常退出路径：停止子进程（优雅 → 3 s → 强杀），删 llama.pid；崩溃/强杀由监督进程与 Job Object 兜底
 	if proc_manager != null:
 		print("[main] _exit_tree → shutdown ProcManager (state=%s pid=%d port=%d)" % [proc_manager.state, proc_manager.llama_pid, proc_manager.port])

@@ -15,9 +15,9 @@
  "stats": {
   "files_scanned": 52,
   "hits": 1860,
-  "entries": 1386,
+  "entries": 1387,
   "by_class": {
-   "engine": 792,
+   "engine": 793,
    "presentation": 254,
    "tolerance": 17,
    "s1_deferred": 48,
@@ -9779,6 +9779,13 @@
    "value": "16",
    "class": "ui",
    "reason": "Q 轮盘几何/配色/扇区（纯 UI）"
+  },
+  {
+   "file": "systems/save_manager.gd",
+   "symbol": "AUTOSAVE_MIN_INTERVAL_MS",
+   "value": "5000",
+   "class": "engine",
+   "reason": "B0 存档自动落盘最小间隔 ms（节流引擎参数，非玩法数值）"
   }
  ]
 }
