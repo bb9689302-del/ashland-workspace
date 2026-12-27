@@ -90,15 +90,9 @@ func _physics_process(delta: float) -> void:
                 velocity = Vector2.ZERO
         var before := pos
         move_and_slide()
-        # HACK-WORKAROUND: 深水暂无物理碰撞体
-        # 目的：深水/blocked 格不可通行，保持 walkmask 口径不回退
-        # 原因：walkmask→StaticBody2D 碰撞烘焙管线本轮未铺（T-082 小样只收物件/边界物理）
-        # 移除条件：地图掩码转物理碰撞体（mask bake）落地
-        # 正式替代：world build 时按 walkmask 生成合并碰撞多边形（下轮铺全图时实施）
+        # LAW-1702 收口（A-103-ENG）：旧 HACK-WORKAROUND（move_and_slide 后 walk_status_at 回退）已按四要素移除条件删除——
+        # 深水/blocked 格现由 walkmask mask bake 物理墙（world.gd::_spawn_walkmask_walls，StaticBody2D 层 2）物理挡住。
         var api := EntityAPI.active()
-        if api != null and api.map_v1_active() and api.walk_status_at(pos) == EntityAPI.WALK_BLOCKED:
-                velocity = Vector2.ZERO
-                pos = before
         # fixture_wp9 冻结回归口径：非 map 档保留旧 PLAY_RECT clamp（T-082 物理口径仅 map 档生效）
         if api == null or not api.map_v1_active():
                 var r := EntityAPI.PLAY_RECT

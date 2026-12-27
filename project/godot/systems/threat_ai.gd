@@ -83,10 +83,20 @@ func _speed_px() -> float:
 	var t: GameTables = tables if tables != null else GameTables.get_shared()
 	return t.movement_px_s("threat")
 
-## MAP1：腐犬位移统一入口（map_v1 → resolve_walkable + 浅水 ×0.6，不穿湖/水洼；fixture → 旧 clamp）
-func _move_unit(o: Entity, goal: Vector2, step_px: float) -> Vector2:
+## MAP1/MAP2：腐犬位移统一入口。T-082 物理化（A-103-ENG）：腐犬懒挂脚底物理（EntityAPI.ensure_feet_physics），
+## velocity + move_and_slide() —— 深水 mask bake 墙/物件/边界墙物理挡住沿边滑（禁手写 clamp）；
+## 浅水减速仍读 walk_speed_mul（逻辑口径不变）；fixture → 旧 clamp。
+func _move_unit(o: Entity, goal: Vector2, step_px: float, delta: float) -> Vector2:
 	if api != null and api.map_v1_active():
-		return api.resolve_walkable(o.pos, o.pos.move_toward(goal, step_px * api.walk_speed_mul(o.pos)))
+		EntityAPI.ensure_feet_physics(o)
+		var to := o.pos.move_toward(goal, step_px * api.walk_speed_mul(o.pos))
+		var dir := to - o.pos
+		if dir.length() < 0.01:
+			return o.pos
+		o.velocity = dir / maxf(delta, 0.0001)
+		o.move_and_slide()
+		o.velocity = Vector2.ZERO
+		return o.pos
 	return api.clamp_to_play_area(o.pos.move_toward(goal, step_px))
 
 func _nearest_target(o: Entity, max_px: float) -> Entity:
@@ -167,7 +177,7 @@ func _process(delta: float) -> void:
 						if float(u["lose_t"]) >= lose_s:
 							_set_state(u, "return")
 						else:
-							o.pos = _move_unit(o, tgt2.pos, minf(speed_px * delta, d))
+							o.pos = _move_unit(o, tgt2.pos, minf(speed_px * delta, d), delta)
 			"windup":
 				u["t"] = float(u["t"]) - delta
 				has_ring = true
@@ -204,7 +214,7 @@ func _process(delta: float) -> void:
 					u["lose_t"] = 0.0
 					_set_state(u, "idle")
 				else:
-					o.pos = _move_unit(o, sp, speed_px * delta)
+					o.pos = _move_unit(o, sp, speed_px * delta, delta)
 	if has_ring or not windup_log.is_empty():
 		queue_redraw()
 

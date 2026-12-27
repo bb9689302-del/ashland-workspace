@@ -428,14 +428,11 @@ func _physics_process(delta: float) -> void:
                         if api_p != null and api_p.map_v1_active():
                                 # T-082：map 档物理移动 —— move_and_slide() 撞树/石/墙被挡沿边滑（禁手写 clamp 边界）
                                 velocity = facing * speed_px_s() * api_p.walk_speed_mul(pos)
-                                var before := pos
                                 move_and_slide()
                                 pos = global_position
                                 velocity = Vector2.ZERO
-                                # HACK-WORKAROUND: 深水暂无物理碰撞体（同 player.gd 四要素）
-                                # 目的：深水/blocked 格不可通行；原因：mask bake 管线未铺；移除条件：掩码转碰撞体落地；正式替代：walkmask 合并碰撞多边形
-                                if api_p.walk_status_at(pos) == EntityAPI.WALK_BLOCKED:
-                                        pos = before
+                                # LAW-1702 收口（A-103-ENG）：旧深水 HACK-WORKAROUND 已删除——深水/blocked 格由
+                                # walkmask mask bake 物理墙（world.gd::_spawn_walkmask_walls）物理挡住。
                         else:
                                 var r := EntityAPI.PLAY_RECT
                                 pos = Vector2(

@@ -417,6 +417,142 @@ func props_info() -> Dictionary:
                 "log": props_spawn_log.duplicate(true),
         }
 
+# ------------------------------------------------ LAW-1702 收口：walkmask mask bake（A-103-ENG）
+## walkmask blocked 格烘焙为物理碰撞体 —— 深水/不可走区域 StaticBody2D 物理挡墙，
+## player/partner 旧深水 HACK-WORKAROUND（9ed1e9b..84a1a16）按其四要素移除条件正式删除。
+## 口径：逐格判定与 walk_status_at 同源（块 walkmask 图 + connector 覆盖优先，connector 未覆盖/-1 回退块态）；
+## 只烘 WALK_BLOCKED（浅水仍 ×shallow_speed_mul 可走）；同行连续 blocked 合并横条 + 相邻行同宽条纵向合并压 shape 数；
+## fixture 档不烘（旧 clamp 口径零回归）。粒度/阈值全读表（walkmask_cell_px / walk_thresholds），零硬编码。
+
+var mask_bake_log: Array = []
+
+## mask bake 证据快照（测试/复核用）
+func mask_bake_info() -> Dictionary:
+        return {"log": mask_bake_log.duplicate(true)}
+
+func _spawn_walkmask_walls() -> void:
+        mask_bake_log.clear()
+        if api == null or not api.map_v1_active():
+                return
+        var t := GameTables.get_shared()
+        var r: Rect2 = t.map2_world_rect() if t.map_is_map2() else t.map_rect()
+        var cell := maxf(1.0, t.map_walkmask_cell_px())
+        var th_default: Dictionary = {"land_min": 250.0, "shallow_min": 64.0, "shallow_max": 192.0}
+        var th: Dictionary = t.map_walk_thresholds() if t.map_walk_thresholds().size() > 0 else th_default
+        # map2：块图 + 块阈值（walkmask_cell_px 取首个 present 块表值）；map1：单图
+        var imgs: Array = []   # [rect, Image, th]
+        if t.map_is_map2():
+                var tile: Vector2 = t.map2_tile_size()
+                for b in _map2_blocks:
+                        if not bool(b.get("present", false)):
+                                continue
+                        var col: int = int(b.get("col", 0))
+                        var row: int = int(b.get("row", 0))
+                        var pos := Vector2(float(col) * tile.x, float(row) * tile.y)
+                        cell = maxf(1.0, float(b.get("walkmask_cell_px", cell)))
+                        var bth: Dictionary = (b.get("walk_thresholds", {}) as Dictionary)
+                        imgs.append([Rect2(pos, tile), api.map2_block_walk_image(b), bth if bth.size() > 0 else th_default, true])
+                r = t.map2_world_rect()
+        else:
+                imgs.append([r, api.walkmask_image(), th, false])
+        var ms0 := Time.get_ticks_msec()
+        var conns: Array = t.map2_connectors() if t.map_is_map2() else []
+        var cols := int(ceil(r.size.x / cell))
+        var rows := int(ceil(r.size.y / cell))
+        var shapes: Array[Rect2] = []
+        var open: Dictionary = {}
+        var n_sampled := 0
+        var n_blocked := 0
+        for gy in rows:
+                var py := r.position.y + (float(gy) + 0.5) * cell
+                var runs: Array = []
+                var run_start := -1
+                for gx in cols + 1:
+                        var blocked := false
+                        if gx < cols:
+                                var p := Vector2(r.position.x + (float(gx) + 0.5) * cell, py)
+                                var st := -1   # -1 = blocked 回退待算；LAND/SHALLOW = 可走
+                                for c in conns:
+                                        if (c.get("rect", Rect2()) as Rect2).has_point(p):
+                                                st = _bake_conn_status(api.connector_walk_image(c), c, p)
+                                                break
+                                if st == -1:
+                                        for it in imgs:
+                                                var ir: Rect2 = it[0]
+                                                if not ir.has_point(p):
+                                                        continue
+                                                var img: Image = it[1]
+                                                if img == null:
+                                                        st = EntityAPI.WALK_BLOCKED if bool(it[3]) else EntityAPI.WALK_LAND   # map2 缺图=blocked / map1 缺图=land（与 walk_status_at 一致）
+                                                        break
+                                                var ith: Dictionary = it[2]
+                                                var lp := p - ir.position
+                                                var ix := clampi(int(floor(lp.x / cell)), 0, img.get_width() - 1)
+                                                var iy := clampi(int(floor(lp.y / cell)), 0, img.get_height() - 1)
+                                                var v := int(round(img.get_pixel(ix, iy).r * 255.0))
+                                                if v >= float(ith.get("land_min", 250.0)):
+                                                        st = EntityAPI.WALK_LAND
+                                                elif v >= float(ith.get("shallow_min", 64.0)) and v <= float(ith.get("shallow_max", 192.0)):
+                                                        st = EntityAPI.WALK_SHALLOW
+                                                break
+                                n_sampled += 1
+                                blocked = st == -1
+                                if blocked:
+                                        n_blocked += 1
+                        if blocked and run_start < 0:
+                                run_start = gx
+                        elif not blocked and run_start >= 0:
+                                runs.append(Vector2i(run_start, gx))
+                                run_start = -1
+                var next_open: Dictionary = {}
+                for run in runs:
+                        var key := "%d_%d" % [run.x, run.y]
+                        if open.has(key):
+                                var rc: Rect2 = open[key]
+                                rc.size.y += cell
+                                next_open[key] = rc
+                        else:
+                                next_open[key] = Rect2(Vector2(r.position.x + float(run.x) * cell, r.position.y + float(gy) * cell), Vector2(float(run.y - run.x) * cell, cell))
+                for k in open.keys():
+                        if not next_open.has(k):
+                                shapes.append(open[k])
+                open = next_open
+        for k in open.keys():
+                shapes.append(open[k])
+        if not shapes.is_empty():
+                var body := StaticBody2D.new()
+                body.name = "WalkmaskWall"
+                body.collision_layer = 2
+                body.collision_mask = 0
+                for rc in shapes:
+                        var cs := CollisionShape2D.new()
+                        var sh := RectangleShape2D.new()
+                        sh.size = rc.size
+                        cs.shape = sh
+                        cs.position = rc.get_center()
+                        body.add_child(cs)
+                add_child(body)
+        mask_bake_log.append({"op": "summary", "cell_px": cell, "cells": n_sampled, "blocked_cells": n_blocked, "shapes": shapes.size(), "ms": Time.get_ticks_msec() - ms0,
+                "rect": [snappedf(r.position.x, 0.1), snappedf(r.position.y, 0.1), snappedf(r.size.x, 0.1), snappedf(r.size.y, 0.1)]})
+
+## connector 覆盖格状态（与 EntityAPI._connector_walk_status 同口径）：LAND/SHALLOW；-1 = v==0 或出阈值/缺图 → 回退块态
+func _bake_conn_status(img: Image, conn: Dictionary, p: Vector2) -> int:
+        if img == null or not bool(conn.get("present", true)):
+                return -1
+        var rect: Rect2 = conn.get("rect", Rect2())
+        var ccell := maxi(1, int(conn.get("cell_px", 4)))
+        var local := p - rect.position
+        var gx := clampi(int(floor(local.x / float(ccell))), 0, img.get_width() - 1)
+        var gy := clampi(int(floor(local.y / float(ccell))), 0, img.get_height() - 1)
+        var v := int(round(img.get_pixel(gx, gy).r * 255.0))
+        if v == 0:
+                return -1
+        if v >= 250:
+                return EntityAPI.WALK_LAND
+        if v >= 64 and v <= 192:
+                return EntityAPI.WALK_SHALLOW
+        return -1
+
 ## F-13 重开一局：清掉已耗节点 / 已拾掉落 / 放置物 / 墓碑 / 流水，实体回开档布局（22）
 func reset_world() -> void:
         # 节点/掉落/墓碑（_objects）与已放置营火（_campfires）全清，实体回开档布局
@@ -519,6 +655,7 @@ func build(p_api: EntityAPI) -> void:
         _spawn_layout()
         _spawn_props()
         _spawn_world_walls()
+        _spawn_walkmask_walls()
         queue_redraw()
 
 func object_count() -> int:

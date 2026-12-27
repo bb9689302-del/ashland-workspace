@@ -194,6 +194,59 @@ func _run() -> void:
         var ents := main.get_node_or_null("Entities")
         check(ents != null and ents.y_sort_enabled, "Entities y_sort_enabled")
 
+        # ---- G. LAW-1702 收口（A-103-ENG）：walkmask mask bake 物理墙（深水/blocked 物理挡，深水 HACK 已删）
+        var wb := world.mask_bake_info()
+        ev["mask_bake"] = wb
+        var n_shapes := 0
+        var n_blocked := 0
+        var bake_ms := 0
+        for e2 in wb.get("log", []) as Array:
+                var d2: Dictionary = e2 as Dictionary
+                if String(d2.get("op", "")) == "summary":
+                        n_shapes = int(d2.get("shapes", 0))
+                        n_blocked = int(d2.get("blocked_cells", 0))
+                        bake_ms = int(d2.get("ms", 0))
+        check(n_shapes > 0, "mask bake 物理墙 shape >0（shapes=%d，blocked 格=%d，烘焙 %d ms）" % [n_shapes, n_blocked, bake_ms])
+        var wall_body := world.get_node_or_null("WalkmaskWall") as StaticBody2D
+        check(wall_body != null, "WalkmaskWall StaticBody2D 已挂载")
+        if wall_body != null:
+                check(wall_body.collision_layer == 2, "WalkmaskWall collision_layer=2（与玩家/NPC mask 对上）")
+        # G1 深水物理挡：从 blocked 格邻近可走点走向 blocked 格 → 玩家进不了 blocked 格（mask bake 墙 + 10px 脚底圆）
+        var pl := main.get_node_or_null("Entities/Player") as CharacterBody2D
+        if pl != null and wall_body != null:
+                var found := false
+                var wpt := Vector2.ZERO
+                var bpt := Vector2.ZERO
+                var search0 := world.map_rect.get_center()
+                for rad in [48.0, 96.0, 144.0, 192.0, 240.0, 288.0, 336.0, 384.0, 432.0, 480.0, 528.0, 576.0, 624.0]:
+                        if found:
+                                break
+                        for i in 24:
+                                var ang := TAU * float(i) / 24.0
+                                var q := search0 + Vector2(cos(ang), sin(ang)) * rad
+                                if api.walk_status_at(q) == EntityAPI.WALK_LAND:
+                                        for j in 24:
+                                                var ang2 := TAU * float(j) / 24.0
+                                                var q2 := q + Vector2(cos(ang2), sin(ang2)) * 48.0
+                                                if api.walk_status_at(q2) == EntityAPI.WALK_BLOCKED:
+                                                        wpt = q
+                                                        bpt = q2
+                                                        found = true
+                                                        break
+                                        if found:
+                                                break
+                if found:
+                        pl.pos = wpt
+                        pl.set_move_target(bpt)
+                        for i in 120:
+                                await physics_frame
+                        pl.cancel_move_target()
+                        check(api.walk_status_at(pl.pos) != EntityAPI.WALK_BLOCKED, "深水物理挡：玩家脚底不入 blocked 格（停在 %s）" % str(pl.pos))
+                        check(pl.pos.distance_to(bpt) >= 12.0, "深水物理挡：玩家未抵达 blocked 格中心（距 %.1f ≥ 12）" % pl.pos.distance_to(bpt))
+                        ev["deep_water"] = {"wpt": [wpt.x, wpt.y], "bpt": [bpt.x, bpt.y], "final": [pl.pos.x, pl.pos.y]}
+                else:
+                        check(false, "深水物理挡：样方附近未找到 blocked 邻可走对（测试覆盖缺口）")
+
         ev["passes"] = passes
         ev["fails"] = fails
         _write_ev()

@@ -26,6 +26,35 @@ var _order: Array[Entity] = []
 ## T-081 物件层实心网格（A-098-ENG §2）：world 建档后注入；null → 既有 walkmask 行为不变
 var props_grid: PropsGrid = null
 
+## T-082 NPC mover 物理化公共入口（A-103-ENG · LAW-1702 收口）：腐犬/夜袭体等仍走 walkmask 的
+## mover 懒挂脚底物理 —— 浮空模式 + mask=props/walkmask 墙层 2 + 脚底碰撞圆（半径读 s2_props.json::
+## actor_collision_radius_px，与玩家/搭子同源）；幂等（已挂 FeetShape 直接返回）。
+static func ensure_feet_physics(o: CharacterBody2D) -> void:
+        if o == null or o.get_node_or_null("FeetShape") != null:
+                return
+        o.motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+        o.collision_layer = 1
+        o.collision_mask = 2
+        var cs := CollisionShape2D.new()
+        cs.name = "FeetShape"
+        var sh := CircleShape2D.new()
+        sh.radius = maxf(4.0, GameTables.get_shared().s2_props_actor_collision_radius_px())
+        cs.shape = sh
+        o.add_child(cs)
+
+## mask bake（A-103-ENG）只读访问器：walkmask 原图（与 walk_status_at 同源同缓存）；fixture 档返回 null
+func walkmask_image() -> Image:
+        _walk_ensure()
+        return _walk_img
+
+## mask bake（A-103-ENG）只读访问器：map2 块 walkmask 原图（缓存复用）
+func map2_block_walk_image(blk: Dictionary) -> Image:
+        return _map2_walk_img(blk)
+
+## mask bake（A-103-ENG）只读访问器：connector walkmask 原图（缓存复用）
+func connector_walk_image(conn: Dictionary) -> Image:
+        return _conn_walk_img(conn)
+
 func register(e: Entity) -> void:
         if e == null or e.id == "":
                 push_error("EntityAPI.register: 实体缺少 id")

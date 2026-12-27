@@ -396,8 +396,15 @@ func _player_or_camp_pos() -> Vector2:
 func _approach(u: Dictionary, o: WorldObject, goal: Vector2, delta: float) -> void:
 	var step: float = float(u["speed_px"]) * delta
 	if api != null and api.map_v1_active():
+		# T-082 物理化（A-103-ENG）：夜袭体懒挂脚底物理，velocity + move_and_slide() ——
+		# 深水 mask bake 墙/物件/边界墙物理挡住沿边滑；浅水减速仍读 walk_speed_mul
+		EntityAPI.ensure_feet_physics(o)
 		var to: Vector2 = o.pos.move_toward(goal, step * api.walk_speed_mul(o.pos))
-		o.pos = api.resolve_walkable(o.pos, to)
+		var dir: Vector2 = to - o.pos
+		if dir.length() >= 0.01:
+			o.velocity = dir / maxf(delta, 0.0001)
+			o.move_and_slide()
+			o.velocity = Vector2.ZERO
 	else:
 		o.pos = api.clamp_to_play_area(o.pos.move_toward(goal, step))
 	u["pos"] = o.pos
