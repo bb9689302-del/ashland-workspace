@@ -25,8 +25,8 @@
 | LAW-1101 | 烬土_技术路线_分阶段_v2.0 | active |
 | LAW-1102 | 烬土_搭子活性系统_v1 | active |
 | LAW-1103 | 烬土_事件标签与状态收口_v1 | active |
-| LAW-1110 | 烬土_2D表现层与手感实现规范_v1 | draft |
-| LAW-1111 | 烬土_表现层调试路径_v1 | draft |
+| LAW-1110 | 烬土_2D表现层与手感实现规范_v1 | draft（草稿，已移 30_WORK 草稿） |
+| LAW-1111 | 烬土_表现层调试路径_v1 | draft（草稿，已移 30_WORK 草稿） |
 | LAW-1201 | 烬土_S0玩法设计_v1 | superseded → LAW-1202（S0 结案） |
 | LAW-1202 | 烬土_S1玩法设计_v1 | active |
 | LAW-1203 | 烬土_玩法对账_分阶段_v3.0 | active |
@@ -34,7 +34,7 @@
 | LAW-1205 | 烬土_可复用技能库_v1 | active |
 | LAW-1206 | 烬土_阴间玩法_v1 | active |
 | LAW-1207 | 烬土_阴间彩蛋_v1 | active |
-| LAW-1208 | 烬土_小剧场事件系统_v0骨架 | draft |
+| LAW-1208 | 烬土_小剧场事件系统_v0骨架 | draft（草稿，已移 30_WORK 草稿） |
 | LAW-1209 | 烬土_世界观玩法创意集_v2 | active |
 | LAW-1209-v1 | 烬土_世界观玩法创意集_v1 | superseded（已移 80_ARCHIVE）→ LAW-1209 |
 | LAW-1210 | 烬土_AI玩家公平性定稿_v1 | active |
