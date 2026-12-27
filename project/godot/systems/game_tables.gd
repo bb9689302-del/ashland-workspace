@@ -39,6 +39,7 @@ const ENGINE_FILES := {
         "s1_map2": "s1_map2.json",
         "s2_weather": "s2_weather.json",
         "s2_props": "s2_props.json",
+        "s2_ecos": "s2_ecos.json",
 }
 ## S1-B（LAW-1502 §1）：缺表/缺键时的工程侧缺省回退（= 当前表值；只缺键时用 + _miss，不改 GLM 表）
 const FALLBACK_S1_REGEN_DAYS := {"tree": 1, "rock": 1, "grass": 1, "iron_node": 2}
@@ -103,6 +104,8 @@ var s1_map2_cfg: Dictionary = {}
 var s2_weather_cfg: Dictionary = {}
 
 var s2_props_cfg: Dictionary = {}
+## T-085 三生态独立体系：config/s2_ecos.json 只读缓存（废土荒原/绿洲/变异区，A-106-ENG）
+var s2_ecos_cfg: Dictionary = {}
 var map2_manifest: Dictionary = {}
 var map2_manifest_loaded: bool = false
 var _map2_blocks: Array = []
@@ -158,6 +161,7 @@ func load_dir(dir: String) -> bool:
         s1_map2_cfg = _read_json_opt(ENGINE_FILES["s1_map2"])
         s2_weather_cfg = _read_json_opt(ENGINE_FILES["s2_weather"])
         s2_props_cfg = _read_json_opt(ENGINE_FILES["s2_props"])
+        s2_ecos_cfg = _read_json_opt(ENGINE_FILES["s2_ecos"])
         _load_map2_manifest()
         _load_map2_connectors()
         partner_mirror = bool(status_cfg.get("partner_mirror", false))
@@ -1081,6 +1085,47 @@ func s2_props_wall_thickness_px() -> float:
 
 func s2_props_enabled() -> bool:
         return bool(s2_props_cfg.get("active", false)) and not s2_props_list().is_empty()
+
+# ===== T-085 三生态独立体系（A-106-ENG）：config/s2_ecos.json 只读访问器（代码零硬编码数值） =====
+
+func s2_ecos_enabled() -> bool:
+        return bool(s2_ecos_cfg.get("active", false)) and not s2_ecos_list().is_empty()
+
+func s2_ecos_all() -> Dictionary:
+        return s2_ecos_cfg
+
+func s2_ecos_list() -> Dictionary:
+        var v: Variant = s2_ecos_cfg.get("ecos", null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func s2_ecos_by_id(eco_id: String) -> Dictionary:
+        var es := s2_ecos_list()
+        var v: Variant = es.get(eco_id, null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func s2_ecos_biome_map() -> Dictionary:
+        var v: Variant = s2_ecos_cfg.get("biome_to_eco", null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func s2_ecos_boundary() -> Dictionary:
+        var v: Variant = s2_ecos_cfg.get("boundary", null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func s2_ecos_prefixes() -> Array:
+        var v: Variant = s2_ecos_cfg.get("eco_prefixes", null)
+        return v as Array if typeof(v) == TYPE_ARRAY else []
+
+## T-085：按物件 sub 查生态专属产出（s2_ecos.json::drops.from_prop 命中 → {drop_id: 1}；未命中 → {}）
+func s2_eco_yield_for(sub: String) -> Dictionary:
+        var es := s2_ecos_list()
+        for eco_key in es.keys():
+                var eco: Dictionary = es[eco_key] as Dictionary
+                var drops: Array = eco.get("drops", []) as Array
+                for d in drops:
+                        var dd: Dictionary = d as Dictionary
+                        if String(dd.get("from_prop", "")) == sub and String(dd.get("id", "")) != "":
+                                return {String(dd.get("id", "")): 1}
+        return {}
 
 func map2_missing() -> Array:
         return _map2_missing.duplicate()

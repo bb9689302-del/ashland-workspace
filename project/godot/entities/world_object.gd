@@ -51,6 +51,10 @@ func configure_prop(cfg: Dictionary) -> void:
         harvestable = bool(cfg.get("harvestable", true))
         _prop_visual = (cfg.get("visual", {}) as Dictionary).duplicate(true)
         _prop_art = String(cfg.get("art", ""))
+        # T-085 三生态：生态专属物件显示名读 s2_ecos.json::props.label（独立 ID 域不经 ResourceNames）
+        var eco_label := String(cfg.get("label", ""))
+        if eco_label != "":
+                label = eco_label
         _label_near = true
         _build_art()
         queue_redraw()
@@ -299,6 +303,10 @@ func _draw_legacy() -> void:
                         draw_line(Vector2(-24, 4), Vector2(24, 4), Color(0.36, 0.25, 0.16), 3.0)
                 _:
                         var d := 11.0
+                        # T-085 三生态：占位色读 s2_ecos.json::defaults.<sub>.visual.placeholder_rgb（缺省白）
+                        var pr: Array = _prop_visual.get("placeholder_rgb", []) as Array
+                        if pr.size() >= 3:
+                                c = Color8(int(pr[0]), int(pr[1]), int(pr[2]))
                         var pts2 := PackedVector2Array([Vector2(0, -d), Vector2(d, 0), Vector2(0, d), Vector2(-d, 0)])
                         draw_colored_polygon(pts2, c)
                         draw_polyline(PackedVector2Array([pts2[0], pts2[1], pts2[2], pts2[3], pts2[0]]), c.lightened(0.35), 1.5)

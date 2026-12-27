@@ -397,7 +397,15 @@ func spawn_tick(now_ms: int, day: int, night: bool, screen_center: Vector2, half
         var o := WorldObject.new()
         world.add_child(o)
         o.setup_entity(id, "threat", p)
-        o.configure("threat", 0, tables.threat_hp() if tables != null else 60.0)
+        # T-085 三生态：按落点生态取独立怪表（s2_ecos.json::threat，hp 缺键回退 s0_threat 口径）；
+        # 行为参数（速度/索敌/冷却等）本轮仍共享 s0_threat（已知限制，占位期）；rec 记 eco 供验收
+        var eco_hit := EcoRegistry.eco_at(api, tables, p)
+        var eco_id := String(eco_hit.get("eco_id", ""))
+        var eco_th: Dictionary = (eco_hit.get("eco", {}) as Dictionary).get("threat", {}) as Dictionary
+        var hp := float(eco_th.get("hp", tables.threat_hp() if tables != null else 60.0))
+        o.configure("threat", 0, hp)
+        if eco_th.has("label"):
+                o.label = String(eco_th.get("label", ""))
         api.register(o)
         world._objects[id] = o
         spawned_today += 1
@@ -405,6 +413,8 @@ func spawn_tick(now_ms: int, day: int, night: bool, screen_center: Vector2, half
         rec["ok"] = true
         rec["reason"] = "ok"
         rec["id"] = id
+        rec["eco"] = eco_id
+        rec["threat_label"] = String(eco_th.get("label", ""))
         rec["pos"] = [snappedf(p.x, 0.1), snappedf(p.y, 0.1)]
         rec["dist_player_m"] = snappedf(p.distance_to(player.pos) / EntityAPI.PX_PER_M, 0.01) if player != null else -1.0
         rec["dist_camp_m"] = snappedf(p.distance_to(world.home_point) / EntityAPI.PX_PER_M, 0.01)

@@ -363,10 +363,88 @@ func _spawn_props() -> void:
                 else:
                         n_d += 1
                 props_spawn_log.append({"op": "spawn", "id": pid, "sub": sub, "harvestable": harvestable, "blocking": blocking, "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)], "footprint_px": [snappedf(fp_size.x, 0.1), snappedf(fp_size.y, 0.1)]})
+        var eco_counts := _spawn_eco_props(ppm)
+        n_h += int(eco_counts.get("h", 0))
+        n_d += int(eco_counts.get("d", 0))
+        n_skip += int(eco_counts.get("skip", 0))
         if api != null:
                 api.props_grid = props_grid
         props_spawn_log.append({"op": "summary", "harvestable": n_h, "decor": n_d, "skip": n_skip, "solid_cells": (props_grid.solid_cell_count() if props_grid != null else 0)})
         queue_redraw()
+
+## T-085 三生态独立体系（A-106-ENG，占位素材版）：s2_ecos.json 各生态 props 独立生成
+## （废土荒原/绿洲/变异区；ID 前缀 wst_/oas_/mut_ 隔离，名称/产出读各生态独立表）。
+## 串戏保护三重门：
+##   ① 落点 biome→eco 映射（s2_ecos.json::biome_to_eco）必须等于物件所属生态，否则 skip=eco_mismatch；
+##   ② 落点在过渡带 band（boundary.prop_keepout_band_m）内 skip=transition_band（EcoRegistry 八向采样）；
+##   ③ 物件 ID 必须带本生态前缀（表侧约定，tests/eco_independence_test.gd 断言）。
+## 返回 {h, d, skip}（GDScript 整形按值传参，计数由调用方合并进 summary）
+func _spawn_eco_props(ppm: float) -> Dictionary:
+        var counts := {"h": 0, "d": 0, "skip": 0}
+        var t := GameTables.get_shared()
+        if not t.s2_ecos_enabled():
+                return counts
+        var ecos := t.s2_ecos_list()
+        for eco_key in ecos.keys():
+                var eco_id := String(eco_key)
+                var eco: Dictionary = ecos[eco_key] as Dictionary
+                var prefix := String(eco.get("prefix", ""))
+                var defs: Dictionary = eco.get("defaults", {}) as Dictionary
+                var plist: Array = eco.get("props", []) as Array
+                for pe in plist:
+                        var pd: Dictionary = pe as Dictionary
+                        var pid := String(pd.get("id", ""))
+                        var sub := String(pd.get("sub", ""))
+                        var pm: Array = pd.get("pos_m", []) as Array
+                        var def: Dictionary = (defs.get(sub, {}) as Dictionary) if defs.has(sub) else {}
+                        if def.is_empty() or pm.size() < 2 or pid == "" or not pid.begins_with(prefix):
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "no_default_or_bad_id_or_pos"})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        var pos := Vector2(float(pm[0]), float(pm[1])) * ppm
+                        var fp: Array = def.get("footprint_m", [1.0, 1.0]) as Array
+                        var fp_size := Vector2(float(fp[0]), float(fp[1])) * ppm
+                        var rect := Rect2(pos - fp_size * 0.5, fp_size)
+                        if rect.has_point(spawn_player) or rect.has_point(home_point):
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "anchor_overlap", "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)]})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        if api == null:
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "no_api"})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        var hit := EcoRegistry.eco_at(api, t, pos)
+                        if String(hit.get("eco_id", "")) != eco_id:
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "eco_mismatch", "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)]})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        if EcoRegistry.in_transition_band(api, t, pos):
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "transition_band", "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)]})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        var harvestable := bool(def.get("harvestable", false))
+                        var blocking := bool(def.get("blocking", true))
+                        var o := WorldObject.new()
+                        add_child(o)
+                        o.setup_entity(pid, "resource" if harvestable else "prop", pos)
+                        if harvestable:
+                                o.configure(sub, _prop_remaining(sub), 0.0)
+                        else:
+                                o.configure(sub, 0, 0.0)
+                        var pcfg := {"harvestable": harvestable, "visual": def.get("visual", {}), "art": String(def.get("art", "")), "label": String(pd.get("label", ""))}
+                        o.configure_prop(pcfg)
+                        api.register(o)
+                        _objects[o.id] = o
+                        _prop_cfgs[o.id] = pcfg
+                        if blocking:
+                                props_grid.register_rect(rect)
+                                _attach_prop_body(o, fp_size)
+                        if harvestable:
+                                counts["h"] = int(counts["h"]) + 1
+                        else:
+                                counts["d"] = int(counts["d"]) + 1
+                        props_spawn_log.append({"op": "spawn", "id": pid, "sub": sub, "eco": eco_id, "harvestable": harvestable, "blocking": blocking, "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)], "footprint_px": [snappedf(fp_size.x, 0.1), snappedf(fp_size.y, 0.1)]})
+        return counts
 
 ## T-082（A-099-ENG §B）：blocking 物件挂 child StaticBody2D + RectangleShape2D（=footprint，贴地居中于脚底锚点，
 ## collision_layer=2）→ 玩家/搭子 move_and_slide() 物理撞墙被挡，替代手写 clamp/if 边界。
@@ -674,6 +752,10 @@ func _load_resource_cfg() -> void:
 
 ## 节点单次动作产出（key → 数量）
 func yield_for(sub: String) -> Dictionary:
+        # T-085 三生态：生态专属产出先查 s2_ecos.json::drops（独立 ID 域，不在旧资源表）
+        var eco_drop: Dictionary = GameTables.get_shared().s2_eco_yield_for(sub)
+        if not eco_drop.is_empty():
+                return eco_drop
         var nodes: Variant = resource_cfg.get("nodes", null)
         if typeof(nodes) == TYPE_DICTIONARY:
                 var n: Variant = (nodes as Dictionary).get(sub, null)
