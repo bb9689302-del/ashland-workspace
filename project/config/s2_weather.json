@@ -1,0 +1,135 @@
+{
+  "schema_version": "s2_weather/1",
+  "source": "A-092-PLAY v1.1 ← A-088-PLAN §八+§S2-04 / T-078 / A-089-VFX §二",
+  "schedule": {
+    "_note": "首次三连为链式档期（PLAN §S2-04 原文）；此后进随机池（PLAY 增补，PLAN 采纳口径见 §八#6）",
+    "first_sequence": [
+      {
+        "order": 1,
+        "type": "sandstorm",
+        "trigger": "map_exploration_radius_ge_15m_next_daytime"
+      },
+      {
+        "order": 2,
+        "type": "energy_storm",
+        "trigger": "after_prev_days_next_daytime",
+        "after_prev_days": 1,
+        "prev_type": "sandstorm"
+      },
+      {
+        "order": 3,
+        "type": "acid_rain",
+        "trigger": "after_prev_days_next_daytime",
+        "after_prev_days": 1,
+        "prev_type": "energy_storm"
+      }
+    ],
+    "first_severity_mult": 0.5,
+    "_tbd_note": "first_severity_mult=0.5 教学档：仅作用于首次三连，强度=对 types.* 效果数值乘算（视野/移速/采集/伤害/时长均乘）；实测回收后可调 0~1",
+    "repeat": {
+      "interval_days_random": [
+        2,
+        3
+      ],
+      "_tbd_note": "复现间隔 2–3 游戏日为 PLAY 初值，[TBD 实测]",
+      "pool": [
+        "sandstorm",
+        "energy_storm",
+        "acid_rain"
+      ],
+      "same_type_repeat_forbid": true,
+      "window": "daytime"
+    }
+  },
+  "pre_warn_s": 45,
+  "_tbd_note": "预警 45s 为 PLAN §八#5 定盘值（火花旧稿 30s 作废勿采）；>门禁 30s 留余量",
+  "warn_hud_countdown_s": 30,
+  "_note": "HUD 天气图标倒计时=30s 段（预警后段），播报=屏闪+音效+搭子播报；效果开始/结束各播报 1 次",
+  "types": {
+    "sandstorm": {
+      "duration_s": 60,
+      "_tbd_note": "60s 为 PLAN/T-078 合并口径（PLAY 旧稿 [60,90] 作废）",
+      "vision_radius_mult": 0.4,
+      "_tbd_note2": "视野雾半径 ×0.4（即'视野 40%'）",
+      "gather_action_seconds": 1.2,
+      "gather_base_seconds": 0.8,
+      "_note2": "采集动作 0.8s→1.2s/次（效率 −33%）；base 引 S1 采集常量，此处只落 1.2s 终值",
+      "outdoor_move_mult": 0.8,
+      "_tbd_note3": "露天移速 ×0.8（−20%）；室内/遮挡不生效",
+      "countermeasure_text_key": "weather.sandstorm.counter",
+      "countermeasure_text_zh": "起沙暴了，贴着地标走，别走远",
+      "fx": {
+        "edge_vignette_color_hex": "#D97A2B",
+        "_note3": "色值真源=A-091-ART §1，此处为引用副本，改色只动 A-091 §1 一处",
+        "fog_edge_alpha": 0.85,
+        "fog_center_alpha": 0.25,
+        "wind_streak_count": 120,
+        "wind_streak_speed_px_s": 600.0
+      }
+    },
+    "energy_storm": {
+      "duration_s": 90,
+      "_tbd_note": "90s 为 PLAN §S2-04 口径（PLAY 旧稿 [30,45] 作废）",
+      "model_silence": true,
+      "_note2": "模型静音：心跳/长话暂停调用，走本地词池（接 s1_aliveness 静音分支，不新增数值）",
+      "reaction_ms": 400,
+      "_tbd_note2": "指令反应 200ms→400ms（基线 200ms 引 s1 现值，此处只落 400ms 覆写档）",
+      "purifier_disabled": true,
+      "_note3": "净化器降级停机（bridge 开关级，非性能损伤）",
+      "partner_broadcast": false,
+      "_note4": "纯能风暴搭子不播报——'搭子突然不说话'即效果本体（PLAY §2.5 原口径）",
+      "countermeasure_text_key": "weather.energy_storm.counter",
+      "countermeasure_text_zh": "纯能风暴，露天会失温，回营或找树冠下",
+      "fx": {
+        "edge_vignette_color_hex": "#8B5FBF",
+        "sky_flash_period_s": 4.0,
+        "sky_flash_peak": 0.5,
+        "arc_max_on_screen": 2,
+        "arc_glow_strength": 0.8
+      }
+    },
+    "acid_rain": {
+      "duration_s": 60,
+      "outdoor_hp_pct_per_s": -0.5,
+      "_tbd_note": "−0.5%/s 为 T-078 定盘值（PLAY 旧稿 −1.0%/s 作废勿采）",
+      "shelter_immune": [
+        "canopy",
+        "roof",
+        "interior"
+      ],
+      "_note2": "树冠/屋顶/室内免疫，遮挡判定接 S1 遮挡四类判定函数，不新写分支",
+      "countermeasure_text_key": "weather.acid_rain.counter",
+      "countermeasure_text_zh": "酸雨，别淋着，躲树冠下，雨水不能直接喝",
+      "fx": {
+        "edge_vignette_color_hex": "#9BC53D",
+        "raindrop_count": 200,
+        "raindrop_speed_px_s": 900.0,
+        "ripple_pool_size": 12,
+        "ripple_expand_s": 0.6
+      }
+    }
+  },
+  "fx_common": {
+    "_note": "键名/结构=幻影 A-089 §二原样，数值占位；默认值幻影 S2-C 批定，届时就地覆写本节点",
+    "edge_vignette_intensity": 0.6,
+    "warn_pulse_hz": 2.0,
+    "ramp_down_s": 2.0,
+    "particle_budget_total": 400,
+    "degrade_tiers": [
+      "full",
+      "reduced",
+      "hud_only"
+    ],
+    "_note2": "降级三档挂表现总开关（LAW-1110 #6，T-078 裁定纳入 S2）；hud_only 档保留 L1 幕色（玩法可读性底线，A-089 §三）"
+  },
+  "raid_interaction": {
+    "pre_warn_postpone_after_end_s": 60,
+    "_note": "天气 active 窗口内夜袭预警顺延至天气结束+60s；夜袭本体不延迟（PLAN §八#3 / T-078）"
+  },
+  "event_labels": [
+    "weather_warn",
+    "weather_start",
+    "weather_end"
+  ],
+  "_note3": "事件总线 v1 增键，接 s1_aliveness.event_labels（PLAY §2.8：S2 不新增心跳数值）"
+}

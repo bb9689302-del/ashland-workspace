@@ -22,6 +22,8 @@ var model_config_ui: ModelConfigUi = null
 var token_ledger_ui: TokenLedgerUi = null
 ## S1-A #8：Esc 菜单（开发工具子页：模型配置 / Token 流水）
 var esc_menu: EscMenu = null
+## C 全局调校面板：仅调试模式创建（默认隐藏，F9 开关；覆写只写内存/user://，不改 config）
+var tuning_panel: TuningPanel = null
 var macro_runner: MacroRunner = null
 var fallback_pool: FallbackPool = null
 var event_v0: EventV0 = null
@@ -36,6 +38,8 @@ var crafting: CraftingModel = null
 var threat_ai: ThreatAI = null
 ## S1-B #1/#2：世界活性驱动器（资源再生黎明复活 + 刷怪补充器；读 s1_world / s1_raid / s1_world_runtime）
 var world_life: WorldLife = null
+## B0 存档地基（A-090-ENG §二 B0）：分节持久化管理器（标记/设置等属主节随各批注册）；节流写盘+退出终写
+var save_manager: SaveManager = null
 var death_manager: DeathManager = null
 var death_panel: DeathPanel = null
 ## WP9 批 3：S0-01 光与夜（F-06 夜色/严寒晕影/火把营火暖光 + 天黑前 60 s 音效）
@@ -88,6 +92,9 @@ func _ready() -> void:
 	input_layer.telemetry = log_writer
 	hover_outline.partner_ref = partner
 	log_writer.write_row("proc", "system", "", "rule", 0, 0, 0, "ok")
+	# B0 存档地基：启动读档（失败/版本不符→回退默认值不崩，warns 留档）；分节由属主系统注册
+	save_manager = SaveManager.new()
+	save_manager.load_from_disk()
 	# WP3：子进程管理（D4）—— 模型 sha256 校验 → 拉起 llama-server（隐藏控制台 + cwd=runtime/）→ 握手 → 5 s 心跳
 	proc_manager = ProcManager.new()
 	proc_manager.name = "ProcManager"
@@ -127,6 +134,17 @@ func _ready() -> void:
 		add_child(esc_menu)
 	esc_menu.configure(hud, model_config_ui, token_ledger_ui)
 	input_layer.esc_menu = esc_menu
+	# C 全局调校面板（host 2026-12-27）：仅调试模式创建（OS.is_debug_build() 或 --tuning），F9 开关，默认隐藏
+	var tuning_enabled := OS.is_debug_build()
+	for a_tune in OS.get_cmdline_user_args():
+		if String(a_tune) == "--tuning":
+			tuning_enabled = true
+	if tuning_enabled:
+		tuning_panel = get_node_or_null("TuningPanel") as TuningPanel
+		if tuning_panel == null:
+			tuning_panel = TuningPanel.new()
+			tuning_panel.name = "TuningPanel"
+			add_child(tuning_panel)
 	# WP5：D7 宏执行器（macros.json atoms → 六宏原子序列 + 六条失败补偿 + 队首覆写 / 5 s 熔断 / 同宏连续 3 次无进展）
 	macro_runner = get_node_or_null("MacroRunner") as MacroRunner
 	if macro_runner == null:
@@ -237,6 +255,10 @@ func _ready() -> void:
 		world_life.name = "WorldLife"
 		add_child(world_life)
 	world_life.configure(tables, world, api, player, partner, event_v0, threat_ai)
+	# 调校面板日长/白天默认值读取器（面板懒构建，首次 F9 打开时已就绪）
+	if tuning_panel != null:
+		tuning_panel.day_len_provider = Callable(world_life, "_day_len")
+		tuning_panel.daylight_provider = Callable(world_life, "_daylight_s")
 	world_life.set_enabled((not script_mode2) or force_status)
 	# S1-B #3：搭子自主微行为（表现层，不碰资源）；开关同 StatusTicker（--script 默认关，真实运行默认开）
 	partner.micro = PartnerMicro.new()
@@ -382,6 +404,8 @@ func _update_map_camera() -> void:
 	map_camera.global_position = Vector2(cx, cy)
 
 func _process(delta: float) -> void:
+	if save_manager != null:
+		save_manager.tick_autosave(Time.get_ticks_msec())
 	_update_map_camera()
 	_s1d_tick(delta)
 
@@ -535,6 +559,9 @@ func _on_restart_requested() -> void:
 		input_layer.command_executed.emit(input_layer.last_command)
 
 func _exit_tree() -> void:
+	# B0 存档：退出终写一次（节流口径外的保底落盘）
+	if save_manager != null and save_manager.dirty:
+		save_manager.save_to_disk()
 	# 正常退出路径：停止子进程（优雅 → 3 s → 强杀），删 llama.pid；崩溃/强杀由监督进程与 Job Object 兜底
 	if proc_manager != null:
 		print("[main] _exit_tree → shutdown ProcManager (state=%s pid=%d port=%d)" % [proc_manager.state, proc_manager.llama_pid, proc_manager.port])

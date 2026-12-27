@@ -137,9 +137,17 @@ func set_enabled(v: bool) -> void:
 	enabled = v
 
 func _day_len() -> float:
+	# 调校面板覆写（日长，只写内存/user://，不改表）
+	var _tun := TuningOverrides.num("s0_event.day_cycle.day_length_s")
+	if not is_nan(_tun):
+		return maxf(1.0, _tun)
 	return maxf(1.0, float((cfg.get("day_cycle", {}) as Dictionary).get("day_length_s", 480.0)))
 
 func _daylight_s() -> float:
+	# 调校面板覆写（白天时长/时段划分，不改表）
+	var _tun := TuningOverrides.num("s0_event.day_cycle.daylight_s")
+	if not is_nan(_tun):
+		return _tun
 	return float((cfg.get("day_cycle", {}) as Dictionary).get("daylight_s", 300.0))
 
 func _pre_warn_s() -> float:
