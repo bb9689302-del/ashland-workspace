@@ -90,6 +90,8 @@ func _ready() -> void:
 	add_child(log_writer)
 	input_layer.setup(api, world, player, partner, wheel, hud, hover_outline)
 	input_layer.telemetry = log_writer
+	# T-086 滚轮缩放：主相机注入输入层（fixture 无相机 → null，滚轮缩放静默跳过）
+	input_layer.map_camera = map_camera
 	hover_outline.partner_ref = partner
 	log_writer.write_row("proc", "system", "", "rule", 0, 0, 0, "ok")
 	# B0 存档地基：启动读档（失败/版本不符→回退默认值不崩，warns 留档）；分节由属主系统注册

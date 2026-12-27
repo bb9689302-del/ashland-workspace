@@ -1334,6 +1334,18 @@ func map_camera_zoom() -> float:
         _miss("s0_map.json::profiles.<%s>.camera_zoom（回退 1.2）" % map_profile_name())
         return 1.2
 
+## T-086：滚轮缩放档位 ← s0_map.json::profiles.<active>.camera_zoom_range（min/max/step_mult；缺键回退 0.6–2.0/×1.15）
+func map_camera_zoom_range() -> Dictionary:
+        var p := _map_prof()
+        var r: Variant = p.get("camera_zoom_range", null)
+        if r is Dictionary and r.has("min") and r.has("max"):
+                var step := 1.15
+                if r.has("step_mult"):
+                        step = clampf(float(r["step_mult"]), 1.01, 2.0)
+                return {"min": maxf(0.1, float(r["min"])), "max": maxf(0.2, float(r["max"])), "step_mult": step}
+        _miss("s0_map.json::profiles.<%s>.camera_zoom_range（回退 0.6–2.0/×1.15）" % map_profile_name())
+        return {"min": 0.6, "max": 2.0, "step_mult": 1.15}
+
 # ================================================================== S1-B 世界活性表（s1_world.json / s1_raid.json / s1_world_runtime.json）
 
 ## 节点类别别名：iron → iron_node（s1_world.json::nodes 用 iron_node）

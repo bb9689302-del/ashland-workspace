@@ -90,9 +90,10 @@
     "_note": "x=2048 / y=1280 两条缝上叠 64px（2m）渐变雾带，缝心 α 峰值 0.82，色 [14,12,18]，向两侧线性衰减到 0；manifest seam 覆盖本回退值。"
   },
   "anchors": {
-    "camp": [1112, 660],
-    "player_spawn": [1112, 576],
-    "partner_spawn": [1076, 596],
+    "camp": [2688, 1600],
+    "player_spawn": [2656, 1496],
+    "partner_spawn": [2704, 1520],
+    "_t086_note": "T-086 host 21:32 拍板：出生/营地迁至废土荒原（scorch_waste 块，SE 64–128/40–80 m）；坐标经 walkmask（全 255 陆地）与 biome 掩码（scorched_open→eco_wl）逐点验证；锚点 m 制：camp(84,50) spawn(83,46.75) partner(84.5,47.5)；三生态占域表见 s2_ecos.json::zones",
     "iron_nodes": [
       { "id": "iron_node_myco_forest_01", "world_px": [2788, 820] },
       { "id": "iron_node_marsh_01", "world_px": [676, 1570] },

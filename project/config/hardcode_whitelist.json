@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 复扫 2026-12-23；MAP1 复扫 2026-12-23；A-098/A-099-ENG s2-prop-world 复扫 2026-12-27；A-103-ENG LAW-1702 收口 mask bake + NPC 物理化复扫 2026-12-27）",
+ "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23）；T-086 复扫重生成 2026-12-27（滚轮缩放档位 getter/锚点迁移）",
  "date": "2026-12-27",
  "generated_by": "project/qa/tools/build_data_sep_whitelist.py（输入：project/qa/tools/scan_hardcode.py 扫描 project/godot/**/*.gd 排除 tests）",
- "scan_basis": "A-103-ENG LAW-1702 收口改码后重扫（s2-prop-world 分支：world.gd mask bake / entity_api ensure_feet_physics+只读访问器 / threat_ai+raid_scheduler mover 物理化 / partner_micro pace 物理化 / player+partner 深水 HACK 删除；scan_hardcode.py 同口径）",
+ "scan_basis": "T-086 复扫（HEAD 7f6efe5 对比后：+game_tables.map_camera_zoom_range 回退档位 +9 命中；A/B 命中 0）",
  "scanner_caliber": "逐行去注释（首个不在字符串内的 #）；屏蔽字符串与 Color(/Vector2(/Rect2(/preload(/res:// 片段；数值字面量 = 浮点（含小数点）或 ≥2 位整数，前后不紧邻字母/数字/下划线/点；同行 # whitelist: 记 whitelist_mark",
  "class_enum": [
   "ui",
@@ -14,72 +14,72 @@
  ],
  "stats": {
   "files_scanned": 58,
-  "hits": 2075,
-  "entries": 1531,
+  "hits": 2084,
+  "entries": 1528,
   "by_class": {
-   "engine": 869,
-   "presentation": 317,
-   "tolerance": 21,
-   "s1_deferred": 49,
+   "engine": 913,
+   "presentation": 273,
+   "tolerance": 19,
+   "s1_deferred": 48,
    "ui": 275
   },
   "by_file": {
-   "bridge/http_client.gd": 6,
-   "bridge/model_gateway.gd": 20,
-   "bridge/proc_manager.gd": 15,
-   "bridge/schema_gate.gd": 6,
-   "bridge/state_packet.gd": 1,
-   "bridge/token_budget.gd": 9,
-   "entities/base_entity.gd": 2,
+   "systems/game_tables.gd": 211,
+   "ui/hud.gd": 99,
+   "systems/world.gd": 69,
+   "ui/night_overlay.gd": 55,
    "entities/partner.gd": 54,
-   "entities/partner_micro.gd": 39,
-   "entities/player.gd": 26,
    "entities/world_object.gd": 54,
-   "main.gd": 11,
-   "systems/ai_ops.gd": 36,
-   "systems/aliveness.gd": 48,
-   "systems/bag_model.gd": 9,
-   "systems/crafting.gd": 14,
-   "systems/death_manager.gd": 26,
-   "systems/dialogue_context.gd": 2,
-   "systems/entity_api.gd": 28,
-   "systems/event_bus_v1.gd": 10,
-   "systems/event_v0.gd": 48,
-   "systems/fallback_pool.gd": 16,
-   "systems/game_tables.gd": 204,
-   "systems/input_map.gd": 27,
-   "systems/jintu_actor_sprite.gd": 16,
-   "systems/jintu_art.gd": 15,
-   "systems/log_writer.gd": 3,
-   "systems/macro_runner.gd": 47,
-   "systems/map1_spawner.gd": 44,
-   "systems/mood_fx.gd": 2,
-   "systems/outline_fx.gd": 17,
-   "systems/props_grid.gd": 6,
    "systems/raid_scheduler.gd": 50,
+   "systems/aliveness.gd": 48,
+   "systems/event_v0.gd": 48,
+   "systems/macro_runner.gd": 47,
    "systems/s1_base.gd": 46,
-   "systems/save_manager.gd": 1,
-   "systems/sfx_player.gd": 1,
-   "systems/status_ticker.gd": 10,
-   "systems/threat_ai.gd": 37,
-   "systems/token_ledger.gd": 2,
-   "systems/watch_duty.gd": 22,
-   "systems/world.gd": 79,
+   "systems/map1_spawner.gd": 44,
+   "entities/partner_micro.gd": 39,
+   "systems/ai_ops.gd": 36,
+   "systems/threat_ai.gd": 36,
+   "ui/tuning_panel.gd": 33,
+   "fx/fx_kit.gd": 32,
+   "ui/wheel.gd": 31,
+   "ui/chat_input_ui.gd": 29,
+   "systems/entity_api.gd": 28,
+   "systems/input_map.gd": 28,
+   "entities/player.gd": 26,
+   "systems/death_manager.gd": 26,
    "systems/world_life.gd": 25,
    "ui/ai_ops_window.gd": 23,
-   "ui/bag_ui.gd": 15,
-   "ui/chat_input_ui.gd": 29,
-   "ui/death_panel.gd": 10,
-   "ui/esc_menu.gd": 18,
+   "systems/watch_duty.gd": 22,
+   "bridge/model_gateway.gd": 20,
    "ui/hover_outline.gd": 20,
-   "ui/hud.gd": 99,
+   "ui/esc_menu.gd": 18,
    "ui/model_config_ui.gd": 18,
-   "ui/night_overlay.gd": 55,
+   "systems/outline_fx.gd": 17,
+   "systems/fallback_pool.gd": 16,
+   "systems/jintu_actor_sprite.gd": 16,
+   "bridge/proc_manager.gd": 15,
+   "systems/jintu_art.gd": 15,
+   "ui/bag_ui.gd": 15,
+   "systems/crafting.gd": 14,
    "ui/token_ledger_ui.gd": 12,
-   "ui/tuning_panel.gd": 33,
-   "ui/wheel.gd": 31,
+   "main.gd": 11,
+   "systems/event_bus_v1.gd": 10,
+   "systems/status_ticker.gd": 10,
+   "ui/death_panel.gd": 10,
+   "bridge/token_budget.gd": 9,
+   "systems/bag_model.gd": 9,
+   "bridge/http_client.gd": 6,
+   "bridge/schema_gate.gd": 6,
+   "systems/props_grid.gd": 6,
+   "systems/log_writer.gd": 3,
+   "entities/base_entity.gd": 2,
+   "systems/dialogue_context.gd": 2,
    "systems/eco_registry.gd": 2,
-   "fx/fx_kit.gd": 32
+   "systems/mood_fx.gd": 2,
+   "systems/token_ledger.gd": 2,
+   "bridge/state_packet.gd": 1,
+   "systems/save_manager.gd": 1,
+   "systems/sfx_player.gd": 1
   }
  },
  "entries": [
@@ -1708,6 +1708,230 @@
    "reason": "世界物件绘制/血条/标签表现常量"
   },
   {
+   "file": "fx/fx_kit.gd",
+   "symbol": "<top>",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_clock",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_end_hitstop()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_flash_off()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_process()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.04",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.25",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "14.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "2.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_trauma",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "a",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "add_trauma()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "add_trauma()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "0.38",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "0.55",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "6.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "decay",
+   "value": "1.6",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "dur",
+   "value": "0.07",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "dur",
+   "value": "0.08",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "flash()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "hitstop()",
+   "value": "0.04",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "max_off",
+   "value": "12.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "style_mode",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "telegraph()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "telegraph()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "total",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "total",
+   "value": "1.2",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "ts",
+   "value": "0.05",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
    "file": "main.gd",
    "symbol": "REPAIR_JOB_PX",
    "value": "48.0",
@@ -2728,6 +2952,20 @@
    "value": "100",
    "class": "engine",
    "reason": "D13 上下文窗 token 预算/轮次窗"
+  },
+  {
+   "file": "systems/eco_registry.gd",
+   "symbol": "band_m",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/eco_registry.gd",
+   "symbol": "in_transition_band()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
   },
   {
    "file": "systems/entity_api.gd",
@@ -4236,6 +4474,48 @@
   },
   {
    "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "0.1",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "0.2",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "0.6",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "1.01",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "1.15",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "2.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
    "symbol": "map_safe_m()",
    "value": "0.0",
    "class": "engine",
@@ -4616,6 +4896,13 @@
    "file": "systems/game_tables.gd",
    "symbol": "stat_min()",
    "value": "33.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "step",
+   "value": "1.15",
    "class": "engine",
    "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
   },
@@ -5057,6 +5344,13 @@
    "file": "systems/input_map.gd",
    "symbol": "win_ms",
    "value": "300.0",
+   "class": "engine",
+   "reason": "输入层内部：按键 deadzone 0.2/悬停容差/动作槽计时与浮点格式"
+  },
+  {
+   "file": "systems/input_map.gd",
+   "symbol": "z",
+   "value": "1.0",
    "class": "engine",
    "reason": "输入层内部：按键 deadzone 0.2/悬停容差/动作槽计时与浮点格式"
   },
@@ -6994,6 +7288,13 @@
   },
   {
    "file": "systems/threat_ai.gd",
+   "symbol": "hp",
+   "value": "60.0",
+   "class": "engine",
+   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
+  },
+  {
+   "file": "systems/threat_ai.gd",
    "symbol": "hp0",
    "value": "0.0",
    "class": "engine",
@@ -7094,13 +7395,6 @@
    "file": "systems/threat_ai.gd",
    "symbol": "spawn_tick()",
    "value": "1.0",
-   "class": "engine",
-   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
-  },
-  {
-   "file": "systems/threat_ai.gd",
-   "symbol": "spawn_tick()",
-   "value": "60.0",
    "class": "engine",
    "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
   },
@@ -7423,6 +7717,20 @@
    "file": "systems/world.gd",
    "symbol": "_regen_jitter_s()",
    "value": "7919",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_spawn_eco_props()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_spawn_eco_props()",
+   "value": "0.1",
    "class": "engine",
    "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
   },
@@ -10470,335 +10778,6 @@
    "value": "16",
    "class": "ui",
    "reason": "Q 轮盘几何/配色/扇区（纯 UI）"
-  },
-  {
-   "file": "systems/eco_registry.gd",
-   "symbol": "band_m",
-   "value": "0.0",
-   "class": "tolerance",
-   "reason": "T-085 过渡带 band 缺省 0（读 s2_ecos.json::boundary.prop_keepout_band_m，0=判定禁用），非玩法数值"
-  },
-  {
-   "file": "systems/eco_registry.gd",
-   "symbol": "in_transition_band()",
-   "value": "0.0",
-   "class": "tolerance",
-   "reason": "T-085 过渡带 band 缺省 0（读 s2_ecos.json::boundary），非玩法数值"
-  },
-  {
-   "file": "systems/threat_ai.gd",
-   "symbol": "hp",
-   "value": "60.0",
-   "class": "s1_deferred",
-   "reason": "T-085 生态怪 hp 缺键回退 s0_threat 口径（s2_ecos.json::threat 缺 hp 时兜底）"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "T-085 生态物件 footprint 缺省 [1.0,1.0]/anchor 判定读表优先，非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "T-085 生态物件 footprint 缺省 [1.0,1.0]/anchor 判定读表优先，非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_eco_props()",
-   "value": "0.1",
-   "class": "presentation",
-   "reason": "T-085 物件日志坐标显示精度（snappedf 0.1），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "<top>",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_clock",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_end_hitstop()",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_flash_off()",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_process()",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_telegraph_material()",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_telegraph_material()",
-   "value": "0.04",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_telegraph_material()",
-   "value": "0.25",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_telegraph_material()",
-   "value": "0.5",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_telegraph_material()",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_telegraph_material()",
-   "value": "14.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_telegraph_material()",
-   "value": "2.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "_trauma",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "a",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "add_trauma()",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "add_trauma()",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "attach_blob_shadow()",
-   "value": "0.38",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "attach_blob_shadow()",
-   "value": "0.5",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "attach_blob_shadow()",
-   "value": "0.55",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "attach_blob_shadow()",
-   "value": "6.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "decay",
-   "value": "1.6",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "dur",
-   "value": "0.07",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "dur",
-   "value": "0.08",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "flash()",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "hitstop()",
-   "value": "0.04",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "max_off",
-   "value": "12.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "style_mode",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "telegraph()",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "telegraph()",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "total",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "total",
-   "value": "1.2",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
-  },
-  {
-   "file": "fx/fx_kit.gd",
-   "symbol": "ts",
-   "value": "0.05",
-   "class": "presentation",
-   "reason": "A-106-VFX FXKit 缺键回退缺省（真源 s2_vfx.json 经 GameTables 收口，代码值仅为表缺键时兜底），非玩法数值"
   }
  ]
 }

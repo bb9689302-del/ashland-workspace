@@ -125,7 +125,7 @@ func _run() -> void:
 	check(conn_ok and t.map2_connectors_manifest_loaded(), "map2_v1 三渡口 connector 就位且 manifest 已加载")
 	var nbr: Array = t.map2_no_build_rects()
 	check(nbr.size() == 3 and nbr.has(Rect2(1856, 448, 256, 256)) and nbr.has(Rect2(777, 1088, 256, 256)) and nbr.has(Rect2(1920, 1360, 256, 256)), "map2_v1 no_build_rects 3 条 = 三渡口 rect（禁建红区，实得 %s）" % str(nbr))
-	check(t.map_anchor("camp") == Vector2(1112, 660) and t.map_anchor("player_spawn") == Vector2(1112, 576) and t.map_anchor("partner_spawn") == Vector2(1076, 596), "map2_v1 营地/出生三锚点 (1112,660)/(1112,576)/(1076,596)")
+	check(t.map_anchor("camp") == Vector2(2688, 1600) and t.map_anchor("player_spawn") == Vector2(2656, 1496) and t.map_anchor("partner_spawn") == Vector2(2704, 1520), "T-086 map2_v1 营地/出生三锚点迁废土荒原 (2688,1600)/(2656,1496)/(2704,1520)")
 	check(t.map2_iron_nodes().size() == 4, "map2_v1 锈铁矿 4 锚点（manifest）")
 	var eps: Array = t.raid_entry_points()
 	var ep_pos: Array = []

@@ -71,11 +71,12 @@ func _run() -> void:
 	check(by_id.has("fungal_sea_edge") and by_id["fungal_sea_edge"].get("col", null) == null and by_id["fungal_sea_edge"].get("row", null) == null and not bool(by_id["fungal_sea_edge"].get("present", false)), "备用件 fungal_sea_edge 未落格（col/row=null，present=false）")
 	check(blocks.size() == 5, "块表 5 条（core + 3 落格 + 1 备用件），实得 %d" % blocks.size())
 
-	# ---- C. 核心块语义不变（map_v1 原锚点 / 原 walkmask）
-	check(world.spawn_player == Vector2(1112, 576), "玩家出生点回退核心块 (1112,576)，实得 %s" % str(world.spawn_player))
-	check(world.spawn_partner == Vector2(1076, 596), "搭子出生点回退核心块 (1076,596)，实得 %s" % str(world.spawn_partner))
-	check(world.home_point == Vector2(1112, 660), "营地锚点回退核心块 (1112,660)，实得 %s" % str(world.home_point))
-	check(api.walk_status_at(Vector2(1112, 660)) == EntityAPI.WALK_LAND, "核心营地 (1112,660) 陆 255")
+	# ---- C. T-086 出生/营地迁废土荒原（scorch_waste 块）；NW core 旧营地保留 walk 真值回归
+	check(world.spawn_player == Vector2(2656, 1496), "玩家出生点迁废土荒原 (2656,1496)，实得 %s" % str(world.spawn_player))
+	check(world.spawn_partner == Vector2(2704, 1520), "搭子出生点迁废土荒原 (2704,1520)，实得 %s" % str(world.spawn_partner))
+	check(world.home_point == Vector2(2688, 1600), "营地锚点迁废土荒原 (2688,1600)，实得 %s" % str(world.home_point))
+	check(api.walk_status_at(Vector2(2688, 1600)) == EntityAPI.WALK_LAND, "废土荒原营地 (2688,1600) 陆 255")
+	check(api.walk_status_at(Vector2(1112, 660)) == EntityAPI.WALK_LAND, "NW core 旧营地 (1112,660) 陆 255（walkmask 口径不变）")
 	check(api.walk_status_at(Vector2(559, 838)) == EntityAPI.WALK_BLOCKED, "核心块深水 (559,838) 阻 0（map_v1 口径不变）")
 
 	# ---- D. 外围块 walk 真值（manifest：myco/scorch 全陆；marsh 含浅水/深水）
