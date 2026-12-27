@@ -180,6 +180,7 @@ func _build_art() -> void:
         _shadow = Sprite2D.new()
         _shadow.name = "AO"
         _shadow.show_behind_parent = true
+        _shadow.add_to_group("ao_deco")   # T-086 A-109-VFX：blob 接入时按 ao_policy=hide_ao 隐藏（防双影，可回退）
         add_child(_shadow)
         if subkind == "threat":
                 _actor = JintuActorSprite.new()
@@ -191,6 +192,8 @@ func _build_art() -> void:
                 _art_top = 30.0
                 OutlineFx.setup_ao(_shadow, "threat", _feet_off)
                 OutlineFx.apply(_actor, "threat", _actor.scale_s, GameTables.get_shared().map_camera_zoom(), JintuArt.SHEET_HOUND["cell"])
+                # T-086 A-109-VFX：单一接触阴影（腐犬）
+                FXKit.attach_blob_shadow(self, _actor)
                 _last_pos = pos
                 _has_last_pos = true
                 return
@@ -223,6 +226,9 @@ func _build_art() -> void:
                 OutlineFx.setup_ao(_shadow, subkind if subkind in ["campfire", "loot_drop", "item"] else key, _feet_off, JintuArt.shadow_path_for(key))
         # S1-A #2：常驻 1px 轮廓（资源淡金 / 营火建筑 neutral / 掉落淡金）；悬停 2px 亮化由 HoverOutline 切
         OutlineFx.apply(_sprite, subkind if subkind in ["campfire", "loot_drop", "item"] else "resource", s, GameTables.get_shared().map_camera_zoom(), t.get_size())
+        # T-086 A-109-VFX：可采集物/可交互物 = 接触阴影由 blob 承担（不可采集物无阴影，辨识语义不变）
+        if harvestable or subkind in ["campfire", "loot_drop", "item"]:
+                FXKit.attach_blob_shadow(self, _sprite)
 
 func _draw() -> void:
         if _sprite == null and _actor == null:

@@ -1,17 +1,18 @@
-# FXKit — S2 VFX 首批动态效果运行时（A-106-VFX）
-# Autoload 单例。所有业务数值只读 config/s2_vfx.json（唯一真源），缺键记 miss 并回退默认（不崩）。
-# T-085 收口（README_INTEGRATION §2.2 方案 B）：真源表并入 GameTables（res://config/s2_vfx.json，
-#   只改 _lookup 一处）→ 吃 TuningOverrides 覆写（键口径 "s2_vfx.fx.hit.flash_s"）；GameTables
-#   缺表/缺键时回退本文件 _load_table 的本地副本，两处都缺 → miss 回退引擎默认（不崩）。
+# FXKit — S2 VFX 首批动态效果运行时（A-106-VFX v1.2，A-109-VFX 收口）
+# Autoload 单例。所有业务数值只读 fx/s2_vfx.json（唯一真源），缺键记 miss 并回退默认（不崩）。
 # 接口（全栈调用，见 fx/README_INTEGRATION.md）：
-#   FXKit.attach_blob_shadow(sprite)             # 接地 blob 阴影
-#   FXKit.flash(sprite)                          # 受击闪白
+#   FXKit.attach_blob_shadow(body, source_sprite, ao_node=null)   # 单一接触阴影（v1.2 收口口径）
+#   FXKit.flash(sprite)                          # 受击闪白（挂本体材质，与 blob 影子分节点不冲突）
 #   FXKit.hitstop(is_heavy)                      # 顿帧
 #   FXKit.add_trauma(amount) / register_camera(cam)  # 震动（trauma² 衰减，Camera2D.offset）
-#   FXKit.telegraph(node_2d, warn_s, biome)      # 预警圈由虚变实（三生态共用 shader，biome: wl/oa/mu）
+#   FXKit.telegraph(node_2d, warn_s, biome)      # 预警圈由虚变实（三生态共用 shader）
+#   FXKit.knockback_speed() / knockback_friction()   # 击退初速/摩擦（读表，mover 加 velocity 用）
+#   FXKit.buffer_input(action) / take_buffered()     # 输入缓冲（真实时限，读表）
+#   FXKit.cancel_window_ratio() / is_cancellable_into(action)  # 动画取消窗口（读表）
 extends Node
 
-const TABLE_PATH := "res://config/s2_vfx.json"
+const TABLE_PATH := "res://fx/s2_vfx.json"
+# T-085 收口（A-108-ENG，方案 B 保持）：_lookup 一处优先 GameTables 真源（res://config/s2_vfx.json，吃 TuningOverrides 覆写，键口径 "s2_vfx.*"）；缺表/缺键回退本文件本地副本；两处都缺记 miss 回退引擎默认（不崩）。
 
 var _table: Dictionary = {}
 var _miss_log: Dictionary = {}          # 缺键记录（key -> 计数），供回归断言
@@ -20,6 +21,8 @@ var _trauma := 0.0
 var _clock := 0.0                       # shader 动画累计时间
 var _hitstop_depth := 0
 var _telegraph_mats: Array[ShaderMaterial] = []
+var _shadows: Dictionary = {}           # body -> BlobShadow 节点（防重复 attach）
+var _input_buffer: Dictionary = {}      # action -> ticks_msec（真实时间，不受 time_scale 影响）
 
 func _ready() -> void:
         _load_table()
@@ -74,8 +77,26 @@ func _str(path: Array, fallback: String) -> String:
 func miss_log() -> Dictionary:
         return _miss_log
 
-# ---------- ① 接地 blob 阴影 ----------
-func attach_blob_shadow(sprite: Sprite2D) -> void:
+# ---------- ① 单一接触阴影（v1.2 收口口径，与全栈 A-108 对齐）----------
+# 口径：全场景唯一接地阴影实现 = blob 专用影子子节点（show_behind_parent，本体材质不占用，
+#       留给闪白/生态 tint，消除 blob 与 flash 共用 Sprite 材质的冲突）。
+#       既有 AO 贴片：ao_policy=hide_ao 时 visible=false（不删，可回退）；来源=显式传入
+#       ao_node，或 body 子节点中在 group "ao_deco" 的 CanvasItem。
+#       辨识语义不变：可采集=有接触阴影（由 blob 承担）+近距出名；不可采集=无阴影。
+# body=脚底锚点的实体根（CharacterBody2D/StaticBody2D），source_sprite=取纹理的本体精灵。
+func attach_blob_shadow(body: Node2D, source_sprite: Sprite2D, ao_node: CanvasItem = null) -> void:
+        if body == null or source_sprite == null:
+                return
+        _retire_existing_shadow(body)
+        if _str(["fx", "blob_shadow", "ao_policy"], "hide_ao") != "keep":
+                for n in _collect_ao_nodes(body, ao_node):
+                        if is_instance_valid(n):
+                                n.visible = false
+        var shadow := Sprite2D.new()
+        shadow.name = "BlobShadow"
+        shadow.texture = source_sprite.texture
+        shadow.show_behind_parent = true
+        shadow.position = Vector2(0.0, 0.0)
         var mat := ShaderMaterial.new()
         mat.shader = load("res://fx/shaders/blob_shadow.gdshader")
         mat.set_shader_parameter("shadow_color", _color(["fx", "blob_shadow", "shadow_color"], Color(0, 0, 0, 1)))
@@ -83,9 +104,31 @@ func attach_blob_shadow(sprite: Sprite2D) -> void:
         mat.set_shader_parameter("offset_px_y", _num(["fx", "blob_shadow", "offset_px_y"], 6.0))
         mat.set_shader_parameter("squash_y", _num(["fx", "blob_shadow", "squash_y"], 0.55))
         mat.set_shader_parameter("softness", _num(["fx", "blob_shadow", "softness"], 0.5))
-        sprite.material = mat
+        shadow.material = mat
+        # T-086 全栈接线：region 精灵（JintuActorSprite sheet 播放器）影子同步 region_rect，
+        # 否则整张 sheet 会整图入影；普通整图精灵 region_enabled=false 不受影响。
+        if source_sprite.region_enabled:
+                shadow.region_enabled = true
+                shadow.region_rect = source_sprite.region_rect
+        body.add_child(shadow)
+        _shadows[body] = shadow
 
-# ---------- ② 受击闪白 ----------
+func _retire_existing_shadow(body: Node2D) -> void:
+        if _shadows.has(body) and is_instance_valid(_shadows[body]):
+                (_shadows[body] as Node).queue_free()
+        _shadows.erase(body)
+
+func _collect_ao_nodes(body: Node2D, explicit: CanvasItem) -> Array:
+        var out: Array = []
+        if explicit != null:
+                out.append(explicit)
+        else:
+                for c in body.get_children():
+                        if c is CanvasItem and (c as Node).is_in_group("ao_deco"):
+                                out.append(c)
+        return out
+
+# ---------- ② 受击闪白（挂本体材质；本体若无 ShaderMaterial 则跳过并记 miss）----------
 func flash(sprite: CanvasItem) -> void:
         if sprite == null or sprite.material == null:
                 return
@@ -141,7 +184,48 @@ func _process(delta: float) -> void:
         if _trauma <= 0.0:
                 _camera.offset = Vector2.ZERO
 
-# ---------- ⑤ 预警圈由虚变实（三生态共用 shader，换 uniform 不换代码）----------
+# ---------- ⑤ 击退参数（读表；接线由全栈在物理 mover 上加 velocity）----------
+func knockback_speed() -> float:
+        return _num(["fx", "hit", "knockback_px_s"], 420.0)
+
+func knockback_friction() -> float:
+        return _num(["fx", "hit", "knockback_friction_px_s2"], 1400.0)
+
+# ---------- ⑥ 动画取消/输入缓冲（数值全读表；真实时间计时，不受顿帧影响）----------
+func input_buffer_s() -> float:
+        return _num(["fx", "combat", "input_buffer_s"], 0.18)
+
+func cancel_window_ratio() -> float:
+        return _num(["fx", "combat", "cancel_window_ratio"], 0.5)
+
+func is_cancellable_into(action: String) -> bool:
+        var arr: Variant = _lookup(["fx", "combat", "cancellable_into"])
+        if typeof(arr) == TYPE_ARRAY:
+                return (arr as Array).has(action)
+        return true
+
+# 按键/指令产生时调用（如 "attack"/"dodge"）
+func buffer_input(action: String) -> void:
+        _input_buffer[action] = Time.get_ticks_msec()
+
+# 状态机可切换时取最近一条未过期缓冲动作并消费；过期自动清除；无则返回 ""
+func take_buffered() -> String:
+        var newest := ""
+        var newest_t := -1
+        var limit_ms := int(input_buffer_s() * 1000.0)
+        var now := Time.get_ticks_msec()
+        for a in _input_buffer.keys():
+                var t := int(_input_buffer[a])
+                if now - t > limit_ms:
+                        _input_buffer.erase(a)
+                elif t > newest_t:
+                        newest_t = t
+                        newest = String(a)
+        if newest != "":
+                _input_buffer.erase(newest)
+        return newest
+
+# ---------- ⑦ 预警圈由虚变实（三生态共用 shader，换 uniform 不换代码）----------
 # warn_s<=0 时走表 default_warn_s；biome: wl / oa / mu。
 # 计时归零由调用方（威胁 AI 的 TELEGRAPH 状态）结算伤害，本层只做表现。
 func telegraph(node: CanvasItem, warn_s: float = -1.0, biome: String = "wl") -> void:

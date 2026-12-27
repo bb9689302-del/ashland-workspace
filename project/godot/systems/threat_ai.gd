@@ -167,6 +167,10 @@ func _process(delta: float) -> void:
                                                 u["t"] = windup_s
                                                 u["warn_start_ms"] = now_ms
                                                 _set_state(u, "windup")
+                                                # T-086 A-109-VFX：预警圈由虚变实（biome 键 = eco_id 去 eco_ 前缀；warn_s 读威胁表，计时归零结算不变）
+                                                var eco_hit8: Dictionary = EcoRegistry.eco_at(api, tables, o.pos)
+                                                var bio8 := String(eco_hit8.get("eco_id", "eco_wl")).trim_prefix("eco_")
+                                                FXKit.telegraph(o, windup_s, bio8)
                                                 windup_log.append({"t_ms": now_ms, "threat": o.id, "target": tgt2.id, "windup_s": windup_s, "warning_display_s": display_s, "ring_radius_px": snappedf(tables.threat_touch_radius_m() * EntityAPI.PX_PER_M, 0.1)})
                                                 has_ring = true
                                         else:
@@ -195,6 +199,17 @@ func _process(delta: float) -> void:
                                                 u["hits"] = int(u.get("hits", 0)) + 1
                                                 if player != null and tgt3 == player:
                                                         player_hit_log.append({"t_ms": now_ms, "threat_id": o.id, "dmg": dmg, "hp_before": hp0, "hp_after": hp1, "windup_ms": now_ms - int(u["warn_start_ms"])})
+                                                if hit:
+                                                        # T-086 A-109-VFX：受击闪白/轻震（读表）；玩家播 hit 动作（dirs8 S 3f；搭子无帧自动回退）
+                                                        var t_act: Variant = tgt3.get("_actor")
+                                                        var t_sp: CanvasItem = t_act if t_act is CanvasItem else null
+                                                        FXKit.flash(t_sp)
+                                                        if tgt3 == player:
+                                                                var p_act: Variant = player.get("_actor")
+                                                                if p_act != null and (p_act as Object).has_method("play_once"):
+                                                                        (p_act as JintuActorSprite).play_once("hit", 300)
+                                                        var st: Variant = GameTables.get_shared().vfx_val(["fx", "hit", "shake_light_trauma"])
+                                                        FXKit.add_trauma(float(st) if st != null else 0.25)  # whitelist: 表缺键回退（shake_trauma 值域 0–1）
                                         hit_log.append({"t_ms": now_ms, "threat": o.id, "target": String(u["target"]), "dmg": dmg, "hp_before": hp0, "hp_after": hp1, "hit": hit, "windup_ms": now_ms - int(u["warn_start_ms"]), "windup_s_cfg": windup_s})
                                         u["t"] = cooldown_s
                                         _set_state(u, "cooldown")

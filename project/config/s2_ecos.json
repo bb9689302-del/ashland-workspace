@@ -22,22 +22,21 @@
     "_rule": "生态专属物件禁入过渡带 band（spawn 时按落点 biome 8 向采样强制 skip）；威胁落点过渡带不设禁（threat_keepout_band_m=0，可游走跨带）。band=1.0m：占位掩码异质度高（map2 四块 open_transition 占比大），2.0m 在菌区无合法落点，掩码重画后回调 2.0m。"
   },
   "zones": {
-    "schema": "s2_zones_v1",
-    "_t086_note": "T-086 host 21:32 拍板落地：三生态各约 1/3、出生/营地在废土荒原。全案按现役 map2 四块（各 64×40m）划域 + 块缝硬边界（2m 雾带缝 + open_transition/path 过渡带规则，见 boundary）；占位掩码实测占地比（四块 biome 掩码逐像素最近邻统计，2026-12-27 全栈）：wl 46% / oa 10% / mu 10% / 过渡带 33% —— 精确三等分硬门槛=掩码重画（豆包 art T-084 排队项），重画后只改 biome_to_eco 映射与 zones 矩形、代码零改动。墨客 T-086 对表项：zones.rect_m / spawn / camp 三键坐标复核（对完改本表即生效，无代码返工）。",
+    "schema": "s2_zones_v2",
+    "_t086_note": "T-086 采 A-109-PLAN 竖三带（墨客 2026-12-27，与全栈批 1 四块划域对表后定稿）：竖三带 wl x∈[0,40)/oa x∈[40,84)/mu x∈[84,128]，全高 y∈[0,80]；出生/营地零搬迁（camp(34.75,20.6)/spawn(34.75,18)/partner(33.6,18.6) m 均 x<40 天然落 wl 带）。硬边界 x=40m(px1280)/x=84m(px2688) 两条南北向直线，跨界经过渡带通道。已知限制：占位掩码实测占地比 wl46%/oa10%/mu10%/过渡33% 与三等分不齐（掩码重画归 tile 重铺批，重画后只改 biome_to_eco 映射与 rects，代码零改动）；批 1 曾按四块划域+出生迁 SE，对表后改为竖三带+零搬迁（差异说明见 A-110-ENG）。",
     "world_m": [128, 80],
     "rects": [
-      { "eco_id": "eco_wl", "label": "废土荒原", "block": "scorch_waste", "block_px": [2048, 1280, 4096, 2560], "rect_m": [64, 40, 128, 80] },
-      { "eco_id": "eco_oa", "label": "绿洲", "block": "marsh", "block_px": [0, 1280, 2048, 2560], "rect_m": [0, 40, 64, 80] },
-      { "eco_id": "eco_mu", "label": "变异区", "block": "myco_forest", "block_px": [2048, 0, 4096, 1280], "rect_m": [64, 0, 128, 40] },
-      { "eco_id": null, "label": "NW core（块内混生：scorched→wl / camp+水系→oa / 菌毯→mu，逐点按 biome_to_eco 归属）", "block": "core", "block_px": [0, 0, 2048, 1280], "rect_m": [0, 0, 64, 40] }
+      { "eco_id": "eco_wl", "label": "废土荒原", "rect_m": [0, 0, 40, 80], "rect_px": [0, 0, 1280, 2560], "share": 0.3125, "承接": "出生/营地/夜袭受袭点/复活点" },
+      { "eco_id": "eco_oa", "label": "绿洲", "rect_m": [40, 0, 84, 80], "rect_px": [1280, 0, 2688, 2560], "share": 0.34375, "承接": "水源+绿植（iron 生态系数 ×1.1，A-097-PLAY）" },
+      { "eco_id": "eco_mu", "label": "变异区", "rect_m": [84, 0, 128, 80], "rect_px": [2688, 0, 4096, 2560], "share": 0.34375, "承接": "灰紫菌林（iron ×1.3；精英 elite_scorch_01 (96,60)m 落此）" }
     ],
+    "hard_boundary": "x=40m（px 1280）/ x=84m（px 2688）两条南北向直线 + 过渡带 band（boundary.prop_keepout_band_m）；跨界必须经过渡带通道；夜袭 5 锚与 elite 保留现坐标，归属随区段（wl×2 / oa×1 / mu×2 / elite→mu，见 A-109-PLAN §1）",
     "spawn_camp": {
-      "camp_m": [84, 50],
-      "player_spawn_m": [83, 46.75],
-      "partner_spawn_m": [84.5, 47.5],
-      "_verify": "三锚点 walkmask 全 255 陆 + biome scorched_open（→eco_wl），逐点已验（2026-12-27）；s1_map2.json::anchors / s0_map.json map2_v1.anchors 已同步迁址"
-    },
-    "hard_boundary": "块缝 x=2048/y=1280（2m 雾带）+ 过渡带 band（boundary.prop_keepout_band_m）；connector_deck 渡口可跨生态通行（不落生态物件）"
+      "camp_m": [34.75, 20.6],
+      "player_spawn_m": [34.75, 18.0],
+      "partner_spawn_m": [33.6, 18.6],
+      "_verify": "A-109-PLAN 零搬迁：三锚点即 s1_map2.json::anchors 现值（1112,660 / 1112,576 / 1076,596 px），x<40 落 wl 带；walkmask 陆地/biome 归属随占位掩码（已知限制）"
+    }
   },
   "ecos": {
     "eco_wl": {
@@ -47,10 +46,10 @@
       "ground_style": "yellow_sand_ruins",
       "_style_note": "黄色/黄沙废墟风；色卡参考 A-098-ART 焦土块，掩码重画前仅作占位色值登记",
       "props": [
-        { "id": "wl_tree_01", "sub": "wl_tree", "pos_m": [105.875, 69.875], "label": "锈干枯树" },
-        { "id": "wl_tree_02", "sub": "wl_tree", "pos_m": [121.0, 44.125], "label": "锈干枯树" },
-        { "id": "wl_rock_01", "sub": "wl_rock", "pos_m": [98.5, 74.0], "label": "焦岩" },
-        { "id": "wl_relic_01", "sub": "wl_relic", "pos_m": [75.5, 75.625], "label": "废墟残骸" }
+        { "id": "wl_tree_01", "sub": "wl_tree", "pos_m": [31.0, 6.0], "label": "锈干枯树" },
+        { "id": "wl_tree_02", "sub": "wl_tree", "pos_m": [34.0, 34.0], "label": "锈干枯树" },
+        { "id": "wl_rock_01", "sub": "wl_rock", "pos_m": [10.0, 20.0], "label": "焦岩" },
+        { "id": "wl_relic_01", "sub": "wl_relic", "pos_m": [22.0, 34.0], "label": "废墟残骸" }
       ],
       "defaults": {
         "wl_tree": { "harvestable": true, "blocking": true, "footprint_m": [1.6, 1.6], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [124, 98, 44] } },
@@ -72,10 +71,10 @@
       "ground_style": "water_oasis_green",
       "_style_note": "水源+绿植风；marsh 块水岸占位，掩码重画前仅作占位色值登记",
       "props": [
-        { "id": "oa_reed_01", "sub": "oa_reed", "pos_m": [58.25, 49.0], "label": "芦苇" },
-        { "id": "oa_fern_01", "sub": "oa_fern", "pos_m": [50.875, 68.75], "label": "水蕨" },
-        { "id": "oa_stone_01", "sub": "oa_stone", "pos_m": [8.25, 62.0], "label": "卵石" },
-        { "id": "oa_reed_02", "sub": "oa_reed", "pos_m": [24.125, 46.0], "label": "芦苇" }
+        { "id": "oa_reed_01", "sub": "oa_reed", "pos_m": [45.25, 20.75], "label": "芦苇" },
+        { "id": "oa_fern_01", "sub": "oa_fern", "pos_m": [44.0, 21.25], "label": "水蕨" },
+        { "id": "oa_stone_01", "sub": "oa_stone", "pos_m": [42.25, 21.5], "label": "卵石" },
+        { "id": "oa_reed_02", "sub": "oa_reed", "pos_m": [45.0, 21.75], "label": "芦苇" }
       ],
       "defaults": {
         "oa_reed": { "harvestable": true, "blocking": false, "footprint_m": [0.8, 0.8], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [110, 148, 84] } },
@@ -97,10 +96,10 @@
       "ground_style": "grey_purple_fungi_forest",
       "_style_note": "灰紫菌类森林风；myco_forest 块色卡占位，掩码重画前仅作占位色值登记",
       "props": [
-        { "id": "mu_cap_01", "sub": "mu_cap", "pos_m": [76.625, 9.625], "label": "紫孢伞" },
-        { "id": "mu_cap_02", "sub": "mu_cap", "pos_m": [108.625, 6.625], "label": "紫孢伞" },
-        { "id": "mu_stalk_01", "sub": "mu_stalk", "pos_m": [70.5, 8.25], "label": "菌杆" },
-        { "id": "mu_crystal_01", "sub": "mu_crystal", "pos_m": [79.0, 4.25], "label": "盐晶簇" }
+        { "id": "mu_cap_01", "sub": "mu_cap", "pos_m": [90.0, 2.0], "label": "紫孢伞" },
+        { "id": "mu_cap_02", "sub": "mu_cap", "pos_m": [101.0, 2.0], "label": "紫孢伞" },
+        { "id": "mu_stalk_01", "sub": "mu_stalk", "pos_m": [108.0, 6.0], "label": "菌杆" },
+        { "id": "mu_crystal_01", "sub": "mu_crystal", "pos_m": [110.0, 38.0], "label": "盐晶簇" }
       ],
       "defaults": {
         "mu_cap": { "harvestable": true, "blocking": true, "footprint_m": [1.6, 1.6], "visual": { "ao_alpha": 0.85, "label_near_m": 2.5, "tint": [1.0, 1.0, 1.0], "placeholder_rgb": [124, 96, 150] } },

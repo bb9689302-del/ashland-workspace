@@ -132,6 +132,7 @@ func _build_art() -> void:
         _shadow = Sprite2D.new()
         _shadow.name = "AO"
         _shadow.show_behind_parent = true
+        _shadow.add_to_group("ao_deco")   # T-086 A-109-VFX：blob 接入时按 ao_policy=hide_ao 隐藏（防双影，可回退）
         add_child(_shadow)
         JintuArt.fit_shadow(_shadow, JintuArt.SHADOW_SOFT, 44.0, Vector2(0.0, feet))
         OutlineFx.setup_ao(_shadow, "partner", feet)
@@ -142,6 +143,8 @@ func _build_art() -> void:
         _actor.setup(JintuArt.SHEET_COMPANION, JintuArt.TARGET_ACTOR_H, "h", feet, "partner")
         _actor_base_y = _actor.position.y
         OutlineFx.apply(_actor, "partner", _actor.scale_s, GameTables.get_shared().map_camera_zoom(), JintuArt.SHEET_COMPANION["cell"])
+        # T-086 A-109-VFX：单一接触阴影（blob 专用子节点；AO 走 ao_deco 隐藏）
+        FXKit.attach_blob_shadow(self, _actor)
         # S1-D 缺口：mood 表情肖像（assets/jintu/companion/mood_*.png，按 s1_mood.json 1:1；MoodFx 控 ≥2s/抢占，这里只挂贴图）
         _build_mood_sprite()
 

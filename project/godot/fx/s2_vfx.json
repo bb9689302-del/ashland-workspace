@@ -1,0 +1,74 @@
+{
+  "version": 2,
+  "owner": "A-109-VFX（v1.2 收口：单一接触阴影 + 动画取消/输入缓冲）",
+  "_note": "S2 VFX 唯一真源表。业务数值全在此表，代码只读不写死；缺键由 FXKit 记 miss 并回退引擎默认（不崩）。键名口径与全栈 GameTables/TuningOverrides 收口方式见 fx/README_INTEGRATION.md。",
+  "fx": {
+    "blob_shadow": {
+      "ao_policy": "hide_ao",
+      "offset_px_y": 6.0,
+      "squash_y": 0.55,
+      "alpha_scale": 0.38,
+      "softness": 0.5,
+      "shadow_color": [0.0, 0.0, 0.0, 1.0]
+    },
+    "hit": {
+      "flash_s": 0.08,
+      "flash_color": [1.0, 1.0, 1.0, 1.0],
+      "hitstop_light_s": 0.04,
+      "hitstop_heavy_s": 0.07,
+      "hitstop_time_scale": 0.05,
+      "knockback_px_s": 420.0,
+      "knockback_friction_px_s2": 1400.0,
+      "shake_light_trauma": 0.25,
+      "shake_heavy_trauma": 0.5,
+      "trauma_decay_per_s": 1.6,
+      "shake_max_offset_px": 12.0
+    },
+    "combat": {
+      "input_buffer_s": 0.18,
+      "cancel_window_ratio": 0.5,
+      "cancellable_into": ["move", "dodge", "attack"]
+    },
+    "telegraph": {
+      "default_warn_s": 1.2,
+      "dash_count": 14.0,
+      "ring_width": 0.04,
+      "solid_interior_alpha": 0.25
+    }
+  },
+  "biomes": {
+    "wl": {
+      "label": "废土荒原(黄沙废墟)",
+      "ambient_tint": [1.0, 0.86, 0.55],
+      "ambient_strength": 0.25,
+      "particle_lang": "sand_motes_horizontal",
+      "particle_density": 0.8,
+      "telegraph_color": [1.0, 0.55, 0.2, 1.0],
+      "telegraph_style": "dashed_rotate",
+      "telegraph_speed_hz": 0.5,
+      "audio_dir": "低频风嚎+沙粒摩擦沙沙，打击反馈偏干燥钝响"
+    },
+    "oa": {
+      "label": "绿洲(水源绿植)",
+      "ambient_tint": [0.55, 0.9, 0.72],
+      "ambient_strength": 0.15,
+      "particle_lang": "firefly_and_water_ripple",
+      "particle_density": 0.6,
+      "telegraph_color": [0.2, 0.85, 0.7, 1.0],
+      "telegraph_style": "ripple_expand",
+      "telegraph_speed_hz": 0.0,
+      "audio_dir": "流水底噪+虫鸣鸟叫，打击反馈偏湿润清脆"
+    },
+    "mu": {
+      "label": "变异区(灰紫菌林)",
+      "ambient_tint": [0.7, 0.55, 0.85],
+      "ambient_strength": 0.35,
+      "particle_lang": "spore_drift_glow",
+      "particle_density": 1.0,
+      "telegraph_color": [0.72, 0.3, 0.9, 1.0],
+      "telegraph_style": "pulse_breathe",
+      "telegraph_speed_hz": 1.5,
+      "audio_dir": "低鸣嗡振+孢子簌簌+器官感回声，打击反馈偏闷浊"
+    }
+  }
+}

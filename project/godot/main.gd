@@ -392,6 +392,8 @@ func _setup_map_camera() -> void:
 	map_camera.zoom = Vector2(z, z)
 	map_camera.enabled = true
 	map_camera.make_current()
+	# T-086 A-109-VFX：镜头震动注册（trauma² 衰减，位移读 fx.hit.shake_max_offset_px）
+	FXKit.register_camera(map_camera)
 	_update_map_camera()
 
 func _update_map_camera() -> void:

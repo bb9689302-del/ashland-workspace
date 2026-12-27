@@ -1,9 +1,10 @@
 {
-  "version": 1,
-  "owner": "A-106-VFX",
+  "version": 2,
+  "owner": "A-109-VFX（v1.2 收口：单一接触阴影 + 动画取消/输入缓冲）",
   "_note": "S2 VFX 唯一真源表。业务数值全在此表，代码只读不写死；缺键由 FXKit 记 miss 并回退引擎默认（不崩）。键名口径与全栈 GameTables/TuningOverrides 收口方式见 fx/README_INTEGRATION.md。",
   "fx": {
     "blob_shadow": {
+      "ao_policy": "hide_ao",
       "offset_px_y": 6.0,
       "squash_y": 0.55,
       "alpha_scale": 0.38,
@@ -22,6 +23,11 @@
       "shake_heavy_trauma": 0.5,
       "trauma_decay_per_s": 1.6,
       "shake_max_offset_px": 12.0
+    },
+    "combat": {
+      "input_buffer_s": 0.18,
+      "cancel_window_ratio": 0.5,
+      "cancellable_into": ["move", "dodge", "attack"]
     },
     "telegraph": {
       "default_warn_s": 1.2,

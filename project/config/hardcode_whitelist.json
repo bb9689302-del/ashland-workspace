@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23）；T-086 复扫重生成 2026-12-27（滚轮缩放档位 getter/锚点迁移）",
- "date": "2026-12-27",
+ "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23）",
+ "date": "2026-12-23",
  "generated_by": "project/qa/tools/build_data_sep_whitelist.py（输入：project/qa/tools/scan_hardcode.py 扫描 project/godot/**/*.gd 排除 tests）",
- "scan_basis": "T-086 复扫（HEAD 7f6efe5 对比后：+game_tables.map_camera_zoom_range 回退档位 +9 命中；A/B 命中 0）",
+ "scan_basis": "T-086 批2 复扫（7f6efe5 对比后：+dirs8/VFX v1.2 接线新回退字面量 fx_kit/actor_sprite/threat_ai/player；A/B 命中 0）",
  "scanner_caliber": "逐行去注释（首个不在字符串内的 #）；屏蔽字符串与 Color(/Vector2(/Rect2(/preload(/res:// 片段；数值字面量 = 浮点（含小数点）或 ≥2 位整数，前后不紧邻字母/数字/下划线/点；同行 # whitelist: 记 whitelist_mark",
  "class_enum": [
   "ui",
@@ -14,11 +14,11 @@
  ],
  "stats": {
   "files_scanned": 58,
-  "hits": 2084,
-  "entries": 1528,
+  "hits": 2099,
+  "entries": 1542,
   "by_class": {
-   "engine": 913,
-   "presentation": 273,
+   "engine": 921,
+   "presentation": 279,
    "tolerance": 19,
    "s1_deferred": 48,
    "ui": 275
@@ -26,7 +26,7 @@
   "by_file": {
    "systems/game_tables.gd": 211,
    "ui/hud.gd": 99,
-   "systems/world.gd": 69,
+   "systems/world.gd": 70,
    "ui/night_overlay.gd": 55,
    "entities/partner.gd": 54,
    "entities/world_object.gd": 54,
@@ -37,26 +37,26 @@
    "systems/s1_base.gd": 46,
    "systems/map1_spawner.gd": 44,
    "entities/partner_micro.gd": 39,
+   "systems/threat_ai.gd": 38,
+   "fx/fx_kit.gd": 37,
    "systems/ai_ops.gd": 36,
-   "systems/threat_ai.gd": 36,
    "ui/tuning_panel.gd": 33,
-   "fx/fx_kit.gd": 32,
    "ui/wheel.gd": 31,
    "ui/chat_input_ui.gd": 29,
    "systems/entity_api.gd": 28,
    "systems/input_map.gd": 28,
-   "entities/player.gd": 26,
+   "entities/player.gd": 27,
    "systems/death_manager.gd": 26,
    "systems/world_life.gd": 25,
    "ui/ai_ops_window.gd": 23,
    "systems/watch_duty.gd": 22,
+   "systems/jintu_actor_sprite.gd": 21,
    "bridge/model_gateway.gd": 20,
    "ui/hover_outline.gd": 20,
    "ui/esc_menu.gd": 18,
    "ui/model_config_ui.gd": 18,
    "systems/outline_fx.gd": 17,
    "systems/fallback_pool.gd": 16,
-   "systems/jintu_actor_sprite.gd": 16,
    "bridge/proc_manager.gd": 15,
    "systems/jintu_art.gd": 15,
    "ui/bag_ui.gd": 15,
@@ -1275,6 +1275,13 @@
   },
   {
    "file": "entities/player.gd",
+   "symbol": "_process()",
+   "value": "420.0",
+   "class": "presentation",
+   "reason": "玩家绘制/动作槽文字/美术兜底常量（表现）；MARGIN 18=游玩区边界内缩与移动死区属容差"
+  },
+  {
+   "file": "entities/player.gd",
    "symbol": "_setup_physics()",
    "value": "4.0",
    "class": "presentation",
@@ -1849,6 +1856,13 @@
   },
   {
    "file": "fx/fx_kit.gd",
+   "symbol": "cancel_window_ratio()",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
    "symbol": "decay",
    "value": "1.6",
    "class": "engine",
@@ -1879,6 +1893,34 @@
    "file": "fx/fx_kit.gd",
    "symbol": "hitstop()",
    "value": "0.04",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "input_buffer_s()",
+   "value": "0.18",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "knockback_friction()",
+   "value": "1400.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "knockback_speed()",
+   "value": "420.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "limit_ms",
+   "value": "1000.0",
    "class": "engine",
    "reason": "其它工程内部常量"
   },
@@ -5391,6 +5433,27 @@
   },
   {
    "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "_d8_scale_s",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "_feet_off_v",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "_init_dirs8()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
    "symbol": "_load_facing_cfg()",
    "value": "0.01",
    "class": "presentation",
@@ -5419,6 +5482,13 @@
   },
   {
    "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "_target_px",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
    "symbol": "f",
    "value": "6.0",
    "class": "presentation",
@@ -5428,6 +5498,13 @@
    "file": "systems/jintu_actor_sprite.gd",
    "symbol": "fl",
    "value": "0.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "idx",
+   "value": "0.25",
    "class": "presentation",
    "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
   },
@@ -7261,7 +7338,21 @@
   {
    "file": "systems/threat_ai.gd",
    "symbol": "_process()",
+   "value": "0.25",
+   "class": "engine",
+   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
+  },
+  {
+   "file": "systems/threat_ai.gd",
+   "symbol": "_process()",
    "value": "1.0",
+   "class": "engine",
+   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
+  },
+  {
+   "file": "systems/threat_ai.gd",
+   "symbol": "_process()",
+   "value": "300",
    "class": "engine",
    "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
   },
@@ -7689,6 +7780,13 @@
    "file": "systems/world.gd",
    "symbol": "_draw_world_edge_band()",
    "value": "2.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_fx_feedback()",
+   "value": "0.3",
    "class": "engine",
    "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
   },

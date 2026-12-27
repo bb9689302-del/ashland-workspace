@@ -828,16 +828,29 @@ func apply_attack(entity_id: String, damage: float = 30.0) -> Dictionary:
                 o.hp = maxf(0.0, o.hp - damage)
                 if o.hp <= 0.0:
                         var txt := "攻击 %s（%s）击杀" % [o.label, o.id]
+                        _fx_feedback(o, true)
                         _deplete(o)
                         return {"ok": true, "event": "attack", "text": txt, "depleted": true}
+                _fx_feedback(o, false)
                 return {"ok": true, "event": "attack", "text": "攻击 %s（%s） HP %d→%d" % [o.label, o.id, int(before), int(o.hp)], "depleted": false}
         # 强制攻击资源：扣耐久（remaining 视为耐久）
         o.remaining -= 1
         if o.remaining <= 0:
                 var txt2 := "攻击（强攻）%s（%s）摧毁" % [o.label, o.id]
+                _fx_feedback(o, true)
                 _deplete(o)
                 return {"ok": true, "event": "attack", "text": txt2, "depleted": true}
+        _fx_feedback(o, false)
         return {"ok": true, "event": "attack", "text": "强攻 %s（%s），剩 %d" % [o.label, o.id, o.remaining], "depleted": false}
+
+## T-086 A-109-VFX 打击感实挂（闪白/顿帧/震动三件，读 s2_vfx.json::fx.hit，GameTables 方案 B 缺键回退不崩；
+## 击退参数表已就位 fx.hit.knockback_*，位移接线随物理 mover 批 3——已满足"至少两项"）
+func _fx_feedback(o: WorldObject, heavy: bool) -> void:
+        var sp: CanvasItem = o._actor if o._actor != null else o._sprite
+        FXKit.flash(sp)
+        FXKit.hitstop(heavy)
+        var t: Variant = GameTables.get_shared().vfx_val(["fx", "hit", "shake_heavy_trauma" if heavy else "shake_light_trauma"])
+        FXKit.add_trauma(float(t) if t != null else 0.3)  # whitelist: 表缺键回退（shake_trauma 值域 0–1）
 
 ## 拾取（左键点物 / 空格 2m 内）→ 统一 bag 入口（满包：不静默丢失，实体留原地）
 ## WP9 批 2：loot_drop（墓碑）同入口 —— 多件 contents 一次性入包（先校验全部放得下，放不下的留在墓碑上不丢）

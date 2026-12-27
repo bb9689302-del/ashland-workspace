@@ -23,6 +23,7 @@ var _actor: JintuActorSprite = null
 var _shadow: Sprite2D = null
 var _moving_frame: bool = false
 var _last_action_tick: int = -1
+var _attack_ms: int = 0   # T-086：本播 attack 动作起始（动画取消/输入缓冲计时用；0=未在播）
 
 func _ready() -> void:
         if id == "":
@@ -113,6 +114,7 @@ func _build_art() -> void:
         _shadow = Sprite2D.new()
         _shadow.name = "AO"
         _shadow.show_behind_parent = true
+        _shadow.add_to_group("ao_deco")   # T-086 A-109-VFX：blob 接入时按 ao_policy=hide_ao 隐藏（防双影，可回退）
         add_child(_shadow)
         JintuArt.fit_shadow(_shadow, JintuArt.SHADOW_SOFT, 44.0, Vector2(0.0, feet))
         OutlineFx.setup_ao(_shadow, "player", feet)
@@ -123,6 +125,8 @@ func _build_art() -> void:
         _actor.setup(JintuArt.SHEET_PLAYER, JintuArt.TARGET_ACTOR_H, "h", feet, "player")
         # S1-A #2：常驻 1px 轮廓（玩家暖白）+ 悬停 2px 亮化；只改渲染不改命中
         OutlineFx.apply(_actor, "player", _actor.scale_s, GameTables.get_shared().map_camera_zoom(), JintuArt.SHEET_PLAYER["cell"])
+        # T-086 A-109-VFX：单一接触阴影（blob 专用子节点；AO 走 ao_deco 隐藏；闪白走本体材质 flash_amount）
+        FXKit.attach_blob_shadow(self, _actor)
 
 func set_outline_highlight(on: bool) -> void:
         OutlineFx.set_highlight(_actor, on)
@@ -156,9 +160,27 @@ func _process(_delta: float) -> void:
                 _last_action_tick = tick
                 var verb := get_action_verb()
                 if verb == "attack":
-                        _actor.play_once("attack", 420)
+                        # T-086 输入缓冲：攻击动作未播完再点 → 入缓冲（播完消费重放，不重置动画）
+                        if _actor.get_facing_state()["once_active"]:
+                                FXKit.buffer_input("attack")
+                        else:
+                                _attack_ms = Time.get_ticks_msec()
+                                _actor.play_once("attack", 420)
                 elif verb == "interact":
                         _actor.play_once("gather", 420)
+        # T-086 动画取消：attack 后摇过 cancel_window_ratio（读表）且有移动输入 → 硬取消（转向/移动接管）
+        if _attack_ms > 0:
+                var once_on: bool = _actor.get_facing_state()["once_active"]
+                if once_on:
+                        if _moving_frame and FXKit.is_cancellable_into("move")                                         and (Time.get_ticks_msec() - _attack_ms) >= int(FXKit.cancel_window_ratio() * 420.0):
+                                _actor.cancel_once()
+                                _attack_ms = 0
+                else:
+                        _attack_ms = 0
+                        # 输入缓冲消费：attack 播完 → 取最近缓冲重放（表现层转向/挥击，不重复结算伤害）
+                        if FXKit.take_buffered() == "attack":
+                                _attack_ms = Time.get_ticks_msec()
+                                _actor.play_once("attack", 420)
         _actor.set_facing(facing)
         _actor.set_base("walk" if _moving_frame else "idle")
 
