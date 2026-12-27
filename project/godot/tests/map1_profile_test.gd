@@ -166,7 +166,7 @@ func _run() -> void:
 
 	# ---- G. 消费方接入静态断言
 	var root := ProjectSettings.globalize_path("res://")
-	for item in [["systems/world.gd", "_load_map_profile"], ["systems/world.gd", "Map1Spawner"], ["systems/entity_api.gd", "resolve_walkable"], ["systems/entity_api.gd", "walk_status_at"], ["systems/entity_api.gd", "screen_to_world"], ["main.gd", "MapCamera"], ["systems/input_map.gd", "screen_to_world"], ["systems/input_map.gd", "clamp_to_walkable"], ["systems/threat_ai.gd", "resolve_walkable"], ["systems/macro_runner.gd", "clamp_to_walkable"], ["systems/ai_ops.gd", "clamp_to_walkable"], ["entities/player.gd", "resolve_walkable"], ["entities/partner.gd", "resolve_walkable"], ["ui/night_overlay.gd", "_screen_rect_to_world"]]:
+	for item in [["systems/world.gd", "_load_map_profile"], ["systems/world.gd", "Map1Spawner"], ["systems/entity_api.gd", "resolve_walkable"], ["systems/entity_api.gd", "walk_status_at"], ["systems/entity_api.gd", "screen_to_world"], ["main.gd", "MapCamera"], ["systems/input_map.gd", "screen_to_world"], ["systems/input_map.gd", "clamp_to_walkable"], ["systems/threat_ai.gd", "resolve_walkable"], ["systems/macro_runner.gd", "clamp_to_walkable"], ["systems/ai_ops.gd", "clamp_to_walkable"], ["entities/player.gd", "move_and_slide"], ["entities/partner.gd", "move_and_slide"], ["ui/night_overlay.gd", "_screen_rect_to_world"]]:
 		var txt := FileAccess.get_file_as_string(root.path_join(String(item[0])))
 		check(txt.find(String(item[1])) >= 0, "消费方已接 profile：%s 含 %s" % [item[0], item[1]])
 	# 旧测试文件零改动（fixture 口径）：统计 tests/ 下 wp*.gd 数量 = 14 + s0_partner_behavior

@@ -179,12 +179,12 @@ func _run() -> void:
 	var land_p0: Vector2 = player.pos
 	check(api.walk_status_at(land_p0) == EntityAPI.WALK_LAND, "陆地步进起点 (400,560) = land")
 	for i in 60:
-		player._step(Vector2(speed_px / 60.0, 0.0), Vector2(1.0, 0.0))
+		player.pos = api.resolve_walkable(player.pos, player.pos + Vector2(speed_px / 60.0, 0.0) * api.walk_speed_mul(player.pos))
 	var d_land: float = player.pos.x - land_p0.x
 	player.pos = sh_pt
 	var sh_p0: Vector2 = player.pos
 	for i in 60:
-		player._step(Vector2(speed_px / 60.0, 0.0), Vector2(1.0, 0.0))
+		player.pos = api.resolve_walkable(player.pos, player.pos + Vector2(speed_px / 60.0, 0.0) * api.walk_speed_mul(player.pos))
 	var d_sh: float = player.pos.x - sh_p0.x
 	var ratio: float = d_sh / d_land
 	check(absf(d_land - 110.0) < 0.05, "陆地 60 步 = %.2f px（110 px/s × 1 s）" % d_land)
@@ -283,11 +283,11 @@ func _run() -> void:
 	# ---- G. 静态：全消费方已接唯一入口
 	var res_root := ProjectSettings.globalize_path("res://")
 	var stat_ok := true
-	for item in [["entities/player.gd", "api.resolve_walkable"], ["entities/partner.gd", "resolve_walkable(pos"], ["systems/threat_ai.gd", "_move_unit"], ["systems/threat_ai.gd", "resolve_walkable(o.pos"], ["systems/ai_ops.gd", "clamp_to_walkable"], ["systems/macro_runner.gd", "clamp_to_walkable"], ["systems/input_map.gd", "clamp_to_walkable"], ["systems/world.gd", "walk_status_at"], ["systems/world.gd", "clamp_to_walkable"], ["systems/entity_api.gd", "func resolve_walkable"], ["systems/entity_api.gd", "func clamp_to_walkable"]]:
+	for item in [["entities/player.gd", "move_and_slide"], ["entities/partner.gd", "move_and_slide"], ["systems/threat_ai.gd", "_move_unit"], ["systems/threat_ai.gd", "resolve_walkable(o.pos"], ["systems/ai_ops.gd", "clamp_to_walkable"], ["systems/macro_runner.gd", "clamp_to_walkable"], ["systems/input_map.gd", "clamp_to_walkable"], ["systems/world.gd", "walk_status_at"], ["systems/world.gd", "clamp_to_walkable"], ["systems/entity_api.gd", "func resolve_walkable"], ["systems/entity_api.gd", "func clamp_to_walkable"]]:
 		if FileAccess.get_file_as_string(res_root.path_join(String(item[0]))).find(String(item[1])) < 0:
 			stat_ok = false
 			print("    [missing] " + String(item[0]) + " :: " + String(item[1]))
-	check(stat_ok, "静态：player/partner/threat_ai(×2)/ai_ops/macro_runner/input_map/world/api 全接入 resolve_walkable / clamp_to_walkable")
+	check(stat_ok, "静态：player/partner 物理 move_and_slide（T-082）；threat_ai/ai_ops/macro_runner/input_map/world/api 接 resolve/clamp")
 
 	ev = {"land_cells": n255, "shallow_cells": n128, "blocked_cells": n0, "land_m2": snappedf(land_m2, 0.1), "shallow_m2": snappedf(shallow_m2, 0.1), "shallow_pt": str(sh_pt), "d_land_60": snappedf(d_land, 0.01), "d_shallow_60": snappedf(d_sh, 0.01), "ratio": snappedf(ratio, 0.0001), "key_d_500ms_px": snappedf(dk, 0.1), "lake_target_landed": str(tgt_move), "tombstone_landed": str(tb_pos)}
 	print("== MAP1C WALK: %s（PASS %d / FAIL %d）==" % ["PASS" if fails.is_empty() else "FAIL", passes, fails.size()])

@@ -123,8 +123,8 @@ func _run() -> void:
         check(slide_ok, "沿边滑/原地停（落点不入实心格）")
         ev["slide"] = slide_ev
         # C3 既有行为不回归：远离物件的空地移动仍直达
-        var far_from := Vector2(700.0, 900.0)
-        var far_to := Vector2(704.0, 904.0)
+        var far_from := Vector2(400.0, 560.0)
+        var far_to := Vector2(404.0, 564.0)
         if world.props_grid == null or not world.props_grid.blocked_point(far_to):
                 var r3 := api.resolve_walkable(far_from, far_to)
                 check(r3.distance_to(far_to) < 0.5, "空地移动直达（旧行为不回归）")
@@ -198,6 +198,4 @@ func _run() -> void:
         ev["fails"] = fails
         _write_ev()
         print("== done: %d pass, %d fail ==" % [passes, fails.size()])
-        if fails.size() > 0:
-                OS.set_exit_code(1)
-        quit(0)
+        quit(1 if fails.size() > 0 else 0)
