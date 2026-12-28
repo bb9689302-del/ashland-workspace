@@ -1,7 +1,7 @@
 ﻿{
-    "generated_at":  "2026-12-28 20:52:41",
+    "generated_at":  "2026-12-29 00:47:06",
     "root":  "D:\\GameDev\\project\\ashland\\档案室",
-    "count":  480,
+    "count":  498,
     "files":  [
                   {
                       "path":  "00_INDEX.md",
@@ -30,13 +30,13 @@
                   },
                   {
                       "path":  "00_META\\manifest.json",
-                      "size":  113759,
-                      "mtime":  "2026-12-28 20:44:14"
+                      "size":  114008,
+                      "mtime":  "2026-12-28 20:52:41"
                   },
                   {
                       "path":  "00_META\\stage_board.md",
-                      "size":  7662,
-                      "mtime":  "2026-12-28 20:52:41"
+                      "size":  7968,
+                      "mtime":  "2026-12-29 00:47:06"
                   },
                   {
                       "path":  "00_META\\裁定登记表.md",
@@ -45,8 +45,8 @@
                   },
                   {
                       "path":  "00_META\\进度对账表.md",
-                      "size":  4837,
-                      "mtime":  "2026-12-28 20:52:41"
+                      "size":  5066,
+                      "mtime":  "2026-12-29 00:47:06"
                   },
                   {
                       "path":  "00_META\\项目台账.md",
@@ -55,8 +55,8 @@
                   },
                   {
                       "path":  "00_META\\验收清单.md",
-                      "size":  11495,
-                      "mtime":  "2026-12-28 20:52:30"
+                      "size":  12170,
+                      "mtime":  "2026-12-29 00:46:25"
                   },
                   {
                       "path":  "00_META\\智谱协作_GitHub工作仓_20261225.md",
@@ -889,6 +889,81 @@
                       "mtime":  "2026-12-22 01:43:52"
                   },
                   {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\_overview_contact.jpg",
+                      "size":  201118,
+                      "mtime":  "2026-12-29 00:05:49"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\assets_manifest.json",
+                      "size":  3533,
+                      "mtime":  "2026-12-29 00:08:06"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_97b958403a913c5b (1).jpeg",
+                      "size":  645747,
+                      "mtime":  "2026-12-29 00:00:02"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_97b958403a913c5b.jpeg",
+                      "size":  635399,
+                      "mtime":  "2026-12-29 00:00:00"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_cd3a615c2c4c1cbc (1).jpeg",
+                      "size":  554142,
+                      "mtime":  "2026-12-28 23:54:50"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_cd3a615c2c4c1cbc (1).png",
+                      "size":  2932385,
+                      "mtime":  "2026-12-28 23:54:57"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_cd3a615c2c4c1cbc.jpeg",
+                      "size":  898451,
+                      "mtime":  "2026-12-28 23:54:47"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_cd3a615c2c4c1cbc.png",
+                      "size":  2682360,
+                      "mtime":  "2026-12-28 23:54:54"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_d6587deb400829c4 (1).png",
+                      "size":  1815222,
+                      "mtime":  "2026-12-28 23:42:18"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_d6587deb400829c4 (2).png",
+                      "size":  2317492,
+                      "mtime":  "2026-12-28 23:42:23"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_d6587deb400829c4.png",
+                      "size":  2004232,
+                      "mtime":  "2026-12-28 23:42:14"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_f07c87d624d37080 (1).png",
+                      "size":  2178388,
+                      "mtime":  "2026-12-28 23:55:05"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_f07c87d624d37080 (2).png",
+                      "size":  1979090,
+                      "mtime":  "2026-12-28 23:55:10"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_f07c87d624d37080 (3).png",
+                      "size":  2445823,
+                      "mtime":  "2026-12-28 23:55:16"
+                  },
+                  {
+                      "path":  "06_美术素材\\Gemini美术资产_20261229\\Gemini_Generated_Image_f07c87d624d37080.png",
+                      "size":  2816247,
+                      "mtime":  "2026-12-28 23:55:02"
+                  },
+                  {
                       "path":  "07_Gemini咨询\\README.md",
                       "size":  2725,
                       "mtime":  "2026-12-22 01:54:15"
@@ -945,8 +1020,8 @@
                   },
                   {
                       "path":  "20_决策\\_index.md",
-                      "size":  8575,
-                      "mtime":  "2026-12-28 20:52:41"
+                      "size":  8888,
+                      "mtime":  "2026-12-29 00:47:06"
                   },
                   {
                       "path":  "30_WORK\\2026-W52\\_week_index.md",
@@ -1167,6 +1242,11 @@
                       "path":  "30_WORK\\2026-W52\\回执\\A-081-ART_S1A2猎犬down朝向idle_move_20261224.md",
                       "size":  3817,
                       "mtime":  "2026-12-24 00:55:58"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\回执\\A-112-ART_T090_P0地块wl-oa切片_20261228.md",
+                      "size":  1985,
+                      "mtime":  "2026-12-29 00:36:17"
                   },
                   {
                       "path":  "30_WORK\\2026-W52\\回执\\refs_persona_skins_20261228\\refs\\bark_library.json",
@@ -1539,6 +1619,11 @@
                       "mtime":  "2026-12-28 01:38:35"
                   },
                   {
+                      "path":  "30_WORK\\2026-W52\\会诊\\REC-20261229-ART-01_S2美术认知对齐_Gemini真源切片与外部Skill_20261229.md",
+                      "size":  13725,
+                      "mtime":  "2026-12-29 00:36:12"
+                  },
+                  {
                       "path":  "30_WORK\\2026-W52\\指令\\_发给DeepSeek_A077连接器.txt",
                       "size":  749,
                       "mtime":  "2026-12-23 23:20:12"
@@ -1782,6 +1867,11 @@
                       "path":  "30_WORK\\2026-W52\\指令\\T-091_S2坑清单与分段消化总表_20261228.md",
                       "size":  5051,
                       "mtime":  "2026-12-28 20:52:19"
+                  },
+                  {
+                      "path":  "30_WORK\\2026-W52\\指令\\T-092_美术重构优先_Gemini真源与2等距统1_20261229.md",
+                      "size":  4773,
+                      "mtime":  "2026-12-29 00:45:42"
                   },
                   {
                       "path":  "40_EVIDENCE\\_index.md",
