@@ -59,6 +59,56 @@
       "gather": true,
       "attack": true
      }
+    },
+    "dirs8": {
+     "sheet_ready": true,
+     "row_order": [
+      "s",
+      "sw",
+      "w",
+      "nw",
+      "n",
+      "ne",
+      "e",
+      "se"
+     ],
+     "mirror_fallback": {
+      "w": "e",
+      "sw": "ne",
+      "nw": "se",
+      "e": "w",
+      "ne": "sw",
+      "se": "nw"
+     },
+     "cell": [
+      48,
+      48
+     ],
+     "anchor": [
+      24,
+      48
+     ],
+     "anims": {
+      "walk": {
+       "tex": "res://assets/jintu/t086/player_walk_8dir_8x8.png",
+       "frames": 8
+      },
+      "attack": {
+       "tex": "res://assets/jintu/t086/player_attack_8dir_6f.png",
+       "frames": 6
+      },
+      "gather": {
+       "tex": "res://assets/jintu/t086/player_gather_S_4f.png",
+       "frames": 4,
+       "single_dir": true
+      },
+      "hit": {
+       "tex": "res://assets/jintu/t086/player_hit_S_3f.png",
+       "frames": 3,
+       "single_dir": true
+      }
+     },
+     "_note": "T-086 A-109-ART：8 向动画（行序 0-7 = S,SW,W,NW,N,NE,E,SE；帧 48×48、脚底 pivot (24,48)、tile 1.2:1）；缺向镜像回退 mirror_fallback（W↔E、SW↔NE、NW↔SE，flip_h）；gather/hit 为 S 单方向 4f/3f（single_dir 恒行 0）；idle 未覆盖 → 回退三视角行表折叠。partner 攻击/采集/受击=同表 palette swap 未单独出帧 → 只接 walk，动作回退旧表。"
     }
    },
    "partner": {
@@ -107,6 +157,42 @@
       "gather": true,
       "attack": true
      }
+    },
+    "dirs8": {
+     "sheet_ready": true,
+     "row_order": [
+      "s",
+      "sw",
+      "w",
+      "nw",
+      "n",
+      "ne",
+      "e",
+      "se"
+     ],
+     "mirror_fallback": {
+      "w": "e",
+      "sw": "ne",
+      "nw": "se",
+      "e": "w",
+      "ne": "sw",
+      "se": "nw"
+     },
+     "cell": [
+      48,
+      48
+     ],
+     "anchor": [
+      24,
+      48
+     ],
+     "anims": {
+      "walk": {
+       "tex": "res://assets/jintu/t086/partner_walk_8dir_8x8.png",
+       "frames": 8
+      }
+     },
+     "_note": "T-086 A-109-ART：8 向动画（行序 0-7 = S,SW,W,NW,N,NE,E,SE；帧 48×48、脚底 pivot (24,48)、tile 1.2:1）；缺向镜像回退 mirror_fallback（W↔E、SW↔NE、NW↔SE，flip_h）；gather/hit 为 S 单方向 4f/3f（single_dir 恒行 0）；idle 未覆盖 → 回退三视角行表折叠。partner 攻击/采集/受击=同表 palette swap 未单独出帧 → 只接 walk，动作回退旧表。"
     }
    },
    "threat": {

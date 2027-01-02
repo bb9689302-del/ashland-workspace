@@ -1,0 +1,106 @@
+{
+  "camera_zoom": 0.565371024734982,
+  "checks": [
+    {
+      "detail": "iso_temp_tiles_64x32.png",
+      "name": "iso 临时 atlas 已载入",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "TileSet.tile_shape == ISOMETRIC",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "TileSet.tile_layout == DIAMOND_DOWN",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "2:1 菱形格 64x32",
+      "ok": true
+    },
+    {
+      "detail": "1144",
+      "name": "地表铺满 44x26=1144 格",
+      "ok": true
+    },
+    {
+      "detail": "{\"mu\":364,\"oa\":364,\"wl\":416}",
+      "name": "三生态带齐备（wl/oa/mu）",
+      "ok": true
+    },
+    {
+      "detail": "m00=(32.0, 16.0) m10=(64.0, 32.0) m01=(0.0, 32.0) m11=(32.0, 48.0)",
+      "name": "map_to_local 步进 = 2:1 等距公式（+W/2,+H/2 / -W/2,+H/2）",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "local_to_map(map_to_local(cell))==cell 全格往返 1144 格，坏 0",
+      "ok": true
+    },
+    {
+      "detail": "(448.0, 640.0) vs (448.0, 640.0)",
+      "name": "map_to_local(26,13) == iso 公式",
+      "ok": true
+    },
+    {
+      "detail": "6 件",
+      "name": "真实 Gemini mu_decal 切片叠在 mu 带（z 在地表上/角色下）",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "Y-Sort 树前后夹玩家（ysort.y_sort_enabled=true，脚底锚点）",
+      "ok": true
+    },
+    {
+      "detail": "D:\\GameDev\\project\\ashland-s2\\project\\qa\\gates\\T-092_20261229\\iso_sample_64x32.png",
+      "name": "窗口真实渲染截图",
+      "ok": true
+    },
+    {
+      "detail": "D:\\GameDev\\project\\ashland-s2\\project\\qa\\gates\\T-092_20261229\\iso_sample_64x32_closeup.png",
+      "name": "近景截图（玩家/搭子/树 Y-Sort + 1.2:1 比例）",
+      "ok": true
+    },
+    {
+      "detail": "tile_w=64 / t086可见高37 = 1.73；/ 40px 角色 = 1.60",
+      "name": "比例实测：tile_w/角色高",
+      "ok": true
+    }
+  ],
+  "cols": 44,
+  "decals": 6,
+  "eco_cells": {
+    "mu": 364,
+    "oa": 364,
+    "wl": 416
+  },
+  "logic_cell_px": 32.0,
+  "map_to_local_0_0": [
+    32.0,
+    16.0
+  ],
+  "map_to_local_0_1": [
+    0.0,
+    32.0
+  ],
+  "map_to_local_1_0": [
+    64.0,
+    32.0
+  ],
+  "ratio_tile_w_over_char37": 1.72972972972973,
+  "ratio_tile_w_over_char40": 1.6,
+  "roundtrip_bad": 0,
+  "rows": 26,
+  "tag": "T-092 iso sample",
+  "tile": "64x32",
+  "tile_h": 32,
+  "tile_layout": "DIAMOND_DOWN",
+  "tile_shape": "ISOMETRIC",
+  "tile_w": 64,
+  "trees": 2
+}

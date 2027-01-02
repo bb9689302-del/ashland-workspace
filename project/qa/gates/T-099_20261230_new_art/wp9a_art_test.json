@@ -1,0 +1,97 @@
+{
+  "passes": 56,
+  "fails": [
+    "res://assets/ 只有 fonts + jintu + shaders（S1-A 轮廓 shader；无旧方向素材目录）：[\"art\", \"fonts\", \"jintu\", \"shaders\"]"
+  ],
+  "old_direction_scan": {
+    "files_scanned": 195,
+    "tokens": [
+      "_old_m2",
+      "_art_raw",
+      "src/assets",
+      "src/data"
+    ],
+    "hits": [],
+    "hit_count": 0
+  },
+  "assets_dirs": [
+    "art",
+    "fonts",
+    "jintu",
+    "shaders"
+  ],
+  "fit_prop": [
+    {
+      "sub": "tree",
+      "var": 0,
+      "scale": 0.722,
+      "vis_h": 104.0,
+      "bottom_y": 18.0,
+      "center_x": 0.0
+    },
+    {
+      "sub": "tree",
+      "var": 1,
+      "scale": 0.937,
+      "vis_h": 104.0,
+      "bottom_y": 18.0,
+      "center_x": 0.0
+    },
+    {
+      "sub": "tree",
+      "var": 2,
+      "scale": 0.86,
+      "vis_h": 104.0,
+      "bottom_y": 18.0,
+      "center_x": 0.0
+    },
+    {
+      "sub": "rock",
+      "var": 0,
+      "scale": 0.824,
+      "vis_h": 28.0,
+      "bottom_y": 15.0,
+      "center_x": 0.0
+    },
+    {
+      "sub": "grass",
+      "var": 0,
+      "scale": 0.303,
+      "vis_h": 20.0,
+      "bottom_y": 11.0,
+      "center_x": 0.0
+    },
+    {
+      "sub": "wood",
+      "var": 0,
+      "scale": 0.079,
+      "vis_h": 15.0,
+      "bottom_y": 10.0,
+      "center_x": 0.0
+    },
+    {
+      "sub": "stone",
+      "var": 0,
+      "scale": 0.094,
+      "vis_h": 15.0,
+      "bottom_y": 10.0,
+      "center_x": 0.0
+    },
+    {
+      "sub": "flint",
+      "var": 0,
+      "scale": 0.096,
+      "vis_h": 15.0,
+      "bottom_y": 10.0,
+      "center_x": 0.0
+    }
+  ],
+  "scene": {
+    "objects": 20,
+    "sprites": 19,
+    "actors": 1,
+    "ao": 20,
+    "y_sort": true,
+    "hud_icons": 5
+  }
+}

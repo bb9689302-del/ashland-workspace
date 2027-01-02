@@ -1,0 +1,126 @@
+{
+  "raw_dir": "art/raw/new_gemini_20261230",
+  "source_dir_arg": "C:\\Users\\86182\\Desktop\\新增美术资产",
+  "count": 11,
+  "total_bytes": 22637232,
+  "files": [
+    {
+      "file": "Gemini_Generated_Image_2702795c0d54d9cc (1).png",
+      "bytes": 2447404,
+      "sha256": "22169af5538699a52653f62b788a0add9b3ad2ad8023fad7bd5857e1d7cd5c3a",
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.6594
+    },
+    {
+      "file": "Gemini_Generated_Image_2702795c0d54d9cc (2).png",
+      "bytes": 2298286,
+      "sha256": "2d5c3ec58be3f903650611620ec3c834b7d7792858fe8af1286116c267d3448e",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.5234
+    },
+    {
+      "file": "Gemini_Generated_Image_2702795c0d54d9cc.jpeg",
+      "bytes": 980441,
+      "sha256": "ca3a09a9d385c78eda5b95d27beeabc14e2a5d39fc6dbf2225d3a6b2760f93a6",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "file": "Gemini_Generated_Image_2702795c0d54d9cc.png",
+      "bytes": 2845378,
+      "sha256": "a6bf3b019096c3e503f16867f78cb9df0a58c9e3b9272abda8028dc93e2eadfe",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.5264
+    },
+    {
+      "file": "Gemini_Generated_Image_8404976c0190890f (1).png",
+      "bytes": 2435143,
+      "sha256": "1d59ea3762a5800935fba00aea014d33791bad3532626b1c8c30bdb6ed31d3ef",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.5184
+    },
+    {
+      "file": "Gemini_Generated_Image_8404976c0190890f.jpeg",
+      "bytes": 824197,
+      "sha256": "e87287fdf6bf97af78efb99393c2f0fa7e4f7c8157187e2d0d782ff1ab10e6e2",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "file": "Gemini_Generated_Image_8404976c0190890f.png",
+      "bytes": 2851900,
+      "sha256": "cf38cf47589deb358ed1d7af26c845b695857d21670cb6274952e78b6f471561",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.609
+    },
+    {
+      "file": "Gemini_Generated_Image_c5fe7ef7e2b6131a (1).png",
+      "bytes": 2216002,
+      "sha256": "c3609379461d2349ccf61b3638f0a7095eab95f8626edc00098ab8144c307068",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.6984
+    },
+    {
+      "file": "Gemini_Generated_Image_c5fe7ef7e2b6131a (2).png",
+      "bytes": 2993307,
+      "sha256": "5bd3ce17a186e5c4ca7a44003f20a72830bfa0cd2af526ba8496cc05f8f67798",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.5532
+    },
+    {
+      "file": "Gemini_Generated_Image_c5fe7ef7e2b6131a.jpeg",
+      "bytes": 714813,
+      "sha256": "8950759d85847e276bb8fd326ec33d8c0dd77cc87be2bf981fb0af41c2b8b401",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "file": "Gemini_Generated_Image_c5fe7ef7e2b6131a.png",
+      "bytes": 2030361,
+      "sha256": "f029f927a0a28555c28a02fc7071be1481facfa596ef06d86b70ba572b2f1e07",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.6434
+    }
+  ]
+}

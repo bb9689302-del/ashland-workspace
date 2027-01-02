@@ -125,7 +125,7 @@ func _run() -> void:
 	check(conn_ok and t.map2_connectors_manifest_loaded(), "map2_v1 三渡口 connector 就位且 manifest 已加载")
 	var nbr: Array = t.map2_no_build_rects()
 	check(nbr.size() == 3 and nbr.has(Rect2(1856, 448, 256, 256)) and nbr.has(Rect2(777, 1088, 256, 256)) and nbr.has(Rect2(1920, 1360, 256, 256)), "map2_v1 no_build_rects 3 条 = 三渡口 rect（禁建红区，实得 %s）" % str(nbr))
-	check(t.map_anchor("camp") == Vector2(1112, 660) and t.map_anchor("player_spawn") == Vector2(1112, 576) and t.map_anchor("partner_spawn") == Vector2(1076, 596), "map2_v1 营地/出生三锚点 (1112,660)/(1112,576)/(1076,596)")
+	check(t.map_anchor("camp") == Vector2(1112, 660) and t.map_anchor("player_spawn") == Vector2(1112, 576) and t.map_anchor("partner_spawn") == Vector2(1076, 596), "T-086 map2_v1 营地/出生三锚点（A-109-PLAN 竖三带零搬迁 (1112,660)/(1112,576)/(1076,596)，x<40 落 wl 带）")
 	check(t.map2_iron_nodes().size() == 4, "map2_v1 锈铁矿 4 锚点（manifest）")
 	var eps: Array = t.raid_entry_points()
 	var ep_pos: Array = []
@@ -166,7 +166,7 @@ func _run() -> void:
 
 	# ---- G. 消费方接入静态断言
 	var root := ProjectSettings.globalize_path("res://")
-	for item in [["systems/world.gd", "_load_map_profile"], ["systems/world.gd", "Map1Spawner"], ["systems/entity_api.gd", "resolve_walkable"], ["systems/entity_api.gd", "walk_status_at"], ["systems/entity_api.gd", "screen_to_world"], ["main.gd", "MapCamera"], ["systems/input_map.gd", "screen_to_world"], ["systems/input_map.gd", "clamp_to_walkable"], ["systems/threat_ai.gd", "resolve_walkable"], ["systems/macro_runner.gd", "clamp_to_walkable"], ["systems/ai_ops.gd", "clamp_to_walkable"], ["entities/player.gd", "move_and_slide"], ["entities/partner.gd", "move_and_slide"], ["ui/night_overlay.gd", "_screen_rect_to_world"]]:
+	for item in [["systems/world.gd", "_load_map_profile"], ["systems/world.gd", "Map1Spawner"], ["systems/entity_api.gd", "resolve_walkable"], ["systems/entity_api.gd", "walk_status_at"], ["systems/entity_api.gd", "screen_to_world"], ["main.gd", "MapCamera"], ["systems/input_map.gd", "screen_to_world"], ["systems/input_map.gd", "clamp_to_walkable"], ["systems/threat_ai.gd", "resolve_walkable"], ["systems/macro_runner.gd", "clamp_to_walkable"], ["systems/ai_ops.gd", "clamp_to_walkable"], ["entities/player.gd", "resolve_walkable"], ["entities/partner.gd", "resolve_walkable"], ["ui/night_overlay.gd", "_screen_rect_to_world"]]:
 		var txt := FileAccess.get_file_as_string(root.path_join(String(item[0])))
 		check(txt.find(String(item[1])) >= 0, "消费方已接 profile：%s 含 %s" % [item[0], item[1]])
 	# 旧测试文件零改动（fixture 口径）：统计 tests/ 下 wp*.gd 数量 = 14 + s0_partner_behavior

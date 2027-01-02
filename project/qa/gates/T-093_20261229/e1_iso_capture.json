@@ -1,0 +1,117 @@
+{
+  "camera": {
+    "pos": [
+      426.0,
+      645.0
+    ],
+    "zoom": [
+      1.20000004768372,
+      1.20000004768372
+    ]
+  },
+  "image_size": [
+    1280,
+    720
+  ],
+  "iso_render": {
+    "active": true,
+    "art_status": "temp_pipeline_only",
+    "camera_bbox": [
+      -360.0,
+      252.0,
+      1584.0,
+      792.0
+    ],
+    "ground_stats": {
+      "base_cells": 1008,
+      "dual_cells": 0,
+      "eco_cells": {
+        "eco_oa": 384,
+        "eco_wl": 624
+      },
+      "full_cols": 128,
+      "full_rows": 80,
+      "logic_cell_px": 32.0,
+      "scope_cells": [
+        14,
+        6,
+        42,
+        24
+      ],
+      "tile_h": 24,
+      "tile_w": 48,
+      "variant_used": {
+        "eco_oa:0": 192,
+        "eco_oa:1": 48,
+        "eco_oa:2": 96,
+        "eco_oa:3": 48,
+        "eco_wl:0": 318,
+        "eco_wl:1": 78,
+        "eco_wl:2": 150,
+        "eco_wl:3": 78
+      }
+    },
+    "logic_cell_px": 32.0,
+    "nodes": [
+      "TileBase",
+      "Decals",
+      "IsoYSort"
+    ],
+    "projection": "iso_2_1",
+    "proxies": 55,
+    "scope_cells": [
+      14,
+      6,
+      42,
+      24
+    ],
+    "scope_rect": [
+      448.0,
+      192.0,
+      1344.0,
+      768.0
+    ],
+    "stats": {
+      "adopted_children": 179,
+      "decals": 0,
+      "legacy_draw_calls": 385,
+      "proxies": 55,
+      "unmirrored_legacy": 0
+    },
+    "tile_h": 24,
+    "tile_w": 48,
+    "ysort_enabled": true
+  },
+  "out": "D:\\GameDev\\project\\ashland-s2\\project\\qa\\gates\\T-093_20261229\\e1_iso_spawn.png",
+  "partner_iso": [
+    384.0,
+    639.0
+  ],
+  "partner_logic": [
+    1076.0,
+    596.0
+  ],
+  "player_iso": [
+    426.0,
+    645.0
+  ],
+  "player_logic": [
+    1112.0,
+    576.0
+  ],
+  "screen_center_to_world": [
+    1112.0,
+    576.0
+  ],
+  "shot_closeup_ok": true,
+  "shot_ok": true,
+  "task": "T-093 E1 iso capture",
+  "viewport": [
+    1280.0,
+    720.0
+  ],
+  "world_to_screen_player": [
+    640.0,
+    360.000030517578
+  ]
+}

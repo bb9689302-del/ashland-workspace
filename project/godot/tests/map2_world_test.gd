@@ -71,10 +71,10 @@ func _run() -> void:
 	check(by_id.has("fungal_sea_edge") and by_id["fungal_sea_edge"].get("col", null) == null and by_id["fungal_sea_edge"].get("row", null) == null and not bool(by_id["fungal_sea_edge"].get("present", false)), "备用件 fungal_sea_edge 未落格（col/row=null，present=false）")
 	check(blocks.size() == 5, "块表 5 条（core + 3 落格 + 1 备用件），实得 %d" % blocks.size())
 
-	# ---- C. 核心块语义不变（map_v1 原锚点 / 原 walkmask）
-	check(world.spawn_player == Vector2(1112, 576), "玩家出生点回退核心块 (1112,576)，实得 %s" % str(world.spawn_player))
-	check(world.spawn_partner == Vector2(1076, 596), "搭子出生点回退核心块 (1076,596)，实得 %s" % str(world.spawn_partner))
-	check(world.home_point == Vector2(1112, 660), "营地锚点回退核心块 (1112,660)，实得 %s" % str(world.home_point))
+	# ---- C. 核心块语义不变（map_v1 原锚点 / 原 walkmask；T-086 采 A-109-PLAN 竖三带零搬迁）
+	check(world.spawn_player == Vector2(1112, 576), "玩家出生点回核心块 (1112,576)，实得 %s" % str(world.spawn_player))
+	check(world.spawn_partner == Vector2(1076, 596), "搭子出生点回核心块 (1076,596)，实得 %s" % str(world.spawn_partner))
+	check(world.home_point == Vector2(1112, 660), "营地锚点回核心块 (1112,660)，实得 %s" % str(world.home_point))
 	check(api.walk_status_at(Vector2(1112, 660)) == EntityAPI.WALK_LAND, "核心营地 (1112,660) 陆 255")
 	check(api.walk_status_at(Vector2(559, 838)) == EntityAPI.WALK_BLOCKED, "核心块深水 (559,838) 阻 0（map_v1 口径不变）")
 

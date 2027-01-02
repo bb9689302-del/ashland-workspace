@@ -22,6 +22,13 @@ var model_config_ui: ModelConfigUi = null
 var token_ledger_ui: TokenLedgerUi = null
 ## S1-A #8：Esc 菜单（开发工具子页：模型配置 / Token 流水）
 var esc_menu: EscMenu = null
+## T-089：搭子预设（6 核心人设 + 7 形象同一步选；s2_preset 存档分节；HUD 头像/人设名/言行状态随选切换）
+##   persona_id 写状态/存档/HUD 为真接线；言行通道当前锚 = persona_anchor.txt 单锚，卡片文本未入 prompt（诚实标注待接）
+var persona_state: PersonaState = null
+var preset_ui: PresetUi = null
+## P2：skin / 名称应用到世界内搭子（预设/HUD/世界三处一致；只改表现）
+var _dir8_skin_last: String = "__unset__"
+var _dir8_name_last: String = "__unset__"
 ## C 全局调校面板：仅调试模式创建（默认隐藏，F9 开关；覆写只写内存/user://，不改 config）
 var tuning_panel: TuningPanel = null
 var macro_runner: MacroRunner = null
@@ -46,6 +53,10 @@ var death_panel: DeathPanel = null
 var night_overlay: NightOverlay = null
 ## MAP1b：地图双档相机（仅 map_v1 档启用：跟随玩家、zoom 定死 1.0、位置 clamp 到 world_rect；fixture_wp9 无相机 → 世界=屏幕）
 var map_camera: Camera2D = null
+## T-093 E1：2:1 等距渲染壳（仅 map2_v1 + s2_tiles.json projection=iso_2_1 时由 _setup_iso_render 建立；逻辑/物理不动）
+const IsoView = preload("res://systems/iso_view.gd")
+const IsoRenderScript = preload("res://systems/iso_render.gd")
+var iso_render: Node2D = null
 ## D13a：最小聊天输入窗（Enter 开底部输入条 / 再 Enter 发送 / Esc 取消 / 50 字截断 / 只走气泡；提交走 aliveness.say_player → L3 chat）
 var chat_ui: ChatInputUi = null
 ## S1-D 玩法主链（LAW-1202 / LAW-1211 §4）：建筑/网格/耐久/修补/引导 + 夜袭调度 + 守夜 + 事件总线 v1 + mood 防乱切
@@ -82,6 +93,7 @@ func _ready() -> void:
 		# map_v1 / map2_v1 正式档：锚点以各自地图表为唯一真源（map_v1 玩家 1112,576 / 搭子 1076,596 / 营地 1112,660）
 		player.pos = world.spawn_player
 		partner.pos = world.spawn_partner
+		_setup_iso_render()
 		_setup_map_camera()
 	hud.bind(player, partner, world.bag)
 	# WP2：framework_log 写入器（project/logs/framework_log/YYYY-MM-DD.jsonl）
@@ -90,11 +102,18 @@ func _ready() -> void:
 	add_child(log_writer)
 	input_layer.setup(api, world, player, partner, wheel, hud, hover_outline)
 	input_layer.telemetry = log_writer
+	# T-086 滚轮缩放：主相机注入输入层（fixture 无相机 → null，滚轮缩放静默跳过）
+	input_layer.map_camera = map_camera
 	hover_outline.partner_ref = partner
 	log_writer.write_row("proc", "system", "", "rule", 0, 0, 0, "ok")
 	# B0 存档地基：启动读档（失败/版本不符→回退默认值不崩，warns 留档）；分节由属主系统注册
 	save_manager = SaveManager.new()
+	# T-089：搭子预设分节（s2_preset）注册须先于读档（B0 口径：读档只认已注册节），读档后取回存档覆写（id 失效回退默认）
+	persona_state = PersonaState.new()
+	persona_state.configure(save_manager, GameTables.get_shared())
 	save_manager.load_from_disk()
+	persona_state.restore_from_save()
+	_apply_actor_identity()
 	# WP3：子进程管理（D4）—— 模型 sha256 校验 → 拉起 llama-server（隐藏控制台 + cwd=runtime/）→ 握手 → 5 s 心跳
 	proc_manager = ProcManager.new()
 	proc_manager.name = "ProcManager"
@@ -134,6 +153,18 @@ func _ready() -> void:
 		add_child(esc_menu)
 	esc_menu.configure(hud, model_config_ui, token_ledger_ui)
 	input_layer.esc_menu = esc_menu
+	# T-089：搭子预设界面（Esc 设置页「搭子预设」可再换更好）；交互启动自动打开一步选 6+7，确认进图
+	preset_ui = get_node_or_null("PresetUi") as PresetUi
+	if preset_ui == null:
+		preset_ui = PresetUi.new()
+		preset_ui.name = "PresetUi"
+		add_child(preset_ui)
+	preset_ui.configure(persona_state, hud)
+	esc_menu.preset_ui = preset_ui
+	input_layer.preset_ui = preset_ui
+	if not script_mode:
+		persona_state.apply_to_hud(hud)
+		preset_ui.open("startup")
 	# C 全局调校面板（host 2026-12-27）：仅调试模式创建（OS.is_debug_build() 或 --tuning），F9 开关，默认隐藏
 	var tuning_enabled := OS.is_debug_build()
 	for a_tune in OS.get_cmdline_user_args():
@@ -182,6 +213,8 @@ func _ready() -> void:
 	#        状态经济（tick + 体力消耗阻挡）真实运行默认开；`--script` 回归脚本默认关（保 wp1/wp5/wp6 既有精确断言确定性），
 	#        `--with-status-tick` 或脚本里显式置 status_ticker.enabled / tables.enforce_stamina_costs = true 可打开（wp6.5 测试即如此）。
 	tables = GameTables.reload_shared()
+	# T-089：预设状态回填新表实例（persona/skin 校验与展示名读同一份）
+	persona_state.refresh_tables(tables)
 	# S1 收口欠账：窗口标题读 s1_visual.json::hud.window_title（不改 project.godot config/name，user:// 目录不变）
 	get_window().title = tables.visual_str(["hud", "window_title"], "烬土 Ashland")
 	var script_mode2 := OS.get_cmdline_args().has("--script")
@@ -378,6 +411,23 @@ func _ready() -> void:
 	night_overlay.configure(player, partner, world, event_v0, input_layer)
 	night_overlay.set_enabled(true)
 
+## T-093 E1：等距渲染壳（map2_v1 + iso_2_1 才建；失败则不建，回退 World 自绘逻辑坐标——不崩，非方格 TileMap）
+func _setup_iso_render() -> void:
+	iso_render = null
+	if GameTables.map_profile_name() != GameTables.MAP_PROFILE_MAP2:
+		return
+	if not IsoView.is_active():
+		return
+	var ir := IsoRenderScript.new()
+	ir.name = "IsoRender"
+	add_child(ir)
+	if ir.setup(world, get_node_or_null("Entities")):
+		iso_render = ir
+	else:
+		push_warning("[iso] IsoRender.setup 失败（s2_tiles.json/临时 iso 地表缺失？）→ 不启用等距壳")
+		remove_child(ir)
+		ir.queue_free()
+
 ## MAP1b → S1-A #3：map_v1 相机（仅正式档建；zoom 读 s0_map.json::profiles.map_v1.camera_zoom=1.2；中心跟随玩家并 clamp 到 world_rect，四边不露黑）
 func _setup_map_camera() -> void:
 	if map_camera == null:
@@ -390,6 +440,11 @@ func _setup_map_camera() -> void:
 	map_camera.zoom = Vector2(z, z)
 	map_camera.enabled = true
 	map_camera.make_current()
+	# T-086 A-109-VFX：镜头震动注册（trauma² 衰减，位移读 fx.hit.shake_max_offset_px）
+	# T-086 打回④：--script 回归模式 autoload 不实例化 → FXKit 缺席时静默跳过（优雅回退）
+	var fx: Node = get_node_or_null("/root/FXKit")
+	if fx != null:
+		fx.register_camera(map_camera)
 	_update_map_camera()
 
 func _update_map_camera() -> void:
@@ -398,6 +453,14 @@ func _update_map_camera() -> void:
 	var vp := get_viewport_rect().size
 	var z := map_camera.zoom
 	var half := Vector2(vp.x * 0.5 / maxf(z.x, 0.001), vp.y * 0.5 / maxf(z.y, 0.001))
+	# T-093 E1：等距壳生效 → 相机靶心/边界都换到等距渲染坐标（逻辑 pos 经 IsoView.to_render；clamp 到地表 iso 包围盒）
+	if iso_render != null and iso_render.active:
+		var rt: Vector2 = IsoView.to_render(player.pos)
+		var bb: Rect2 = iso_render.camera_bbox()
+		var rcx := clampf(rt.x, bb.position.x + half.x, maxf(bb.position.x + half.x, bb.end.x - half.x))
+		var rcy := clampf(rt.y, bb.position.y + half.y, maxf(bb.position.y + half.y, bb.end.y - half.y))
+		map_camera.global_position = Vector2(rcx, rcy)
+		return
 	var wr: Rect2 = world.map_rect
 	var cx := clampf(player.pos.x, wr.position.x + half.x, maxf(wr.position.x + half.x, wr.end.x - half.x))
 	var cy := clampf(player.pos.y, wr.position.y + half.y, maxf(wr.position.y + half.y, wr.end.y - half.y))
@@ -406,8 +469,22 @@ func _update_map_camera() -> void:
 func _process(delta: float) -> void:
 	if save_manager != null:
 		save_manager.tick_autosave(Time.get_ticks_msec())
+	_apply_actor_identity()
 	_update_map_camera()
 	_s1d_tick(delta)
+
+## P2：预设/存档 skin_id → 世界内搭子 8 向 profile + 名称（只表现层；每帧仅在值变化时应用）
+func _apply_actor_identity() -> void:
+	if persona_state == null or partner == null or not is_instance_valid(partner):
+		return
+	if persona_state.skin_id != _dir8_skin_last:
+		_dir8_skin_last = persona_state.skin_id
+		if _dir8_skin_last != "":
+			partner.set_skin_id(_dir8_skin_last)
+	var dn: String = persona_state.display_name()
+	if dn != _dir8_name_last:
+		_dir8_name_last = dn
+		partner.set_identity_name(dn)
 
 ## S1-D 驱动器：时钟（EventV0.time_s）→ 夜袭调度 / 守夜 / 建筑计时（修补·搬仓·小憩）/ 事件总线 v1 / mood 防乱切 / 合成前置站。
 ## 不依赖 enabled 的部分：crafting 前置站同步 + 半血事件消费（测试可直接调 s1_base.damage 后看总线）。

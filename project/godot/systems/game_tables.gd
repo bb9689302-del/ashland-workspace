@@ -39,6 +39,12 @@ const ENGINE_FILES := {
         "s1_map2": "s1_map2.json",
         "s2_weather": "s2_weather.json",
         "s2_props": "s2_props.json",
+        "s2_ecos": "s2_ecos.json",
+        "s2_vfx": "s2_vfx.json",
+        "persona": "persona.json",
+        "skins": "companion_skins.json",
+        "bark": "bark_library.json",
+        "actor_dir8": "s2_actor_dir8.json",
 }
 ## S1-B（LAW-1502 §1）：缺表/缺键时的工程侧缺省回退（= 当前表值；只缺键时用 + _miss，不改 GLM 表）
 const FALLBACK_S1_REGEN_DAYS := {"tree": 1, "rock": 1, "grass": 1, "iron_node": 2}
@@ -103,6 +109,17 @@ var s1_map2_cfg: Dictionary = {}
 var s2_weather_cfg: Dictionary = {}
 
 var s2_props_cfg: Dictionary = {}
+## T-085 三生态独立体系：config/s2_ecos.json 只读缓存（废土荒原/绿洲/变异区，A-106-ENG）
+var s2_ecos_cfg: Dictionary = {}
+## A-106-VFX 首批动态效果：config/s2_vfx.json 只读缓存（方案 B 收口，FXKit 经 vfx_val 吃 TuningOverrides）
+var s2_vfx_cfg: Dictionary = {}
+## T-089 搭子预设：config/persona.json（6 核心人设卡，言行/情绪基调）/ config/companion_skins.json（7 形象，纯外观槽）
+## / config/bark_library.json（搭子台词库——T-089 仅入仓备置，言行链路未接线，接通时不得假标注）
+var persona_cfg: Dictionary = {}
+var skins_cfg: Dictionary = {}
+var bark_cfg: Dictionary = {}
+## P2 角色八向接入表：config/s2_actor_dir8.json（player + 7 搭子 skin → 8 向 profile；当前桥接 t086，真帧同名替换）
+var actor_dir8_cfg: Dictionary = {}
 var map2_manifest: Dictionary = {}
 var map2_manifest_loaded: bool = false
 var _map2_blocks: Array = []
@@ -158,6 +175,12 @@ func load_dir(dir: String) -> bool:
         s1_map2_cfg = _read_json_opt(ENGINE_FILES["s1_map2"])
         s2_weather_cfg = _read_json_opt(ENGINE_FILES["s2_weather"])
         s2_props_cfg = _read_json_opt(ENGINE_FILES["s2_props"])
+        s2_ecos_cfg = _read_json_opt(ENGINE_FILES["s2_ecos"])
+        s2_vfx_cfg = _read_json_opt(ENGINE_FILES["s2_vfx"])
+        persona_cfg = _read_json_opt(ENGINE_FILES["persona"])
+        skins_cfg = _read_json_opt(ENGINE_FILES["skins"])
+        bark_cfg = _read_json_opt(ENGINE_FILES["bark"])
+        actor_dir8_cfg = _read_json_opt(ENGINE_FILES["actor_dir8"])
         _load_map2_manifest()
         _load_map2_connectors()
         partner_mirror = bool(status_cfg.get("partner_mirror", false))
@@ -1082,6 +1105,69 @@ func s2_props_wall_thickness_px() -> float:
 func s2_props_enabled() -> bool:
         return bool(s2_props_cfg.get("active", false)) and not s2_props_list().is_empty()
 
+# ===== T-085 三生态独立体系（A-106-ENG）：config/s2_ecos.json 只读访问器（代码零硬编码数值） =====
+
+func s2_ecos_enabled() -> bool:
+        return bool(s2_ecos_cfg.get("active", false)) and not s2_ecos_list().is_empty()
+
+func s2_ecos_all() -> Dictionary:
+        return s2_ecos_cfg
+
+func s2_ecos_list() -> Dictionary:
+        var v: Variant = s2_ecos_cfg.get("ecos", null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func s2_ecos_by_id(eco_id: String) -> Dictionary:
+        var es := s2_ecos_list()
+        var v: Variant = es.get(eco_id, null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func s2_ecos_biome_map() -> Dictionary:
+        var v: Variant = s2_ecos_cfg.get("biome_to_eco", null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func s2_ecos_boundary() -> Dictionary:
+        var v: Variant = s2_ecos_cfg.get("boundary", null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func s2_ecos_prefixes() -> Array:
+        var v: Variant = s2_ecos_cfg.get("eco_prefixes", null)
+        return v as Array if typeof(v) == TYPE_ARRAY else []
+
+## T-085：按物件 sub 查生态专属产出（s2_ecos.json::drops.from_prop 命中 → {drop_id: 1}；未命中 → {}）
+func s2_eco_yield_for(sub: String) -> Dictionary:
+        var es := s2_ecos_list()
+        for eco_key in es.keys():
+                var eco: Dictionary = es[eco_key] as Dictionary
+                var drops: Array = eco.get("drops", []) as Array
+                for d in drops:
+                        var dd: Dictionary = d as Dictionary
+                        if String(dd.get("from_prop", "")) == sub and String(dd.get("id", "")) != "":
+                                return {String(dd.get("id", "")): 1}
+        return {}
+
+# ===== A-106-VFX 首批动态效果（方案 B 收口，README_INTEGRATION §2.2）：s2_vfx.json 只读访问器 =====
+## vfx_val(["fx","hit","flash_s"]) → 值或 null；FXKit 缺键走自身回退（不崩）。
+## TuningOverrides 覆写键口径："s2_vfx.fx.hit.flash_s"（vfx_val 内查询，优先于表）。
+func vfx_val(path: Array) -> Variant:
+        var cur: Variant = s2_vfx_cfg
+        var key := "s2_vfx"
+        for k in path:
+                key += "." + String(k)
+        var tun := TuningOverrides.num(key)
+        if not is_nan(tun):
+                return tun
+        for k2 in path:
+                if typeof(cur) != TYPE_DICTIONARY or not (cur as Dictionary).has(k2):
+                        return null
+                cur = (cur as Dictionary)[k2]
+        return cur
+
+## vfx_biome("wl"/"oa"/"mu") → biomes 节（含 ambient_tint/telegraph_color/style 等）；缺键 → {}
+func vfx_biome(biome: String) -> Dictionary:
+        var v: Variant = vfx_val(["biomes", biome])
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
 func map2_missing() -> Array:
         return _map2_missing.duplicate()
 
@@ -1262,6 +1348,18 @@ func map_camera_zoom() -> float:
                 return maxf(0.1, float(p["camera_zoom"]))
         _miss("s0_map.json::profiles.<%s>.camera_zoom（回退 1.2）" % map_profile_name())
         return 1.2
+
+## T-086：滚轮缩放档位 ← s0_map.json::profiles.<active>.camera_zoom_range（min/max/step_mult；缺键回退 0.6–2.0/×1.15）
+func map_camera_zoom_range() -> Dictionary:
+        var p := _map_prof()
+        var r: Variant = p.get("camera_zoom_range", null)
+        if r is Dictionary and r.has("min") and r.has("max"):
+                var step := 1.15
+                if r.has("step_mult"):
+                        step = clampf(float(r["step_mult"]), 1.01, 2.0)
+                return {"min": maxf(0.1, float(r["min"])), "max": maxf(0.2, float(r["max"])), "step_mult": step}
+        _miss("s0_map.json::profiles.<%s>.camera_zoom_range（回退 0.6–2.0/×1.15）" % map_profile_name())
+        return {"min": 0.6, "max": 2.0, "step_mult": 1.15}
 
 # ================================================================== S1-B 世界活性表（s1_world.json / s1_raid.json / s1_world_runtime.json）
 
@@ -1478,6 +1576,99 @@ func weather_str(path: Array, fb: String = "") -> String:
 func weather_bool(path: Array, fb: bool = false) -> bool:
         var v: Variant = weather_path(path, fb)
         return bool(v) if typeof(v) == TYPE_BOOL else fb
+
+## ================================================================== T-089 搭子预设表（persona.json / companion_skins.json，工程自持只读）
+## persona 卡（6）：言行/情绪基调（id 命名空间 persona_*）；skin（7）：纯外观槽（id 命名空间职业词，无 provider 名）；
+## 两表独立不硬绑定（companion_skins.json::persona_relation 口径）。缺表/缺键 → 工程侧回退 + _miss，不改真源表。
+
+## persona.json::default_card 缺失时的工程侧回退（= 表当前值 persona_generic）
+const FALLBACK_PERSONA_DEFAULT := "persona_generic"
+## skin 默认档：companion_skins.json 无 default 字段 → host T-089 拍板 survivalist（工程侧常量，非表值）
+const FALLBACK_SKIN_DEFAULT := "survivalist"
+
+func persona_cards() -> Array:
+        var v: Variant = persona_cfg.get("cards", null)
+        return v as Array if typeof(v) == TYPE_ARRAY else []
+
+func persona_card(id: String) -> Dictionary:
+        for c in persona_cards():
+                if typeof(c) == TYPE_DICTIONARY and String((c as Dictionary).get("id", "")) == id:
+                        return c as Dictionary
+        return {}
+
+func persona_default_id() -> String:
+        var s := String(persona_cfg.get("default_card", ""))
+        if s != "":
+                return s
+        _miss("persona.json::default_card（回退 %s）" % FALLBACK_PERSONA_DEFAULT)
+        return FALLBACK_PERSONA_DEFAULT
+
+func skin_map() -> Dictionary:
+        var v: Variant = skins_cfg.get("skins", null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func skin_ids() -> Array:
+        return skin_map().keys()
+
+func skin(id: String) -> Dictionary:
+        var v: Variant = skin_map().get(id, null)
+        return v as Dictionary if typeof(v) == TYPE_DICTIONARY else {}
+
+func skin_default_id() -> String:
+        return FALLBACK_SKIN_DEFAULT
+
+## ================================================================== P2 角色八向接入表（s2_actor_dir8.json，工程自持只读）
+## actor_id = "player" 或 "skin:<skin_id>"；profile 内含 dirs8{row_order/cell/anchor/anims/fps...}；缺表/禁用 → {}（走旧表现回退）。
+func actor_dir8_enabled() -> bool:
+        return bool(actor_dir8_cfg.get("enabled", false))
+
+func actor_dir8_defaults() -> Dictionary:
+        return {
+                "fps": float(actor_dir8_cfg.get("fps", 12.0)),
+                "target_h_px": float(actor_dir8_cfg.get("target_h_px", 0.0)),
+                "cell": actor_dir8_cfg.get("cell", [48, 48]),
+                "anchor": actor_dir8_cfg.get("anchor", [24, 48]),
+                "row_order": actor_dir8_cfg.get("row_order", ["s", "sw", "w", "nw", "n", "ne", "e", "se"]),
+                "mirror_fallback": actor_dir8_cfg.get("mirror_fallback", {}),
+        }
+
+func actor_dir8_actor_ids() -> Array:
+        var v: Variant = actor_dir8_cfg.get("actors", null)
+        return (v as Dictionary).keys() if typeof(v) == TYPE_DICTIONARY else []
+
+func actor_dir8_profile(actor_id: String) -> Dictionary:
+        if not actor_dir8_enabled():
+                return {}
+        var actors_v: Variant = actor_dir8_cfg.get("actors", null)
+        if typeof(actors_v) != TYPE_DICTIONARY:
+                _miss("s2_actor_dir8.json::actors")
+                return {}
+        var pv: Variant = (actors_v as Dictionary).get(actor_id, null)
+        if typeof(pv) != TYPE_DICTIONARY:
+                _miss("s2_actor_dir8.json::actors.%s" % actor_id)
+                return {}
+        var out: Dictionary = (pv as Dictionary).duplicate(true)
+        out["id"] = actor_id
+        var d8v: Variant = out.get("dirs8", null)
+        var d8: Dictionary = (d8v as Dictionary).duplicate(true) if typeof(d8v) == TYPE_DICTIONARY else {}
+        var defs := actor_dir8_defaults()
+        for k in defs.keys():
+                if not d8.has(k):
+                        d8[k] = defs[k]
+        out["dirs8"] = d8
+        for k in ["fps", "target_h_px", "cell", "anchor", "row_order", "mirror_fallback"]:
+                if not out.has(k) and d8.has(k):
+                        out[k] = d8[k]
+        for k in ["tint", "status", "final", "skin_id", "kind"]:
+                if not out.has(k):
+                        out[k] = actor_dir8_cfg.get(k, null)
+        return out
+
+func actor_dir8_for_skin(skin_id: String) -> Dictionary:
+        return actor_dir8_profile("skin:" + skin_id)
+
+func actor_dir8_status() -> String:
+        return String(actor_dir8_cfg.get("art_status", ""))
 
 func map_snapshot() -> Dictionary:
         var prof := _map_prof()

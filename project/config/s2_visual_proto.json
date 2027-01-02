@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "s2_visual_proto",
+  "task": "T-095 visual target prototype（E1 等距渲染壳上的画面质量门小样；仅表现层，不改逻辑/walkmask/建造）",
+  "status": "visual_target_prototype_temp",
+  "art_status": "temp_prototype_only",
+  "enabled": true,
+  "ground": {
+    "atlas_tex": "res://assets/jintu/proto/wl8_inpaint_atlas.png",
+    "atlas_cols": 8,
+    "tile_px": 32.0,
+    "iso_tw": 48.0,
+    "iso_th": 24.0,
+    "clear_center_logic_px": [1112, 640],
+    "clear_radius": 195.0,
+    "low_freq": 0.052,
+    "seed": 12.34,
+    "tint_shadow": [0.25, 0.21, 0.32],
+    "tint_light": [0.60, 0.54, 0.66],
+    "dirt_col": [0.58, 0.48, 0.42],
+    "clearing_mix": 0.60,
+    "path": {"x0": 950.0, "y0": 760.0, "slope": -0.75, "half_px": 70.0, "mix": 0.62},
+    "detail_strength": 1.10,
+    "extend_px": 320.0
+  },
+  "lighting": {
+    "dusk_color": [0.86, 0.82, 0.98, 1.0],
+    "fire_texture": "res://assets/jintu/proto/light_radial.png",
+    "fire_logic_px": [1112, 650],
+    "fire_color": [1.0, 0.64, 0.36, 1.0],
+    "fire_energy": 0.84,
+    "fire_texture_scale": 1.65,
+    "fire_flicker": 0.07,
+    "cyan_lights": [
+      {"logic_px": [815, 647], "color": [0.50, 0.88, 0.95, 1.0], "energy": 0.30, "texture_scale": 0.72},
+      {"logic_px": [1595, 667], "color": [0.50, 0.88, 0.95, 1.0], "energy": 0.28, "texture_scale": 0.70}
+    ]
+  },
+  "decor": {
+    "decals": [
+      {"tex": "res://assets/jintu/proto/proto_mu_decal_10.png", "logic_px": [668, 500], "scale": [0.62, 0.40], "rot": 0.35, "mod": [0.72, 0.70, 0.86, 0.46]},
+      {"tex": "res://assets/jintu/proto/proto_mu_decal_09.png", "logic_px": [1021, 227], "scale": [0.55, 0.38], "rot": -0.20, "mod": [0.70, 0.68, 0.84, 0.44]},
+      {"tex": "res://assets/jintu/proto/proto_mu_decal_15.png", "logic_px": [1341, 360], "scale": [0.60, 0.40], "rot": 0.60, "mod": [0.72, 0.70, 0.86, 0.42]},
+      {"tex": "res://assets/jintu/proto/proto_mu_decal_02.png", "logic_px": [1175, 927], "scale": [0.66, 0.42], "rot": 0.10, "mod": [0.70, 0.68, 0.84, 0.45]},
+      {"tex": "res://assets/jintu/proto/proto_mu_decal_10.png", "logic_px": [1461, 747], "scale": [0.58, 0.38], "rot": 1.10, "mod": [0.70, 0.68, 0.84, 0.40]},
+      {"tex": "res://assets/jintu/proto/proto_mu_decal_15.png", "logic_px": [1675, 587], "scale": [0.64, 0.40], "rot": 0.25, "mod": [0.72, 0.70, 0.86, 0.40]}
+    ],
+    "campfire": {"tex": "res://assets/jintu/proto/campfire_proto.png", "logic_px": [1112, 650], "scale": 1.75, "offset_px": [0.0, -21.0], "glow_color": [1.0, 0.62, 0.30, 0.30], "glow_scale": 1.05, "modulate": [1.08, 1.0, 0.94, 1.0]},
+    "mushrooms": [
+      {"tex": "res://assets/jintu/proto/mushroom_cyan_proto.png", "logic_px": [815, 647], "scale": 1.05, "offset_px": [0.0, -13.0], "glow_color": [0.45, 0.95, 1.0, 0.42], "glow_scale": 0.58, "modulate": [1.25, 1.32, 1.28, 1.0]},
+      {"tex": "res://assets/jintu/proto/mushroom_cyan_proto.png", "logic_px": [1135, 87], "scale": 0.85, "offset_px": [0.0, -11.0], "glow_color": [0.45, 0.95, 1.0, 0.36], "glow_scale": 0.50, "modulate": [1.25, 1.32, 1.28, 1.0]},
+      {"tex": "res://assets/jintu/proto/mushroom_cyan_proto.png", "logic_px": [1295, 967], "scale": 0.90, "offset_px": [0.0, -11.0], "glow_color": [0.45, 0.95, 1.0, 0.36], "glow_scale": 0.52, "modulate": [1.25, 1.32, 1.28, 1.0]},
+      {"tex": "res://assets/jintu/proto/mushroom_cyan_proto.png", "logic_px": [1595, 667], "scale": 1.00, "offset_px": [0.0, -12.0], "glow_color": [0.45, 0.95, 1.0, 0.40], "glow_scale": 0.55, "modulate": [1.25, 1.32, 1.28, 1.0]}
+    ],
+    "spores": {
+      "tex": "res://assets/jintu/proto/spore_dot.png",
+      "count": 18,
+      "center_logic_px": [1112, 640],
+      "radius_px": 230.0,
+      "size_px": 16.0,
+      "rise_px": 54.0,
+      "color": [0.62, 0.98, 0.95, 0.95]
+    }
+  },
+  "actor_fill": {"enabled": true, "self_modulate": [1.30, 1.22, 1.32, 1.0], "by_view": {"player": [1.32, 1.24, 1.34, 1.0], "partner": [1.30, 1.22, 1.32, 1.0], "threat": [1.20, 1.15, 1.24, 1.0]}},
+  "ao": {
+    "tex": "res://assets/jintu/proto/glow_soft_white.png",
+    "alpha": 0.38,
+    "color": [0.06, 0.045, 0.09, 1.0],
+    "aspect": 0.42,
+    "y_off_px": 1.0,
+    "width_by_view": {"player": 46.0, "partner": 46.0, "threat": 50.0},
+    "width_by_subkind": {"tree": 74.0, "rock": 48.0, "grass": 22.0}
+  },
+  "post": {
+    "layer": 0,
+    "vignette": 0.50,
+    "grain": 0.028,
+    "fog_strength": 0.14,
+    "grade_cool": 0.22,
+    "grade_warm": 0.14,
+    "contrast": 1.06,
+    "fog_color": [0.56, 0.56, 0.78, 1.0],
+    "time_override": 3.2
+  }
+}

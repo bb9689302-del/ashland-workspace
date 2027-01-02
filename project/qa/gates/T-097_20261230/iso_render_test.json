@@ -1,0 +1,132 @@
+{
+  "ev": {
+    "fails": [],
+    "ground_stats": {
+      "base_cells": 1008,
+      "dual_cells": 0,
+      "eco_cells": {
+        "eco_oa": 384,
+        "eco_wl": 624
+      },
+      "full_cols": 128,
+      "full_rows": 80,
+      "logic_cell_px": 32.0,
+      "scope_cells": [
+        14,
+        6,
+        42,
+        24
+      ],
+      "tile_h": 24,
+      "tile_w": 48,
+      "variant_used": {
+        "eco_oa:0": 192,
+        "eco_oa:1": 48,
+        "eco_oa:2": 96,
+        "eco_oa:3": 48,
+        "eco_wl:0": 318,
+        "eco_wl:1": 78,
+        "eco_wl:2": 150,
+        "eco_wl:3": 78
+      }
+    },
+    "iso_info": {
+      "active": true,
+      "art_status": "temp_pipeline_only",
+      "camera_bbox": [
+        -360.0,
+        252.0,
+        1584.0,
+        792.0
+      ],
+      "ground_stats": {
+        "base_cells": 1008,
+        "dual_cells": 0,
+        "eco_cells": {
+          "eco_oa": 384,
+          "eco_wl": 624
+        },
+        "full_cols": 128,
+        "full_rows": 80,
+        "logic_cell_px": 32.0,
+        "scope_cells": [
+          14,
+          6,
+          42,
+          24
+        ],
+        "tile_h": 24,
+        "tile_w": 48,
+        "variant_used": {
+          "eco_oa:0": 192,
+          "eco_oa:1": 48,
+          "eco_oa:2": 96,
+          "eco_oa:3": 48,
+          "eco_wl:0": 318,
+          "eco_wl:1": 78,
+          "eco_wl:2": 150,
+          "eco_wl:3": 78
+        }
+      },
+      "logic_cell_px": 32.0,
+      "nodes": [
+        "TileBase",
+        "Decals",
+        "IsoYSort"
+      ],
+      "projection": "iso_2_1",
+      "proxies": 55,
+      "scope_cells": [
+        14,
+        6,
+        42,
+        24
+      ],
+      "scope_rect": [
+        448.0,
+        192.0,
+        1344.0,
+        768.0
+      ],
+      "stats": {
+        "adopted_children": 179,
+        "decals": 0,
+        "legacy_draw_calls": 165,
+        "proxies": 55,
+        "unmirrored_legacy": 0
+      },
+      "tile_h": 24,
+      "tile_w": 48,
+      "visual_proto": {
+        "active": true,
+        "ao_nodes": 55,
+        "art_status": "temp_prototype_only",
+        "canvas_modulate": true,
+        "cyan_lights": 2,
+        "decor": true,
+        "fire_light": true,
+        "ground_fx": true,
+        "post_layer": true,
+        "post_layer_index": 0,
+        "spores": true,
+        "stats": {
+          "ao_nodes": 55
+        },
+        "status": "visual_target_prototype_temp"
+      },
+      "ysort_enabled": true
+    },
+    "passes": 70,
+    "scope_entities": 33,
+    "scope_proxied": 33,
+    "stats": {
+      "adopted_children": 179,
+      "decals": 0,
+      "legacy_draw_calls": 220,
+      "proxies": 55,
+      "unmirrored_legacy": 0
+    }
+  },
+  "fails": [],
+  "passes": 74
+}

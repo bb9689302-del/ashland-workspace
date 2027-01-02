@@ -98,6 +98,10 @@ func get_micro_state() -> Dictionary:
 var _actor: JintuActorSprite = null
 var _shadow: Sprite2D = null
 var _actor_base_y: float = 0.0
+## P2：搭子形象 skin_id → 8 向 profile；identity_name 供世界内名称与预设/HUD 一致
+var skin_id: String = ""
+var identity_name: String = ""
+var dir8_state: Dictionary = {}
 
 func _ready() -> void:
         if id == "":
@@ -132,6 +136,7 @@ func _build_art() -> void:
         _shadow = Sprite2D.new()
         _shadow.name = "AO"
         _shadow.show_behind_parent = true
+        _shadow.add_to_group("ao_deco")   # T-086 A-109-VFX：blob 接入时按 ao_policy=hide_ao 隐藏（防双影，可回退）
         add_child(_shadow)
         JintuArt.fit_shadow(_shadow, JintuArt.SHADOW_SOFT, 44.0, Vector2(0.0, feet))
         OutlineFx.setup_ao(_shadow, "partner", feet)
@@ -141,7 +146,15 @@ func _build_art() -> void:
         add_child(_actor)
         _actor.setup(JintuArt.SHEET_COMPANION, JintuArt.TARGET_ACTOR_H, "h", feet, "partner")
         _actor_base_y = _actor.position.y
+        # P2：默认 skin（survivalist）8 向 profile；main 读档后按 persona_state.skin_id 调用 set_skin_id 切换
+        var default_skin: String = skin_id if skin_id != "" else GameTables.get_shared().skin_default_id()
+        if default_skin != "":
+                _apply_skin_profile(default_skin)
         OutlineFx.apply(_actor, "partner", _actor.scale_s, GameTables.get_shared().map_camera_zoom(), JintuArt.SHEET_COMPANION["cell"])
+        # T-086 A-109-VFX：单一接触阴影（blob 专用子节点；AO 走 ao_deco 隐藏）
+        var fx: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席（--script 回归）时跳过
+        if fx != null:
+                fx.attach_blob_shadow(self, _actor)
         # S1-D 缺口：mood 表情肖像（assets/jintu/companion/mood_*.png，按 s1_mood.json 1:1；MoodFx 控 ≥2s/抢占，这里只挂贴图）
         _build_mood_sprite()
 
@@ -195,6 +208,34 @@ func get_mood_state() -> Dictionary:
 
 func set_outline_highlight(on: bool) -> void:
         OutlineFx.set_highlight(_actor, on)
+
+## P2：切换搭子形象 → 取 s2_actor_dir8.json 对应 skin 8 向 profile（只改表现；pos/宏/气泡/碰撞不动）
+func set_skin_id(skin: String) -> Dictionary:
+        skin_id = skin
+        return _apply_skin_profile(skin)
+
+func _apply_skin_profile(skin: String) -> Dictionary:
+        if _actor == null:
+                return {"ok": false, "reason": "no_actor", "skin_id": skin}
+        var prof := GameTables.get_shared().actor_dir8_for_skin(skin)
+        if prof.is_empty():
+                return {"ok": false, "reason": "profile_missing", "skin_id": skin}
+        var r: Dictionary = _actor.apply_dir8_profile(prof)
+        if bool(r.get("ok", false)):
+                _actor_base_y = _actor.position.y
+                dir8_state = r.duplicate(true)
+                dir8_state["skin_id"] = skin
+        return r
+
+func set_identity_name(n: String) -> void:
+        identity_name = n
+        queue_redraw()
+
+func get_dir8_state() -> Dictionary:
+        var st: Dictionary = _actor.get_facing_state() if _actor != null else {}
+        if not dir8_state.is_empty():
+                st["skin_id"] = String(dir8_state.get("skin_id", ""))
+        return st
 
 ## S1-D S1-01 四类遮挡（wall/canopy/roof/cliff）：被遮主体 alpha→0.35（s1_buildings.json::occlusion），保留脚下描边环（阴影/环不套遮挡 alpha → 只降主体 sprite）
 var occluded_alpha: float = 1.0
@@ -428,14 +469,11 @@ func _physics_process(delta: float) -> void:
                         if api_p != null and api_p.map_v1_active():
                                 # T-082：map 档物理移动 —— move_and_slide() 撞树/石/墙被挡沿边滑（禁手写 clamp 边界）
                                 velocity = facing * speed_px_s() * api_p.walk_speed_mul(pos)
-                                var before := pos
                                 move_and_slide()
                                 pos = global_position
                                 velocity = Vector2.ZERO
-                                # HACK-WORKAROUND: 深水暂无物理碰撞体（同 player.gd 四要素）
-                                # 目的：深水/blocked 格不可通行；原因：mask bake 管线未铺；移除条件：掩码转碰撞体落地；正式替代：walkmask 合并碰撞多边形
-                                if api_p.walk_status_at(pos) == EntityAPI.WALK_BLOCKED:
-                                        pos = before
+                                # LAW-1702 收口（A-103-ENG）：旧深水 HACK-WORKAROUND 已删除——深水/blocked 格由
+                                # walkmask mask bake 物理墙（world.gd::_spawn_walkmask_walls）物理挡住。
                         else:
                                 var r := EntityAPI.PLAY_RECT
                                 pos = Vector2(
@@ -488,7 +526,7 @@ func _draw_bubble_and_name() -> void:
         sb.border_color = Color(0.70, 0.52, 0.24) if override else Color(0.55, 0.36, 0.18)
         draw_style_box(sb, bubble)
         draw_string(FONT, Vector2(-tw * 0.5, -48.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.16, 0.10, 0.06))
-        var nm := "搭子"
+        var nm := identity_name if identity_name != "" else "搭子"
         var tw2 := FONT.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
         draw_string(FONT, Vector2(-tw2 * 0.5, 36.0), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1.0, 0.88, 0.70, 0.92))
 

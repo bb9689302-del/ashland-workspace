@@ -1,0 +1,7 @@
+isometric asset showcase, 2.5D 等距视角，游戏素材，干净纯色背景，无多余噪点，无照片纹理，无模糊马赛克
+统一美术规范：2-2.5头身，赛璐璐平涂画风，统一粗细深色轮廓勾边，柔和软阴影，手绘生存废土风格，参考目标图：营地篝火、工作台、储物箱、帐篷的质感与线条
+画面内容：多个独立游戏物件网格排布，每个资产独立分开，方便后续网格切图，物件比例统一，以标准角色身高作为尺寸标尺
+光影规则：统一主光源方向，物体自带立体阴影，不要后期镜头光晕、屏幕光效、滤镜、氛围虚化，不做场景拼接渲染
+输出用途：Godot TileMap 素材，边缘干净，方便做透明通道、碰撞、隐形墙处理，不出现像素小人、火柴人、低分辨率草图
+禁止：写实照片质感、复杂渐变糊图、大量尘土噪点、恐怖渲染、镜头景深、对话气泡、UI文字、边框
+负面提示词：blurry, low resolution, pixel art, pixelated, sketch, doodle, photorealistic, photo texture, noise, grain, glow, bloom, lens flare, depth of field, dialogue box, text, watermark, human stick figure, 马赛克, 草稿, 模糊, 噪点, 像素画, 火柴人, 照片质感

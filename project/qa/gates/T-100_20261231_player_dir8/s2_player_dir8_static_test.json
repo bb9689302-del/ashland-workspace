@@ -1,0 +1,117 @@
+{
+  "ev": {
+    "player": {
+      "anchor": [
+        24.0,
+        48.0
+      ],
+      "cell": [
+        48.0,
+        48.0
+      ],
+      "dirs8": {
+        "anchor": [
+          24.0,
+          48.0
+        ],
+        "anims": {
+          "attack": {
+            "fps": 12.0,
+            "frames": 6.0,
+            "tex": "res://assets/jintu/dir8/bridge/player_attack_8dir_6f.png"
+          },
+          "gather": {
+            "fps": 12.0,
+            "frames": 4.0,
+            "single_dir": true,
+            "tex": "res://assets/jintu/dir8/bridge/player_gather_S_4f.png"
+          },
+          "hit": {
+            "fps": 12.0,
+            "frames": 3.0,
+            "single_dir": true,
+            "tex": "res://assets/jintu/dir8/bridge/player_hit_S_3f.png"
+          },
+          "walk": {
+            "fps": 12.0,
+            "frames": 8.0,
+            "tex": "res://assets/jintu/dir8/bridge/player_walk_8dir_8x8.png"
+          }
+        },
+        "cell": [
+          48.0,
+          48.0
+        ],
+        "fps": 12.0,
+        "mirror_fallback": {
+          "e": "w",
+          "ne": "sw",
+          "nw": "se",
+          "se": "nw",
+          "sw": "ne",
+          "w": "e"
+        },
+        "row_order": [
+          "s",
+          "sw",
+          "w",
+          "nw",
+          "n",
+          "ne",
+          "e",
+          "se"
+        ],
+        "target_h_px": 40.0
+      },
+      "final": false,
+      "fps": 12.0,
+      "id": "player",
+      "kind": "player",
+      "mirror_fallback": {
+        "e": "w",
+        "ne": "sw",
+        "nw": "se",
+        "se": "nw",
+        "sw": "ne",
+        "w": "e"
+      },
+      "row_order": [
+        "s",
+        "sw",
+        "w",
+        "nw",
+        "n",
+        "ne",
+        "e",
+        "se"
+      ],
+      "skin_id": "",
+      "source_sheet": "assets/jintu/t086/player_walk_8dir_8x8.png (bridge)",
+      "static_dirs": [
+        "s",
+        "sw",
+        "w",
+        "nw",
+        "n",
+        "ne",
+        "e",
+        "se"
+      ],
+      "static_final": false,
+      "static_frames": 1.0,
+      "static_note": "T-100：静态八向 1 帧真件已入库（idle/待机帧与 walk 帧0 候选）；walk 6-8 帧序列未达质量门仍 bridge。本字段仅数据登记，未接入运行时 anims；待 walk 帧到齐后由 engine 一次接线。",
+      "static_source_sheet": "res://assets/jintu/dir8/player/player_stand_8dir_1f.png",
+      "static_target_h_px": 40.0,
+      "status": "bridge_t086",
+      "target_h_px": 40.0,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "static_sheet": "res://assets/jintu/dir8/player/player_stand_8dir_1f.png"
+  },
+  "fails": [],
+  "passes": 16
+}

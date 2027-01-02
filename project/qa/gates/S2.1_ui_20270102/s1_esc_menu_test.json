@@ -1,0 +1,14 @@
+{
+  "fails": [],
+  "ledger_ui_open": false,
+  "model_ui_open": false,
+  "passes": 20,
+  "state": {
+    "has_ledger_ui": true,
+    "has_model_ui": true,
+    "open": false,
+    "page": "settings",
+    "show_dev_shortcut": false
+  },
+  "test": "s1_esc_menu_test"
+}

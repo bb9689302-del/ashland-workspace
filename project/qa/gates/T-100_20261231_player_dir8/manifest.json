@@ -1,0 +1,100 @@
+{
+ "gate": "T-100_20261231_player_dir8",
+ "date": "2026-12-31",
+ "scheme": "方案2（数据登记，未接运行时 anims）",
+ "wired_runtime": false,
+ "assets": [
+  {
+   "path": "res://assets/jintu/dir8/player/player_stand_8dir_1f.png",
+   "size": [
+    48,
+    384
+   ],
+   "frames": 1,
+   "dirs": [
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne",
+    "e",
+    "se"
+   ],
+   "target_h_px": 40,
+   "final": false,
+   "sha256": "747c7ef6b1471f6d0e48bc6604d95336614b272c0cafd55440fc842402672813"
+  }
+ ],
+ "source_slices": "art/processed/20261231_player_dir8/slices/*.png（8 件，sha 与 manifest 一致，留档未拷入 assets）",
+ "evidence_count": 11,
+ "evidence": [
+  {
+   "file": "data_separation_test_result.json",
+   "size": 950,
+   "sha256": "41621260ec508042c384ce83c76f429dd2186d972b739d7b628e4d308c7ad38d",
+   "status": "evidence"
+  },
+  {
+   "file": "gate_summary.json",
+   "size": 391,
+   "sha256": "f129891766da8a74684f7753072d165830716595223277cbe6d0e74d7a67974b",
+   "status": "evidence"
+  },
+  {
+   "file": "hardcode_scan.json",
+   "size": 580025,
+   "sha256": "7e5a10a820346533e685a6f24a3f0675502d66769550b8ff3844e8bb1a513810",
+   "status": "evidence"
+  },
+  {
+   "file": "import_log.txt",
+   "size": 2050,
+   "sha256": "9ca7b3a2de4d9a57f21b8873cb9376c4c3bd15e6da28587bd7464fe7876ed4e3",
+   "status": "evidence"
+  },
+  {
+   "file": "iso_render_test.json",
+   "size": 2694,
+   "sha256": "eeca077e9a6cc93103a8c8e8e207351e1b07b75b4b1df623e439f7c9a6418e0c",
+   "status": "evidence"
+  },
+  {
+   "file": "missing_key_fallback.json",
+   "size": 1775,
+   "sha256": "424ff5c5bd2c07d39c03f25a5fae29df079bcd993a8c735e018e247321b83c46",
+   "status": "evidence"
+  },
+  {
+   "file": "s2_actor_dir8_test.json",
+   "size": 2122,
+   "sha256": "49a6d96b1873f574fa933cca47e89724fb0630ef0e6cc173602c6e1b1aa87d18",
+   "status": "evidence"
+  },
+  {
+   "file": "s2_player_dir8_static_test.json",
+   "size": 2681,
+   "sha256": "dba5470437c62388af87e45877201f649c79f130cfaef44e6c8a6ffcf7b87626",
+   "status": "evidence"
+  },
+  {
+   "file": "speed_proof.json",
+   "size": 794,
+   "sha256": "4d57677013139c96e573fd6ba964f9acd6d867b31ef39552972b9da1a58ed2fb",
+   "status": "evidence"
+  },
+  {
+   "file": "t100_capture.json",
+   "size": 764,
+   "sha256": "51e3a7e103962345523d52ccd6e595028d88f761985769eb5a4f93bef33b81da",
+   "status": "evidence"
+  },
+  {
+   "file": "t100_static_sheet_preview.png",
+   "size": 113838,
+   "sha256": "46d690cad3a725fbd51078095c74b2de09623d6025bd54ca306b152a2063ed00",
+   "status": "evidence"
+  }
+ ],
+ "note": "walk 6-8 帧序列未达质量门，运行时 idle/walk 仍 t086 bridge；静态件待 walk 帧到齐后一次接线"
+}

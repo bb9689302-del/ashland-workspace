@@ -51,6 +51,10 @@ func configure_prop(cfg: Dictionary) -> void:
         harvestable = bool(cfg.get("harvestable", true))
         _prop_visual = (cfg.get("visual", {}) as Dictionary).duplicate(true)
         _prop_art = String(cfg.get("art", ""))
+        # T-085 三生态：生态专属物件显示名读 s2_ecos.json::props.label（独立 ID 域不经 ResourceNames）
+        var eco_label := String(cfg.get("label", ""))
+        if eco_label != "":
+                label = eco_label
         _label_near = true
         _build_art()
         queue_redraw()
@@ -176,6 +180,7 @@ func _build_art() -> void:
         _shadow = Sprite2D.new()
         _shadow.name = "AO"
         _shadow.show_behind_parent = true
+        _shadow.add_to_group("ao_deco")   # T-086 A-109-VFX：blob 接入时按 ao_policy=hide_ao 隐藏（防双影，可回退）
         add_child(_shadow)
         if subkind == "threat":
                 _actor = JintuActorSprite.new()
@@ -187,6 +192,10 @@ func _build_art() -> void:
                 _art_top = 30.0
                 OutlineFx.setup_ao(_shadow, "threat", _feet_off)
                 OutlineFx.apply(_actor, "threat", _actor.scale_s, GameTables.get_shared().map_camera_zoom(), JintuArt.SHEET_HOUND["cell"])
+                # T-086 A-109-VFX：单一接触阴影（腐犬）
+                var fx: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席（--script 回归）时跳过
+                if fx != null:
+                        fx.attach_blob_shadow(self, _actor)
                 _last_pos = pos
                 _has_last_pos = true
                 return
@@ -219,6 +228,11 @@ func _build_art() -> void:
                 OutlineFx.setup_ao(_shadow, subkind if subkind in ["campfire", "loot_drop", "item"] else key, _feet_off, JintuArt.shadow_path_for(key))
         # S1-A #2：常驻 1px 轮廓（资源淡金 / 营火建筑 neutral / 掉落淡金）；悬停 2px 亮化由 HoverOutline 切
         OutlineFx.apply(_sprite, subkind if subkind in ["campfire", "loot_drop", "item"] else "resource", s, GameTables.get_shared().map_camera_zoom(), t.get_size())
+        # T-086 A-109-VFX：可采集物/可交互物 = 接触阴影由 blob 承担（不可采集物无阴影，辨识语义不变）
+        if harvestable or subkind in ["campfire", "loot_drop", "item"]:
+                var fx2: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席（--script 回归）时跳过
+                if fx2 != null:
+                        fx2.attach_blob_shadow(self, _sprite)
 
 func _draw() -> void:
         if _sprite == null and _actor == null:
@@ -299,6 +313,10 @@ func _draw_legacy() -> void:
                         draw_line(Vector2(-24, 4), Vector2(24, 4), Color(0.36, 0.25, 0.16), 3.0)
                 _:
                         var d := 11.0
+                        # T-085 三生态：占位色读 s2_ecos.json::defaults.<sub>.visual.placeholder_rgb（缺省白）
+                        var pr: Array = _prop_visual.get("placeholder_rgb", []) as Array
+                        if pr.size() >= 3:
+                                c = Color8(int(pr[0]), int(pr[1]), int(pr[2]))
                         var pts2 := PackedVector2Array([Vector2(0, -d), Vector2(d, 0), Vector2(0, d), Vector2(-d, 0)])
                         draw_colored_polygon(pts2, c)
                         draw_polyline(PackedVector2Array([pts2[0], pts2[1], pts2[2], pts2[3], pts2[0]]), c.lightened(0.35), 1.5)

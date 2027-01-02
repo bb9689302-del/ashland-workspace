@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== S1 ESC MENU TEST ==
+-- §1 dev 入口默认不在 HUD 常驻
+  [PASS] 模型配置常驻按钮默认隐藏（不占 HUD）
+  [PASS] Token 流水常驻按钮默认隐藏（不占 HUD）
+-- §2 EscMenu 开合 / 主菜单·设置·开发工具子页
+  [PASS] 初始：菜单关闭
+  [PASS] 初始：show_dev_shortcut=false
+  [PASS] configure 注入模型配置/Token 流水引用
+  [PASS] open()：菜单打开
+  [PASS] 默认页：main
+  [PASS] 进设置页：settings
+  [PASS] 进开发工具子页：dev
+  [PASS] 返回主菜单：main
+-- §3 开发工具子页 → 模型配置 / Token 流水
+  [PASS] 点「模型配置」→ 模型配置窗打开
+  [PASS] 点「Token 流水」→ Token 流水窗打开
+  [PASS] ModelConfigUi.toggle() 程序化入口保留（再点关闭）
+  [PASS] TokenLedgerUi.close() 程序化入口保留
+-- §4 设置开关 show_dev_shortcut：切换后露出/隐藏快捷入口
+  [PASS] 开关关：常驻按钮隐藏
+  [PASS] toggle 后：show_dev_shortcut=true
+  [PASS] 开关开：模型配置/Token 流水快捷入口露出
+  [PASS] 再 toggle：show_dev_shortcut=false
+  [PASS] 开关关：快捷入口重新隐藏
+  [PASS] close()：菜单关闭
+== S1 ESC MENU TEST: PASS（PASS 20 / FAIL 0）==

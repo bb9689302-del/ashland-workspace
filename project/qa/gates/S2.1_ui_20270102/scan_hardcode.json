@@ -1,0 +1,13 @@
+{
+ "files_scanned": 86,
+ "hits": 2445,
+ "entries": 1850,
+ "added": 0,
+ "by_class": {
+  "engine": 974,
+  "presentation": 406,
+  "tolerance": 19,
+  "s1_deferred": 48,
+  "ui": 403
+ }
+}

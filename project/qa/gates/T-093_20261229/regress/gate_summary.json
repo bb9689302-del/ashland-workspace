@@ -1,0 +1,24 @@
+{
+  "by_class": {
+    "engine": 936,
+    "presentation": 305,
+    "s1_deferred": 48,
+    "tolerance": 19,
+    "ui": 292
+  },
+  "class_enum": [
+    "ui",
+    "engine",
+    "tolerance",
+    "presentation",
+    "s1_deferred"
+  ],
+  "entries": 1600,
+  "fails": 0,
+  "files_scanned": 63,
+  "hits": 2194,
+  "inline_whitelist_marks": 0,
+  "passes": 9,
+  "unregistered": [],
+  "whitelist_stale": 0
+}

@@ -284,10 +284,16 @@ func _step_behavior(delta: float) -> void:
 			if step <= 0.0:
 				_end_behavior("roam_limit")
 				return
-			var next: Vector2 = partner.pos + cur_dir * step
+			var moved_from: Vector2 = partner.pos
+			var next: Vector2 = moved_from + cur_dir * step
 			var api_p := EntityAPI.active()
 			if api_p != null and api_p.map_v1_active():
-				next = api_p.resolve_walkable(partner.pos, next)
+				# T-082 物理化（A-103-ENG）：pace 走搭子物理体 velocity + move_and_slide()，
+				# 撞树/石/深水 mask bake 墙沿边滑；gate 已保证本帧 partner 主移动器不动（无双驱动）
+				partner.velocity = cur_dir * (step / maxf(delta, 0.0001))
+				partner.move_and_slide()
+				partner.velocity = Vector2.ZERO
+				next = partner.pos
 			else:
 				var r := EntityAPI.PLAY_RECT
 				next = Vector2(clampf(next.x, r.position.x + 16.0, r.end.x - 16.0), clampf(next.y, r.position.y + 16.0, r.end.y - 16.0))
@@ -297,7 +303,7 @@ func _step_behavior(delta: float) -> void:
 			if player != null and next.distance_to(player.pos) > band_px:
 				_end_behavior("band_limit")
 				return
-			cur_moved_px += partner.pos.distance_to(next)
+			cur_moved_px += moved_from.distance_to(next)
 			partner.pos = next
 			partner.facing = cur_dir
 			partner.is_moving = true

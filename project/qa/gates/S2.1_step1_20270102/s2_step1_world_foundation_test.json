@@ -1,0 +1,2196 @@
+{
+  "ev": {
+    "grid_dump": {
+      "cols": 64,
+      "eco_counts": {
+        "mu": 431,
+        "oa": 525,
+        "wl": 1604
+      },
+      "legal_spawn": 1675,
+      "occupied": 72,
+      "px_per_m": 32.0,
+      "reachable": 2248,
+      "rows": 40,
+      "seed": 20270102,
+      "tile": [
+        48.0,
+        24.0
+      ],
+      "walk_counts": {
+        "blocked": 312,
+        "land": 1778,
+        "shallow": 470
+      }
+    },
+    "hooks": {
+      "event_bus_wired": false,
+      "fallback_wired": false,
+      "internal_events": [
+        {
+          "evt": "probe_evt",
+          "payload": {
+            "k": "v"
+          }
+        }
+      ],
+      "internal_fallback": [
+        {
+          "scene": "probe",
+          "source": ""
+        }
+      ],
+      "skill_enabled": false,
+      "status_keys": [
+        "hp",
+        "hunger",
+        "stamina",
+        "temp"
+      ]
+    },
+    "legal_spawn_count": 1675,
+    "objects": {
+      "count": 92,
+      "counts": {
+        "blocking": 37,
+        "decal": 16,
+        "invalid": 0,
+        "placeholder": 2,
+        "real": 64,
+        "temp": 26
+      },
+      "placements": [
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_overgrown_pod_house.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            14,
+            17
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "被菌根覆面",
+          "obj_id": "oa_overgrown_pod_house",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_armor_wall_panel.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            14,
+            18
+          ],
+          "footprint_m": [
+            1.35,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.93
+          },
+          "invalid_reason": "",
+          "label": "墙体面板",
+          "obj_id": "oa_armor_wall_panel",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_corner_wall_panel.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            15,
+            14
+          ],
+          "footprint_m": [
+            1.67,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.08
+          },
+          "invalid_reason": "",
+          "label": "L 形转角面板",
+          "obj_id": "oa_corner_wall_panel",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_vent_panel.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            15,
+            15
+          ],
+          "footprint_m": [
+            1.1,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.8
+          },
+          "invalid_reason": "",
+          "label": "墙面板件",
+          "obj_id": "oa_vent_panel",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_corrugated_barricade.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            15,
+            16
+          ],
+          "footprint_m": [
+            1.55,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.02
+          },
+          "invalid_reason": "",
+          "label": "沙袋+铁皮 barricade",
+          "obj_id": "oa_corrugated_barricade",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_blast_door.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            15,
+            20
+          ],
+          "footprint_m": [
+            1.22,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.86
+          },
+          "invalid_reason": "",
+          "label": "墙体门件",
+          "obj_id": "oa_blast_door",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_hatch_cover.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            16,
+            13
+          ],
+          "footprint_m": [
+            1.8,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "顶部盖板",
+          "obj_id": "oa_hatch_cover",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_valve_root.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            36,
+            7
+          ],
+          "footprint_m": [
+            1.3,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.9
+          },
+          "invalid_reason": "",
+          "label": "阀门缠根",
+          "obj_id": "mu_valve_root",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_valve_root_b.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            37,
+            5
+          ],
+          "footprint_m": [
+            1.29,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.9
+          },
+          "invalid_reason": "",
+          "label": "阀门缠根",
+          "obj_id": "mu_valve_root_b",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_valve_root_pods.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            37,
+            6
+          ],
+          "footprint_m": [
+            1.34,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.92
+          },
+          "invalid_reason": "",
+          "label": "阀门+菌囊",
+          "obj_id": "mu_valve_root_pods",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_battery_rack_intact.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            16,
+            19
+          ],
+          "footprint_m": [
+            1.55,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.02
+          },
+          "invalid_reason": "",
+          "label": "电池机柜",
+          "obj_id": "oa_battery_rack_intact",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_abandoned_enclosure.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            17,
+            15
+          ],
+          "footprint_m": [
+            1.54,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.02
+          },
+          "invalid_reason": "",
+          "label": "笼架废墟",
+          "obj_id": "oa_abandoned_enclosure",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_shelter_tarp_rock.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            17,
+            16
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_shelter_tarp_rock",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_furnace_generator_rig.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            17,
+            18
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_furnace_generator_rig",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_deadwood_hollow_log.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            17,
+            20
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_deadwood_hollow_log",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_watchtower_scaffold.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            17,
+            21
+          ],
+          "footprint_m": [
+            1.7,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.1
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_watchtower_scaffold",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_rock_platform_moss.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            37,
+            9
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_rock_platform_moss",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_root_arch_gate.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            38,
+            3
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_root_arch_gate",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_scrap_gantry_wreck.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            38,
+            4
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_scrap_gantry_wreck",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_biomass_mother_bulb.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            38,
+            8
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_biomass_mother_bulb",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            0,
+            0
+          ],
+          "footprint_m": [
+            1.2,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 0.9
+          },
+          "invalid_reason": "",
+          "label": "锈铁残骸(wl 占位)",
+          "obj_id": "wl_rust_wreck",
+          "placeholder": true,
+          "quality_status": "placeholder",
+          "valid": true,
+          "zone": "wl"
+        },
+        {
+          "art": "",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            0,
+            1
+          ],
+          "footprint_m": [
+            0.9,
+            0.9
+          ],
+          "hit_shape_m": {
+            "radius": 0.7
+          },
+          "invalid_reason": "",
+          "label": "焦壳岩(wl 占位)",
+          "obj_id": "wl_charcoal_rock",
+          "placeholder": true,
+          "quality_status": "placeholder",
+          "valid": true,
+          "zone": "wl"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_steel_truss_walkway.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            18,
+            13
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "高架步行桥，藤蔓覆面",
+          "obj_id": "oa_steel_truss_walkway",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_concrete_highway_bridge.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            18,
+            17
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "大型结构，断筋外露",
+          "obj_id": "oa_concrete_highway_bridge",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_rusty_ramp_bridge.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            18,
+            19
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "坡道引桥",
+          "obj_id": "oa_rusty_ramp_bridge",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_ruined_pump_pipe_building.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            19,
+            10
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "被植被吞没的泵房",
+          "obj_id": "oa_ruined_pump_pipe_building",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_crane_work_boat.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            19,
+            14
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "半沉驳船，睡莲环绕",
+          "obj_id": "oa_crane_work_boat",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_rock_cliff_broken_rails.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            19,
+            15
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "岩崖+废钢轨",
+          "obj_id": "oa_rock_cliff_broken_rails",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_vine_wall_segment.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            19,
+            16
+          ],
+          "footprint_m": [
+            1.67,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.08
+          },
+          "invalid_reason": "",
+          "label": "残墙段",
+          "obj_id": "oa_vine_wall_segment",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_cracked_wall_root.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            19,
+            18
+          ],
+          "footprint_m": [
+            1.67,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.08
+          },
+          "invalid_reason": "",
+          "label": "开裂残墙",
+          "obj_id": "oa_cracked_wall_root",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_vine_chainlink_fence.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            19,
+            21
+          ],
+          "footprint_m": [
+            1.55,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.02
+          },
+          "invalid_reason": "",
+          "label": "围栏",
+          "obj_id": "oa_vine_chainlink_fence",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_pipe_root_bundle.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            19,
+            22
+          ],
+          "footprint_m": [
+            1.8,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "管道+根须",
+          "obj_id": "oa_pipe_root_bundle",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_broken_leaking_pipe.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            20,
+            13
+          ],
+          "footprint_m": [
+            1.58,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.04
+          },
+          "invalid_reason": "",
+          "label": "破管带绿液",
+          "obj_id": "oa_broken_leaking_pipe",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_damaged_bunker_stilt.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            20,
+            17
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "冒烟破损地堡",
+          "obj_id": "oa_damaged_bunker_stilt",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_unfinished_frame_stilt.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            20,
+            20
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "木骨架脚手架",
+          "obj_id": "oa_unfinished_frame_stilt",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_stilt_house_intact.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            20,
+            23
+          ],
+          "footprint_m": [
+            1.8,
+            1.0
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "水上高脚屋",
+          "obj_id": "oa_stilt_house_intact",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_low_stone_wall.png",
+          "blocking": true,
+          "category": "prop",
+          "cell": [
+            21,
+            9
+          ],
+          "footprint_m": [
+            1.8,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 1.15
+          },
+          "invalid_reason": "",
+          "label": "残墙",
+          "obj_id": "oa_low_stone_wall",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_shoreline_strip_a.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            15,
+            18
+          ],
+          "footprint_m": [
+            0.87,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "水岸过渡贴片，带水缘",
+          "obj_id": "oa_shoreline_strip_a",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_water_edge_pebble_a.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            16,
+            14
+          ],
+          "footprint_m": [
+            0.45,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "水岸过渡贴片",
+          "obj_id": "oa_water_edge_pebble_a",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_vine_stone_crack_a.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            16,
+            17
+          ],
+          "footprint_m": [
+            0.86,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "草地/石面过渡",
+          "obj_id": "oa_vine_stone_crack_a",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_shoreline_strip_b.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            18,
+            20
+          ],
+          "footprint_m": [
+            0.44,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "水岸过渡贴片",
+          "obj_id": "oa_shoreline_strip_b",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_water_edge_rock_a.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            19,
+            19
+          ],
+          "footprint_m": [
+            0.62,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "水岸/石面过渡",
+          "obj_id": "oa_water_edge_rock_a",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_grass_root_crack_a.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            20,
+            11
+          ],
+          "footprint_m": [
+            0.63,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "草地贴片",
+          "obj_id": "oa_grass_root_crack_a",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_vine_stone_wall_a.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            20,
+            15
+          ],
+          "footprint_m": [
+            0.61,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "石面过渡贴片",
+          "obj_id": "oa_vine_stone_wall_a",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_stone_path_succulent_a.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            20,
+            18
+          ],
+          "footprint_m": [
+            0.62,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "路面贴片",
+          "obj_id": "oa_stone_path_succulent_a",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_succulent_ground_patch.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            20,
+            22
+          ],
+          "footprint_m": [
+            0.67,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "地面植被贴片",
+          "obj_id": "oa_succulent_ground_patch",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_pebble_scatter.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            21,
+            10
+          ],
+          "footprint_m": [
+            0.73,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "贴地碎石装饰",
+          "obj_id": "oa_pebble_scatter",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_lily_pond_patch.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            21,
+            11
+          ],
+          "footprint_m": [
+            0.74,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "水面/岸缘贴片，非陆地 tile",
+          "obj_id": "oa_lily_pond_patch",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_root_crack_star.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            21,
+            13
+          ],
+          "footprint_m": [
+            0.7,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "地面裂纹贴片",
+          "obj_id": "oa_root_crack_star",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_cross_path_dirt.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            21,
+            14
+          ],
+          "footprint_m": [
+            0.62,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "岔路过渡贴片",
+          "obj_id": "oa_cross_path_dirt",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_diagonal_dirt_path.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            21,
+            16
+          ],
+          "footprint_m": [
+            0.62,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "路面过渡贴片",
+          "obj_id": "oa_diagonal_dirt_path",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_pebble_debris_patch.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            21,
+            17
+          ],
+          "footprint_m": [
+            0.68,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "贴地杂物装饰",
+          "obj_id": "oa_pebble_debris_patch",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/decals/oa_cracked_stone_cross.png",
+          "blocking": false,
+          "category": "decal",
+          "cell": [
+            21,
+            18
+          ],
+          "footprint_m": [
+            0.62,
+            0.38
+          ],
+          "hit_shape_m": {
+            "radius": 0.0
+          },
+          "invalid_reason": "",
+          "label": "石面裂纹贴片",
+          "obj_id": "oa_cracked_stone_cross",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_purple_cap_stump.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            38,
+            5
+          ],
+          "footprint_m": [
+            0.77,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.64
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_purple_cap_stump",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_rock_scatter_small.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            21,
+            19
+          ],
+          "footprint_m": [
+            0.98,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.74
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_rock_scatter_small",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_gear_pile.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            21,
+            21
+          ],
+          "footprint_m": [
+            0.9,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.7
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_gear_pile",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_hollow_stump_shelf_fungi.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            38,
+            7
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_hollow_stump_shelf_fungi",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_firewood_stack.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            21,
+            22
+          ],
+          "footprint_m": [
+            0.89,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.7
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_firewood_stack",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_lantern_crate_fuel.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            21,
+            23
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_lantern_crate_fuel",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_rusted_signpost.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            9
+          ],
+          "footprint_m": [
+            1.0,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.75
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_rusted_signpost",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_old_wheel_brush.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            12
+          ],
+          "footprint_m": [
+            1.05,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.78
+          },
+          "invalid_reason": "",
+          "label": "废弃轮件+草",
+          "obj_id": "oa_old_wheel_brush",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_succulent_banyan_tree.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            13
+          ],
+          "footprint_m": [
+            1.2,
+            0.8
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "大型植被，垂蔓",
+          "obj_id": "oa_succulent_banyan_tree",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_rusted_plate_scatter.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            15
+          ],
+          "footprint_m": [
+            1.09,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.8
+          },
+          "invalid_reason": "",
+          "label": "贴地废板装饰",
+          "obj_id": "oa_rusted_plate_scatter",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_cracked_pod.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            38,
+            9
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "破囊流液",
+          "obj_id": "mu_cracked_pod",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_pod_cluster.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            39,
+            3
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "绿菌囊丛",
+          "obj_id": "mu_pod_cluster",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_cable_junction_box.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            16
+          ],
+          "footprint_m": [
+            0.68,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.59
+          },
+          "invalid_reason": "",
+          "label": "线缆盒，左上角带短线残边",
+          "obj_id": "oa_cable_junction_box",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_hollow_stump.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            39,
+            5
+          ],
+          "footprint_m": [
+            1.02,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.76
+          },
+          "invalid_reason": "",
+          "label": "枯桩根座",
+          "obj_id": "mu_hollow_stump",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_sapling_root_hole.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            39,
+            6
+          ],
+          "footprint_m": [
+            0.99,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.74
+          },
+          "invalid_reason": "",
+          "label": "根孔小苗",
+          "obj_id": "mu_sapling_root_hole",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_broken_pipe.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            17
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "废管件",
+          "obj_id": "oa_broken_pipe",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_fence_rubble.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            18
+          ],
+          "footprint_m": [
+            1.15,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.82
+          },
+          "invalid_reason": "",
+          "label": "倒伏围栏",
+          "obj_id": "oa_fence_rubble",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_broken_fence_root.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            20
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "破损围栏",
+          "obj_id": "oa_broken_fence_root",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_battery_rack_broken.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            21
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "倒塌机柜",
+          "obj_id": "oa_battery_rack_broken",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_slime_pod_cluster.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            39,
+            7
+          ],
+          "footprint_m": [
+            0.82,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.66
+          },
+          "invalid_reason": "",
+          "label": "半透孢团",
+          "obj_id": "mu_slime_pod_cluster",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_pipe_fittings_wire.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            22
+          ],
+          "footprint_m": [
+            0.78,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.64
+          },
+          "invalid_reason": "",
+          "label": "接头+电线",
+          "obj_id": "oa_pipe_fittings_wire",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_satellite_dish.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            23
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "通讯件",
+          "obj_id": "oa_satellite_dish",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_broken_rack_frame.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            22,
+            24
+          ],
+          "footprint_m": [
+            0.98,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.74
+          },
+          "invalid_reason": "",
+          "label": "倒伏框架",
+          "obj_id": "oa_broken_rack_frame",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_root_bundle.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            39,
+            8
+          ],
+          "footprint_m": [
+            0.84,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.67
+          },
+          "invalid_reason": "",
+          "label": "根须束",
+          "obj_id": "mu_root_bundle",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_rock_cluster.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            8
+          ],
+          "footprint_m": [
+            0.82,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.66
+          },
+          "invalid_reason": "",
+          "label": "岩石组",
+          "obj_id": "oa_rock_cluster",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_collapsed_wall_rubble.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            10
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "废墟堆",
+          "obj_id": "oa_collapsed_wall_rubble",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_valve_pipe_rubble.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            15
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "废墟管件",
+          "obj_id": "oa_valve_pipe_rubble",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_succulent_root_rosette.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            16
+          ],
+          "footprint_m": [
+            1.04,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.77
+          },
+          "invalid_reason": "",
+          "label": "贴地植被",
+          "obj_id": "oa_succulent_root_rosette",
+          "placeholder": false,
+          "quality_status": "final",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_campfire_tripod_pot.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            18
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_campfire_tripod_pot",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_crate_backpack_stack.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            19
+          ],
+          "footprint_m": [
+            0.89,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.7
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_crate_backpack_stack",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_workbench_tools.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            20
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_workbench_tools",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_glowcap_cyan_cluster.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            39,
+            10
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_glowcap_cyan_cluster",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_fungi_log_bundle.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            40,
+            2
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_fungi_log_bundle",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_crystal_ore_rock.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            40,
+            4
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_crystal_ore_rock",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_water_filter_rig.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            21
+          ],
+          "footprint_m": [
+            1.18,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.84
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_water_filter_rig",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_defense_barricade_scrap_wire.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            22
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_defense_barricade_scrap_wire",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/oa_grave_cairn_cross.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            23,
+            24
+          ],
+          "footprint_m": [
+            1.2,
+            0.75
+          ],
+          "hit_shape_m": {
+            "radius": 0.85
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "oa_grave_cairn_cross",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "oa"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_trumpet_mushroom_white.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            40,
+            5
+          ],
+          "footprint_m": [
+            0.72,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.61
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_trumpet_mushroom_white",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        },
+        {
+          "art": "res://assets/jintu/s2_1/props/mu_glow_mushroom_deadwood.png",
+          "blocking": false,
+          "category": "prop",
+          "cell": [
+            40,
+            6
+          ],
+          "footprint_m": [
+            0.78,
+            0.41
+          ],
+          "hit_shape_m": {
+            "radius": 0.64
+          },
+          "invalid_reason": "",
+          "label": "12-29 切件实验件；eco 为建议归类、footprint/遮挡为档位建议，待 GLM/DS 复核后再置 final",
+          "obj_id": "mu_glow_mushroom_deadwood",
+          "placeholder": false,
+          "quality_status": "temp_candidate",
+          "valid": true,
+          "zone": "mu"
+        }
+      ]
+    },
+    "pool": {
+      "active": 92,
+      "active_per_key": {
+        "decal": 16,
+        "prop": 76
+      },
+      "created_total": 92,
+      "free_total": 0,
+      "overflow": 52,
+      "reused_total": 0
+    },
+    "reachable": 2248
+  },
+  "fails": [],
+  "passes": 38
+}

@@ -1,0 +1,75 @@
+{
+  "id": "MOCK-20261229-RATIO-48X24",
+  "type": "art_ratio_anchor_mock",
+  "status": "mock_geometry_only_NOT_ground_art",
+  "date": "2026-12-29",
+  "owner": "豆包/art",
+  "refs": [
+    "T-093",
+    "R-086",
+    "T-092_iso评估_ART",
+    "REC-20261229-ART-01"
+  ],
+  "geometry": {
+    "projection": "iso=((x/32-y/32+1)*W/2,(x/32+y/32+1)*H/2)",
+    "tile_w": 48,
+    "tile_h": 24,
+    "square_compare": 48,
+    "logic_px_per_m": 32,
+    "logic_cell": "1 cell = 1m",
+    "godot": "TILE_SHAPE_ISOMETRIC / TILE_LAYOUT_DIAMOND_DOWN; map_to_local(0,0)=(24,12)"
+  },
+  "character": {
+    "source": "project\\godot\\assets\\jintu\\t086\\player_walk_8dir_8x8.png",
+    "sha256": "9a5c2a6f066de598e1af9226d578d9b8ece5a08b27739c99bdd99e5670118f03",
+    "frame": "first row col0 (48x48)",
+    "visible_h_px": 37,
+    "center_x": 24,
+    "feet_y_boundary": 47,
+    "ratio_now": 1.297,
+    "target_h_px_p2": 40,
+    "target_ratio": 1.2,
+    "anchor": "bottom-center feet -> cell center; IsoYSort y_sort_origin=feet"
+  },
+  "ao": "procedural ellipse placeholder; production asset assets/jintu/fx/shadow_soft.png",
+  "not_included": [
+    "8-kinds/生态可平铺地表",
+    "iso DualGrid 16 件过渡与水岸",
+    "decal iso 轴向重制",
+    "大件切分/PPU 表",
+    "南缘 lip",
+    "P2 真 8 向"
+  ],
+  "generator": {
+    "path": "art\\raw\\candidates_v2\\20261229_s2_iso48x24\\tools\\build_ratio_mock.py",
+    "sha256": "e8200e229a02ff8543ab3caa12f62607bd337db03b25b071f7e5407da0cb28a0"
+  },
+  "files": [
+    {
+      "path": "art\\raw\\candidates_v2\\20261229_s2_iso48x24\\mock\\README.md",
+      "bytes": 2240,
+      "sha256": "43d4fa1a5a5cb03b8896e9c6ab21b15b2f19c653790711ff2fe021b1f1fd4d29"
+    },
+    {
+      "path": "art\\raw\\candidates_v2\\20261229_s2_iso48x24\\mock\\mock_compare.png",
+      "bytes": 250160,
+      "sha256": "a47ed046dc42156e0815dff52e4305a48e4222834f4070636da63d095e47082b",
+      "w": 2208,
+      "h": 1020
+    },
+    {
+      "path": "art\\raw\\candidates_v2\\20261229_s2_iso48x24\\mock\\mock_iso48x24.png",
+      "bytes": 123189,
+      "sha256": "425e62d39685a95da822c02f08b87b254f4b9762bbac36bf3195fb39dca1ba91",
+      "w": 1080,
+      "h": 940
+    },
+    {
+      "path": "art\\raw\\candidates_v2\\20261229_s2_iso48x24\\mock\\mock_square48.png",
+      "bytes": 115133,
+      "sha256": "22f9187f2ba552bcd455738bce2f1b51307a50d174a7a9df1800ba0f38556bd6",
+      "w": 1080,
+      "h": 940
+    }
+  ]
+}

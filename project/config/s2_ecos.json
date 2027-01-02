@@ -1,0 +1,1254 @@
+{
+  "schema_version": 1,
+  "_comment": "T-085 三生态独立体系（占位素材版，2026-12-27；A-108-ENG 就地对齐 A-106-PLAY 火花分域口径：生态 id eco_wl/eco_oa/eco_mu、前缀 wl_/oa_/mu_，与 s2_vfx.json::biomes 键名 wl/oa/mu 同源）。三套生态（废土荒原/绿洲/变异区）全字段本表内定义：ID 前缀/地面占位色/物件 subs/怪物/掉落/名称/音效键/图鉴 各自独立，禁止跨生态复用 ID 或素材键；跨生态只经 boundary.transition_biomes 过渡带，band 内禁落生态专属物件（world._spawn_eco_props 串戏保护强制）。biome_to_eco 为占位映射（现役掩码色板 s1_map2.json::biome_rgb；掩码重画后只改本表不改代码）。参考 A-097-PLAY/A-098-ART/A-099-PLAN 仅取色卡/密度数值，不扩玩法不新增系统。落点坐标经块掩码（map2_blocks_manifest 四块 512x320）按引擎最近邻口径逐点校验：land + 落点 eco 与 biome→eco 映射一致 + 8 向 band（prop_keepout_band_m=1.0，占位掩码异质度高、菌区 2.0m 无合法落点，掩码重画后回调）+ 距铁节点/入口/锚点 ≥3m；坐标均为掩码网格对齐（0.125m 步进），消除取整漂移。",
+  "active": true,
+  "eco_prefixes": [
+    "wl_",
+    "oa_",
+    "mu_"
+  ],
+  "biome_to_eco": {
+    "scorched_open": "eco_wl",
+    "open_transition": "eco_wl",
+    "path": "eco_wl",
+    "camp_ground": "eco_oa",
+    "shallow": "eco_oa",
+    "mycelium_dense_a": "eco_mu",
+    "mycelium_wet_b": "eco_mu",
+    "deep_water": null,
+    "connector_deck": null
+  },
+  "_biome_to_eco_note": "占位映射：scorch 系→废土荒原；菌毯系→变异区；水系/营地→绿洲（营地绿植占位）；deep_water/connector_deck 不落生态物件。掩码重画后按新色板改本表。",
+  "boundary": {
+    "transition_biomes": [
+      "open_transition",
+      "path"
+    ],
+    "prop_keepout_band_m": 1.0,
+    "threat_keepout_band_m": 0.0,
+    "_rule": "生态专属物件禁入过渡带 band（spawn 时按落点 biome 8 向采样强制 skip）；威胁落点过渡带不设禁（threat_keepout_band_m=0，可游走跨带）。band=1.0m：占位掩码异质度高（map2 四块 open_transition 占比大），2.0m 在菌区无合法落点，掩码重画后回调 2.0m。"
+  },
+  "zones": {
+    "schema": "s2_zones_v2",
+    "_t086_note": "T-086 采 A-109-PLAN 竖三带（墨客 2026-12-27，与全栈批 1 四块划域对表后定稿）：竖三带 wl x∈[0,40)/oa x∈[40,84)/mu x∈[84,128]，全高 y∈[0,80]；出生/营地零搬迁（camp(34.75,20.6)/spawn(34.75,18)/partner(33.6,18.6) m 均 x<40 天然落 wl 带）。硬边界 x=40m(px1280)/x=84m(px2688) 两条南北向直线，跨界经过渡带通道。已知限制：占位掩码实测占地比 wl46%/oa10%/mu10%/过渡33% 与三等分不齐（掩码重画归 tile 重铺批，重画后只改 biome_to_eco 映射与 rects，代码零改动）；批 1 曾按四块划域+出生迁 SE，对表后改为竖三带+零搬迁（差异说明见 A-110-ENG）。",
+    "world_m": [
+      128,
+      80
+    ],
+    "rects": [
+      {
+        "eco_id": "eco_wl",
+        "label": "废土荒原",
+        "rect_m": [
+          0,
+          0,
+          40,
+          80
+        ],
+        "rect_px": [
+          0,
+          0,
+          1280,
+          2560
+        ],
+        "share": 0.3125,
+        "承接": "出生/营地/夜袭受袭点/复活点"
+      },
+      {
+        "eco_id": "eco_oa",
+        "label": "绿洲",
+        "rect_m": [
+          40,
+          0,
+          84,
+          80
+        ],
+        "rect_px": [
+          1280,
+          0,
+          2688,
+          2560
+        ],
+        "share": 0.34375,
+        "承接": "水源+绿植（iron 生态系数 ×1.1，A-097-PLAY）"
+      },
+      {
+        "eco_id": "eco_mu",
+        "label": "变异区",
+        "rect_m": [
+          84,
+          0,
+          128,
+          80
+        ],
+        "rect_px": [
+          2688,
+          0,
+          4096,
+          2560
+        ],
+        "share": 0.34375,
+        "承接": "灰紫菌林（iron ×1.3；精英 elite_scorch_01 (96,60)m 落此）"
+      }
+    ],
+    "hard_boundary": "x=40m（px 1280）/ x=84m（px 2688）两条南北向直线 + 过渡带 band（boundary.prop_keepout_band_m）；跨界必须经过渡带通道；夜袭 5 锚与 elite 保留现坐标，归属随区段（wl×2 / oa×1 / mu×2 / elite→mu，见 A-109-PLAN §1）",
+    "spawn_camp": {
+      "camp_m": [
+        34.75,
+        20.6
+      ],
+      "player_spawn_m": [
+        34.75,
+        18.0
+      ],
+      "partner_spawn_m": [
+        33.6,
+        18.6
+      ],
+      "_verify": "A-109-PLAN 零搬迁：三锚点即 s1_map2.json::anchors 现值（1112,660 / 1112,576 / 1076,596 px），x<40 落 wl 带；walkmask 陆地/biome 归属随占位掩码（已知限制）"
+    }
+  },
+  "ecos": {
+    "eco_wl": {
+      "label": "废土荒原",
+      "prefix": "wl_",
+      "ground_placeholder_rgb": [
+        168,
+        142,
+        66
+      ],
+      "ground_style": "yellow_sand_ruins",
+      "_style_note": "黄色/黄沙废墟风；色卡参考 A-098-ART 焦土块，掩码重画前仅作占位色值登记",
+      "props": [
+        {
+          "id": "wl_tree_01",
+          "sub": "wl_tree",
+          "pos_m": [
+            31.0,
+            6.0
+          ],
+          "label": "锈干枯树"
+        },
+        {
+          "id": "wl_tree_02",
+          "sub": "wl_tree",
+          "pos_m": [
+            34.0,
+            34.0
+          ],
+          "label": "锈干枯树"
+        },
+        {
+          "id": "wl_rock_01",
+          "sub": "wl_rock",
+          "pos_m": [
+            10.0,
+            20.0
+          ],
+          "label": "焦岩"
+        },
+        {
+          "id": "wl_relic_01",
+          "sub": "wl_relic",
+          "pos_m": [
+            22.0,
+            34.0
+          ],
+          "label": "废墟残骸"
+        }
+      ],
+      "defaults": {
+        "wl_tree": {
+          "harvestable": true,
+          "blocking": true,
+          "footprint_m": [
+            1.6,
+            1.6
+          ],
+          "visual": {
+            "ao_alpha": 0.85,
+            "label_near_m": 2.5,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "placeholder_rgb": [
+              124,
+              98,
+              44
+            ]
+          }
+        },
+        "wl_rock": {
+          "harvestable": true,
+          "blocking": true,
+          "footprint_m": [
+            1.4,
+            1.4
+          ],
+          "visual": {
+            "ao_alpha": 0.85,
+            "label_near_m": 2.5,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "placeholder_rgb": [
+              96,
+              88,
+              72
+            ]
+          }
+        },
+        "wl_relic": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            2.0,
+            2.0
+          ],
+          "visual": {
+            "ao_alpha": 0.85,
+            "label_near_m": 2.5,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "placeholder_rgb": [
+              86,
+              74,
+              58
+            ]
+          }
+        }
+      },
+      "threat": {
+        "id": "wl_hound",
+        "label": "锈颚犬",
+        "hp": 60.0,
+        "move_speed_mps": 1.9,
+        "aggro_radius_m": 4.0
+      },
+      "drops": [
+        {
+          "id": "wl_scrap",
+          "label": "锈铁片",
+          "from_prop": "wl_tree"
+        }
+      ],
+      "sfx": {
+        "ambient": "sfx_wl_ambient_wind",
+        "hit": "sfx_wl_hit_rust"
+      },
+      "codex": [
+        {
+          "id": "wl_codex_wl_tree",
+          "label": "锈干枯树",
+          "kind": "prop"
+        },
+        {
+          "id": "wl_codex_wl_hound",
+          "label": "锈颚犬",
+          "kind": "threat"
+        }
+      ]
+    },
+    "eco_oa": {
+      "label": "绿洲",
+      "prefix": "oa_",
+      "ground_placeholder_rgb": [
+        96,
+        142,
+        88
+      ],
+      "ground_style": "water_oasis_green",
+      "_style_note": "水源+绿植风；marsh 块水岸占位，掩码重画前仅作占位色值登记",
+      "props": [
+        {
+          "id": "oa_reed_01",
+          "sub": "oa_reed",
+          "pos_m": [
+            45.25,
+            20.75
+          ],
+          "label": "芦苇"
+        },
+        {
+          "id": "oa_fern_01",
+          "sub": "oa_fern",
+          "pos_m": [
+            44.0,
+            21.25
+          ],
+          "label": "水蕨"
+        },
+        {
+          "id": "oa_stone_01",
+          "sub": "oa_stone",
+          "pos_m": [
+            42.25,
+            21.5
+          ],
+          "label": "卵石"
+        },
+        {
+          "id": "oa_reed_02",
+          "sub": "oa_reed",
+          "pos_m": [
+            45.0,
+            21.75
+          ],
+          "label": "芦苇"
+        },
+        {
+          "id": "oa_stilt_house_intact",
+          "sub": "oa_stilt_house_intact",
+          "pos_m": [
+            40.0,
+            6.0
+          ],
+          "label": "完好高脚棚屋"
+        },
+        {
+          "id": "oa_unfinished_frame_stilt",
+          "sub": "oa_unfinished_frame_stilt",
+          "pos_m": [
+            40.0,
+            7.0
+          ],
+          "label": "未完工高脚框架"
+        },
+        {
+          "id": "oa_damaged_bunker_stilt",
+          "sub": "oa_damaged_bunker_stilt",
+          "pos_m": [
+            40.0,
+            8.0
+          ],
+          "label": "损毁高脚地堡"
+        },
+        {
+          "id": "oa_overgrown_pod_house",
+          "sub": "oa_overgrown_pod_house",
+          "pos_m": [
+            40.0,
+            9.0
+          ],
+          "label": "覆菌高脚屋"
+        },
+        {
+          "id": "oa_steel_truss_walkway",
+          "sub": "oa_steel_truss_walkway",
+          "pos_m": [
+            43.0,
+            8.5
+          ],
+          "label": "钢架桁架步道桥"
+        },
+        {
+          "id": "oa_concrete_highway_bridge",
+          "sub": "oa_concrete_highway_bridge",
+          "pos_m": [
+            45.5,
+            9.0
+          ],
+          "label": "残破混凝土公路桥"
+        },
+        {
+          "id": "oa_rusty_ramp_bridge",
+          "sub": "oa_rusty_ramp_bridge",
+          "pos_m": [
+            48.0,
+            9.0
+          ],
+          "label": "锈蚀坡道便桥"
+        },
+        {
+          "id": "oa_ruined_pump_pipe_building",
+          "sub": "oa_ruined_pump_pipe_building",
+          "pos_m": [
+            51.0,
+            9.5
+          ],
+          "label": "藤蔓泵房废墟"
+        },
+        {
+          "id": "oa_crane_work_boat",
+          "sub": "oa_crane_work_boat",
+          "pos_m": [
+            41.0,
+            10.0
+          ],
+          "label": "吊机作业船"
+        },
+        {
+          "id": "oa_rock_cliff_broken_rails",
+          "sub": "oa_rock_cliff_broken_rails",
+          "pos_m": [
+            44.0,
+            10.0
+          ],
+          "label": "断轨岩崖"
+        },
+        {
+          "id": "oa_succulent_banyan_tree",
+          "sub": "oa_succulent_banyan_tree",
+          "pos_m": [
+            46.5,
+            10.0
+          ],
+          "label": "多肉榕树"
+        },
+        {
+          "id": "oa_vine_wall_segment",
+          "sub": "oa_vine_wall_segment",
+          "pos_m": [
+            49.0,
+            10.5
+          ],
+          "label": "藤蔓墙段"
+        },
+        {
+          "id": "oa_vine_chainlink_fence",
+          "sub": "oa_vine_chainlink_fence",
+          "pos_m": [
+            51.0,
+            10.5
+          ],
+          "label": "藤蔓铁丝网围栏"
+        },
+        {
+          "id": "oa_pipe_root_bundle",
+          "sub": "oa_pipe_root_bundle",
+          "pos_m": [
+            53.0,
+            10.5
+          ],
+          "label": "根缠管道"
+        },
+        {
+          "id": "oa_low_stone_wall",
+          "sub": "oa_low_stone_wall",
+          "pos_m": [
+            50.0,
+            11.5
+          ],
+          "label": "矮石墙"
+        },
+        {
+          "id": "oa_battery_rack_intact",
+          "sub": "oa_battery_rack_intact",
+          "pos_m": [
+            52.5,
+            11.5
+          ],
+          "label": "完好蓄电架"
+        }
+      ],
+      "defaults": {
+        "oa_reed": {
+          "harvestable": true,
+          "blocking": false,
+          "footprint_m": [
+            0.8,
+            0.8
+          ],
+          "visual": {
+            "ao_alpha": 0.85,
+            "label_near_m": 2.5,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "placeholder_rgb": [
+              110,
+              148,
+              84
+            ]
+          }
+        },
+        "oa_fern": {
+          "harvestable": true,
+          "blocking": false,
+          "footprint_m": [
+            0.8,
+            0.8
+          ],
+          "visual": {
+            "ao_alpha": 0.85,
+            "label_near_m": 2.5,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "placeholder_rgb": [
+              92,
+              138,
+              78
+            ]
+          }
+        },
+        "oa_stone": {
+          "harvestable": true,
+          "blocking": true,
+          "footprint_m": [
+            1.4,
+            1.4
+          ],
+          "visual": {
+            "ao_alpha": 0.85,
+            "label_near_m": 2.5,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "placeholder_rgb": [
+              104,
+              116,
+              108
+            ]
+          }
+        },
+        "oa_stilt_house_intact": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            2.45,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_stilt_house_intact.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_unfinished_frame_stilt": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            2.55,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_unfinished_frame_stilt.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_damaged_bunker_stilt": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            3.29,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_damaged_bunker_stilt.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_overgrown_pod_house": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            3.58,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_overgrown_pod_house.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_steel_truss_walkway": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            1.87,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_steel_truss_walkway.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_concrete_highway_bridge": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            2.1,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_concrete_highway_bridge.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_rusty_ramp_bridge": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            2.05,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_rusty_ramp_bridge.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_ruined_pump_pipe_building": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            2.55,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_ruined_pump_pipe_building.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_crane_work_boat": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            2.31,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_crane_work_boat.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_rock_cliff_broken_rails": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            2.47,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_rock_cliff_broken_rails.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_succulent_banyan_tree": {
+          "harvestable": false,
+          "blocking": false,
+          "footprint_m": [
+            1.91,
+            0.4
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_succulent_banyan_tree.png",
+          "visual": {
+            "target_h": 64.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_vine_wall_segment": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            1.67,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_vine_wall_segment.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_vine_chainlink_fence": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            1.55,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_vine_chainlink_fence.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_pipe_root_bundle": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            1.82,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_pipe_root_bundle.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_low_stone_wall": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            2.09,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_low_stone_wall.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "oa_battery_rack_intact": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            1.55,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/oa_battery_rack_intact.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "threat": {
+        "id": "oa_croak",
+        "label": "绿潭蛙",
+        "hp": 60.0,
+        "move_speed_mps": 1.9,
+        "aggro_radius_m": 4.0
+      },
+      "drops": [
+        {
+          "id": "oa_herb",
+          "label": "清凉草",
+          "from_prop": "oa_fern"
+        }
+      ],
+      "sfx": {
+        "ambient": "sfx_oa_ambient_water",
+        "hit": "sfx_oa_hit_splash"
+      },
+      "codex": [
+        {
+          "id": "oa_codex_oa_reed",
+          "label": "芦苇",
+          "kind": "prop"
+        },
+        {
+          "id": "oa_codex_oa_croak",
+          "label": "绿潭蛙",
+          "kind": "threat"
+        }
+      ]
+    },
+    "eco_mu": {
+      "label": "变异区",
+      "prefix": "mu_",
+      "ground_placeholder_rgb": [
+        104,
+        88,
+        124
+      ],
+      "ground_style": "grey_purple_fungi_forest",
+      "_style_note": "灰紫菌类森林风；myco_forest 块色卡占位，掩码重画前仅作占位色值登记",
+      "props": [
+        {
+          "id": "mu_cap_01",
+          "sub": "mu_cap",
+          "pos_m": [
+            90.0,
+            2.0
+          ],
+          "label": "紫孢伞"
+        },
+        {
+          "id": "mu_cap_02",
+          "sub": "mu_cap",
+          "pos_m": [
+            101.0,
+            2.0
+          ],
+          "label": "紫孢伞"
+        },
+        {
+          "id": "mu_stalk_01",
+          "sub": "mu_stalk",
+          "pos_m": [
+            108.0,
+            6.0
+          ],
+          "label": "菌杆"
+        },
+        {
+          "id": "mu_crystal_01",
+          "sub": "mu_crystal",
+          "pos_m": [
+            110.0,
+            38.0
+          ],
+          "label": "盐晶簇"
+        },
+        {
+          "id": "mu_pod_cluster",
+          "sub": "mu_pod_cluster",
+          "pos_m": [
+            110.5,
+            0.0
+          ],
+          "label": "菌囊簇"
+        },
+        {
+          "id": "mu_cracked_pod",
+          "sub": "mu_cracked_pod",
+          "pos_m": [
+            112.5,
+            0.0
+          ],
+          "label": "开裂菌囊"
+        },
+        {
+          "id": "mu_valve_root",
+          "sub": "mu_valve_root",
+          "pos_m": [
+            126.5,
+            0.0
+          ],
+          "label": "阀门菌根A"
+        },
+        {
+          "id": "mu_valve_root_b",
+          "sub": "mu_valve_root_b",
+          "pos_m": [
+            109.5,
+            1.0
+          ],
+          "label": "阀门菌根B"
+        },
+        {
+          "id": "mu_hollow_stump",
+          "sub": "mu_hollow_stump",
+          "pos_m": [
+            109.0,
+            2.5
+          ],
+          "label": "空心残桩"
+        },
+        {
+          "id": "mu_sapling_root_hole",
+          "sub": "mu_sapling_root_hole",
+          "pos_m": [
+            110.5,
+            2.5
+          ],
+          "label": "根穴新芽"
+        },
+        {
+          "id": "mu_valve_root_pods",
+          "sub": "mu_valve_root_pods",
+          "pos_m": [
+            84.5,
+            3.5
+          ],
+          "label": "阀门菌根囊"
+        },
+        {
+          "id": "mu_slime_pod_cluster",
+          "sub": "mu_slime_pod_cluster",
+          "pos_m": [
+            114.0,
+            0.0
+          ],
+          "label": "粘液孢团"
+        },
+        {
+          "id": "mu_root_bundle",
+          "sub": "mu_root_bundle",
+          "pos_m": [
+            93.0,
+            3.5
+          ],
+          "label": "菌根须捆"
+        }
+      ],
+      "defaults": {
+        "mu_cap": {
+          "harvestable": true,
+          "blocking": true,
+          "footprint_m": [
+            1.6,
+            1.6
+          ],
+          "visual": {
+            "ao_alpha": 0.85,
+            "label_near_m": 2.5,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "placeholder_rgb": [
+              124,
+              96,
+              150
+            ]
+          }
+        },
+        "mu_stalk": {
+          "harvestable": true,
+          "blocking": false,
+          "footprint_m": [
+            0.8,
+            0.8
+          ],
+          "visual": {
+            "ao_alpha": 0.85,
+            "label_near_m": 2.5,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "placeholder_rgb": [
+              138,
+              120,
+              152
+            ]
+          }
+        },
+        "mu_crystal": {
+          "harvestable": true,
+          "blocking": true,
+          "footprint_m": [
+            1.4,
+            1.4
+          ],
+          "visual": {
+            "ao_alpha": 0.85,
+            "label_near_m": 2.5,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "placeholder_rgb": [
+              150,
+              140,
+              168
+            ]
+          }
+        },
+        "mu_pod_cluster": {
+          "harvestable": false,
+          "blocking": false,
+          "footprint_m": [
+            1.46,
+            0.4
+          ],
+          "art": "res://assets/jintu/intake20261230/props/mu_pod_cluster.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "mu_cracked_pod": {
+          "harvestable": false,
+          "blocking": false,
+          "footprint_m": [
+            1.62,
+            0.4
+          ],
+          "art": "res://assets/jintu/intake20261230/props/mu_cracked_pod.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "mu_valve_root": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            1.3,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/mu_valve_root.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "mu_valve_root_b": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            1.29,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/mu_valve_root_b.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "mu_hollow_stump": {
+          "harvestable": false,
+          "blocking": false,
+          "footprint_m": [
+            1.02,
+            0.4
+          ],
+          "art": "res://assets/jintu/intake20261230/props/mu_hollow_stump.png",
+          "visual": {
+            "target_h": 22.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "mu_sapling_root_hole": {
+          "harvestable": false,
+          "blocking": false,
+          "footprint_m": [
+            0.99,
+            0.4
+          ],
+          "art": "res://assets/jintu/intake20261230/props/mu_sapling_root_hole.png",
+          "visual": {
+            "target_h": 22.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "mu_valve_root_pods": {
+          "harvestable": false,
+          "blocking": true,
+          "footprint_m": [
+            1.34,
+            0.5
+          ],
+          "art": "res://assets/jintu/intake20261230/props/mu_valve_root_pods.png",
+          "visual": {
+            "target_h": 40.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "mu_slime_pod_cluster": {
+          "harvestable": false,
+          "blocking": false,
+          "footprint_m": [
+            0.82,
+            0.4
+          ],
+          "art": "res://assets/jintu/intake20261230/props/mu_slime_pod_cluster.png",
+          "visual": {
+            "target_h": 22.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "mu_root_bundle": {
+          "harvestable": false,
+          "blocking": false,
+          "footprint_m": [
+            0.84,
+            0.4
+          ],
+          "art": "res://assets/jintu/intake20261230/props/mu_root_bundle.png",
+          "visual": {
+            "target_h": 22.0,
+            "ao_alpha": 0.0,
+            "label_near_m": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "threat": {
+        "id": "mu_crawler",
+        "label": "菌斑爬行者",
+        "hp": 60.0,
+        "move_speed_mps": 1.9,
+        "aggro_radius_m": 4.0
+      },
+      "drops": [
+        {
+          "id": "mu_spore",
+          "label": "孢子团",
+          "from_prop": "mu_cap"
+        }
+      ],
+      "sfx": {
+        "ambient": "sfx_mu_ambient_drone",
+        "hit": "sfx_mu_hit_spore"
+      },
+      "codex": [
+        {
+          "id": "mu_codex_mu_cap",
+          "label": "紫孢伞",
+          "kind": "prop"
+        },
+        {
+          "id": "mu_codex_mu_crawler",
+          "label": "菌斑爬行者",
+          "kind": "threat"
+        }
+      ]
+    }
+  }
+}

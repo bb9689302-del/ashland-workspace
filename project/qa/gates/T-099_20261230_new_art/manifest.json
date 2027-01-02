@@ -1,0 +1,141 @@
+{
+  "gate": "T-099_20261230_new_art",
+  "date": "2026-12-31",
+  "scope": "三生态新增美术资产入库（oa/mu props + oa decals）",
+  "evidence_count": 21,
+  "evidence": [
+    {
+      "file": "data_separation_test_result.json",
+      "size": 950,
+      "sha256": "688EBCE2514D28D03E7577F53AE0E33C545855323B814DDCF337564DCF536CD8",
+      "status": "evidence"
+    },
+    {
+      "file": "eco_independence_test.json",
+      "size": 33,
+      "sha256": "BAD4E0E649B66574B52A953DD82A1FE329B0C105D63EEEB9A670989C03EF9687",
+      "status": "evidence"
+    },
+    {
+      "file": "gate_summary.json",
+      "size": 391,
+      "sha256": "F129891766DA8A74684F7753072D165830716595223277CBE6D0E74D7A67974B",
+      "status": "evidence"
+    },
+    {
+      "file": "hardcode_scan_after.json",
+      "size": 580025,
+      "sha256": "7E5A10A820346533E685A6F24A3F0675502D66769550B8FF3844E8BB1A513810",
+      "status": "evidence"
+    },
+    {
+      "file": "import_log.txt",
+      "size": 1085,
+      "sha256": "2E3748EC8D27A7656CA4E2789CD893B27C128694E56B16A48E6ED9DC7035A7E6",
+      "status": "evidence"
+    },
+    {
+      "file": "iso_render_test.json",
+      "size": 2694,
+      "sha256": "EECA077E9A6CC93103A8C8E8E207351E1B07B75B4B1DF623E439F7C9A6418E0C",
+      "status": "evidence"
+    },
+    {
+      "file": "manifest.json",
+      "size": 4286,
+      "sha256": "9A6EA74BAFCB68D877AC050362696F70EF0AA8955F5D51FEB0292A38A651B5C1",
+      "status": "evidence"
+    },
+    {
+      "file": "map2_connectivity_test.json",
+      "size": 2694,
+      "sha256": "183CAF0462C0B1A07E7F82DE6C2F401EA31E26E4ADBBC5D9263C7D1DCAAC81E7",
+      "status": "evidence"
+    },
+    {
+      "file": "map2_world_test.json",
+      "size": 1640,
+      "sha256": "11A2790691E7646FD705E077ECA2C9D177A0BB81FDC4E2A163A4C3B1C14E7714",
+      "status": "evidence"
+    },
+    {
+      "file": "missing_key_fallback.json",
+      "size": 1775,
+      "sha256": "424FF5C5BD2C07D39C03F25A5FAE29DF079BCD993A8C735E018E247321B83C46",
+      "status": "evidence"
+    },
+    {
+      "file": "s1_close_test.json",
+      "size": 82,
+      "sha256": "ED0FCD47EB87EC478937229FC6FC6566C145781C626B34A657EEFF04E703377B",
+      "status": "evidence"
+    },
+    {
+      "file": "s1_visual_test.json",
+      "size": 2226,
+      "sha256": "845E8A65C9B40E3604F010B2B7900138D65C39520DC80ED805DEADA422F31607",
+      "status": "evidence"
+    },
+    {
+      "file": "s2_actor_dir8_test.json",
+      "size": 2122,
+      "sha256": "8288D1AD5B8F9940AD29C07998BDEBF1E5BCA5F53566C3234D3887E03A6A74CC",
+      "status": "evidence"
+    },
+    {
+      "file": "s2_intake_assets_test.json",
+      "size": 728,
+      "sha256": "81D9B33E79EFFDE1624752CF644197DC73C579115CE899F65889051B268164AC",
+      "status": "evidence"
+    },
+    {
+      "file": "s2_preset_test.json",
+      "size": 33,
+      "sha256": "9E6F7287E2DC0B2899B8C4EF100D77D28E33C7EC2DC1CCF3EDBF2F3DFB730D47",
+      "status": "evidence"
+    },
+    {
+      "file": "speed_proof.json",
+      "size": 794,
+      "sha256": "16D3897C59C40FAD46B5554E3E2B45D851B8FB2A67C4746A8E4F56270A29CE0C",
+      "status": "evidence"
+    },
+    {
+      "file": "t099_oa_intake_capture.json",
+      "size": 4142,
+      "sha256": "A2F94EF0F92112F2E748F935C7366ACEE6C259ED60FEA320A78B614F186A4B3C",
+      "status": "evidence"
+    },
+    {
+      "file": "t099_oa_intake_closeup_1.png",
+      "size": 1228193,
+      "sha256": "2188DE0F7CEB269F7394C75606A02D0023906A3E607335E82B2C190DC168E83F",
+      "status": "evidence"
+    },
+    {
+      "file": "t099_oa_intake_closeup_2.png",
+      "size": 1176107,
+      "sha256": "2C0B97BB42E3DB19CB2E52A0D589BA10ABC890100C0C7C1F88BF4249A6A7EF07",
+      "status": "evidence"
+    },
+    {
+      "file": "t099_oa_intake_world.png",
+      "size": 1228393,
+      "sha256": "5DBE3990178E4B6313C0B5E180AEC4014D9D6DACE5FA5CDB875B17DA865E9046",
+      "status": "evidence"
+    },
+    {
+      "file": "wp9a_art_test.json",
+      "size": 1710,
+      "sha256": "C8FFBB366B7474FD1C613592F4AD14326C5C224BFE01D4AFFDB0ED7BC4658A85",
+      "status": "evidence"
+    }
+  ],
+  "wired_assets": {
+    "decals": 16,
+    "props": 25
+  },
+  "unwired": "icon14 / vfx9 / reference3 / ground_tile1 / final=false bracket 未接运行时",
+  "note": "icon/vfx/reference/未达标地表 atlas 不拷入 assets、不接运行时；mu props 在 scope 外无上屏截图",
+  "rollback": "见 handoff/engine-arch/交付_三生态新增美术入库_20261230.md 第 6 节"
+}

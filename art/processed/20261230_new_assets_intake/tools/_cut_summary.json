@@ -1,0 +1,872 @@
+{
+  "Gemini_Generated_Image_2702795c0d54d9cc.png": {
+    "eco": "oa",
+    "category": "decal",
+    "method": "XY projection",
+    "count": 16,
+    "items": [
+      {
+        "index": 0,
+        "bbox": [
+          7,
+          43,
+          243,
+          175
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_00.png"
+      },
+      {
+        "index": 1,
+        "bbox": [
+          297,
+          7,
+          176,
+          243
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_01.png"
+      },
+      {
+        "index": 2,
+        "bbox": [
+          518,
+          42,
+          244,
+          177
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_02.png"
+      },
+      {
+        "index": 3,
+        "bbox": [
+          809,
+          7,
+          171,
+          243
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_03.png"
+      },
+      {
+        "index": 4,
+        "bbox": [
+          7,
+          263,
+          243,
+          244
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_04.png"
+      },
+      {
+        "index": 5,
+        "bbox": [
+          263,
+          263,
+          204,
+          201
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_05.png"
+      },
+      {
+        "index": 6,
+        "bbox": [
+          519,
+          262,
+          242,
+          246
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_06.png"
+      },
+      {
+        "index": 7,
+        "bbox": [
+          774,
+          263,
+          243,
+          245
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_07.png"
+      },
+      {
+        "index": 8,
+        "bbox": [
+          8,
+          531,
+          242,
+          225
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_08.png"
+      },
+      {
+        "index": 9,
+        "bbox": [
+          267,
+          543,
+          234,
+          199
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_09.png"
+      },
+      {
+        "index": 10,
+        "bbox": [
+          518,
+          540,
+          243,
+          206
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_10.png"
+      },
+      {
+        "index": 11,
+        "bbox": [
+          779,
+          541,
+          232,
+          206
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_11.png"
+      },
+      {
+        "index": 12,
+        "bbox": [
+          7,
+          773,
+          244,
+          247
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_12.png"
+      },
+      {
+        "index": 13,
+        "bbox": [
+          261,
+          773,
+          246,
+          246
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_13.png"
+      },
+      {
+        "index": 14,
+        "bbox": [
+          517,
+          785,
+          245,
+          224
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_14.png"
+      },
+      {
+        "index": 15,
+        "bbox": [
+          773,
+          773,
+          245,
+          247
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc.png_15.png"
+      }
+    ]
+  },
+  "Gemini_Generated_Image_2702795c0d54d9cc (1).png": {
+    "eco": "oa",
+    "category": "prop",
+    "method": "manual normalized boxes",
+    "count": 3,
+    "items": [
+      {
+        "index": 0,
+        "bbox": [
+          31,
+          154,
+          426,
+          456
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc_(1).png_00.png"
+      },
+      {
+        "index": 1,
+        "bbox": [
+          429,
+          158,
+          485,
+          462
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc_(1).png_01.png"
+      },
+      {
+        "index": 2,
+        "bbox": [
+          873,
+          192,
+          443,
+          432
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc_(1).png_02.png"
+      }
+    ]
+  },
+  "Gemini_Generated_Image_2702795c0d54d9cc (2).png": {
+    "eco": "oa",
+    "category": "prop",
+    "method": "XY projection",
+    "count": 4,
+    "items": [
+      {
+        "index": 0,
+        "bbox": [
+          11,
+          100,
+          501,
+          393
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc_(2).png_00.png"
+      },
+      {
+        "index": 1,
+        "bbox": [
+          548,
+          36,
+          440,
+          461
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc_(2).png_01.png"
+      },
+      {
+        "index": 2,
+        "bbox": [
+          24,
+          555,
+          488,
+          423
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc_(2).png_02.png"
+      },
+      {
+        "index": 3,
+        "bbox": [
+          522,
+          583,
+          490,
+          397
+        ],
+        "fragment": false,
+        "file": "slices/_raw/2702795c0d54d9cc_(2).png_03.png"
+      }
+    ]
+  },
+  "Gemini_Generated_Image_8404976c0190890f.png": {
+    "eco": "oa",
+    "category": "prop",
+    "method": "manual normalized boxes",
+    "count": 13,
+    "items": [
+      {
+        "index": 0,
+        "bbox": [
+          33,
+          28,
+          312,
+          233
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_00.png"
+      },
+      {
+        "index": 1,
+        "bbox": [
+          371,
+          28,
+          313,
+          234
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_01.png"
+      },
+      {
+        "index": 2,
+        "bbox": [
+          687,
+          41,
+          330,
+          220
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_02.png"
+      },
+      {
+        "index": 3,
+        "bbox": [
+          31,
+          260,
+          318,
+          257
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_03.png"
+      },
+      {
+        "index": 4,
+        "bbox": [
+          350,
+          267,
+          333,
+          251
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_04.png"
+      },
+      {
+        "index": 5,
+        "bbox": [
+          682,
+          315,
+          332,
+          198
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_05.png"
+      },
+      {
+        "index": 6,
+        "bbox": [
+          12,
+          547,
+          328,
+          225
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_06.png"
+      },
+      {
+        "index": 7,
+        "bbox": [
+          348,
+          514,
+          333,
+          263
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_07.png"
+      },
+      {
+        "index": 8,
+        "bbox": [
+          683,
+          550,
+          334,
+          223
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_08.png"
+      },
+      {
+        "index": 9,
+        "bbox": [
+          6,
+          825,
+          274,
+          164
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_09.png"
+      },
+      {
+        "index": 10,
+        "bbox": [
+          262,
+          820,
+          253,
+          168
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_10.png"
+      },
+      {
+        "index": 11,
+        "bbox": [
+          515,
+          821,
+          255,
+          167
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_11.png"
+      },
+      {
+        "index": 12,
+        "bbox": [
+          764,
+          830,
+          249,
+          157
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f.png_12.png"
+      }
+    ]
+  },
+  "Gemini_Generated_Image_8404976c0190890f (1).png": {
+    "eco": "oa",
+    "category": "prop",
+    "method": "manual normalized boxes",
+    "count": 13,
+    "items": [
+      {
+        "index": 0,
+        "bbox": [
+          35,
+          15,
+          450,
+          367
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_00.png"
+      },
+      {
+        "index": 1,
+        "bbox": [
+          529,
+          21,
+          461,
+          361
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_01.png"
+      },
+      {
+        "index": 2,
+        "bbox": [
+          35,
+          354,
+          451,
+          274
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_02.png"
+      },
+      {
+        "index": 3,
+        "bbox": [
+          518,
+          354,
+          490,
+          274
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_03.png"
+      },
+      {
+        "index": 4,
+        "bbox": [
+          40,
+          661,
+          230,
+          213
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_04.png"
+      },
+      {
+        "index": 5,
+        "bbox": [
+          268,
+          667,
+          232,
+          174
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_05.png"
+      },
+      {
+        "index": 6,
+        "bbox": [
+          549,
+          661,
+          188,
+          213
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_06.png"
+      },
+      {
+        "index": 7,
+        "bbox": [
+          764,
+          661,
+          242,
+          195
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_07.png"
+      },
+      {
+        "index": 8,
+        "bbox": [
+          47,
+          835,
+          184,
+          189
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_08.png"
+      },
+      {
+        "index": 9,
+        "bbox": [
+          252,
+          856,
+          235,
+          153
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_09.png"
+      },
+      {
+        "index": 10,
+        "bbox": [
+          508,
+          835,
+          263,
+          186
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_10.png"
+      },
+      {
+        "index": 11,
+        "bbox": [
+          702,
+          844,
+          182,
+          172
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_11.png"
+      },
+      {
+        "index": 12,
+        "bbox": [
+          866,
+          861,
+          145,
+          147
+        ],
+        "fragment": false,
+        "file": "slices/_raw/8404976c0190890f_(1).png_12.png"
+      }
+    ]
+  },
+  "Gemini_Generated_Image_c5fe7ef7e2b6131a (1).png": {
+    "eco": "mixed",
+    "category": "icon",
+    "method": "manual normalized boxes",
+    "count": 16,
+    "items": [
+      {
+        "index": 0,
+        "bbox": [
+          28,
+          22,
+          209,
+          181
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_00.png"
+      },
+      {
+        "index": 1,
+        "bbox": [
+          267,
+          26,
+          233,
+          177
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_01.png"
+      },
+      {
+        "index": 2,
+        "bbox": [
+          524,
+          21,
+          232,
+          182
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_02.png"
+      },
+      {
+        "index": 3,
+        "bbox": [
+          792,
+          29,
+          206,
+          174
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_03.png"
+      },
+      {
+        "index": 4,
+        "bbox": [
+          13,
+          278,
+          231,
+          181
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_04.png"
+      },
+      {
+        "index": 5,
+        "bbox": [
+          286,
+          283,
+          196,
+          176
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_05.png"
+      },
+      {
+        "index": 6,
+        "bbox": [
+          531,
+          285,
+          218,
+          174
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_06.png"
+      },
+      {
+        "index": 7,
+        "bbox": [
+          790,
+          289,
+          212,
+          170
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_07.png"
+      },
+      {
+        "index": 8,
+        "bbox": [
+          47,
+          532,
+          183,
+          183
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_08.png"
+      },
+      {
+        "index": 9,
+        "bbox": [
+          321,
+          531,
+          126,
+          184
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_09.png"
+      },
+      {
+        "index": 10,
+        "bbox": [
+          528,
+          532,
+          225,
+          183
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_10.png"
+      },
+      {
+        "index": 11,
+        "bbox": [
+          801,
+          532,
+          194,
+          183
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_11.png"
+      },
+      {
+        "index": 12,
+        "bbox": [
+          11,
+          801,
+          236,
+          170
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_12.png"
+      },
+      {
+        "index": 13,
+        "bbox": [
+          278,
+          787,
+          213,
+          184
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_13.png"
+      },
+      {
+        "index": 14,
+        "bbox": [
+          520,
+          799,
+          240,
+          172
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_14.png"
+      },
+      {
+        "index": 15,
+        "bbox": [
+          778,
+          787,
+          235,
+          184
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(1).png_15.png"
+      }
+    ]
+  },
+  "Gemini_Generated_Image_c5fe7ef7e2b6131a (2).png": {
+    "eco": "mu",
+    "category": "vfx",
+    "method": "XY projection",
+    "count": 9,
+    "items": [
+      {
+        "index": 0,
+        "bbox": [
+          11,
+          29,
+          325,
+          312
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(2).png_00.png"
+      },
+      {
+        "index": 1,
+        "bbox": [
+          343,
+          27,
+          331,
+          309
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(2).png_01.png"
+      },
+      {
+        "index": 2,
+        "bbox": [
+          685,
+          28,
+          317,
+          316
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(2).png_02.png"
+      },
+      {
+        "index": 3,
+        "bbox": [
+          24,
+          378,
+          303,
+          291
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(2).png_03.png"
+      },
+      {
+        "index": 4,
+        "bbox": [
+          344,
+          367,
+          335,
+          304
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(2).png_04.png"
+      },
+      {
+        "index": 5,
+        "bbox": [
+          684,
+          403,
+          331,
+          259
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(2).png_05.png"
+      },
+      {
+        "index": 6,
+        "bbox": [
+          5,
+          748,
+          333,
+          239
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(2).png_06.png"
+      },
+      {
+        "index": 7,
+        "bbox": [
+          338,
+          748,
+          346,
+          241
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(2).png_07.png"
+      },
+      {
+        "index": 8,
+        "bbox": [
+          694,
+          748,
+          314,
+          241
+        ],
+        "fragment": false,
+        "file": "slices/_raw/c5fe7ef7e2b6131a_(2).png_08.png"
+      }
+    ]
+  }
+}

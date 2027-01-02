@@ -1,0 +1,253 @@
+{
+  "batch": "player_dir8_static_20261231",
+  "count": 8,
+  "final_true": 0,
+  "final_false": 8,
+  "note": "静态待机 8 向切片；walk 6–8 帧序列未达循环/质量门，walk/ 缺件待补。锚点/缩放为建议值，DS 复核后再改 s2_actor_dir8.json profile。",
+  "target_h_px": 40,
+  "fps": 12,
+  "row_order": [
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne",
+    "e",
+    "se"
+  ],
+  "items": [
+    {
+      "asset_id": "player_s",
+      "name_cn": "玩家·正面(南)",
+      "dir": "s",
+      "eco": "actor",
+      "category": "actor_static",
+      "final": false,
+      "path": "slices/s.png",
+      "w": 237,
+      "h": 520,
+      "sha256": "a7611c642e5f712ca70edab9e850dcede7863979eb68f7d2638b979c715910c1",
+      "source_file": "deliveries_refs/dir8_player_20261231_holopix/player_dir8_sheet_2048.png",
+      "src_cell": "top-center",
+      "src_bbox": [
+        907,
+        130,
+        217,
+        500
+      ],
+      "foot_y": 510,
+      "anchor_norm": "0.5,1.0",
+      "draw_h_px_hint": 40,
+      "blocking_hint": false,
+      "footprint_m_hint": [
+        0.5,
+        0.6
+      ],
+      "qa_note": "质量门通过（静态单帧），仅作 idle/待机帧与 walk 帧0，不可冒充多帧 walk 动画；final=false 待 DS 实机确认后置位。黑底已 lum 阈值抠除（12→42 羽化）+ 半透明边去黑溢色，深/浅底合成无黑/白边；整 bbox 身高差为迈步腿姿所致，按脚底锚点落地、按 40px 等比缩放。"
+    },
+    {
+      "asset_id": "player_sw",
+      "name_cn": "玩家·左前(西南)",
+      "dir": "sw",
+      "eco": "actor",
+      "category": "actor_static",
+      "final": false,
+      "path": "slices/sw.png",
+      "w": 261,
+      "h": 477,
+      "sha256": "57f21a108bb149ebc0856ecb8f4f08fda7680837eadd01e3f009acdb6852a2e5",
+      "source_file": "deliveries_refs/dir8_player_20261231_holopix/player_dir8_sheet_2048.png",
+      "src_cell": "top-left",
+      "src_bbox": [
+        383,
+        159,
+        241,
+        457
+      ],
+      "foot_y": 467,
+      "anchor_norm": "0.5,1.0",
+      "draw_h_px_hint": 40,
+      "blocking_hint": false,
+      "footprint_m_hint": [
+        0.5,
+        0.6
+      ],
+      "qa_note": "质量门通过（静态单帧），仅作 idle/待机帧与 walk 帧0，不可冒充多帧 walk 动画；final=false 待 DS 实机确认后置位。黑底已 lum 阈值抠除（12→42 羽化）+ 半透明边去黑溢色，深/浅底合成无黑/白边；整 bbox 身高差为迈步腿姿所致，按脚底锚点落地、按 40px 等比缩放。"
+    },
+    {
+      "asset_id": "player_w",
+      "name_cn": "玩家·左侧(西)",
+      "dir": "w",
+      "eco": "actor",
+      "category": "actor_static",
+      "final": false,
+      "path": "slices/w.png",
+      "w": 262,
+      "h": 475,
+      "sha256": "96fafab78782869aa4016e33baf1c6610f5bd42b01e522156484a4b19569db31",
+      "source_file": "deliveries_refs/dir8_player_20261231_holopix/player_dir8_sheet_2048.png",
+      "src_cell": "mid-left",
+      "src_bbox": [
+        385,
+        770,
+        242,
+        455
+      ],
+      "foot_y": 465,
+      "anchor_norm": "0.5,1.0",
+      "draw_h_px_hint": 40,
+      "blocking_hint": false,
+      "footprint_m_hint": [
+        0.5,
+        0.6
+      ],
+      "qa_note": "质量门通过（静态单帧），仅作 idle/待机帧与 walk 帧0，不可冒充多帧 walk 动画；final=false 待 DS 实机确认后置位。黑底已 lum 阈值抠除（12→42 羽化）+ 半透明边去黑溢色，深/浅底合成无黑/白边；整 bbox 身高差为迈步腿姿所致，按脚底锚点落地、按 40px 等比缩放。"
+    },
+    {
+      "asset_id": "player_nw",
+      "name_cn": "玩家·左后(西北)",
+      "dir": "nw",
+      "eco": "actor",
+      "category": "actor_static",
+      "final": false,
+      "path": "slices/nw.png",
+      "w": 236,
+      "h": 500,
+      "sha256": "9e340ef8b4c8e150f5854dedc419191f8afe2e77bbc5bcccdf5cbc8c2d309728",
+      "source_file": "deliveries_refs/dir8_player_20261231_holopix/player_dir8_sheet_2048.png",
+      "src_cell": "bot-left",
+      "src_bbox": [
+        402,
+        1410,
+        216,
+        480
+      ],
+      "foot_y": 490,
+      "anchor_norm": "0.5,1.0",
+      "draw_h_px_hint": 40,
+      "blocking_hint": false,
+      "footprint_m_hint": [
+        0.5,
+        0.6
+      ],
+      "qa_note": "质量门通过（静态单帧），仅作 idle/待机帧与 walk 帧0，不可冒充多帧 walk 动画；final=false 待 DS 实机确认后置位。黑底已 lum 阈值抠除（12→42 羽化）+ 半透明边去黑溢色，深/浅底合成无黑/白边；整 bbox 身高差为迈步腿姿所致，按脚底锚点落地、按 40px 等比缩放。"
+    },
+    {
+      "asset_id": "player_n",
+      "name_cn": "玩家·背面(北)",
+      "dir": "n",
+      "eco": "actor",
+      "category": "actor_static",
+      "final": false,
+      "path": "slices/n.png",
+      "w": 242,
+      "h": 536,
+      "sha256": "3978820c256ff4eb1805a2038ab6f483b6cc582cd1b481b1fb817d7d35f718a2",
+      "source_file": "deliveries_refs/dir8_player_20261231_holopix/player_dir8_sheet_2048.png",
+      "src_cell": "bot-center",
+      "src_bbox": [
+        912,
+        1380,
+        222,
+        516
+      ],
+      "foot_y": 526,
+      "anchor_norm": "0.5,1.0",
+      "draw_h_px_hint": 40,
+      "blocking_hint": false,
+      "footprint_m_hint": [
+        0.5,
+        0.6
+      ],
+      "qa_note": "质量门通过（静态单帧），仅作 idle/待机帧与 walk 帧0，不可冒充多帧 walk 动画；final=false 待 DS 实机确认后置位。黑底已 lum 阈值抠除（12→42 羽化）+ 半透明边去黑溢色，深/浅底合成无黑/白边；整 bbox 身高差为迈步腿姿所致，按脚底锚点落地、按 40px 等比缩放。"
+    },
+    {
+      "asset_id": "player_ne",
+      "name_cn": "玩家·右后(东北)",
+      "dir": "ne",
+      "eco": "actor",
+      "category": "actor_static",
+      "final": false,
+      "path": "slices/ne.png",
+      "w": 236,
+      "h": 499,
+      "sha256": "9156059864d5ee035a31473aa02446ea8ccd1e58f0798f0601225676a0b48e75",
+      "source_file": "deliveries_refs/dir8_player_20261231_holopix/player_dir8_sheet_2048.png",
+      "src_cell": "bot-right",
+      "src_bbox": [
+        1424,
+        1411,
+        216,
+        479
+      ],
+      "foot_y": 489,
+      "anchor_norm": "0.5,1.0",
+      "draw_h_px_hint": 40,
+      "blocking_hint": false,
+      "footprint_m_hint": [
+        0.5,
+        0.6
+      ],
+      "qa_note": "质量门通过（静态单帧），仅作 idle/待机帧与 walk 帧0，不可冒充多帧 walk 动画；final=false 待 DS 实机确认后置位。黑底已 lum 阈值抠除（12→42 羽化）+ 半透明边去黑溢色，深/浅底合成无黑/白边；整 bbox 身高差为迈步腿姿所致，按脚底锚点落地、按 40px 等比缩放。"
+    },
+    {
+      "asset_id": "player_e",
+      "name_cn": "玩家·右侧(东)",
+      "dir": "e",
+      "eco": "actor",
+      "category": "actor_static",
+      "final": false,
+      "path": "slices/e.png",
+      "w": 255,
+      "h": 480,
+      "sha256": "fea7e700465692675ee0b6f6b2d13d62919f1efcb37ef74709b4c5b991824088",
+      "source_file": "deliveries_refs/dir8_player_20261231_holopix/player_dir8_sheet_2048.png",
+      "src_cell": "mid-right",
+      "src_bbox": [
+        1413,
+        768,
+        235,
+        460
+      ],
+      "foot_y": 470,
+      "anchor_norm": "0.5,1.0",
+      "draw_h_px_hint": 40,
+      "blocking_hint": false,
+      "footprint_m_hint": [
+        0.5,
+        0.6
+      ],
+      "qa_note": "质量门通过（静态单帧），仅作 idle/待机帧与 walk 帧0，不可冒充多帧 walk 动画；final=false 待 DS 实机确认后置位。黑底已 lum 阈值抠除（12→42 羽化）+ 半透明边去黑溢色，深/浅底合成无黑/白边；整 bbox 身高差为迈步腿姿所致，按脚底锚点落地、按 40px 等比缩放。"
+    },
+    {
+      "asset_id": "player_se",
+      "name_cn": "玩家·右前(东南)",
+      "dir": "se",
+      "eco": "actor",
+      "category": "actor_static",
+      "final": false,
+      "path": "slices/se.png",
+      "w": 243,
+      "h": 479,
+      "sha256": "b5a5837812a4695cb07e72ea73acfbc73fdc3a8b2499f59546a89b914a7434d8",
+      "source_file": "deliveries_refs/dir8_player_20261231_holopix/player_dir8_sheet_2048.png",
+      "src_cell": "top-right",
+      "src_bbox": [
+        1419,
+        158,
+        223,
+        459
+      ],
+      "foot_y": 469,
+      "anchor_norm": "0.5,1.0",
+      "draw_h_px_hint": 40,
+      "blocking_hint": false,
+      "footprint_m_hint": [
+        0.5,
+        0.6
+      ],
+      "qa_note": "质量门通过（静态单帧），仅作 idle/待机帧与 walk 帧0，不可冒充多帧 walk 动画；final=false 待 DS 实机确认后置位。黑底已 lum 阈值抠除（12→42 羽化）+ 半透明边去黑溢色，深/浅底合成无黑/白边；整 bbox 身高差为迈步腿姿所致，按脚底锚点落地、按 40px 等比缩放。"
+    }
+  ]
+}

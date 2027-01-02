@@ -1,0 +1,62 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== S2.1 UI framework ==
+  [PASS] ① 5 张新 config 可解析、无缺表（missing=0）
+  [PASS] ① 文案关键键齐全（缺=0）
+  [PASS] ⑧ s2_app.tscn 可 load
+  [PASS] ⑧ s2_app.tscn 实例化成功
+  [PASS] ⑧ 含 Camera2D
+  [PASS] ⑧ 含 S2WorldStage
+  [PASS] ⑧ 含 S2UiShell
+  [PASS] ⑧ legacy main.tscn 仍可 load（未破坏兼容）
+  [PASS] ② ScreenHost/HudLayer/OverlayHost/TuningLayer/ToastLayer 五层独立存在
+  [PASS] ③ 路由打开 api overlay
+  [PASS] ③ 路由再开 persona overlay
+  [PASS] ③ overlay 栈含 api/persona（栈=["title", "api", "persona"]）
+  [PASS] ③ close 弹栈移除 persona
+  [PASS] ③ 再 close 移除 api
+  [PASS] ③ close_all overlay 栈回空
+  [PASS] ③ close_all 后 api/persona 已关闭
+  [PASS] ④ 玩家/搭子各 4 条彩条（4/4）
+  [PASS] ④ 八条彩条同为 S2StatBar 组件
+  [PASS] ④ HUD 情境提示条有占位文案
+  [PASS] ④ refresh_identity 写入搭子显示名
+  [PASS] ⑤ 默认 provider 可读出（local）
+  [PASS] ⑤ mask_key 仅露末 4 位（••••cdef）
+  [PASS] ⑤ local 未启动返回未就绪原因（no_model）
+  [PASS] ⑤ 未就绪 provider test_connection 返回 -1（不发请求）
+  [PASS] ⑤ ark 模型表可读出（12）
+  [PASS] ⑤ 保存覆盖后读回 model 生效
+  [PASS] ⑤ 仓库 model_providers.json 字节不变（覆盖只写 user://）
+  [PASS] ⑤ 流水/证据不含 key 明文
+  [PASS] ⑤ 恢复默认清掉覆盖 model
+  [PASS] ⑥ 人设卡 = 6（6）
+  [PASS] ⑥ 形象 = 7（7）
+  [PASS] ⑥ 非法 persona_id 拒绝
+  [PASS] ⑥ provider 名作 skin_id 拒绝
+  [PASS] ⑥ 默认 persona_generic + survivalist
+  [PASS] ⑥ 人设/形象可选
+  [PASS] ⑥ 确认后角色名去空白落盘
+  [PASS] ⑥ 新 SaveManager 读回 persona/skin 一致
+  [PASS] ⑥ channel_status = pending_card_prompt
+  [PASS] ⑦ 调参 3 组（3）
+  [PASS] ⑦ 调参键唯一（32 项，重复=[]）
+  [PASS] ⑦ 调参项数 ≥30（32）
+  [PASS] ⑦ seed 覆写后 stage 副本 seed 变化
+  [PASS] ⑦ seed 覆写后格网 signature 不同
+  [PASS] ⑦ s2_world_grid.json 真源在仓
+  [PASS] ⑦ reset_all 后 seed 回到真源
+  [PASS] ⑦ reset_all 后 signature 还原
+  [PASS] ⑦ live zoom 覆写 → camera.zoom 变化（1.80）
+  [PASS] ⑦ live max_fps 覆写 → Engine.max_fps=30
+  [PASS] ⑦ debug_only 关闭时 FAB 不可见
+  [PASS] ⑦ set_debug_visible(true) 后 FAB 可见
+  [PASS] ⑪ title 页控件全部落在视口内（越界=[]）
+  [PASS] ⑪ hud 页控件全部落在视口内（越界=[]）
+  [PASS] ⑪ pause 页控件全部落在视口内（越界=[]）
+  [PASS] ⑪ api 页控件全部落在视口内（越界=[]）
+  [PASS] ⑪ persona 页控件全部落在视口内（越界=[]）
+  [PASS] ⑪ tuning 页控件全部落在视口内（越界=[]）
+  [PASS] ⑨ kit manifest 全部 PNG 存在且可 load 为 Texture2D（缺：[]）
+  [PASS] ⑩ 工程无新增 .tres（命中=[]）
+== S2.1 UI framework: PASS 58 / FAIL 0 ==

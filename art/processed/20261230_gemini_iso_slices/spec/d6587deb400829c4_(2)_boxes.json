@@ -1,0 +1,49 @@
+{
+  "source": "Gemini_Generated_Image_d6587deb400829c4 (2).png",
+  "source_sha256_12": "c313a33f20db",
+  "size": [
+    1344,
+    756
+  ],
+  "method": "manual normalized boxes + tight bbox",
+  "count": 2,
+  "qa": "qa/d6587deb400829c4_(2)_boxes.jpg",
+  "cuts": [
+    {
+      "index": 0,
+      "file": "cuts/d6587deb400829c4_(2)_00.png",
+      "bbox": [
+        24,
+        122,
+        702,
+        571
+      ],
+      "content_area_px": 193577,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "f17dc5f24a9d"
+    },
+    {
+      "index": 1,
+      "file": "cuts/d6587deb400829c4_(2)_01.png",
+      "bbox": [
+        658,
+        137,
+        651,
+        556
+      ],
+      "content_area_px": 126672,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "9c787d7d920c"
+    }
+  ]
+}

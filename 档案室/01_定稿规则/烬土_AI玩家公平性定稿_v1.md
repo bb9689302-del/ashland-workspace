@@ -1,15 +1,17 @@
 ---
 id: LAW-1210
 title: 烬土_AI玩家公平性定稿_v1
-ver: v1
-date: 2026-12-22
+ver: v1.1
+date: 2027-01-01
 owner: GLM
 status: active
-judge: AI 玩家公平性
-stage: all
+judge: AI 玩家公平性（保留原则，落地 S2.1；搭子最高原则=活人感/陪伴感/双向守护，非无敌宠物）
+stage: S2.1
 supersedes: []
 superseded_by: null
 ---
+
+> 【2027-01-01 归属复核】公平性口径（AI 数值同玩家、会饿会冷会死、伤害同值、不做无敌宠物）作为 S2.1 最高原则保留；禁无敌/禁无脑开外挂的限制随新门禁重新落地。
 
 # 烬土｜AI 玩家公平性定稿 v1（2026-12-22，玩法设计负责人 GLM，依 host 指示 27 号）
 

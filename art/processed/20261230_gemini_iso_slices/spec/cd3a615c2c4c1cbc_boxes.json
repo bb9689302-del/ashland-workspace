@@ -1,0 +1,85 @@
+{
+  "source": "Gemini_Generated_Image_cd3a615c2c4c1cbc.png",
+  "source_sha256_12": "c742c9595bc9",
+  "size": [
+    1024,
+    1024
+  ],
+  "method": "XY projection cut, split_alpha=26 bbox_alpha=8 merge_gap=14 pad=14",
+  "count": 4,
+  "qa": "qa/cd3a615c2c4c1cbc_boxes.jpg",
+  "cuts": [
+    {
+      "index": 0,
+      "file": "cuts/cd3a615c2c4c1cbc_00.png",
+      "bbox": [
+        40,
+        24,
+        436,
+        484
+      ],
+      "content_area_px": 126576,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "284b45f47033"
+    },
+    {
+      "index": 1,
+      "file": "cuts/cd3a615c2c4c1cbc_01.png",
+      "bbox": [
+        509,
+        92,
+        506,
+        407
+      ],
+      "content_area_px": 117395,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "3dcc3cd1a59e"
+    },
+    {
+      "index": 2,
+      "file": "cuts/cd3a615c2c4c1cbc_02.png",
+      "bbox": [
+        16,
+        579,
+        503,
+        404
+      ],
+      "content_area_px": 121102,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "0aa3edfd9614"
+    },
+    {
+      "index": 3,
+      "file": "cuts/cd3a615c2c4c1cbc_03.png",
+      "bbox": [
+        510,
+        614,
+        499,
+        369
+      ],
+      "content_area_px": 96095,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "646f3854a541"
+    }
+  ]
+}

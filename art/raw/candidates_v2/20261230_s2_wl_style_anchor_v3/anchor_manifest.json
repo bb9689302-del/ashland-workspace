@@ -1,0 +1,35 @@
+{
+  "id": "wl_style_anchor_seedream_v3",
+  "task": "T-095 画面质量门；host 2026-12-30 风格纠偏后第一张统一画风锚点（非可切 tile/sprite 成品）",
+  "status": "pending_host_style_approval",
+  "generated_at": "2026-12-30",
+  "tool": "dreamina-canvas plugin (Seedream 5.5, i2i, 16:9, 2K, count=1)",
+  "canvas_project_id": "3c7fa7ce-6b99-49f7-8c97-4f44dc1745c6",
+  "node_id": "node_7ny6m6b72y",
+  "submit_id": "35222e97-9467-49cb-8bbf-fc0f993698ba",
+  "resource_id": "be6bda11-f731-448a-b99e-4fd3497c91e2",
+  "reference": {
+    "path": "art/refs/concept_target_20261230.jpg",
+    "sha256": "eba4b2de356345abc5b4d72824fba6ef9f7d9e73e95ec99396446e6ec684de6e",
+    "usage": "仅参考光影氛围/上色统一度/营地构图；prompt 明确不抄狼/发光蘑菇/UI"
+  },
+  "prompt_file": "prompt/anchor_camp_v1.txt",
+  "known_gaps": {
+    "watermark": "成片含平台水印（左上 AI生成、右下 即梦AI）；未自行去除，去留/无水印导出待 host 定",
+    "perspective": "带透视的场景概念插画，非严格 2:1 iso 可拼 tile；不能直接当地表 tile 或切图 sprite",
+    "character": "单帧 Q 版主角，非八向/动作序列；P2 未启动",
+    "next_after_approval": "锁风格后再做：统一视角组件资产表（篝火/工作台/箱/熔炉/遮蔽，透明底+脚底锚点）、wl 干净地表样、角色比例/立绘；不提前铺三生态与八向"
+  },
+  "files": [
+    {
+      "path": "generated/wl_camp_style_anchor_v1.png",
+      "bytes": 4947774,
+      "sha256": "21a555699ebcd5b75402f3b81f7cb0fcb5436dc9cbf285882ed92e35168bfbb2"
+    },
+    {
+      "path": "prompt/anchor_camp_v1.txt",
+      "bytes": 1827,
+      "sha256": "f660a99127aa886704fd1cf6ff7144eebc236b7a5a40134319f4c8b34e834b04"
+    }
+  ]
+}

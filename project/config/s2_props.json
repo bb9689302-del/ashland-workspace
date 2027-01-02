@@ -55,15 +55,15 @@
     { "id": "prop_tree_02", "sub": "tree", "pos_m": [46.5, 28.5] },
     { "id": "prop_tree_03", "sub": "tree", "pos_m": [52.5, 23.5] },
     { "id": "prop_grass_01", "sub": "grass", "pos_m": [38.0, 30.0] },
-    { "id": "prop_grass_02", "sub": "grass", "pos_m": [45.0, 26.125] },
+    { "id": "prop_grass_02", "sub": "grass", "pos_m": [44.0, 33.0] },
     { "id": "prop_grass_03", "sub": "grass", "pos_m": [49.5, 30.5] },
     { "id": "prop_rock_01", "sub": "rock", "pos_m": [43.0, 25.5] },
-    { "id": "prop_rock_02", "sub": "rock", "pos_m": [50.0, 25.125] },
+    { "id": "prop_rock_02", "sub": "rock", "pos_m": [50.0, 27.5] },
     { "id": "prop_boulder_01", "sub": "boulder", "pos_m": [42.0, 27.5] },
-    { "id": "prop_boulder_02", "sub": "boulder", "pos_m": [55.5, 25.625] },
-    { "id": "prop_mushroom_big_01", "sub": "mushroom_big", "pos_m": [46.75, 23.625] },
-    { "id": "prop_mushroom_big_02", "sub": "mushroom_big", "pos_m": [38.0, 26.125] },
-    { "id": "prop_wall_wood_01", "sub": "wall_wood", "pos_m": [55.5, 21.875] },
-    { "id": "prop_wall_wood_02", "sub": "wall_wood", "pos_m": [43.75, 20.0] }
+    { "id": "prop_boulder_02", "sub": "boulder", "pos_m": [55.5, 29.0] },
+    { "id": "prop_mushroom_big_01", "sub": "mushroom_big", "pos_m": [48.0, 35.0] },
+    { "id": "prop_mushroom_big_02", "sub": "mushroom_big", "pos_m": [57.0, 33.0] },
+    { "id": "prop_wall_wood_01", "sub": "wall_wood", "pos_m": [38.5, 36.5] },
+    { "id": "prop_wall_wood_02", "sub": "wall_wood", "pos_m": [44.5, 37.5] }
   ]
 }

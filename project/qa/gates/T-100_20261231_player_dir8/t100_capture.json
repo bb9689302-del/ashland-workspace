@@ -1,0 +1,34 @@
+{
+  "art_status": "bridge_t086_pending_real_dir8",
+  "bridge_walk": "res://assets/jintu/dir8/bridge/player_walk_8dir_8x8.png",
+  "player_final": false,
+  "player_status": "bridge_t086",
+  "shots": {
+    "sheet_preview": {
+      "ok": true,
+      "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\T-100_20261231_player_dir8/t100_static_sheet_preview.png",
+      "size": [
+        1280,
+        720
+      ]
+    }
+  },
+  "static_dirs": [
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne",
+    "e",
+    "se"
+  ],
+  "static_frames": 1,
+  "static_sheet": "res://assets/jintu/dir8/player/player_stand_8dir_1f.png",
+  "static_size": [
+    48,
+    384
+  ],
+  "task": "T-100 player dir8 static intake (plan 2, data-only registration)",
+  "wired_runtime": false
+}

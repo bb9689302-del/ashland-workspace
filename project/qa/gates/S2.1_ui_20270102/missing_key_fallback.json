@@ -1,0 +1,32 @@
+{
+  "count": 25,
+  "fallback_all_equal": true,
+  "load_errors": [],
+  "missing_keys": [
+    "s0_status.json::movement.player_px_s（回退 110.0）",
+    "s0_status.json::movement.partner_px_s（回退 110.0）",
+    "s0_status.json::movement.threat_px_s（回退 60.8）",
+    "s0_partner.json::partner.executor_constants.FEED_MS（回退 1500.0）",
+    "s0_partner.json::partner.executor_constants.HOLD_WAIT_MS（回退 300.0）",
+    "s0_partner.json::partner.executor_constants.HOME_STOP_PX（回退 24.0）",
+    "s0_partner.json::partner.executor_constants.KEEP_M.feed（回退 1.2）",
+    "s0_partner.json::partner.executor_constants.KEEP_M.work（回退 1.4）",
+    "s0_partner.json::partner.executor_constants.KEEP_M.attack（回退 1.6）",
+    "s0_partner.json::partner.feed_food_id（回退 berry）",
+    "s0_resource_nodes.json::pickup_radius_m（回退 2.0）",
+    "s0_world.json::placement.outline_grid（回退 1×1 格 → 16 px）",
+    "s0_items.json::bag.bag_slots（回退 12）",
+    "s0_partner.json::partner.follow_keep_m（回退 2.5）",
+    "s0_partner.json::partner.chase_max_m（回退 8.0）",
+    "s0_status.json::temp.frostbite_below_c（回退 35.0）",
+    "s0_exec_rules.json::macro.breaker_ms（回退 5000.0）",
+    "s0_exec_rules.json::macro.no_progress_limit（回退 3.0）",
+    "s0_exec_rules.json::macro.block_ms（回退 2000.0）",
+    "s0_exec_rules.json::macro.detour_ms（回退 600.0）",
+    "s0_exec_rules.json::macro.max_attacks（回退 20.0）",
+    "s0_exec_rules.json::threat.strike_grace_m（回退 0.6）",
+    "s0_exec_rules.json::tolerance.arrive_eps_px（回退 4.0）",
+    "s0_exec_rules.json::tolerance.progress_eps_px（回退 3.0）",
+    "s0_exec_rules.json::tolerance.detour_px（回退 96.0）"
+  ]
+}

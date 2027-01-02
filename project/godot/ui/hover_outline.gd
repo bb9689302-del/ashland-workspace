@@ -3,6 +3,11 @@ extends Node2D
 ## 悬停预选描边 + 动作图标 + 锁定环 + F 指向线（D2）
 
 const FONT := preload("res://assets/fonts/LXGWWenKai-Regular.ttf")
+const IsoView := preload("res://systems/iso_view.gd")
+
+## T-093 E1：逻辑点 → 本节点绘制坐标（iso 渲染壳生效时走 2:1 等距投影；否则原样逻辑 px）
+func _rp(p: Vector2) -> Vector2:
+        return IsoView.to_render(p) if IsoView.is_active() else p
 
 var hovered: Entity = null
 var locked: Entity = null
@@ -77,16 +82,18 @@ func _draw() -> void:
         # 锁定环（红）
         if locked != null and is_instance_valid(locked):
                 var lr := _hit_r(locked) + 12.0
-                draw_arc(locked.pos, lr, 0.0, TAU, 36, Color(0.95, 0.32, 0.28, 0.95), 3.0)
-                draw_line(locked.pos + Vector2(-lr - 8, 0), locked.pos + Vector2(-lr + 6, 0), Color(0.95, 0.32, 0.28), 3.0)
-                draw_line(locked.pos + Vector2(lr - 6, 0), locked.pos + Vector2(lr + 8, 0), Color(0.95, 0.32, 0.28), 3.0)
-                _corner_text("已锁定", locked.pos + Vector2(-24, -lr - 12.0), 14, Color(1.0, 0.55, 0.48))
+                var lpos := _rp(locked.pos)
+                draw_arc(lpos, lr, 0.0, TAU, 36, Color(0.95, 0.32, 0.28, 0.95), 3.0)
+                draw_line(lpos + Vector2(-lr - 8, 0), lpos + Vector2(-lr + 6, 0), Color(0.95, 0.32, 0.28), 3.0)
+                draw_line(lpos + Vector2(lr - 6, 0), lpos + Vector2(lr + 8, 0), Color(0.95, 0.32, 0.28), 3.0)
+                _corner_text("已锁定", lpos + Vector2(-24, -lr - 12.0), 14, Color(1.0, 0.55, 0.48))
         # 悬停预选描边（金）+ 动作图标
         if hovered != null and is_instance_valid(hovered):
                 var hr := _hit_r(hovered) + 8.0
-                draw_arc(hovered.pos, hr, 0.0, TAU, 36, Color(1.0, 0.86, 0.42, 0.98), 3.0)
-                draw_arc(hovered.pos, hr + 4.0, 0.0, TAU, 36, Color(1.0, 0.86, 0.42, 0.28), 5.0)
-                var badge := hovered.pos + Vector2(hr + 4.0, -hr - 2.0)
+                var hpos := _rp(hovered.pos)
+                draw_arc(hpos, hr, 0.0, TAU, 36, Color(1.0, 0.86, 0.42, 0.98), 3.0)
+                draw_arc(hpos, hr + 4.0, 0.0, TAU, 36, Color(1.0, 0.86, 0.42, 0.28), 5.0)
+                var badge := hpos + Vector2(hr + 4.0, -hr - 2.0)
                 draw_circle(badge, 22.0, Color(0.10, 0.08, 0.06, 0.95))
                 draw_arc(badge, 22.0, 0.0, TAU, 28, Color(1.0, 0.86, 0.42), 2.0)
                 var fs := 14
@@ -95,20 +102,21 @@ func _draw() -> void:
                 # 提示行（目标名 + 按键提示）
                 var tip := "%s ｜ 左键%s%s" % [hovered.display_name(), action_text, " ｜ Shift+左键 强攻" if not shift_held else " ｜ 强攻中"]
                 var tw2 := FONT.get_string_size(tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-                var tp := hovered.pos + Vector2(-tw2 * 0.5, hr + 34.0)
+                var tp := hpos + Vector2(-tw2 * 0.5, hr + 34.0)
                 draw_rect(Rect2(tp.x - 8.0, tp.y - 16.0, tw2 + 16.0, 24.0), Color(0.06, 0.05, 0.04, 0.86))
                 draw_string(FONT, tp, tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.98, 0.94, 0.84))
         # F 指向线（青）
         if _pointer_until_ms > 0:
                 var alpha := clampf(float(_pointer_until_ms - Time.get_ticks_msec()) / 500.0, 0.0, 1.0)
-                var from_p := partner_ref.pos if (partner_ref != null and is_instance_valid(partner_ref)) else _pointer_pos
+                var from_p := _rp(partner_ref.pos) if (partner_ref != null and is_instance_valid(partner_ref)) else _rp(_pointer_pos)
+                var to_p := _rp(_pointer_pos)
                 var col := Color(0.42, 0.90, 0.95, alpha)
-                draw_dashed_line(from_p, _pointer_pos, col, 3.0, 10.0)
-                draw_arc(_pointer_pos, 16.0, 0.0, TAU, 24, col, 3.0)
-                draw_line(_pointer_pos + Vector2(-22, 0), _pointer_pos + Vector2(22, 0), col, 2.0)
-                draw_line(_pointer_pos + Vector2(0, -22), _pointer_pos + Vector2(0, 22), col, 2.0)
+                draw_dashed_line(from_p, to_p, col, 3.0, 10.0)
+                draw_arc(to_p, 16.0, 0.0, TAU, 24, col, 3.0)
+                draw_line(to_p + Vector2(-22, 0), to_p + Vector2(22, 0), col, 2.0)
+                draw_line(to_p + Vector2(0, -22), to_p + Vector2(0, 22), col, 2.0)
                 var ptxt := "指向：" + (_pointer_target_id if _pointer_target_id != "" else "地面")
-                _corner_text(ptxt, _pointer_pos + Vector2(-30, -30.0), 14, col)
+                _corner_text(ptxt, to_p + Vector2(-30, -30.0), 14, col)
 
 func _hit_r(e: Entity) -> float:
         if e.has_method("get_hit_radius"):

@@ -1,0 +1,29 @@
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_map.json::profiles.<fixture_wp9>.camera_zoom（回退 1.2）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] map_camera_zoom (res://systems/game_tables.gd:1349)
+       [2] _build_art (res://entities/player.gd:135)
+       [3] _entity_ready_extra (res://entities/player.gd:38)
+       [4] setup_entity (res://entities/base_entity.gd:29)
+       [5] _ready (res://entities/player.gd:31)
+       [6] _run (res://tests/s1_wire_test.gd:55)
+WARNING: MacroRunner: M_REPAIR 为非 runner 执行的说明性宏（atoms 不可按 atom 文法解析），已跳过注册
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _load_configs (res://systems/macro_runner.gd:216)
+       [1] configure (res://systems/macro_runner.gd:162)
+       [2] _ready (res://main.gd:185)
+       [3] _run (res://tests/s1_wire_test.gd:55)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_map.json::profiles.<fixture_wp9>.camera_zoom（回退 1.2）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] map_camera_zoom (res://systems/game_tables.gd:1349)
+       [2] _build_art (res://entities/world_object.gd:194)
+       [3] configure (res://entities/world_object.gd:101)
+       [4] _start_raid (res://systems/raid_scheduler.gd:251)
+       [5] tick (res://systems/raid_scheduler.gd:141)
+       [6] _s1d_tick (res://main.gd:508)
+       [7] _run (res://tests/s1_wire_test.gd:203)
+       [8] _frames (res://tests/s1_wire_test.gd:49)

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "stage": "S2.1 step1",
+  "status": "draft_pending_host_approval",
+  "note": "GLM《S2.1_步1_最小口径_v1》建议值，待 host 拍板；代码零业务数值，本表为唯一数值/文案真源。",
+  "projection": "iso_2_1",
+  "tile": [48, 24],
+  "px_per_m": 32,
+  "cols": 64,
+  "rows": 40,
+  "seed": 20270102,
+  "walk_speed_mult": {
+    "land": 1.0,
+    "shallow": 0.6,
+    "blocked": 0.0
+  },
+  "transition_band_cells": 4,
+  "spawn": {
+    "anchor_cell": [10, 20],
+    "camp_cell": [10, 22],
+    "min_dist_anchor_m": 3.0,
+    "camp_keepout_m": 2.0,
+    "neighbors": 4,
+    "zone_label": "出生点/营地"
+  },
+  "zones": {
+    "oa": {"center": [0.5, 0.45], "radius": 0.28, "label": "绿洲宜居"},
+    "mu": {"center": [0.82, 0.22], "radius": 0.26, "label": "菌林危险"},
+    "wl": {"center": [0.18, 0.78], "radius": 0.30, "label": "荒原外缘"}
+  },
+  "eco_default": "wl",
+  "eco_colors": {
+    "wl_land": "#8a7a5a",
+    "wl_shallow": "#6e6250",
+    "wl_blocked": "#4a4238",
+    "oa_land": "#5e7a52",
+    "oa_shallow": "#4a7a86",
+    "oa_blocked": "#3c5236",
+    "mu_land": "#6a5a7a",
+    "mu_shallow": "#574a68",
+    "mu_blocked": "#3a3246"
+  },
+  "kinds": {
+    "wl_ground_sand_flat": {"eco": "wl", "walk": "land", "speed_mult": 1.0, "height": 0.0, "spawn_allowed": true, "ground_tex": "", "placeholder": true, "color": "#8a7a5a"},
+    "wl_ground_cracked_earth": {"eco": "wl", "walk": "land", "speed_mult": 1.0, "height": 0.0, "spawn_allowed": true, "ground_tex": "", "placeholder": true, "color": "#83724f"},
+    "wl_ground_gravel_slope": {"eco": "wl", "walk": "land", "speed_mult": 1.0, "height": 0.0, "spawn_allowed": true, "ground_tex": "", "placeholder": true, "color": "#7d6d52"},
+    "wl_shallow_wash_ravine": {"eco": "wl", "walk": "shallow", "speed_mult": 0.6, "height": 0.0, "spawn_allowed": false, "ground_tex": "", "placeholder": true, "color": "#6e6250"},
+    "wl_blocked_cliff_ridge": {"eco": "wl", "walk": "blocked", "speed_mult": 0.0, "height": 1.5, "spawn_allowed": false, "ground_tex": "", "placeholder": true, "color": "#4a4238"},
+
+    "oa_ground_meadow": {"eco": "oa", "walk": "land", "speed_mult": 1.0, "height": 0.0, "spawn_allowed": true, "ground_tex": "", "placeholder": true, "color": "#5e7a52"},
+    "oa_ground_moss_soil": {"eco": "oa", "walk": "land", "speed_mult": 1.0, "height": 0.0, "spawn_allowed": true, "ground_tex": "", "placeholder": true, "color": "#56704a"},
+    "oa_ground_path": {"eco": "oa", "walk": "land", "speed_mult": 1.0, "height": 0.0, "spawn_allowed": true, "ground_tex": "", "placeholder": true, "color": "#6a8258"},
+    "oa_shallow_water": {"eco": "oa", "walk": "shallow", "speed_mult": 0.6, "height": 0.0, "spawn_allowed": false, "ground_tex": "", "placeholder": true, "color": "#4a7a86"},
+    "oa_shallow_lily_pond": {"eco": "oa", "walk": "shallow", "speed_mult": 0.6, "height": 0.0, "spawn_allowed": false, "ground_tex": "", "placeholder": true, "color": "#4f8078"},
+    "oa_blocked_dense_green": {"eco": "oa", "walk": "blocked", "speed_mult": 0.0, "height": 0.8, "spawn_allowed": false, "ground_tex": "", "placeholder": true, "color": "#3c5236"},
+    "oa_blocked_rock": {"eco": "oa", "walk": "blocked", "speed_mult": 0.0, "height": 1.2, "spawn_allowed": false, "ground_tex": "", "placeholder": true, "color": "#46505a"},
+
+    "mu_ground_fungus_carpet": {"eco": "mu", "walk": "land", "speed_mult": 1.0, "height": 0.0, "spawn_allowed": true, "ground_tex": "", "placeholder": true, "color": "#6a5a7a"},
+    "mu_ground_mycelium_soil": {"eco": "mu", "walk": "land", "speed_mult": 1.0, "height": 0.0, "spawn_allowed": true, "ground_tex": "", "placeholder": true, "color": "#625470"},
+    "mu_shallow_slimy_pit": {"eco": "mu", "walk": "shallow", "speed_mult": 0.65, "height": 0.0, "spawn_allowed": false, "ground_tex": "", "placeholder": true, "color": "#574a68"},
+    "mu_blocked_pod_thicket": {"eco": "mu", "walk": "blocked", "speed_mult": 0.0, "height": 1.0, "spawn_allowed": false, "ground_tex": "", "placeholder": true, "color": "#3a3246"},
+    "mu_blocked_standing_stone": {"eco": "mu", "walk": "blocked", "speed_mult": 0.0, "height": 1.8, "spawn_allowed": false, "ground_tex": "", "placeholder": true, "color": "#4a4258"}
+  },
+  "kind_weights": {
+    "wl": {
+      "land": ["wl_ground_sand_flat", "wl_ground_cracked_earth", "wl_ground_gravel_slope"],
+      "shallow": ["wl_shallow_wash_ravine"],
+      "blocked": ["wl_blocked_cliff_ridge"],
+      "shallow_frac": 0.18,
+      "blocked_frac": 0.12
+    },
+    "oa": {
+      "land": ["oa_ground_meadow", "oa_ground_moss_soil", "oa_ground_path"],
+      "shallow": ["oa_shallow_water", "oa_shallow_lily_pond"],
+      "blocked": ["oa_blocked_dense_green", "oa_blocked_rock"],
+      "shallow_frac": 0.16,
+      "blocked_frac": 0.10
+    },
+    "mu": {
+      "land": ["mu_ground_fungus_carpet", "mu_ground_mycelium_soil"],
+      "shallow": ["mu_shallow_slimy_pit"],
+      "blocked": ["mu_blocked_pod_thicket", "mu_blocked_standing_stone"],
+      "shallow_frac": 0.16,
+      "blocked_frac": 0.18
+    }
+  },
+  "placeholder": true,
+  "placeholder_note": "美术 manifest 20270102：ground 17 个 kind status=missing，三生态地表 tile 全缺；本表 ground_tex 全空，地表由程序色块占位（eco_colors），不冒充真帧；到件后把 ground_tex 指向 s2_1/ground PNG 并置 placeholder=false。",
+  "step2_fields_reserved": {
+    "boundary": null,
+    "transition": null,
+    "density": null,
+    "connectivity": null,
+    "no_cross": null
+  }
+}

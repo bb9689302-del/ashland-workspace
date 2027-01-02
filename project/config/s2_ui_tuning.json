@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "debug_only": true,
+  "note": "全局调参面板规格。覆写经 TuningOverrides（内存+user://），不写仓库 config 真源。apply: regen=重建世界 / live_camera=镜头即时 / live_engine=Engine 即时 / reserved_step7=步7接线，当前只入覆写层不冒充实时。",
+  "groups": [
+    {
+      "id": "world",
+      "title_key": "tuning.group_world",
+      "apply": "regen",
+      "items": [
+        { "key": "s2_world_grid.seed", "label": "世界种子", "min": 0, "max": 999999999, "step": 1, "is_int": true, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.cols", "label": "格网列数", "min": 24, "max": 96, "step": 1, "is_int": true, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.rows", "label": "格网行数", "min": 16, "max": 64, "step": 1, "is_int": true, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.zones.oa.radius", "label": "绿洲半径", "min": 0.05, "max": 0.60, "step": 0.01, "is_int": false, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.zones.mu.radius", "label": "菌林半径", "min": 0.05, "max": 0.60, "step": 0.01, "is_int": false, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.zones.wl.radius", "label": "荒原半径", "min": 0.05, "max": 0.60, "step": 0.01, "is_int": false, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.kind_weights.wl.shallow_frac", "label": "荒原浅水占比", "min": 0.0, "max": 0.5, "step": 0.01, "is_int": false, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.kind_weights.wl.blocked_frac", "label": "荒原阻断占比", "min": 0.0, "max": 0.5, "step": 0.01, "is_int": false, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.kind_weights.oa.shallow_frac", "label": "绿洲浅水占比", "min": 0.0, "max": 0.5, "step": 0.01, "is_int": false, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.kind_weights.oa.blocked_frac", "label": "绿洲阻断占比", "min": 0.0, "max": 0.5, "step": 0.01, "is_int": false, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.kind_weights.mu.shallow_frac", "label": "菌林浅水占比", "min": 0.0, "max": 0.5, "step": 0.01, "is_int": false, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_grid.kind_weights.mu.blocked_frac", "label": "菌林阻断占比", "min": 0.0, "max": 0.5, "step": 0.01, "is_int": false, "apply": "regen", "unit": "", "note": "" },
+        { "key": "s2_world_hooks.object_pool.max_active_per_key", "label": "对象池上限/键", "min": 1, "max": 64, "step": 1, "is_int": true, "apply": "regen", "unit": "", "note": "" }
+      ]
+    },
+    {
+      "id": "live",
+      "title_key": "tuning.group_live",
+      "apply": "live_camera",
+      "items": [
+        { "key": "s2_app.camera.zoom", "label": "镜头缩放", "min": 0.4, "max": 2.4, "step": 0.05, "is_int": false, "apply": "live_camera", "unit": "", "note": "" },
+        { "key": "s2_app.camera.pan_speed", "label": "平移速度 px/s", "min": 0, "max": 1200, "step": 10, "is_int": false, "apply": "live_camera", "unit": "px/s", "note": "" },
+        { "key": "s2_app.render.max_fps", "label": "最大帧率", "min": 15, "max": 240, "step": 1, "is_int": true, "apply": "live_engine", "unit": "fps", "note": "" }
+      ]
+    },
+    {
+      "id": "reserved",
+      "title_key": "tuning.group_reserved",
+      "apply": "reserved_step7",
+      "items": [
+        { "key": "s0_event.day_cycle.day_length_s", "label": "一昼夜时长", "min": 60, "max": 3600, "step": 10, "is_int": true, "apply": "reserved_step7", "unit": "s", "note": "步7接线" },
+        { "key": "s0_event.day_cycle.daylight_s", "label": "白昼时长", "min": 30, "max": 3000, "step": 10, "is_int": true, "apply": "reserved_step7", "unit": "s", "note": "步7接线" },
+        { "key": "s0_status.movement.player_px_s", "label": "玩家移速", "min": 40, "max": 300, "step": 1, "is_int": false, "apply": "reserved_step7", "unit": "px/s", "note": "步7接线" },
+        { "key": "s0_status.movement.partner_px_s", "label": "搭子移速", "min": 40, "max": 300, "step": 1, "is_int": false, "apply": "reserved_step7", "unit": "px/s", "note": "步7接线" },
+        { "key": "s0_status.movement.threat_px_s", "label": "威胁移速", "min": 20, "max": 240, "step": 1, "is_int": false, "apply": "reserved_step7", "unit": "px/s", "note": "步7接线" },
+        { "key": "s0_threat.threat.player_unarmed_attack", "label": "玩家徒手攻击", "min": 0, "max": 100, "step": 1, "is_int": false, "apply": "reserved_step7", "unit": "pt", "note": "步7接线" },
+        { "key": "s0_threat.threat.attack_damage_points", "label": "威胁伤害", "min": 0, "max": 100, "step": 1, "is_int": false, "apply": "reserved_step7", "unit": "pt", "note": "步7接线" },
+        { "key": "s0_status.hunger.decay_points_per_s", "label": "饱食衰减/s", "min": 0, "max": 2, "step": 0.05, "is_int": false, "apply": "reserved_step7", "unit": "pt/s", "note": "步7接线" },
+        { "key": "s0_status.stamina.regen_points_per_s", "label": "体力回复/s", "min": 0, "max": 4, "step": 0.05, "is_int": false, "apply": "reserved_step7", "unit": "pt/s", "note": "步7接线" },
+        { "key": "s0_status.temp.night_decay_c_per_s", "label": "夜间失温/s", "min": 0, "max": 1, "step": 0.01, "is_int": false, "apply": "reserved_step7", "unit": "℃/s", "note": "步7接线" },
+        { "key": "s1_world.threat_spawn_s1.wander_max", "label": "游荡威胁上限", "min": 0, "max": 40, "step": 1, "is_int": true, "apply": "reserved_step7", "unit": "", "note": "步7接线" },
+        { "key": "s1_world.threat_spawn_s1.per_day_max", "label": "每日威胁上限", "min": 0, "max": 60, "step": 1, "is_int": true, "apply": "reserved_step7", "unit": "", "note": "步7接线" },
+        { "key": "s1_world.threat_spawn_s1.same_point_interval_s", "label": "同点间隔", "min": 0, "max": 600, "step": 10, "is_int": true, "apply": "reserved_step7", "unit": "s", "note": "步7接线" },
+        { "key": "s1_world_runtime.spawner.tick_interval_s", "label": "刷怪 tick 间隔", "min": 0.1, "max": 10, "step": 0.1, "is_int": false, "apply": "reserved_step7", "unit": "s", "note": "步7接线" },
+        { "key": "s1_raid.raid.pre_warn_s", "label": "夜袭预警提前", "min": 0, "max": 300, "step": 10, "is_int": true, "apply": "reserved_step7", "unit": "s", "note": "步7接线" },
+        { "key": "s1_world.nodes.tree.regen_days", "label": "树木再生天数", "min": 0, "max": 30, "step": 1, "is_int": true, "apply": "reserved_step7", "unit": "日", "note": "步7接线" }
+      ]
+    }
+  ]
+}

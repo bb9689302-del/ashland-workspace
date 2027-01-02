@@ -1,0 +1,79 @@
+{
+ "src": "D:\\GameDev\\project\\ashland-s2\\project\\godot\\assets\\jintu\\tiles\\iso\\iso_wl_ground.png",
+ "tile_w": 48,
+ "tile_h": 24,
+ "kinds_expected": 8,
+ "src_sha256": "0901e87c088f81b0f10a850f5532110295fb2da613cd65ce4f0e06c1a18ac78e",
+ "src_bytes": 2595,
+ "mode": "check",
+ "size": [
+  192,
+  24
+ ],
+ "cols": 4,
+ "rows": 1,
+ "kinds_actual": 4,
+ "tiles": [
+  {
+   "idx": 0,
+   "row": 0,
+   "col": 0,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 1,
+   "row": 0,
+   "col": 1,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 2,
+   "row": 0,
+   "col": 2,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 3,
+   "row": 0,
+   "col": 3,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  }
+ ],
+ "rgb_mean": [
+  151.94,
+  124.3,
+  59.45
+ ],
+ "passed": false,
+ "errors": [
+  "kinds=4（4列×1行），要求恰好 8 kinds"
+ ],
+ "target_png": "D:\\GameDev\\project\\ashland-s2\\project\\godot\\assets\\jintu\\tiles\\iso\\iso_wl_ground.png",
+ "s2_tiles": "D:\\GameDev\\project\\ashland-s2\\project\\config\\s2_tiles.json",
+ "checked_at": "2026-12-30",
+ "installed": false
+}

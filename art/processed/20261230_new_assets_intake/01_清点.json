@@ -1,0 +1,183 @@
+{
+  "batch": "new_gemini_20261230_intake",
+  "source_dir": "art/raw/new_gemini_20261230",
+  "count": 11,
+  "files": [
+    {
+      "file": "Gemini_Generated_Image_2702795c0d54d9cc (1).png",
+      "sha256": "22169af5538699a52653f62b788a0add9b3ad2ad8023fad7bd5857e1d7cd5c3a",
+      "bytes": 2447404,
+      "size": [
+        1344,
+        756
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.6594,
+      "content": "3 座桥/高架路：钢架桁架步道桥、残破混凝土公路桥、锈蚀坡道便桥",
+      "eco": "oa",
+      "flaws": "无标注",
+      "disposition": "切 3 件 prop（L 档结构）",
+      "estimated_items": 3
+    },
+    {
+      "file": "Gemini_Generated_Image_2702795c0d54d9cc (2).png",
+      "sha256": "2d5c3ec58be3f903650611620ec3c834b7d7792858fe8af1286116c267d3448e",
+      "bytes": 2298286,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.5234,
+      "content": "4 大件：藤蔓泵房废墟、多肉榕树、吊机作业船、断轨岩崖",
+      "eco": "oa",
+      "flaws": "无标注",
+      "disposition": "切 4 件 prop（L 档）",
+      "estimated_items": 4
+    },
+    {
+      "file": "Gemini_Generated_Image_2702795c0d54d9cc.jpeg",
+      "sha256": "ca3a09a9d385c78eda5b95d27beeabc14e2a5d39fc6dbf2225d3a6b2760f93a6",
+      "bytes": 980441,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "alpha0_frac": null,
+      "content": "四宫格地表纹理：TL 苔地、TR 裂石泥、BL 睡莲水面、BR 卵石岸",
+      "eco": "oa",
+      "flaws": "无标注；BL 水面象限不作陆地 tile",
+      "disposition": "纹理源：陆地/碎石/卵石象限投影 iso_oa_ground.png；水面象限弃用",
+      "estimated_items": 1
+    },
+    {
+      "file": "Gemini_Generated_Image_2702795c0d54d9cc.png",
+      "sha256": "a6bf3b019096c3e503f16867f78cb9df0a58c9e3b9272abda8028dc93e2eadfe",
+      "bytes": 2845378,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.5264,
+      "content": "16 件水岸/草土/卵石/裂缝/岔路过渡贴片（条带/角块/斑块/十字/斜路）",
+      "eco": "oa",
+      "flaws": "无文字标注；部分件含水缘/睡莲，属水面岸缘贴片",
+      "disposition": "切 16 件 decal",
+      "estimated_items": 16
+    },
+    {
+      "file": "Gemini_Generated_Image_8404976c0190890f (1).png",
+      "sha256": "1d59ea3762a5800935fba00aea014d33791bad3532626b1c8c30bdb6ed31d3ef",
+      "bytes": 2435143,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.5184,
+      "content": "4 座高脚建筑（完好棚屋/未完工框架/损毁地堡/覆菌屋）+ 9 面板配件（墙板/转角/通风/路障/防爆门/舱盖/支架/天线盘/线盒）",
+      "eco": "oa",
+      "flaws": "面板带上缘曾带高架桩腿残影，已收窄框带剔除",
+      "disposition": "切 13 件 prop",
+      "estimated_items": 13
+    },
+    {
+      "file": "Gemini_Generated_Image_8404976c0190890f.jpeg",
+      "sha256": "e87287fdf6bf97af78efb99393c2f0fa7e4f7c8157187e2d0d782ff1ab10e6e2",
+      "bytes": 824197,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "alpha0_frac": null,
+      "content": "16 件菌/工业道具：菌囊/裂囊/阀门菌根/残桩/根穴/破管/电池架/粘液孢/管件线缆/笼架/断架/根须捆/灰岩",
+      "eco": "mu/oa",
+      "flaws": "灰白棋盘格假透明（已抠底，保留软接触影；透明区 RGB 清零）",
+      "disposition": "抠底后切 16 件 prop",
+      "estimated_items": 16
+    },
+    {
+      "file": "Gemini_Generated_Image_8404976c0190890f.png",
+      "sha256": "cf38cf47589deb358ed1d7af26c845b695857d21670cb6274952e78b6f471561",
+      "bytes": 2851900,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.609,
+      "content": "13 件废墟件：墙段/裂墙/瓦砾/围栏/破围栏/管道/破管/矮墙/根座/旧轮/锈板",
+      "eco": "oa",
+      "flaws": "无标注",
+      "disposition": "切 13 件 prop",
+      "estimated_items": 13
+    },
+    {
+      "file": "Gemini_Generated_Image_c5fe7ef7e2b6131a (1).png",
+      "sha256": "c3609379461d2349ccf61b3638f0a7095eab95f8626edc00098ab8144c307068",
+      "bytes": 2216002,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.6984,
+      "content": "16 格：12 件材料/药剂/食材图标 + 2 个怪物缩览 + 2 件场景微缩摆件",
+      "eco": "mixed(mu/oa)",
+      "flaws": "每格下方带中文标签（已按格内上 74% 高度裁除，标签不入成品）",
+      "disposition": "切 16 件（14 icon + 2 prop 微缩）",
+      "estimated_items": 16
+    },
+    {
+      "file": "Gemini_Generated_Image_c5fe7ef7e2b6131a (2).png",
+      "sha256": "5bd3ce17a186e5c4ca7a44003f20a72830bfa0cd2af526ba8496cc05f8f67798",
+      "bytes": 2993307,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.5532,
+      "content": "9 格 VFX：烟团/喷发/旋风/迸溅/孢池/泼溅/涟漪/根网/飘孢",
+      "eco": "mu",
+      "flaws": "无文字标注；软烟边依赖 alpha 通道",
+      "disposition": "切 9 件 vfx",
+      "estimated_items": 9
+    },
+    {
+      "file": "Gemini_Generated_Image_c5fe7ef7e2b6131a.jpeg",
+      "sha256": "8950759d85847e276bb8fd326ec33d8c0dd77cc87be2bf981fb0af41c2b8b401",
+      "bytes": 714813,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "alpha0_frac": null,
+      "content": "4 变异体设定板：群爬小囊、根囊 stalker、重铠 grazer、巨像 colossus",
+      "eco": "mu",
+      "flaws": "英文/中文标题与名称、网格纸底、变异体标注；标注无法干净去除",
+      "disposition": "仅参考（reference），不切件留档",
+      "estimated_items": 0
+    },
+    {
+      "file": "Gemini_Generated_Image_c5fe7ef7e2b6131a.png",
+      "sha256": "f029f927a0a28555c28a02fc7071be1481facfa596ef06d86b70ba572b2f1e07",
+      "bytes": 2030361,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha0_frac": 0.6434,
+      "content": "测量标注板：4 个玩家朝向姿态箭头线框 + 建筑/树/船轮廓红框 + 2 个径向范围盘 + 地面格网/箭头/示意圆柱/交叉准星",
+      "eco": "mixed",
+      "flaws": "红框、虚线、箭头、地面格网、交叉准星等引导标注；无独立可切主体",
+      "disposition": "仅参考（reference），不切件",
+      "estimated_items": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "dial": {
+    "period": "day",
+    "remaining_s": 200.0,
+    "ring_fraction": 0.666666666666667,
+    "text": "白昼 03:20"
+  },
+  "fails": [],
+  "lock_text": "锁定：—",
+  "partner_text": "搭子：跟随",
+  "passes": 35,
+  "shiver": {
+    "count": 3,
+    "state": "active",
+    "text": "在发抖，快生火"
+  },
+  "test": "s1_hud_test"
+}

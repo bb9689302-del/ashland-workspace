@@ -1,0 +1,62 @@
+{
+  "ev": {
+    "arts": [
+      "mood_neutral",
+      "mood_scared",
+      "mood_happy",
+      "mood_sad",
+      "mood_sleepy",
+      "mood_angry"
+    ],
+    "guide": "建家引导 5/7：工作台✓ 营火✓ 储物箱✓ 菌木围挡✓ 拒马○ 石墙○ 行军床✓",
+    "mood": {
+      "art": "mood_scared",
+      "mood": "alert",
+      "priority": 3,
+      "sfx": "alert_tone",
+      "since_ms": 7454
+    },
+    "no_build_wire": {
+      "color": "red",
+      "reason": "no_build",
+      "rect": "[P: (1856.0, 448.0), S: (256.0, 256.0)]",
+      "text": "栈桥/渡口上不能建"
+    },
+    "occlusion": {
+      "actor_alpha": 0.349999994039536,
+      "alpha": 0.35,
+      "keep_foot_ring": true,
+      "occluded": true
+    },
+    "raid": {
+      "bus_accepts": 1,
+      "kills": 3,
+      "raid_log_ops": [
+        "raid_start",
+        "raid_end"
+      ],
+      "warn_log_ops": [
+        "warn_start"
+      ]
+    },
+    "repair_panel": {
+      "day": 3,
+      "items": [
+        {
+          "hp": 120.0,
+          "hp_max": 300.0,
+          "id": "bldg_05",
+          "kind": "wall_wood",
+          "missing": {
+            "grass": 1,
+            "wood": 1
+          },
+          "name": "菌木围挡"
+        }
+      ],
+      "visible": true
+    }
+  },
+  "fails": [],
+  "passes": 50
+}

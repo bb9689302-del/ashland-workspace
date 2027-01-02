@@ -84,6 +84,8 @@ var bag_ui: BagUI = null
 var death: DeathManager = null
 ## S1-A #8：Esc 菜单（main.gd 注入；Esc 开关，菜单打开时世界键鼠挂起）
 var esc_menu: EscMenu = null
+## T-089：搭子预设界面（打开时拦截世界键鼠；Esc 直关由本层调用 close()）
+var preset_ui: PresetUi = null
 var crafting: CraftingModel = null
 ## D13a：最小聊天输入窗（Enter 开关 / 输入态游戏键全部挂起 / 世界不暂停）
 var chat_ui: ChatInputUi = null
@@ -98,6 +100,8 @@ var event_v0 = null   # S1-D 收口：E 交互判昼夜（main 注入；null 时
 var build_mode: bool = false
 var build_kind: String = "workbench"
 const BUILD_KINDS: Array = ["workbench", "campfire", "chest", "bed", "wall_wood", "door_wood", "stone_wall", "cheval_de_frise", "purifier"]
+## T-086 滚轮缩放：主相机（main.gd 注入）；档位读 s0_map.json::profiles.<active>.camera_zoom_range（0.6–2.0，×1.15）
+var map_camera: Camera2D = null
 ## 最近一次 F 指向的地面点（守夜指派「玩家当前指向点」用；Vector2.INF = 未指向）
 var last_point_ground: Vector2 = Vector2.INF
 ## 世界实体拾取范围（F-03 ①：这些 kind 被左键点到 = 世界动作；营火 / 墓碑为批 2 新增；S1-D 增 building / raid_threat）
@@ -164,6 +168,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			esc_menu.close()
 			hud.set_feedback("▶ 关闭菜单（Esc）")
 		return
+	# T-089：搭子预设打开时拦截世界键鼠（同 Esc 菜单规则；LineEdit 文本走 GUI 通道）；Esc 直关（未确认选择不落盘，默认档已生效）
+	if preset_ui != null and preset_ui.is_open():
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+			preset_ui.close()
+			hud.set_feedback("▶ 关闭搭子预设（当前选择未确认不生效；Esc 菜单设置页可再换）")
+		return
 	# S0-03 死亡态禁操作：hp=0 立即死亡后，世界键鼠/快捷键/点击全部不响应（死亡面板按钮走 GUI 自己的通道）
 	if death != null and death.is_dead():
 		return
@@ -171,12 +181,29 @@ func _unhandled_input(event: InputEvent) -> void:
 		_update_cursor(event.position, event.shift_pressed)
 	elif event is InputEventMouseButton:
 		_update_cursor(event.position, event.shift_pressed)
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+			_wheel_zoom(1)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+			_wheel_zoom(-1)
+		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			_on_primary(event.shift_pressed)
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			_on_cancel()
 	elif event is InputEventKey and event.pressed and not event.echo:
 		_on_key(event)
+
+# ---------------------------------------------------------------- T-086 滚轮缩放
+
+## 滚轮缩放：dir=+1 放大 / -1 缩小；zoom∈camera_zoom_range（0.6–2.0），每档 ×step_mult；
+## 相机位置 clamp 由 main._update_map_camera 每帧按新 zoom 重算（四边不露黑）。
+## 不与 Q 轮盘（键盘开）、F9 调校冲突；聊天/菜单/死亡态在 _unhandled_input 前置拦截处已挂起。
+func _wheel_zoom(dir: int) -> void:
+	if map_camera == null or not is_instance_valid(map_camera):
+		return
+	var rng := GameTables.get_shared().map_camera_zoom_range()
+	var z := clampf(map_camera.zoom.x * (float(rng["step_mult"]) if dir > 0 else 1.0 / float(rng["step_mult"])), float(rng["min"]), float(rng["max"]))
+	map_camera.zoom = Vector2(z, z)
+	hud.set_feedback("▶ 缩放 %.2f×（滚轮 %.1f–%.1f）" % [z, float(rng["min"]), float(rng["max"])])
 
 # ---------------------------------------------------------------- 悬停预选
 

@@ -1,0 +1,32 @@
+{
+  "ev": {
+    "body_bad": [],
+    "decal_count": 16,
+    "decal_names": [
+      "oa_shoreline_strip_a",
+      "oa_water_edge_pebble_a",
+      "oa_vine_stone_crack_a",
+      "oa_shoreline_strip_b",
+      "oa_water_edge_rock_a",
+      "oa_grass_root_crack_a",
+      "oa_vine_stone_wall_a",
+      "oa_stone_path_succulent_a",
+      "oa_succulent_ground_patch",
+      "oa_pebble_scatter",
+      "oa_lily_pond_patch",
+      "oa_root_crack_star",
+      "oa_cross_path_dirt",
+      "oa_diagonal_dirt_path",
+      "oa_pebble_debris_patch",
+      "oa_cracked_stone_cross"
+    ],
+    "mu_missing": [],
+    "oa_missing": [],
+    "proxy_bad": [],
+    "sha_bad": [],
+    "spawned": 25,
+    "tex_bad": []
+  },
+  "fails": [],
+  "passes": 8
+}

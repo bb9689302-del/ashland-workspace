@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "stage": "S2.1 step1",
+  "status": "draft_pending_host_approval",
+  "note": "物件定义：footprint_m=碰撞占地（挡人挡怪），hit_shape_m=点选命中半径（可不等大）；anchor=脚底锚点=碰撞锚点=排序锚点。art 全空为占位，待美术到件替换。",
+  "anchor": {
+    "feet_is_collision_is_sort": true,
+    "origin": "物件节点原点即脚底；Sprite 脚底对齐原点，碰撞体与 Y-Sort 排序都取脚底，禁手写 z_index"
+  },
+  "objects": {
+    "wl_rust_wreck": {
+      "eco": "wl", "category": "prop", "blocking": true,
+      "footprint_m": [1.2, 1.0], "hit_shape_m": {"radius": 0.9},
+      "anchor": [0.5, 1.0], "target_h": 1.4, "art": "", "placeholder": true,
+      "label": "锈铁残骸(占位)", "fx_hook": null
+    },
+    "wl_charcoal_rock": {
+      "eco": "wl", "category": "prop", "blocking": true,
+      "footprint_m": [0.9, 0.9], "hit_shape_m": {"radius": 0.7},
+      "anchor": [0.5, 1.0], "target_h": 0.8, "art": "", "placeholder": true,
+      "label": "焦壳岩(占位)", "fx_hook": null
+    },
+    "oa_reed_clump": {
+      "eco": "oa", "category": "prop", "blocking": false,
+      "footprint_m": [0.8, 0.8], "hit_shape_m": {"radius": 0.6},
+      "anchor": [0.5, 1.0], "target_h": 1.0, "art": "", "placeholder": true,
+      "label": "苇丛(占位)", "fx_hook": null
+    },
+    "oa_shore_rock": {
+      "eco": "oa", "category": "prop", "blocking": true,
+      "footprint_m": [1.0, 1.0], "hit_shape_m": {"radius": 0.8},
+      "anchor": [0.5, 1.0], "target_h": 0.9, "art": "", "placeholder": true,
+      "label": "岸石(占位)", "fx_hook": null
+    },
+    "mu_pod_cluster": {
+      "eco": "mu", "category": "prop", "blocking": true,
+      "footprint_m": [1.1, 1.0], "hit_shape_m": {"radius": 0.85},
+      "anchor": [0.5, 1.0], "target_h": 1.3, "art": "", "placeholder": true,
+      "label": "孢果簇(占位)", "fx_hook": "fx_pod"
+    },
+    "mu_calcified_stone": {
+      "eco": "mu", "category": "prop", "blocking": true,
+      "footprint_m": [0.9, 0.9], "hit_shape_m": {"radius": 0.7},
+      "anchor": [0.5, 1.0], "target_h": 1.6, "art": "", "placeholder": true,
+      "label": "钙化枯菌(占位)", "fx_hook": null
+    }
+  },
+  "placements": [
+    {"obj": "wl_rust_wreck", "cell": [16, 26], "zone": "wl"},
+    {"obj": "wl_charcoal_rock", "cell": [22, 30], "zone": "wl"},
+    {"obj": "oa_reed_clump", "cell": [30, 18], "zone": "oa"},
+    {"obj": "oa_shore_rock", "cell": [36, 24], "zone": "oa"},
+    {"obj": "mu_pod_cluster", "cell": [50, 10], "zone": "mu"},
+    {"obj": "mu_calcified_stone", "cell": [54, 16], "zone": "mu"}
+  ]
+}

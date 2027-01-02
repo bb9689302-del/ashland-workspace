@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "note": "P2 角色八向接入骨架：player + 7 搭子 skin → 8 向表加载。当前真帧未到，先用 t086 8 向作桥接（status=bridge_t086，final=false）；豆包 8 向真帧到后按同名字段/同路径替换（或改 tex/frames/row_order），engine 不改。方向显示按 row_order 映射；缺向可 mirror_fallback；walk 6–8 帧约 12fps；target_h_px=40（48×24 tile 宽:角色高≈1.2:1）。",
+  "enabled": true,
+  "art_status": "bridge_t086_pending_real_dir8",
+  "fps": 12.0,
+  "target_h_px": 40.0,
+  "cell": [48, 48],
+  "anchor": [24, 48],
+  "row_order": ["s", "sw", "w", "nw", "n", "ne", "e", "se"],
+  "directions_8": ["n", "ne", "e", "se", "s", "sw", "w", "nw"],
+  "frame_range": [6, 8],
+  "mirror_fallback": {
+    "w": "e", "sw": "ne", "nw": "se",
+    "e": "w", "ne": "sw", "se": "nw"
+  },
+  "actors": {
+    "player": {
+      "kind": "player",
+      "skin_id": "",
+      "status": "bridge_t086",
+      "final": false,
+      "tint": [1.0, 1.0, 1.0],
+      "source_sheet": "assets/jintu/t086/player_walk_8dir_8x8.png (bridge)",
+      "static_source_sheet": "res://assets/jintu/dir8/player/player_stand_8dir_1f.png",
+      "static_frames": 1,
+      "static_dirs": ["s", "sw", "w", "nw", "n", "ne", "e", "se"],
+      "static_target_h_px": 40.0,
+      "static_final": false,
+      "static_note": "T-100：静态八向 1 帧真件已入库（idle/待机帧与 walk 帧0 候选）；walk 6-8 帧序列未达质量门仍 bridge。本字段仅数据登记，未接入运行时 anims；待 walk 帧到齐后由 engine 一次接线。",
+      "dirs8": {
+        "anims": {
+          "walk": {"tex": "res://assets/jintu/dir8/bridge/player_walk_8dir_8x8.png", "frames": 8, "fps": 12.0},
+          "attack": {"tex": "res://assets/jintu/dir8/bridge/player_attack_8dir_6f.png", "frames": 6, "fps": 12.0},
+          "gather": {"tex": "res://assets/jintu/dir8/bridge/player_gather_S_4f.png", "frames": 4, "fps": 12.0, "single_dir": true},
+          "hit": {"tex": "res://assets/jintu/dir8/bridge/player_hit_S_3f.png", "frames": 3, "fps": 12.0, "single_dir": true}
+        }
+      }
+    },
+    "skin:archivist": {
+      "kind": "partner_skin",
+      "skin_id": "archivist",
+      "status": "bridge_t086",
+      "final": false,
+      "tint": [0.80, 1.00, 0.86],
+      "source_sheet": "assets/jintu/t086/partner_walk_8dir_8x8.png (bridge)",
+      "dirs8": {"anims": {"walk": {"tex": "res://assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png", "frames": 8, "fps": 12.0}}}
+    },
+    "skin:scout": {
+      "kind": "partner_skin",
+      "skin_id": "scout",
+      "status": "bridge_t086",
+      "final": false,
+      "tint": [1.00, 0.85, 0.92],
+      "source_sheet": "assets/jintu/t086/partner_walk_8dir_8x8.png (bridge)",
+      "dirs8": {"anims": {"walk": {"tex": "res://assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png", "frames": 8, "fps": 12.0}}}
+    },
+    "skin:mechanic": {
+      "kind": "partner_skin",
+      "skin_id": "mechanic",
+      "status": "bridge_t086",
+      "final": false,
+      "tint": [0.82, 1.00, 0.78],
+      "source_sheet": "assets/jintu/t086/partner_walk_8dir_8x8.png (bridge)",
+      "dirs8": {"anims": {"walk": {"tex": "res://assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png", "frames": 8, "fps": 12.0}}}
+    },
+    "skin:crafter": {
+      "kind": "partner_skin",
+      "skin_id": "crafter",
+      "status": "bridge_t086",
+      "final": false,
+      "tint": [0.92, 0.82, 1.00],
+      "source_sheet": "assets/jintu/t086/partner_walk_8dir_8x8.png (bridge)",
+      "dirs8": {"anims": {"walk": {"tex": "res://assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png", "frames": 8, "fps": 12.0}}}
+    },
+    "skin:explorer": {
+      "kind": "partner_skin",
+      "skin_id": "explorer",
+      "status": "bridge_t086",
+      "final": false,
+      "tint": [0.80, 0.92, 1.00],
+      "source_sheet": "assets/jintu/t086/partner_walk_8dir_8x8.png (bridge)",
+      "dirs8": {"anims": {"walk": {"tex": "res://assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png", "frames": 8, "fps": 12.0}}}
+    },
+    "skin:botanist": {
+      "kind": "partner_skin",
+      "skin_id": "botanist",
+      "status": "bridge_t086",
+      "final": false,
+      "tint": [1.00, 0.88, 0.76],
+      "source_sheet": "assets/jintu/t086/partner_walk_8dir_8x8.png (bridge)",
+      "dirs8": {"anims": {"walk": {"tex": "res://assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png", "frames": 8, "fps": 12.0}}}
+    },
+    "skin:survivalist": {
+      "kind": "partner_skin",
+      "skin_id": "survivalist",
+      "status": "bridge_t086",
+      "final": false,
+      "tint": [0.86, 0.88, 1.00],
+      "source_sheet": "assets/jintu/t086/partner_walk_8dir_8x8.png (bridge)",
+      "dirs8": {"anims": {"walk": {"tex": "res://assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png", "frames": 8, "fps": 12.0}}}
+    }
+  }
+}

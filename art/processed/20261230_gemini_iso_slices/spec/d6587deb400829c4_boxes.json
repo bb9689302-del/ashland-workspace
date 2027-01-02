@@ -1,0 +1,85 @@
+{
+  "source": "Gemini_Generated_Image_d6587deb400829c4.png",
+  "source_sha256_12": "dac1f85c93a6",
+  "size": [
+    1024,
+    1024
+  ],
+  "method": "manual normalized boxes + tight bbox",
+  "count": 4,
+  "qa": "qa/d6587deb400829c4_boxes.jpg",
+  "cuts": [
+    {
+      "index": 0,
+      "file": "cuts/d6587deb400829c4_00.png",
+      "bbox": [
+        32,
+        50,
+        463,
+        488
+      ],
+      "content_area_px": 117445,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "c561af80ccf3"
+    },
+    {
+      "index": 1,
+      "file": "cuts/d6587deb400829c4_01.png",
+      "bbox": [
+        426,
+        108,
+        587,
+        399
+      ],
+      "content_area_px": 119371,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "a9cf85b491b7"
+    },
+    {
+      "index": 2,
+      "file": "cuts/d6587deb400829c4_02.png",
+      "bbox": [
+        46,
+        600,
+        455,
+        383
+      ],
+      "content_area_px": 103980,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "ecf9678be1b6"
+    },
+    {
+      "index": 3,
+      "file": "cuts/d6587deb400829c4_03.png",
+      "bbox": [
+        531,
+        566,
+        445,
+        411
+      ],
+      "content_area_px": 70315,
+      "fragment": false,
+      "anchor_norm": [
+        0.5,
+        1.0
+      ],
+      "feet_review": true,
+      "sha256_12": "342d3ac93c72"
+    }
+  ]
+}

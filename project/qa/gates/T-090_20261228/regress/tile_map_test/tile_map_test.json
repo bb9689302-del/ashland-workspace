@@ -1,0 +1,133 @@
+{
+  "ev": {
+    "art_status": "temp_pipeline_only",
+    "cfg_exists": true,
+    "dual_cells": 17,
+    "dual_cols": {
+      "27": 17
+    },
+    "dual_mask_used": {
+      "10": 17
+    },
+    "dual_masks_from_atlas": {
+      "10": 17
+    },
+    "dual_used_count": 17,
+    "eco_cells": {
+      "eco_mu": 0,
+      "eco_oa": 160,
+      "eco_wl": 288
+    },
+    "scope_cells": [
+      9,
+      4,
+      28,
+      16
+    ],
+    "stats": {
+      "base_cells": 448,
+      "dual_cells": 17,
+      "dual_mask_used": {
+        "10": 17
+      },
+      "dual_uniform_skipped": 476,
+      "eco_cells": {
+        "eco_oa": 160,
+        "eco_wl": 288
+      },
+      "full_cols": 86,
+      "full_rows": 54,
+      "scope_cells": [
+        9,
+        4,
+        28,
+        16
+      ],
+      "tile_px": 48,
+      "variant_used": {
+        "eco_oa:0": 84,
+        "eco_oa:1": 20,
+        "eco_oa:2": 36,
+        "eco_oa:3": 20,
+        "eco_wl:0": 140,
+        "eco_wl:1": 36,
+        "eco_wl:2": 76,
+        "eco_wl:3": 36
+      }
+    },
+    "tileset_sources": 5,
+    "variant_used": {
+      "eco_oa:0": 84,
+      "eco_oa:1": 20,
+      "eco_oa:2": 36,
+      "eco_oa:3": 20,
+      "eco_wl:0": 140,
+      "eco_wl:1": 36,
+      "eco_wl:2": 76,
+      "eco_wl:3": 36
+    },
+    "viewport_cells": [
+      9,
+      4,
+      28,
+      16
+    ],
+    "viewport_missing": 0,
+    "world_info": {
+      "art_status": "temp_pipeline_only",
+      "enabled": true,
+      "has_dual": true,
+      "map2": true,
+      "nodes": [
+        "TileBase",
+        "TileDual"
+      ],
+      "scope_cells": [
+        9,
+        4,
+        28,
+        16
+      ],
+      "scope_rect": [
+        432.0,
+        192.0,
+        1344.0,
+        768.0
+      ],
+      "stats": {
+        "base_cells": 448,
+        "dual_cells": 17,
+        "dual_mask_used": {
+          "10": 17
+        },
+        "dual_uniform_skipped": 476,
+        "eco_cells": {
+          "eco_oa": 160,
+          "eco_wl": 288
+        },
+        "full_cols": 86,
+        "full_rows": 54,
+        "scope_cells": [
+          9,
+          4,
+          28,
+          16
+        ],
+        "tile_px": 48,
+        "variant_used": {
+          "eco_oa:0": 84,
+          "eco_oa:1": 20,
+          "eco_oa:2": 36,
+          "eco_oa:3": 20,
+          "eco_wl:0": 140,
+          "eco_wl:1": 36,
+          "eco_wl:2": 76,
+          "eco_wl:3": 36
+        }
+      },
+      "tile_px": 48
+    }
+  },
+  "fails": [],
+  "passes": 47
+}

@@ -1,0 +1,355 @@
+{
+  "source": "D:\\GameDev\\project\\ashland-s2\\art\\raw\\ref_gemini_20261229\\Gemini_Generated_Image_cd3a615c2c4c1cbc (1).png",
+  "source_file": "Gemini_Generated_Image_cd3a615c2c4c1cbc (1).png",
+  "source_sha256": "2fc537505c3631a1516c754e862565e3403888593ad4aa9363500c9d87c32e5b",
+  "method": "fixed-grid equal split + per-cell alpha trim with pad",
+  "rows": 4,
+  "cols": 4,
+  "pad": 10,
+  "alpha_threshold": 16,
+  "pivot_hint_default": "center",
+  "note": "Gemini 多组件合集自动切分；命名为中性类型号，GLM 资源定名/分类与 DS PPU/锚点表为准。",
+  "count": 16,
+  "cells": [
+    {
+      "file": "mu_decal_00.png",
+      "grid_row": 0,
+      "grid_col": 0,
+      "cell_box": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "trim_box_in_cell": [
+        10,
+        40,
+        246,
+        215
+      ],
+      "w": 236,
+      "h": 175,
+      "pivot_hint": "center",
+      "sha256": "b23c68d346f67d830e4d0bd2816c8dd07ae2dfccdee53042cdfaaa46e68cbd55"
+    },
+    {
+      "file": "mu_decal_01.png",
+      "grid_row": 0,
+      "grid_col": 1,
+      "cell_box": [
+        256,
+        0,
+        512,
+        256
+      ],
+      "trim_box_in_cell": [
+        43,
+        10,
+        211,
+        246
+      ],
+      "w": 168,
+      "h": 236,
+      "pivot_hint": "center",
+      "sha256": "58c6241ef63289a1128dd2b604eeecf4c622067009fc050342c6b6301decc8b5"
+    },
+    {
+      "file": "mu_decal_02.png",
+      "grid_row": 0,
+      "grid_col": 2,
+      "cell_box": [
+        512,
+        0,
+        768,
+        256
+      ],
+      "trim_box_in_cell": [
+        10,
+        46,
+        246,
+        209
+      ],
+      "w": 236,
+      "h": 163,
+      "pivot_hint": "center",
+      "sha256": "8f0c29145958f54da312c1e0349942bcd2919463eb12a715aee8c4542d654564"
+    },
+    {
+      "file": "mu_decal_03.png",
+      "grid_row": 0,
+      "grid_col": 3,
+      "cell_box": [
+        768,
+        0,
+        1024,
+        256
+      ],
+      "trim_box_in_cell": [
+        51,
+        10,
+        205,
+        246
+      ],
+      "w": 154,
+      "h": 236,
+      "pivot_hint": "center",
+      "sha256": "8545f06854501c37a9c645bc76809d2749579fe9575edffc11fd1204ccc03f8e"
+    },
+    {
+      "file": "mu_decal_04.png",
+      "grid_row": 1,
+      "grid_col": 0,
+      "cell_box": [
+        0,
+        256,
+        256,
+        512
+      ],
+      "trim_box_in_cell": [
+        34,
+        33,
+        246,
+        246
+      ],
+      "w": 212,
+      "h": 213,
+      "pivot_hint": "center",
+      "sha256": "56e8666ebda97381528e8ab737b91d494e50ee023d4e568873e8e22c008375a4"
+    },
+    {
+      "file": "mu_decal_05.png",
+      "grid_row": 1,
+      "grid_col": 1,
+      "cell_box": [
+        256,
+        256,
+        512,
+        512
+      ],
+      "trim_box_in_cell": [
+        32,
+        10,
+        246,
+        226
+      ],
+      "w": 214,
+      "h": 216,
+      "pivot_hint": "center",
+      "sha256": "aa16f1683ed7ef1f75e6c4c1f0df43d8563905f19e58f0327b36526b386a96f7"
+    },
+    {
+      "file": "mu_decal_06.png",
+      "grid_row": 1,
+      "grid_col": 2,
+      "cell_box": [
+        512,
+        256,
+        768,
+        512
+      ],
+      "trim_box_in_cell": [
+        17,
+        10,
+        239,
+        246
+      ],
+      "w": 222,
+      "h": 236,
+      "pivot_hint": "center",
+      "sha256": "ecab718f87b9bc99a2c36d7dfa4c5a05bf171b2e2c8db99d813b0d841776296f"
+    },
+    {
+      "file": "mu_decal_07.png",
+      "grid_row": 1,
+      "grid_col": 3,
+      "cell_box": [
+        768,
+        256,
+        1024,
+        512
+      ],
+      "trim_box_in_cell": [
+        9,
+        27,
+        246,
+        229
+      ],
+      "w": 237,
+      "h": 202,
+      "pivot_hint": "center",
+      "sha256": "88d1f06741d5f4eaef24cd983b642e6ef10b8dc88562ceb051864bb3835f7cbc"
+    },
+    {
+      "file": "mu_decal_08.png",
+      "grid_row": 2,
+      "grid_col": 0,
+      "cell_box": [
+        0,
+        512,
+        256,
+        768
+      ],
+      "trim_box_in_cell": [
+        17,
+        21,
+        241,
+        237
+      ],
+      "w": 224,
+      "h": 216,
+      "pivot_hint": "center",
+      "sha256": "e73f95bce6fb7dd3d52bae3c73b5b068cab130cd2849dfe92a025a3858fb17b4"
+    },
+    {
+      "file": "mu_decal_09.png",
+      "grid_row": 2,
+      "grid_col": 1,
+      "cell_box": [
+        256,
+        512,
+        512,
+        768
+      ],
+      "trim_box_in_cell": [
+        18,
+        23,
+        238,
+        241
+      ],
+      "w": 220,
+      "h": 218,
+      "pivot_hint": "center",
+      "sha256": "53c7cf2a74ecd444c0b775431627c3b45e3eee60bb299f0a575be39446626cc1"
+    },
+    {
+      "file": "mu_decal_10.png",
+      "grid_row": 2,
+      "grid_col": 2,
+      "cell_box": [
+        512,
+        512,
+        768,
+        768
+      ],
+      "trim_box_in_cell": [
+        15,
+        26,
+        236,
+        239
+      ],
+      "w": 221,
+      "h": 213,
+      "pivot_hint": "center",
+      "sha256": "362c65b6ea56d1702f6e9fde8318f869c7b82635be2fc67155e80e2b1183ab55"
+    },
+    {
+      "file": "mu_decal_11.png",
+      "grid_row": 2,
+      "grid_col": 3,
+      "cell_box": [
+        768,
+        512,
+        1024,
+        768
+      ],
+      "trim_box_in_cell": [
+        10,
+        10,
+        246,
+        246
+      ],
+      "w": 236,
+      "h": 236,
+      "pivot_hint": "center",
+      "sha256": "47a07833175705ccc12c77f6dbc7be588cd81932d912e9fe34cf91a6eca8b801"
+    },
+    {
+      "file": "mu_decal_12.png",
+      "grid_row": 3,
+      "grid_col": 0,
+      "cell_box": [
+        0,
+        768,
+        256,
+        1024
+      ],
+      "trim_box_in_cell": [
+        10,
+        59,
+        246,
+        246
+      ],
+      "w": 236,
+      "h": 187,
+      "pivot_hint": "center",
+      "sha256": "92e314160557b3967c80f1d57abda0f992a96891fbaf9ae7d41ccc4f65c60fd6"
+    },
+    {
+      "file": "mu_decal_13.png",
+      "grid_row": 3,
+      "grid_col": 1,
+      "cell_box": [
+        256,
+        768,
+        512,
+        1024
+      ],
+      "trim_box_in_cell": [
+        10,
+        10,
+        246,
+        246
+      ],
+      "w": 236,
+      "h": 236,
+      "pivot_hint": "center",
+      "sha256": "91d62fa6972ec27fec8ae7f74ef87e6b72f60069313f39201e60f2c3aca38e31"
+    },
+    {
+      "file": "mu_decal_14.png",
+      "grid_row": 3,
+      "grid_col": 2,
+      "cell_box": [
+        512,
+        768,
+        768,
+        1024
+      ],
+      "trim_box_in_cell": [
+        10,
+        10,
+        246,
+        246
+      ],
+      "w": 236,
+      "h": 236,
+      "pivot_hint": "center",
+      "sha256": "160bb70248a237f17452d729034838dd3791fe2e4d4fd384b1a76a392a95c827"
+    },
+    {
+      "file": "mu_decal_15.png",
+      "grid_row": 3,
+      "grid_col": 3,
+      "cell_box": [
+        768,
+        768,
+        1024,
+        1024
+      ],
+      "trim_box_in_cell": [
+        10,
+        10,
+        246,
+        246
+      ],
+      "w": 236,
+      "h": 236,
+      "pivot_hint": "center",
+      "sha256": "da969497c7c6db3bd61569824bc9d6b203af522e90e56c8b9d296cceb7c55178"
+    }
+  ],
+  "qa": {
+    "grid": "D:\\GameDev\\project\\ashland-s2\\art\\raw\\candidates_v2\\20261229_gemini_slices\\qa\\qa_grid_mu_decal.png",
+    "contact": "D:\\GameDev\\project\\ashland-s2\\art\\raw\\candidates_v2\\20261229_gemini_slices\\qa\\qa_contact_mu_decal.png"
+  }
+}

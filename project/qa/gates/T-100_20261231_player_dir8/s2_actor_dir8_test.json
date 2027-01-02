@@ -1,0 +1,103 @@
+{
+  "config": {
+    "actors": [
+      "player",
+      "skin:archivist",
+      "skin:scout",
+      "skin:mechanic",
+      "skin:crafter",
+      "skin:explorer",
+      "skin:botanist",
+      "skin:survivalist"
+    ],
+    "skins": [
+      "archivist",
+      "scout",
+      "mechanic",
+      "crafter",
+      "explorer",
+      "botanist",
+      "survivalist"
+    ],
+    "status": "bridge_t086_pending_real_dir8"
+  },
+  "fails": [],
+  "passes": 36,
+  "world": {
+    "iso_ysort": true,
+    "partner": {
+      "anim": "idle",
+      "dir": "down",
+      "dir8": "se",
+      "dirs8_active": true,
+      "final": false,
+      "flip": false,
+      "flip_h": false,
+      "fps": 12.0,
+      "frame": 0,
+      "frames": 1,
+      "mode": "idle_hold",
+      "once_active": false,
+      "pending_dir": "se",
+      "pending_dir8": "se",
+      "profile": "skin:mechanic",
+      "profile_status": "bridge_t086",
+      "ready": true,
+      "region": [
+        0.0,
+        336.0,
+        48.0,
+        48.0
+      ],
+      "row": 7,
+      "scale": 1.08108108108108,
+      "sheet_ready_rows": true,
+      "skin_id": "mechanic",
+      "t_ms": 0.627676333333333,
+      "tex": "res://assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png",
+      "tint": [
+        0.82,
+        1.0,
+        0.78
+      ],
+      "view": "partner"
+    },
+    "player": {
+      "anim": "idle",
+      "dir": "up",
+      "dir8": "nw",
+      "dirs8_active": true,
+      "final": false,
+      "flip": false,
+      "flip_h": false,
+      "fps": 12.0,
+      "frame": 0,
+      "frames": 1,
+      "mode": "idle_hold",
+      "once_active": false,
+      "pending_dir": "nw",
+      "pending_dir8": "nw",
+      "profile": "player",
+      "profile_status": "bridge_t086",
+      "ready": true,
+      "region": [
+        0.0,
+        144.0,
+        48.0,
+        48.0
+      ],
+      "row": 3,
+      "scale": 1.08108108108108,
+      "sheet_ready_rows": true,
+      "t_ms": 0.627676333333333,
+      "tex": "res://assets/jintu/dir8/bridge/player_walk_8dir_8x8.png",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "view": "player"
+    },
+    "skins_switched": 7
+  }
+}

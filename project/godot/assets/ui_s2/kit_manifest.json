@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "note": "S2.1 全新灰紫×断代工业×残火暖光 UI kit；9-slice 素材四边稳定、中间可拉伸；bar_fill 为白色渐变，由代码 modulate 按四值（hp 红 / hunger 橙 / stamina 绿 / temp 青）着色。",
+  "palette": {
+    "bg_deep": "#0E0B12",
+    "panel": "#1B1622",
+    "panel_border": "#3A3246",
+    "inner_highlight": "#6B5B7A",
+    "brass": "#C89B5A",
+    "brass_dim": "#8C693C",
+    "fire": "#E88A48",
+    "fire_hi": "#FFB25C",
+    "fire_deep": "#A8562A",
+    "cool": "#7FC8D8",
+    "text_warm": "#F2E9DA",
+    "inset": "#120F18",
+    "inset_border": "#2A2434",
+    "secondary": "#2A2434",
+    "secondary_border": "#5A4E6E",
+    "danger": "#8E3B36",
+    "danger_hi": "#B84A40",
+    "danger_deep": "#6E2C2A",
+    "danger_border": "#F2665E",
+    "slot": "#221C2C"
+  },
+  "assets": [
+    {
+      "name": "panel_frame.png",
+      "w": 64,
+      "h": 64,
+      "margin": 22,
+      "kind": "nine",
+      "note": "灰紫工业金属板，2px 外描边 + 1px 内高光 + 四角黄铜铆钉"
+    },
+    {
+      "name": "panel_inset.png",
+      "w": 48,
+      "h": 48,
+      "margin": 14,
+      "kind": "nine",
+      "note": "内凹深槽，顶部内阴影"
+    },
+    {
+      "name": "btn_primary_normal.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "残火橙渐变常规态"
+    },
+    {
+      "name": "btn_primary_hover.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "残火橙提亮 + 暖描边"
+    },
+    {
+      "name": "btn_primary_pressed.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "下沉压暗"
+    },
+    {
+      "name": "btn_primary_disabled.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "去饱和灰紫"
+    },
+    {
+      "name": "btn_secondary_normal.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "钢紫板常规态"
+    },
+    {
+      "name": "btn_secondary_hover.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "提亮 + 黄铜描边"
+    },
+    {
+      "name": "btn_secondary_pressed.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "压暗"
+    },
+    {
+      "name": "btn_secondary_disabled.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "灰"
+    },
+    {
+      "name": "btn_danger_normal.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "锈红常规态"
+    },
+    {
+      "name": "btn_danger_hover.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "锈红提亮"
+    },
+    {
+      "name": "btn_danger_pressed.png",
+      "w": 48,
+      "h": 36,
+      "margin": 14,
+      "kind": "nine",
+      "note": "压暗"
+    },
+    {
+      "name": "tab_active.png",
+      "w": 48,
+      "h": 32,
+      "margin": 12,
+      "kind": "nine",
+      "note": "深底 + 底部残火橙亮条"
+    },
+    {
+      "name": "tab_inactive.png",
+      "w": 48,
+      "h": 32,
+      "margin": 12,
+      "kind": "nine",
+      "note": "平底暗紫"
+    },
+    {
+      "name": "bar_track.png",
+      "w": 32,
+      "h": 18,
+      "margin": 8,
+      "kind": "nine",
+      "note": "深槽凹条"
+    },
+    {
+      "name": "bar_fill.png",
+      "w": 32,
+      "h": 18,
+      "margin": 8,
+      "kind": "nine",
+      "note": "纯白/亮灰渐变，代码 modulate 按四值着色"
+    },
+    {
+      "name": "slot.png",
+      "w": 64,
+      "h": 64,
+      "margin": 16,
+      "kind": "nine",
+      "note": "卡片/形象卡槽底"
+    },
+    {
+      "name": "slot_selected.png",
+      "w": 64,
+      "h": 64,
+      "margin": 16,
+      "kind": "nine",
+      "note": "残火橙描边 + 四角黄铜 tick + 暖光晕"
+    },
+    {
+      "name": "chip.png",
+      "w": 32,
+      "h": 24,
+      "margin": 10,
+      "kind": "nine",
+      "note": "小标签底，半透明深紫 + 细描边"
+    },
+    {
+      "name": "header_strip.png",
+      "w": 64,
+      "h": 28,
+      "margin": 10,
+      "kind": "nine",
+      "note": "分组标题条，左侧橙竖条"
+    },
+    {
+      "name": "fab_ring.png",
+      "w": 96,
+      "h": 96,
+      "margin": 0,
+      "kind": "full",
+      "note": "悬浮调试钮：深盘 + 黄铜环 + 火苗符号"
+    },
+    {
+      "name": "fab_hover.png",
+      "w": 96,
+      "h": 96,
+      "margin": 0,
+      "kind": "full",
+      "note": "同上 + 外圈暖光晕更亮"
+    },
+    {
+      "name": "emblem.png",
+      "w": 256,
+      "h": 256,
+      "margin": 0,
+      "kind": "full",
+      "note": "断代工业破齿轮环 + 残火火苗 + 烬土字"
+    },
+    {
+      "name": "glow_soft.png",
+      "w": 128,
+      "h": 128,
+      "margin": 0,
+      "kind": "full",
+      "note": "暖橙径向软光晕"
+    },
+    {
+      "name": "vignette.png",
+      "w": 320,
+      "h": 180,
+      "margin": 0,
+      "kind": "full",
+      "note": "暗角：中心透明 → 四角深紫黑"
+    }
+  ]
+}

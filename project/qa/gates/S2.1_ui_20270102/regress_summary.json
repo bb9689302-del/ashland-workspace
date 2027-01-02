@@ -1,0 +1,65 @@
+{
+  "gate": "S2.1_ui_20270102",
+  "date": "2027-01-02",
+  "note": "S2.1 全新 UI 框架 / 调参面板 / 新主入口 兼容回归摘要。本批未改 legacy ui/、main.gd、scenes/main.tscn、systems/*(旧)、bridge/* 与旧 config；下列 legacy 测试用于确认未回归。",
+  "tests": [
+    {
+      "script": "res://tests/s2_step1_world_foundation_test.gd",
+      "passes": 38,
+      "fails": 0,
+      "status": "PASS",
+      "note": "步1 世界地基回归；三生态格网/落点/占位/对象池仍全绿。"
+    },
+    {
+      "script": "res://tests/model_ui_test.gd",
+      "passes": 67,
+      "fails": 0,
+      "status": "PASS",
+      "note": "带临时 --token-ledger=<gate/_reg_tmp>；假 key 证据 grep 0 命中。"
+    },
+    {
+      "script": "res://tests/s2_preset_test.gd",
+      "passes": 52,
+      "fails": 0,
+      "status": "PASS",
+      "note": "带临时 --save-dir=<gate/_reg_tmp>；旧存档口径未破坏。"
+    },
+    {
+      "script": "res://tests/s1_esc_menu_test.gd",
+      "passes": 20,
+      "fails": 0,
+      "status": "PASS",
+      "note": "旧 Esc 菜单链路仍可开/关。"
+    },
+    {
+      "script": "res://tests/s1_hud_test.gd",
+      "passes": 35,
+      "fails": 0,
+      "status": "PASS",
+      "note": "旧 HUD 占位/toast 回落链路未破坏。"
+    },
+    {
+      "script": "res://tests/s1_wire_test.gd",
+      "passes": 50,
+      "fails": 0,
+      "status": "PASS",
+      "note": "情绪/MoodFx 接线回归。"
+    },
+    {
+      "script": "res://tests/tuning_panel_test.gd",
+      "passes": 20,
+      "fails": 2,
+      "status": "FAIL_PREEXISTING_NOT_INTRODUCED",
+      "fails_detail": [
+        "覆写：刷怪漫游上限→12",
+        "面板 spec 刷怪键与表字段对齐"
+      ],
+      "note": "遗留归属：失败项取 legacy 活动地图 profile（active_profile=fixture_wp9）的 threat_spawn 表；该 profile 不在 profiles(map_v1/map2_v1) 内，map_threat_spawn_base_cfg() 返回空字典，故 wander_max 等键缺值。本批未改任何 legacy .gd、s1 config 或威胁刷怪表；与新增 s2_ui_tuning.json 无耦合。属 S0/S1 基线遗留失败，留待 S2.1 威胁系统重建时一并处理，不在本批范围。"
+    }
+  ],
+  "totals": {
+    "passes": 282,
+    "fails": 2,
+    "fail_attribution": "2 项为 legacy S0/S1 基线遗留，非本批引入"
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "ev": {
+    "A": {
+      "grid": {
+        "cell_px": 32.0,
+        "dismantle_ratio": 0.7,
+        "max_dist_m": 12.0,
+        "snap_px": 24.0
+      },
+      "guide_order": [
+        "workbench",
+        "campfire",
+        "chest",
+        "wall_wood",
+        "cheval_de_frise",
+        "stone_wall",
+        "bed"
+      ],
+      "hp": {
+        "bed": 200.0,
+        "campfire": 100.0,
+        "chest": 200.0,
+        "cheval_de_frise": 150.0,
+        "door_wood": 250.0,
+        "purifier": 400.0,
+        "stone_wall": 600.0,
+        "wall_wood": 300.0,
+        "workbench": 300.0
+      },
+      "occlusion": {
+        "alpha_when_occluded": 0.35,
+        "keep_foot_ring": true,
+        "types": [
+          "wall",
+          "canopy",
+          "roof",
+          "cliff"
+        ]
+      },
+      "repair_priority": [
+        "cheval_de_frise",
+        "wall_wood",
+        "stone_wall",
+        "campfire",
+        "workbench",
+        "chest",
+        "bed",
+        "door_wood"
+      ]
+    },
+    "B": {
+      "camp": [
+        1112.0,
+        660.0
+      ],
+      "placements": [
+        {
+          "cell": [
+            31,
+            17
+          ],
+          "hp": 300.0,
+          "id": "bldg_01",
+          "kind": "workbench",
+          "pos": [
+            1024.0,
+            576.0
+          ]
+        },
+        {
+          "cell": [
+            34,
+            17
+          ],
+          "hp": 100.0,
+          "id": "bldg_02",
+          "kind": "campfire",
+          "pos": [
+            1104.0,
+            560.0
+          ]
+        },
+        {
+          "cell": [
+            35,
+            17
+          ],
+          "hp": 200.0,
+          "id": "bldg_03",
+          "kind": "chest",
+          "pos": [
+            1136.0,
+            560.0
+          ]
+        },
+        {
+          "cell": [
+            31,
+            20
+          ],
+          "hp": 300.0,
+          "id": "bldg_04",
+          "kind": "wall_wood",
+          "pos": [
+            1008.0,
+            656.0
+          ]
+        },
+        {
+          "cell": [
+            32,
+            20
+          ],
+          "hp": 300.0,
+          "id": "bldg_05",
+          "kind": "wall_wood",
+          "pos": [
+            1040.0,
+            656.0
+          ]
+        },
+        {
+          "cell": [
+            33,
+            20
+          ],
+          "hp": 150.0,
+          "id": "bldg_06",
+          "kind": "cheval_de_frise",
+          "pos": [
+            1072.0,
+            656.0
+          ]
+        }
+      ]
+    },
+    "F": {
+      "repair_materials": {
+        "wall_wood": {
+          "grass": 1,
+          "wood": 1
+        },
+        "workbench": {
+          "plank": 2
+        }
+      },
+      "targets": [
+        "cheval_de_frise",
+        "campfire"
+      ]
+    },
+    "G": {
+      "text_empty": "建家引导 0/7：工作台○ 营火○ 储物箱○ 菌木围挡○ 拒马○ 石墙○ 行军床○",
+      "text_full": "建家引导 7/7：工作台✓ 营火✓ 储物箱✓ 菌木围挡✓ 拒马✓ 石墙✓ 行军床✓"
+    },
+    "H": {
+      "canopy": {
+        "alpha": 0.35,
+        "keep_foot_ring": true,
+        "occluded": true
+      },
+      "cliff": {
+        "alpha": 0.35,
+        "keep_foot_ring": true,
+        "occluded": true
+      },
+      "roof": {
+        "alpha": 0.35,
+        "keep_foot_ring": true,
+        "occluded": true
+      },
+      "wall": {
+        "alpha": 0.35,
+        "keep_foot_ring": true,
+        "occluded": true
+      }
+    },
+    "M": {
+      "no_build_rects": 3,
+      "probes": [
+        {
+          "anchor": [
+            58,
+            14
+          ],
+          "ok": false,
+          "reason": "no_build",
+          "rect": "[P: (1856.0, 448.0), S: (256.0, 256.0)]",
+          "text": "栈桥/渡口上不能建"
+        },
+        {
+          "anchor": [
+            62,
+            18
+          ],
+          "ok": false,
+          "reason": "no_build",
+          "rect": "[P: (1856.0, 448.0), S: (256.0, 256.0)]",
+          "text": "栈桥/渡口上不能建"
+        },
+        {
+          "anchor": [
+            65,
+            21
+          ],
+          "ok": false,
+          "reason": "no_build",
+          "rect": "[P: (1856.0, 448.0), S: (256.0, 256.0)]",
+          "text": "栈桥/渡口上不能建"
+        },
+        {
+          "anchor": [
+            24,
+            34
+          ],
+          "ok": false,
+          "reason": "no_build",
+          "rect": "[P: (777.0, 1088.0), S: (256.0, 256.0)]",
+          "text": "栈桥/渡口上不能建"
+        },
+        {
+          "anchor": [
+            28,
+            38
+          ],
+          "ok": false,
+          "reason": "no_build",
+          "rect": "[P: (777.0, 1088.0), S: (256.0, 256.0)]",
+          "text": "栈桥/渡口上不能建"
+        },
+        {
+          "anchor": [
+            31,
+            41
+          ],
+          "ok": false,
+          "reason": "no_build",
+          "rect": "[P: (777.0, 1088.0), S: (256.0, 256.0)]",
+          "text": "栈桥/渡口上不能建"
+        },
+        {
+          "anchor": [
+            60,
+            43
+          ],
+          "ok": false,
+          "reason": "no_build",
+          "rect": "[P: (1920.0, 1360.0), S: (256.0, 256.0)]",
+          "text": "栈桥/渡口上不能建"
+        },
+        {
+          "anchor": [
+            64,
+            46
+          ],
+          "ok": false,
+          "reason": "no_build",
+          "rect": "[P: (1920.0, 1360.0), S: (256.0, 256.0)]",
+          "text": "栈桥/渡口上不能建"
+        },
+        {
+          "anchor": [
+            67,
+            50
+          ],
+          "ok": false,
+          "reason": "no_build",
+          "rect": "[P: (1920.0, 1360.0), S: (256.0, 256.0)]",
+          "text": "栈桥/渡口上不能建"
+        }
+      ]
+    },
+    "meta": {
+      "date": "2026-12-23",
+      "failed": 0,
+      "fails": [],
+      "passed": 59,
+      "task": "S1-D 建筑子系统（LAW-1202 / LAW-1211 §4）",
+      "test": "s1_base_test"
+    }
+  },
+  "fails": [],
+  "passes": 59
+}

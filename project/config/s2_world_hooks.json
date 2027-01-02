@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "stage": "S2.1 step1",
+  "status": "draft_pending_host_approval",
+  "ai_required": false,
+  "note": "步1接口预留：无 AI 也能调通。事件总线/兜底池只读复用现有 event_bus_v1 / fallback_pool；状态四值、技能库在步 7 搭子出场时接入。",
+  "status_four": {
+    "keys": ["hp", "hunger", "stamina", "temp"],
+    "same_table_as_player": true,
+    "enabled": false,
+    "step": 7,
+    "note": "AI 数值同玩家同表（LAW-1210）；步1仅留键位与默认零值口径"
+  },
+  "skill_library": {
+    "adapter": "stub_skill",
+    "enabled": false,
+    "step": 7,
+    "skill_ids": [],
+    "note": "LAW-1205 可复用技能库；步1留调用口，invoke_skill 未接时返回 available=false"
+  },
+  "event_bus": {
+    "adapter": "event_bus_v1",
+    "enabled": true,
+    "readonly_reuse": true,
+    "step": 1,
+    "note": "只读复用现有 EventBusV1；未注入实例时内部环形记录，测试可断"
+  },
+  "fallback_pool": {
+    "adapter": "fallback_pool",
+    "enabled": true,
+    "readonly_reuse": true,
+    "step": 7,
+    "note": "兜底池文本；未注入实例时 say() 返回空并记录，不依赖 AI"
+  },
+  "object_pool": {
+    "max_active_per_key": 24,
+    "reclaim_outside_view": true,
+    "note": "真实节点/VFX 对象池：视野外 release 回池、入视 acquire 复用，活动数有界"
+  }
+}

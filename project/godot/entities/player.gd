@@ -5,6 +5,7 @@ extends Entity
 ##       逻辑 pos / 读表速度 speed_px_s()（s0_status.json::movement.player_px_s=110，2026-12-23）/ MARGIN / 行为断言不变；_draw 只留文字（动作槽短标 + 「你」）。
 
 const FONT := preload("res://assets/fonts/LXGWWenKai-Regular.ttf")
+const IsoView := preload("res://systems/iso_view.gd")
 const MARGIN := 18.0
 
 ## SPEED 读表（S0 数据分离 2026-12-23）：s0_status.json::movement.player_px_s（GLM 回执 57：110 px/s = 3.44 m/s @32 px/m；缺键回退 110 + warn）
@@ -23,6 +24,7 @@ var _actor: JintuActorSprite = null
 var _shadow: Sprite2D = null
 var _moving_frame: bool = false
 var _last_action_tick: int = -1
+var _attack_ms: int = 0   # T-086：本播 attack 动作起始（动画取消/输入缓冲计时用；0=未在播）
 
 func _ready() -> void:
         if id == "":
@@ -73,6 +75,9 @@ func _physics_process(delta: float) -> void:
                 velocity = Vector2.ZERO
                 return
         var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+        # T-093 E1：iso 渲染壳生效 → WASD 的屏幕方向反投影成逻辑方向（屏幕↑=逻辑(-1,-1)，屏幕→=逻辑(1,-1)）；速度/物理/逻辑口径不变
+        if dir.length() > 0.05 and IsoView.is_active():
+                dir = IsoView.screen_to_logic_dir(dir).normalized()
         var mul := _walk_mul()
         if dir.length() > 0.05:
                 _has_move_target = false
@@ -90,15 +95,9 @@ func _physics_process(delta: float) -> void:
                 velocity = Vector2.ZERO
         var before := pos
         move_and_slide()
-        # HACK-WORKAROUND: 深水暂无物理碰撞体
-        # 目的：深水/blocked 格不可通行，保持 walkmask 口径不回退
-        # 原因：walkmask→StaticBody2D 碰撞烘焙管线本轮未铺（T-082 小样只收物件/边界物理）
-        # 移除条件：地图掩码转物理碰撞体（mask bake）落地
-        # 正式替代：world build 时按 walkmask 生成合并碰撞多边形（下轮铺全图时实施）
+        # LAW-1702 收口（A-103-ENG）：旧 HACK-WORKAROUND（move_and_slide 后 walk_status_at 回退）已按四要素移除条件删除——
+        # 深水/blocked 格现由 walkmask mask bake 物理墙（world.gd::_spawn_walkmask_walls，StaticBody2D 层 2）物理挡住。
         var api := EntityAPI.active()
-        if api != null and api.map_v1_active() and api.walk_status_at(pos) == EntityAPI.WALK_BLOCKED:
-                velocity = Vector2.ZERO
-                pos = before
         # fixture_wp9 冻结回归口径：非 map 档保留旧 PLAY_RECT clamp（T-082 物理口径仅 map 档生效）
         if api == null or not api.map_v1_active():
                 var r := EntityAPI.PLAY_RECT
@@ -119,6 +118,7 @@ func _build_art() -> void:
         _shadow = Sprite2D.new()
         _shadow.name = "AO"
         _shadow.show_behind_parent = true
+        _shadow.add_to_group("ao_deco")   # T-086 A-109-VFX：blob 接入时按 ao_policy=hide_ao 隐藏（防双影，可回退）
         add_child(_shadow)
         JintuArt.fit_shadow(_shadow, JintuArt.SHADOW_SOFT, 44.0, Vector2(0.0, feet))
         OutlineFx.setup_ao(_shadow, "player", feet)
@@ -127,11 +127,23 @@ func _build_art() -> void:
         _actor.show_behind_parent = true
         add_child(_actor)
         _actor.setup(JintuArt.SHEET_PLAYER, JintuArt.TARGET_ACTOR_H, "h", feet, "player")
+        # P2：玩家 → s2_actor_dir8.json player 8 向 profile（桥接 t086，真帧同名替换；逻辑 pos/物理不动）
+        var dir8_prof := GameTables.get_shared().actor_dir8_profile("player")
+        if not dir8_prof.is_empty():
+                _actor.apply_dir8_profile(dir8_prof)
         # S1-A #2：常驻 1px 轮廓（玩家暖白）+ 悬停 2px 亮化；只改渲染不改命中
         OutlineFx.apply(_actor, "player", _actor.scale_s, GameTables.get_shared().map_camera_zoom(), JintuArt.SHEET_PLAYER["cell"])
+        # T-086 A-109-VFX：单一接触阴影（blob 专用子节点；AO 走 ao_deco 隐藏；闪白走本体材质 flash_amount）
+        var fx: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席（--script 回归）时跳过
+        if fx != null:
+                fx.attach_blob_shadow(self, _actor)
 
 func set_outline_highlight(on: bool) -> void:
         OutlineFx.set_highlight(_actor, on)
+
+## P2 证据接口：玩家 8 向 profile 状态（不参与逻辑）
+func get_dir8_state() -> Dictionary:
+        return _actor.get_facing_state() if _actor != null else {}
 
 ## S1-D 收口：玩家同受四类遮挡（wall/canopy/roof/cliff）→ 主体 alpha 0.35、脚下 AO/描边环不降 alpha
 var occluded_alpha: float = 1.0
@@ -162,9 +174,31 @@ func _process(_delta: float) -> void:
                 _last_action_tick = tick
                 var verb := get_action_verb()
                 if verb == "attack":
-                        _actor.play_once("attack", 420)
+                        # T-086 输入缓冲：攻击动作未播完再点 → 入缓冲（播完消费重放，不重置动画）
+                        if _actor.get_facing_state()["once_active"]:
+                                var fxb: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席跳过
+                                if fxb != null:
+                                        fxb.buffer_input("attack")
+                        else:
+                                _attack_ms = Time.get_ticks_msec()
+                                _actor.play_once("attack", 420)
                 elif verb == "interact":
                         _actor.play_once("gather", 420)
+        # T-086 动画取消：attack 后摇过 cancel_window_ratio（读表）且有移动输入 → 硬取消（转向/移动接管）
+        if _attack_ms > 0:
+                var once_on: bool = _actor.get_facing_state()["once_active"]
+                if once_on:
+                        var fxc: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席 → 取消窗口整体跳过（行为回退旧口径）
+                        if _moving_frame and fxc != null and fxc.is_cancellable_into("move") and (Time.get_ticks_msec() - _attack_ms) >= int(fxc.cancel_window_ratio() * 420.0):
+                                _actor.cancel_once()
+                                _attack_ms = 0
+                else:
+                        _attack_ms = 0
+                        # 输入缓冲消费：attack 播完 → 取最近缓冲重放（表现层转向/挥击，不重复结算伤害）
+                        var fxd: Node = get_node_or_null("/root/FXKit")  # T-086 打回④：FXKit 缺席跳过
+                        if fxd != null and fxd.take_buffered() == "attack":
+                                _attack_ms = Time.get_ticks_msec()
+                                _actor.play_once("attack", 420)
         _actor.set_facing(facing)
         _actor.set_base("walk" if _moving_frame else "idle")
 

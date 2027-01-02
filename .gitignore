@@ -1,5 +1,25 @@
+# ===== 烬土 Ashland 版本保险柜同步规则 =====
+# 进仓库：不可重新生成的真内容（源码 / 配置 / 档案室 / 美术源与成品 / 回执 / 证据）。
+# 排除：可重装、可重新下载、可重新编译的二进制大件，避免触发 GitHub 单文件 100MB 硬限。
+
+# --- 引擎与运行时（可重装 / 可重新下载）---
+/project/runtime/
+/project/python/
+/tools/Godot/
+/tools/local-llm/
 .godot/
+
+# --- 第三方 vendored 仓库（按各自上游重新 git clone 即可还原）---
+/art/tools/external/
+#   awesome-gamedev-agent-skills / isometric-game-skills / sprite-gen
+
+# --- 运行与缓存噪声 ---
 *.tmp
 __pycache__/
-project/logs/framework_log/
 *.pyc
+project/logs/framework_log/
+**/.DS_Store
+**/Thumbs.db
+
+# --- 本地临时 ---
+/_sync_tmp/

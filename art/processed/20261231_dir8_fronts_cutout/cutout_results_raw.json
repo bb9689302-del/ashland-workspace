@@ -1,0 +1,74 @@
+[
+  {
+    "name": "player",
+    "success": true,
+    "w": 768,
+    "h": 1344,
+    "bytes": 727948,
+    "url": "https://aka.doubaocdn.com/s/4J6J8mUygM",
+    "task_id": "amk-tool-remove-image-background-3147556831746"
+  },
+  {
+    "name": "archivist",
+    "success": true,
+    "w": 260,
+    "h": 660,
+    "bytes": 298877,
+    "url": "https://aka.doubaocdn.com/s/YEDwbKZrno",
+    "task_id": "amk-tool-remove-image-background-3147586971394"
+  },
+  {
+    "name": "botanist",
+    "success": true,
+    "w": 260,
+    "h": 660,
+    "bytes": 310503,
+    "url": "https://aka.doubaocdn.com/s/uFMOpGlBj3",
+    "task_id": "amk-tool-remove-image-background-3098159720450"
+  },
+  {
+    "name": "crafter",
+    "success": true,
+    "w": 260,
+    "h": 660,
+    "bytes": 309563,
+    "url": "https://aka.doubaocdn.com/s/eUKrwue5fY",
+    "task_id": "amk-tool-remove-image-background-3077439972354"
+  },
+  {
+    "name": "explorer",
+    "success": true,
+    "w": 260,
+    "h": 660,
+    "bytes": 297949,
+    "url": "https://aka.doubaocdn.com/s/wvtyRyf8WW",
+    "task_id": "amk-tool-remove-image-background-3189828453122"
+  },
+  {
+    "name": "mechanic",
+    "success": true,
+    "w": 260,
+    "h": 660,
+    "bytes": 281338,
+    "url": "https://aka.doubaocdn.com/s/a51sDDp5UN",
+    "task_id": "amk-tool-remove-image-background-3147602117890"
+  },
+  {
+    "name": "scout",
+    "success": true,
+    "w": 260,
+    "h": 660,
+    "bytes": 305282,
+    "url": "https://aka.doubaocdn.com/s/a798RuMfTT",
+    "task_id": "amk-tool-remove-image-background-3064076585474"
+  },
+  {
+    "name": "survivalist",
+    "success": true,
+    "w": 260,
+    "h": 660,
+    "bytes": 289162,
+    "url": "https://aka.doubaocdn.com/s/hc8UDKzRYn",
+    "task_id": "amk-tool-remove-image-background-3115961045506"
+  }
+]

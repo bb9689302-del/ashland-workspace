@@ -1,0 +1,29 @@
+{
+  "gate": "S2.1_ui_20270102",
+  "date": "2027-01-02",
+  "shortcut": {
+    "icon_location": "D:\\Ashland_Full_20261230\\project\\launcher\\ashland.ico,0",
+    "window_style": 1,
+    "arguments": "--path \"D:\\Ashland_Full_20261230\\project\\godot\" -- --tuning",
+    "target_path": "D:\\Ashland_Full_20261230\\tools\\Godot\\Godot_v4.8-stable_win64.exe",
+    "lnk_path": "C:\\Users\\86182\\Desktop\\烬土 Ashland.lnk",
+    "description": "烬土 Ashland · S2.1（全新 UI 框架 / 全局调参 F9 或右下悬浮钮）",
+    "icon_exists": true,
+    "working_directory": "D:\\Ashland_Full_20261230\\project\\godot"
+  },
+  "process_probe": {
+    "main_window_title": "烬土 Ashland · S2.1 (DEBUG)",
+    "command_line": "\\\"D:\\Ashland_Full_20261230\\tools\\Godot\\Godot_v4.8-stable_win64.exe\\\" --path \\\"D:\\Ashland_Full_20261230\\project\\godot\\\" -- --tuning",
+    "command_line_contains_project_godot": true,
+    "pid": 21864
+  },
+  "screenshot": "desktop_launch.png",
+  "screenshot_resolution": "1920x1080（DPI 感知全屏截取；游戏窗口 1280×720 居中完整可见）",
+  "conclusion": {
+    "process_killed_after_probe": true,
+    "entry_resolved": "桌面 lnk 启动 Godot，--path 指向 project\\\\godot，用户参数带 --tuning；进程命令行校验通过。",
+    "launch_ok": true,
+    "visual_evidence": "desktop_launch.png 实拍：标题页左侧暗色托底列、徽标、标题/副标题、版本 chip、进入荒原/搭子角色设定/API 配置/退出四按钮与右下悬浮钮完整可见，窗口居中未被屏切。",
+    "title_note": "窗口主标题文本=「烬土 Ashland · S2.1」，来自 project\\\\config\\\\s2_app.json::window_title；末尾「(DEBUG)」为 Godot debug 构建引擎级后缀，release 导出后不出现。"
+  }
+}

@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== TUNING PANEL OVERRIDES TEST ==
+  [PASS] 覆写：饱食衰减 0.0222→0.05
+  [PASS] 覆写：玩家移速→220
+  [PASS] 未覆写键回落真源（搭子移速 110）
+  [PASS] 覆写：玩家徒手伤害→50
+  [PASS] 覆写：威胁攻击伤害→20
+  [PASS] 覆写：夜寒→-0.1
+  [PASS] 覆写：exec_rules→3.0
+  [PASS] 覆写：刷怪器 tick→2.0
+  [PASS] 覆写：夜袭预警→30
+  [PASS] 覆写：树再生→5 天（取整）
+  [FAIL] 覆写：刷怪漫游上限→12
+  [PASS] 覆写：威胁 HP→88
+  [PASS] reset 后威胁 HP 回落真源 60
+  [PASS] save_to_user 成功
+  [PASS] load 往返一致（3.5）
+  [PASS] 坏 JSON → 覆写表置空（缺键不崩）
+  [PASS] 坏 JSON 后 getter 回落真源（体力回复 1.5）
+  [PASS] reset_all 删除 user:// 文件
+  [PASS] 面板 spec 数量=19（应 ≥15）
+  [FAIL] 面板 spec 刷怪键与表字段对齐
+  [PASS] 面板时间键首位（日长）
+  [PASS] config 判据表零改动（5 张表逐字节一致）
+== RESULT: pass=20 fail=2 ==

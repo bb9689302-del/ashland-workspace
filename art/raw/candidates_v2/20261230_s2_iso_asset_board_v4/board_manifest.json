@@ -1,0 +1,44 @@
+{
+  "id": "wl_iso_camp_board_seedream_v4",
+  "task": "T-095 风格纠偏后：按 host 锚定提示词生成的首张可切 iso 营地资产板（风格/PPU/比例样板）",
+  "status": "pending_host_approval_then_slice",
+  "generated_at": "2026-12-30",
+  "tool": "dreamina-canvas (Seedream 5.5, i2i, 1:1, 2K, count=1)",
+  "canvas_project_id": "3c7fa7ce-6b99-49f7-8c97-4f44dc1745c6",
+  "node_id": "",
+  "submit_id": "5260162c-e020-4550-b52f-a723ebb5c14e",
+  "resource_id": "cebe078e-f6dc-40be-a6b0-4559fb433d2f",
+  "style_reference": {
+    "path": "art/refs/concept_realgame_iso_20261230.jpg",
+    "sha256": "eba4b2de356345abc5b4d72824fba6ef9f7d9e73e95ec99396446e6ec684de6e",
+    "resource_id": "8265e097-b7f9-4041-87ae-55cbebc99f2e",
+    "usage": "仅锁描边/上色/iso 视角/角色比例；prompt 排除地形、蘑菇、狼、UI、场景渲染"
+  },
+  "host_prompt": "prompt/HOST_STYLE_TEMPLATE_verbatim.txt",
+  "run_prompt": "prompt/iso_camp_board_v1.txt",
+  "contents": "3x3: campfire, workbench, metal chest, tent, furnace, tool cart, firewood+pot, shelf, 2.2-head character scale",
+  "engineering_notes": {
+    "grid": "视觉 3x3 但非严格等大单元格对齐，自动等分可能切到；需按物件框切分并统一 PPU/脚底锚点",
+    "background": "浅灰纯色底非透明通道；需去底，脚底软阴影建议单独阴影层或保留为接触影",
+    "watermark": "左上 AI生成、右下 即梦AI 平台水印；右下邻近角色格，未自行去除；无水印导出/重生成/后处理待 host 定",
+    "scope": "本张是风格与切板样板，不是已切工程件；未生成地表 tile/过渡/三生态，未开 P2 八向",
+    "reuse_first": "豆包19/Gemini21 现成 iso 板仍优先工程化切分复用；缺件与风格不统一件再按本模板补生成"
+  },
+  "files": [
+    {
+      "path": "generated/iso_camp_board_v1.png",
+      "bytes": 4833463,
+      "sha256": "353899f43d643da4f46cf87d934b7c2bbc96ed2a159778dbef28c97767974da4"
+    },
+    {
+      "path": "prompt/HOST_STYLE_TEMPLATE_verbatim.txt",
+      "bytes": 1263,
+      "sha256": "5b2600e7549c738ad019f2d2c48a835b972be9243869fae0a9944a80559c970b"
+    },
+    {
+      "path": "prompt/iso_camp_board_v1.txt",
+      "bytes": 2073,
+      "sha256": "f7950f4141a3f31a8f82294164448159f213a96d1d0dc23b2d01dad1f82fa85f"
+    }
+  ]
+}

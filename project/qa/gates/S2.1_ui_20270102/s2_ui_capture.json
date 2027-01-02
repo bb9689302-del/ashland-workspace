@@ -1,0 +1,521 @@
+{
+  "shots": {
+    "ui_api": {
+      "applied": [],
+      "fit_checks": {
+        "ok": true,
+        "out_of_bounds": [],
+        "viewport": [
+          1280.0,
+          720.0
+        ]
+      },
+      "hud_bars": {
+        "_count": 8.0,
+        "partner": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ],
+        "player": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ]
+      },
+      "overrides": {},
+      "page": "api",
+      "shot": {
+        "ok": true,
+        "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_20270102/ui_api.png",
+        "size": [
+          1280.0,
+          720.0
+        ]
+      },
+      "stack": [
+        "api"
+      ],
+      "stage_summary": {
+        "cols": 64.0,
+        "eco": {
+          "mu": 431.0,
+          "oa": 525.0,
+          "wl": 1604.0
+        },
+        "pool": {
+          "active": 92.0,
+          "active_per_key": {
+            "decal": 16.0,
+            "prop": 76.0
+          },
+          "created_total": 92.0,
+          "free_total": 0.0,
+          "overflow": 52.0,
+          "reused_total": 0.0
+        },
+        "rows": 40.0,
+        "seed": 20270102.0,
+        "walk": {
+          "blocked": 312.0,
+          "land": 1778.0,
+          "shallow": 470.0
+        }
+      }
+    },
+    "ui_hud": {
+      "applied": [],
+      "fit_checks": {
+        "ok": true,
+        "out_of_bounds": [],
+        "viewport": [
+          1280.0,
+          720.0
+        ]
+      },
+      "hud_bars": {
+        "_count": 8.0,
+        "partner": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ],
+        "player": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ]
+      },
+      "overrides": {},
+      "page": "hud",
+      "shot": {
+        "ok": true,
+        "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_20270102/ui_hud.png",
+        "size": [
+          1280.0,
+          720.0
+        ]
+      },
+      "stack": [],
+      "stage_summary": {
+        "cols": 64.0,
+        "eco": {
+          "mu": 431.0,
+          "oa": 525.0,
+          "wl": 1604.0
+        },
+        "pool": {
+          "active": 92.0,
+          "active_per_key": {
+            "decal": 16.0,
+            "prop": 76.0
+          },
+          "created_total": 92.0,
+          "free_total": 0.0,
+          "overflow": 52.0,
+          "reused_total": 0.0
+        },
+        "rows": 40.0,
+        "seed": 20270102.0,
+        "walk": {
+          "blocked": 312.0,
+          "land": 1778.0,
+          "shallow": 470.0
+        }
+      }
+    },
+    "ui_pause": {
+      "applied": [],
+      "fit_checks": {
+        "ok": true,
+        "out_of_bounds": [],
+        "viewport": [
+          1280.0,
+          720.0
+        ]
+      },
+      "hud_bars": {
+        "_count": 8.0,
+        "partner": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ],
+        "player": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ]
+      },
+      "overrides": {},
+      "page": "pause",
+      "shot": {
+        "ok": true,
+        "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_20270102/ui_pause.png",
+        "size": [
+          1280.0,
+          720.0
+        ]
+      },
+      "stack": [
+        "pause"
+      ],
+      "stage_summary": {
+        "cols": 64.0,
+        "eco": {
+          "mu": 431.0,
+          "oa": 525.0,
+          "wl": 1604.0
+        },
+        "pool": {
+          "active": 92.0,
+          "active_per_key": {
+            "decal": 16.0,
+            "prop": 76.0
+          },
+          "created_total": 92.0,
+          "free_total": 0.0,
+          "overflow": 52.0,
+          "reused_total": 0.0
+        },
+        "rows": 40.0,
+        "seed": 20270102.0,
+        "walk": {
+          "blocked": 312.0,
+          "land": 1778.0,
+          "shallow": 470.0
+        }
+      }
+    },
+    "ui_persona": {
+      "applied": [],
+      "fit_checks": {
+        "ok": true,
+        "out_of_bounds": [],
+        "viewport": [
+          1280.0,
+          720.0
+        ]
+      },
+      "hud_bars": {
+        "_count": 8.0,
+        "partner": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ],
+        "player": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ]
+      },
+      "overrides": {},
+      "page": "persona",
+      "shot": {
+        "ok": true,
+        "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_20270102/ui_persona.png",
+        "size": [
+          1280.0,
+          720.0
+        ]
+      },
+      "stack": [
+        "title",
+        "persona"
+      ],
+      "stage_summary": {
+        "cols": 64.0,
+        "eco": {
+          "mu": 431.0,
+          "oa": 525.0,
+          "wl": 1604.0
+        },
+        "pool": {
+          "active": 92.0,
+          "active_per_key": {
+            "decal": 16.0,
+            "prop": 76.0
+          },
+          "created_total": 92.0,
+          "free_total": 0.0,
+          "overflow": 52.0,
+          "reused_total": 0.0
+        },
+        "rows": 40.0,
+        "seed": 20270102.0,
+        "walk": {
+          "blocked": 312.0,
+          "land": 1778.0,
+          "shallow": 470.0
+        }
+      }
+    },
+    "ui_title": {
+      "applied": [],
+      "fit_checks": {
+        "ok": true,
+        "out_of_bounds": [],
+        "viewport": [
+          1280.0,
+          720.0
+        ]
+      },
+      "hud_bars": {
+        "_count": 8.0,
+        "partner": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ],
+        "player": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ]
+      },
+      "overrides": {},
+      "page": "title",
+      "shot": {
+        "ok": true,
+        "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_20270102/ui_title.png",
+        "size": [
+          1280.0,
+          720.0
+        ]
+      },
+      "stack": [
+        "title"
+      ],
+      "stage_summary": {
+        "cols": 64.0,
+        "eco": {
+          "mu": 431.0,
+          "oa": 525.0,
+          "wl": 1604.0
+        },
+        "pool": {
+          "active": 92.0,
+          "active_per_key": {
+            "decal": 16.0,
+            "prop": 76.0
+          },
+          "created_total": 92.0,
+          "free_total": 0.0,
+          "overflow": 52.0,
+          "reused_total": 0.0
+        },
+        "rows": 40.0,
+        "seed": 20270102.0,
+        "walk": {
+          "blocked": 312.0,
+          "land": 1778.0,
+          "shallow": 470.0
+        }
+      }
+    },
+    "ui_toast": {
+      "applied": [],
+      "fit_checks": {
+        "ok": true,
+        "out_of_bounds": [],
+        "viewport": [
+          1280.0,
+          720.0
+        ]
+      },
+      "hud_bars": {
+        "_count": 8.0,
+        "partner": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ],
+        "player": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ]
+      },
+      "overrides": {},
+      "page": "toast",
+      "shot": {
+        "ok": true,
+        "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_20270102/ui_toast.png",
+        "size": [
+          1280.0,
+          720.0
+        ]
+      },
+      "stack": [],
+      "stage_summary": {
+        "cols": 64.0,
+        "eco": {
+          "mu": 431.0,
+          "oa": 525.0,
+          "wl": 1604.0
+        },
+        "pool": {
+          "active": 92.0,
+          "active_per_key": {
+            "decal": 16.0,
+            "prop": 76.0
+          },
+          "created_total": 92.0,
+          "free_total": 0.0,
+          "overflow": 52.0,
+          "reused_total": 0.0
+        },
+        "rows": 40.0,
+        "seed": 20270102.0,
+        "walk": {
+          "blocked": 312.0,
+          "land": 1778.0,
+          "shallow": 470.0
+        }
+      }
+    },
+    "ui_tuning": {
+      "applied": [],
+      "fit_checks": {
+        "ok": true,
+        "out_of_bounds": [],
+        "viewport": [
+          1280.0,
+          720.0
+        ]
+      },
+      "hud_bars": {
+        "_count": 8.0,
+        "partner": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ],
+        "player": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ]
+      },
+      "overrides": {},
+      "page": "tuning",
+      "shot": {
+        "ok": true,
+        "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_20270102/ui_tuning.png",
+        "size": [
+          1280.0,
+          720.0
+        ]
+      },
+      "stack": [],
+      "stage_summary": {
+        "cols": 64.0,
+        "eco": {
+          "mu": 431.0,
+          "oa": 525.0,
+          "wl": 1604.0
+        },
+        "pool": {
+          "active": 92.0,
+          "active_per_key": {
+            "decal": 16.0,
+            "prop": 76.0
+          },
+          "created_total": 92.0,
+          "free_total": 0.0,
+          "overflow": 52.0,
+          "reused_total": 0.0
+        },
+        "rows": 40.0,
+        "seed": 20270102.0,
+        "walk": {
+          "blocked": 312.0,
+          "land": 1778.0,
+          "shallow": 470.0
+        }
+      }
+    },
+    "ui_tuning_regen": {
+      "applied": [],
+      "fit_checks": {
+        "ok": true,
+        "out_of_bounds": [],
+        "viewport": [
+          1280.0,
+          720.0
+        ]
+      },
+      "hud_bars": {
+        "_count": 8.0,
+        "partner": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ],
+        "player": [
+          "hp",
+          "hunger",
+          "stamina",
+          "temp"
+        ]
+      },
+      "overrides": {
+        "s2_world_grid.cols": 40.0,
+        "s2_world_grid.seed": 777777.0
+      },
+      "page": "tuning_regen",
+      "shot": {
+        "ok": true,
+        "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_20270102/ui_tuning_regen.png",
+        "size": [
+          1280.0,
+          720.0
+        ]
+      },
+      "stack": [],
+      "stage_summary": {
+        "cols": 40.0,
+        "eco": {
+          "mu": 269.0,
+          "oa": 323.0,
+          "wl": 1008.0
+        },
+        "pool": {
+          "active": 92.0,
+          "active_per_key": {
+            "decal": 16.0,
+            "prop": 76.0
+          },
+          "created_total": 92.0,
+          "free_total": 0.0,
+          "overflow": 52.0,
+          "reused_total": 0.0
+        },
+        "rows": 40.0,
+        "seed": 777777.0,
+        "walk": {
+          "blocked": 197.0,
+          "land": 1112.0,
+          "shallow": 291.0
+        }
+      }
+    }
+  },
+  "texture_loaded": 26
+}

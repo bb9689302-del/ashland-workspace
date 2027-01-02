@@ -71,6 +71,13 @@ var _map_v1: bool = false
 ## S1-C MAP2 拼装档（s1_map2.json + manifest）：2×2 块 4096×2560
 var _map2: bool = false
 var _map2_blocks: Array = []
+## T-093 E1：2:1 等距渲染壳生效（map2 + s2_tiles.json projection=iso_2_1）→ 地表/物件绘制移交 IsoRender，
+## 本节点 _draw 整段跳过；逻辑/物理/walkmask/物件碰撞/物件对象不动
+const IsoView = preload("res://systems/iso_view.gd")
+var _iso_mode: bool = false
+## T-090 / T-091 P0 地块化地图（TileMapLayer + TileSet + Dual Grid）：仅 map2 且 s2_tiles.json enabled 时启用（T-093 起 iso 渲染壳接管）
+var _tile_base: S2TileMapLayer = null
+var _tile_enabled: bool = false
 var map_rect: Rect2 = EntityAPI.PLAY_RECT
 var spawn_player: Vector2 = SPAWN_PLAYER
 var spawn_partner: Vector2 = SPAWN_PARTNER
@@ -363,10 +370,88 @@ func _spawn_props() -> void:
                 else:
                         n_d += 1
                 props_spawn_log.append({"op": "spawn", "id": pid, "sub": sub, "harvestable": harvestable, "blocking": blocking, "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)], "footprint_px": [snappedf(fp_size.x, 0.1), snappedf(fp_size.y, 0.1)]})
+        var eco_counts := _spawn_eco_props(ppm)
+        n_h += int(eco_counts.get("h", 0))
+        n_d += int(eco_counts.get("d", 0))
+        n_skip += int(eco_counts.get("skip", 0))
         if api != null:
                 api.props_grid = props_grid
         props_spawn_log.append({"op": "summary", "harvestable": n_h, "decor": n_d, "skip": n_skip, "solid_cells": (props_grid.solid_cell_count() if props_grid != null else 0)})
         queue_redraw()
+
+## T-085 三生态独立体系（A-106-ENG，占位素材版）：s2_ecos.json 各生态 props 独立生成
+## （废土荒原/绿洲/变异区；ID 前缀 wl_/oa_/mu_ 隔离〔A-106-PLAY 火花分域口径为真源〕，名称/产出读各生态独立表）。
+## 串戏保护三重门：
+##   ① 落点 biome→eco 映射（s2_ecos.json::biome_to_eco）必须等于物件所属生态，否则 skip=eco_mismatch；
+##   ② 落点在过渡带 band（boundary.prop_keepout_band_m）内 skip=transition_band（EcoRegistry 八向采样）；
+##   ③ 物件 ID 必须带本生态前缀（表侧约定，tests/eco_independence_test.gd 断言）。
+## 返回 {h, d, skip}（GDScript 整形按值传参，计数由调用方合并进 summary）
+func _spawn_eco_props(ppm: float) -> Dictionary:
+        var counts := {"h": 0, "d": 0, "skip": 0}
+        var t := GameTables.get_shared()
+        if not t.s2_ecos_enabled():
+                return counts
+        var ecos := t.s2_ecos_list()
+        for eco_key in ecos.keys():
+                var eco_id := String(eco_key)
+                var eco: Dictionary = ecos[eco_key] as Dictionary
+                var prefix := String(eco.get("prefix", ""))
+                var defs: Dictionary = eco.get("defaults", {}) as Dictionary
+                var plist: Array = eco.get("props", []) as Array
+                for pe in plist:
+                        var pd: Dictionary = pe as Dictionary
+                        var pid := String(pd.get("id", ""))
+                        var sub := String(pd.get("sub", ""))
+                        var pm: Array = pd.get("pos_m", []) as Array
+                        var def: Dictionary = (defs.get(sub, {}) as Dictionary) if defs.has(sub) else {}
+                        if def.is_empty() or pm.size() < 2 or pid == "" or not pid.begins_with(prefix):
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "no_default_or_bad_id_or_pos"})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        var pos := Vector2(float(pm[0]), float(pm[1])) * ppm
+                        var fp: Array = def.get("footprint_m", [1.0, 1.0]) as Array
+                        var fp_size := Vector2(float(fp[0]), float(fp[1])) * ppm
+                        var rect := Rect2(pos - fp_size * 0.5, fp_size)
+                        if rect.has_point(spawn_player) or rect.has_point(home_point):
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "anchor_overlap", "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)]})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        if api == null:
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "no_api"})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        var hit := EcoRegistry.eco_at(api, t, pos)
+                        if String(hit.get("eco_id", "")) != eco_id:
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "eco_mismatch", "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)]})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        if EcoRegistry.in_transition_band(api, t, pos):
+                                props_spawn_log.append({"op": "skip", "id": pid, "eco": eco_id, "reason": "transition_band", "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)]})
+                                counts["skip"] = int(counts["skip"]) + 1
+                                continue
+                        var harvestable := bool(def.get("harvestable", false))
+                        var blocking := bool(def.get("blocking", true))
+                        var o := WorldObject.new()
+                        add_child(o)
+                        o.setup_entity(pid, "resource" if harvestable else "prop", pos)
+                        if harvestable:
+                                o.configure(sub, _prop_remaining(sub), 0.0)
+                        else:
+                                o.configure(sub, 0, 0.0)
+                        var pcfg := {"harvestable": harvestable, "visual": def.get("visual", {}), "art": String(def.get("art", "")), "label": String(pd.get("label", ""))}
+                        o.configure_prop(pcfg)
+                        api.register(o)
+                        _objects[o.id] = o
+                        _prop_cfgs[o.id] = pcfg
+                        if blocking:
+                                props_grid.register_rect(rect)
+                                _attach_prop_body(o, fp_size)
+                        if harvestable:
+                                counts["h"] = int(counts["h"]) + 1
+                        else:
+                                counts["d"] = int(counts["d"]) + 1
+                        props_spawn_log.append({"op": "spawn", "id": pid, "sub": sub, "eco": eco_id, "harvestable": harvestable, "blocking": blocking, "pos": [snappedf(pos.x, 0.1), snappedf(pos.y, 0.1)], "footprint_px": [snappedf(fp_size.x, 0.1), snappedf(fp_size.y, 0.1)]})
+        return counts
 
 ## T-082（A-099-ENG §B）：blocking 物件挂 child StaticBody2D + RectangleShape2D（=footprint，贴地居中于脚底锚点，
 ## collision_layer=2）→ 玩家/搭子 move_and_slide() 物理撞墙被挡，替代手写 clamp/if 边界。
@@ -416,6 +501,142 @@ func props_info() -> Dictionary:
                 "rects": (props_grid.rect_count() if props_grid != null else 0),
                 "log": props_spawn_log.duplicate(true),
         }
+
+# ------------------------------------------------ LAW-1702 收口：walkmask mask bake（A-103-ENG）
+## walkmask blocked 格烘焙为物理碰撞体 —— 深水/不可走区域 StaticBody2D 物理挡墙，
+## player/partner 旧深水 HACK-WORKAROUND（9ed1e9b..84a1a16）按其四要素移除条件正式删除。
+## 口径：逐格判定与 walk_status_at 同源（块 walkmask 图 + connector 覆盖优先，connector 未覆盖/-1 回退块态）；
+## 只烘 WALK_BLOCKED（浅水仍 ×shallow_speed_mul 可走）；同行连续 blocked 合并横条 + 相邻行同宽条纵向合并压 shape 数；
+## fixture 档不烘（旧 clamp 口径零回归）。粒度/阈值全读表（walkmask_cell_px / walk_thresholds），零硬编码。
+
+var mask_bake_log: Array = []
+
+## mask bake 证据快照（测试/复核用）
+func mask_bake_info() -> Dictionary:
+        return {"log": mask_bake_log.duplicate(true)}
+
+func _spawn_walkmask_walls() -> void:
+        mask_bake_log.clear()
+        if api == null or not api.map_v1_active():
+                return
+        var t := GameTables.get_shared()
+        var r: Rect2 = t.map2_world_rect() if t.map_is_map2() else t.map_rect()
+        var cell := maxf(1.0, t.map_walkmask_cell_px())
+        var th_default: Dictionary = {"land_min": 250.0, "shallow_min": 64.0, "shallow_max": 192.0}
+        var th: Dictionary = t.map_walk_thresholds() if t.map_walk_thresholds().size() > 0 else th_default
+        # map2：块图 + 块阈值（walkmask_cell_px 取首个 present 块表值）；map1：单图
+        var imgs: Array = []   # [rect, Image, th]
+        if t.map_is_map2():
+                var tile: Vector2 = t.map2_tile_size()
+                for b in _map2_blocks:
+                        if not bool(b.get("present", false)):
+                                continue
+                        var col: int = int(b.get("col", 0))
+                        var row: int = int(b.get("row", 0))
+                        var pos := Vector2(float(col) * tile.x, float(row) * tile.y)
+                        cell = maxf(1.0, float(b.get("walkmask_cell_px", cell)))
+                        var bth: Dictionary = (b.get("walk_thresholds", {}) as Dictionary)
+                        imgs.append([Rect2(pos, tile), api.map2_block_walk_image(b), bth if bth.size() > 0 else th_default, true])
+                r = t.map2_world_rect()
+        else:
+                imgs.append([r, api.walkmask_image(), th, false])
+        var ms0 := Time.get_ticks_msec()
+        var conns: Array = t.map2_connectors() if t.map_is_map2() else []
+        var cols := int(ceil(r.size.x / cell))
+        var rows := int(ceil(r.size.y / cell))
+        var shapes: Array[Rect2] = []
+        var open: Dictionary = {}
+        var n_sampled := 0
+        var n_blocked := 0
+        for gy in rows:
+                var py := r.position.y + (float(gy) + 0.5) * cell
+                var runs: Array = []
+                var run_start := -1
+                for gx in cols + 1:
+                        var blocked := false
+                        if gx < cols:
+                                var p := Vector2(r.position.x + (float(gx) + 0.5) * cell, py)
+                                var st := -1   # -1 = blocked 回退待算；LAND/SHALLOW = 可走
+                                for c in conns:
+                                        if (c.get("rect", Rect2()) as Rect2).has_point(p):
+                                                st = _bake_conn_status(api.connector_walk_image(c), c, p)
+                                                break
+                                if st == -1:
+                                        for it in imgs:
+                                                var ir: Rect2 = it[0]
+                                                if not ir.has_point(p):
+                                                        continue
+                                                var img: Image = it[1]
+                                                if img == null:
+                                                        st = EntityAPI.WALK_BLOCKED if bool(it[3]) else EntityAPI.WALK_LAND   # map2 缺图=blocked / map1 缺图=land（与 walk_status_at 一致）
+                                                        break
+                                                var ith: Dictionary = it[2]
+                                                var lp := p - ir.position
+                                                var ix := clampi(int(floor(lp.x / cell)), 0, img.get_width() - 1)
+                                                var iy := clampi(int(floor(lp.y / cell)), 0, img.get_height() - 1)
+                                                var v := int(round(img.get_pixel(ix, iy).r * 255.0))
+                                                if v >= float(ith.get("land_min", 250.0)):
+                                                        st = EntityAPI.WALK_LAND
+                                                elif v >= float(ith.get("shallow_min", 64.0)) and v <= float(ith.get("shallow_max", 192.0)):
+                                                        st = EntityAPI.WALK_SHALLOW
+                                                break
+                                n_sampled += 1
+                                blocked = st == -1
+                                if blocked:
+                                        n_blocked += 1
+                        if blocked and run_start < 0:
+                                run_start = gx
+                        elif not blocked and run_start >= 0:
+                                runs.append(Vector2i(run_start, gx))
+                                run_start = -1
+                var next_open: Dictionary = {}
+                for run in runs:
+                        var key := "%d_%d" % [run.x, run.y]
+                        if open.has(key):
+                                var rc: Rect2 = open[key]
+                                rc.size.y += cell
+                                next_open[key] = rc
+                        else:
+                                next_open[key] = Rect2(Vector2(r.position.x + float(run.x) * cell, r.position.y + float(gy) * cell), Vector2(float(run.y - run.x) * cell, cell))
+                for k in open.keys():
+                        if not next_open.has(k):
+                                shapes.append(open[k])
+                open = next_open
+        for k in open.keys():
+                shapes.append(open[k])
+        if not shapes.is_empty():
+                var body := StaticBody2D.new()
+                body.name = "WalkmaskWall"
+                body.collision_layer = 2
+                body.collision_mask = 0
+                for rc in shapes:
+                        var cs := CollisionShape2D.new()
+                        var sh := RectangleShape2D.new()
+                        sh.size = rc.size
+                        cs.shape = sh
+                        cs.position = rc.get_center()
+                        body.add_child(cs)
+                add_child(body)
+        mask_bake_log.append({"op": "summary", "cell_px": cell, "cells": n_sampled, "blocked_cells": n_blocked, "shapes": shapes.size(), "ms": Time.get_ticks_msec() - ms0,
+                "rect": [snappedf(r.position.x, 0.1), snappedf(r.position.y, 0.1), snappedf(r.size.x, 0.1), snappedf(r.size.y, 0.1)]})
+
+## connector 覆盖格状态（与 EntityAPI._connector_walk_status 同口径）：LAND/SHALLOW；-1 = v==0 或出阈值/缺图 → 回退块态
+func _bake_conn_status(img: Image, conn: Dictionary, p: Vector2) -> int:
+        if img == null or not bool(conn.get("present", true)):
+                return -1
+        var rect: Rect2 = conn.get("rect", Rect2())
+        var ccell := maxi(1, int(conn.get("cell_px", 4)))
+        var local := p - rect.position
+        var gx := clampi(int(floor(local.x / float(ccell))), 0, img.get_width() - 1)
+        var gy := clampi(int(floor(local.y / float(ccell))), 0, img.get_height() - 1)
+        var v := int(round(img.get_pixel(gx, gy).r * 255.0))
+        if v == 0:
+                return -1
+        if v >= 250:
+                return EntityAPI.WALK_LAND
+        if v >= 64 and v <= 192:
+                return EntityAPI.WALK_SHALLOW
+        return -1
 
 ## F-13 重开一局：清掉已耗节点 / 已拾掉落 / 放置物 / 墓碑 / 流水，实体回开档布局（22）
 func reset_world() -> void:
@@ -519,7 +740,48 @@ func build(p_api: EntityAPI) -> void:
         _spawn_layout()
         _spawn_props()
         _spawn_world_walls()
+        _spawn_walkmask_walls()
+        _setup_tile_layers()
         queue_redraw()
+
+## T-090 P0：建立 TileMapLayer（Base + Dual 子层）并上屏；贴图/配置缺失则保持 _tile_enabled=false 回退 baked 大图
+func _setup_tile_layers() -> void:
+        _tile_enabled = false
+        _tile_base = null
+        _iso_mode = IsoView.is_active()
+        if _iso_mode:
+                # T-093 E1：iso 渲染壳由 main 的 IsoRender 建立（Ground=S2TileMapLayer 在 IsoRender 下），World 不再挂 TileBase
+                return
+        if not _map2:
+                return
+        var base := S2TileMapLayer.new()
+        add_child(base)
+        if not base.configure(map_rect):
+                remove_child(base)
+                base.queue_free()
+                return
+        _tile_base = base
+        _tile_enabled = true
+        queue_redraw()
+
+func tile_layer_info() -> Dictionary:
+        var out := {"enabled": false, "map2": _map2, "art_status": "", "tile_px": 0, "stats": {}, "nodes": []}
+        if _tile_base != null and _tile_enabled:
+                var inf := _tile_base.info()
+                out["enabled"] = bool(inf.get("enabled", false))
+                out["art_status"] = String(inf.get("art_status", ""))
+                out["tile_px"] = int(inf.get("tile_px", 0))
+                out["scope_rect"] = inf.get("scope_rect", [])
+                out["scope_cells"] = inf.get("scope_cells", [])
+                out["stats"] = inf.get("stats", {})
+                out["has_dual"] = bool(inf.get("has_dual", false))
+                out["nodes"] = [_tile_base.name]
+                if _tile_base.dual_layer != null:
+                        out["nodes"].append(_tile_base.dual_layer.name)
+        return out
+
+func _tile_active() -> bool:
+        return _tile_enabled and _tile_base != null and _tile_base.is_configured()
 
 func object_count() -> int:
         return _objects.size()
@@ -537,6 +799,10 @@ func _load_resource_cfg() -> void:
 
 ## 节点单次动作产出（key → 数量）
 func yield_for(sub: String) -> Dictionary:
+        # T-085 三生态：生态专属产出先查 s2_ecos.json::drops（独立 ID 域，不在旧资源表）
+        var eco_drop: Dictionary = GameTables.get_shared().s2_eco_yield_for(sub)
+        if not eco_drop.is_empty():
+                return eco_drop
         var nodes: Variant = resource_cfg.get("nodes", null)
         if typeof(nodes) == TYPE_DICTIONARY:
                 var n: Variant = (nodes as Dictionary).get(sub, null)
@@ -609,16 +875,32 @@ func apply_attack(entity_id: String, damage: float = 30.0) -> Dictionary:
                 o.hp = maxf(0.0, o.hp - damage)
                 if o.hp <= 0.0:
                         var txt := "攻击 %s（%s）击杀" % [o.label, o.id]
+                        _fx_feedback(o, true)
                         _deplete(o)
                         return {"ok": true, "event": "attack", "text": txt, "depleted": true}
+                _fx_feedback(o, false)
                 return {"ok": true, "event": "attack", "text": "攻击 %s（%s） HP %d→%d" % [o.label, o.id, int(before), int(o.hp)], "depleted": false}
         # 强制攻击资源：扣耐久（remaining 视为耐久）
         o.remaining -= 1
         if o.remaining <= 0:
                 var txt2 := "攻击（强攻）%s（%s）摧毁" % [o.label, o.id]
+                _fx_feedback(o, true)
                 _deplete(o)
                 return {"ok": true, "event": "attack", "text": txt2, "depleted": true}
+        _fx_feedback(o, false)
         return {"ok": true, "event": "attack", "text": "强攻 %s（%s），剩 %d" % [o.label, o.id, o.remaining], "depleted": false}
+
+## T-086 A-109-VFX 打击感实挂（闪白/顿帧/震动三件，读 s2_vfx.json::fx.hit，GameTables 方案 B 缺键回退不崩；
+## 击退参数表已就位 fx.hit.knockback_*，位移接线随物理 mover 批 3——已满足"至少两项"）
+func _fx_feedback(o: WorldObject, heavy: bool) -> void:
+        var fx: Node = get_node_or_null("/root/FXKit")
+        if fx == null:
+                return  # T-086 打回④：--script 回归模式 FXKit 缺席 → 特效整体优雅回退
+        var sp: CanvasItem = o._actor if o._actor != null else o._sprite
+        fx.flash(sp)
+        fx.hitstop(heavy)
+        var t: Variant = GameTables.get_shared().vfx_val(["fx", "hit", "shake_heavy_trauma" if heavy else "shake_light_trauma"])
+        fx.add_trauma(float(t) if t != null else 0.3)  # whitelist: 表缺键回退（shake_trauma 值域 0–1）
 
 ## 拾取（左键点物 / 空格 2m 内）→ 统一 bag 入口（满包：不静默丢失，实体留原地）
 ## WP9 批 2：loot_drop（墓碑）同入口 —— 多件 contents 一次性入包（先校验全部放得下，放不下的留在墓碑上不丢）
@@ -749,6 +1031,10 @@ func pending_regen() -> Array:
 func _draw_map2_blocks() -> void:
         var t := GameTables.get_shared()
         var tile := t.map2_tile_size()
+        # T-090 P0：tile 生效时 scope 内由 TileMapLayer 出地表，baked 大图只画 scope 外的四条带（无洞无缝）
+        var hole := Rect2()
+        if _tile_active():
+                hole = _tile_base.scope_rect
         for blk in _map2_blocks:
                 var col = blk.get("col", null)
                 var row = blk.get("row", null)
@@ -757,10 +1043,30 @@ func _draw_map2_blocks() -> void:
                 var rect := Rect2(float(col) * tile.x, float(row) * tile.y, tile.x, tile.y)
                 var tex := JintuArt.tex(String(blk.get("ground", "")))
                 if bool(blk.get("present", false)) and tex != null:
-                        draw_texture_rect(tex, rect, false)
+                        if hole.size.x > 0.0 and hole.size.y > 0.0 and rect.intersects(hole):
+                                _draw_tex_minus_rect(tex, rect, hole)
+                        else:
+                                draw_texture_rect(tex, rect, false)
                 else:
                         # 未到货 / 贴图缺失块 → 雾面灰紫占位填充
                         draw_rect(rect, Color(0.09, 0.08, 0.11))
+
+func _draw_tex_minus_rect(tex: Texture2D, rect: Rect2, hole: Rect2) -> void:
+        var cut := hole.intersection(rect)
+        if cut.size.x <= 0.0 or cut.size.y <= 0.0:
+                draw_texture_rect(tex, rect, false)
+                return
+        var strips: Array = [
+                Rect2(rect.position.x, rect.position.y, rect.size.x, cut.position.y - rect.position.y),
+                Rect2(rect.position.x, cut.end.y, rect.size.x, rect.end.y - cut.end.y),
+                Rect2(rect.position.x, cut.position.y, cut.position.x - rect.position.x, cut.size.y),
+                Rect2(cut.end.x, cut.position.y, rect.end.x - cut.end.x, cut.size.y),
+        ]
+        for s in strips:
+                var sr: Rect2 = s
+                if sr.size.x <= 0.0 or sr.size.y <= 0.0:
+                        continue
+                draw_texture_rect_region(tex, sr, Rect2(sr.position - rect.position, sr.size))
 
 func _draw_map2_seam() -> void:
         var t := GameTables.get_shared()
@@ -817,13 +1123,19 @@ func _draw_fog_band(band: Rect2, vertical: bool, band_px: int, peak: float, fc: 
                         draw_rect(Rect2(band.position.x, cy + d - step / 2.0, band.size.x, step), col)
 
 func _draw() -> void:
+        # T-093 E1：iso 渲染壳生效时，地表/雾带/connector/边界带/锚点全部由 IsoRender（等距坐标）负责；逻辑树不再自绘
+        if _iso_mode:
+                return
         # 地面：WP9a 地表底图层（config: s0_art_ground.json 的 mode/path/rect）
         #   tile   → 可平铺底图平铺填满（占位）
         #   single → 烘焙总图整张贴满（不重复）
         # 两者都先于框线/营地锚点/物件绘制；贴图缺失则退回 WP0 色块
-        draw_rect(Rect2(-4000, -4000, 9000, 9000), Color(0.075, 0.065, 0.06))
+        # T-090 P0：tile 生效时底图在 z=-1 的 TileMapLayer 上，World 自身大背景矩改画在 tile 层之下会遮住 tile → 跳过
+        if not _tile_active():
+                draw_rect(Rect2(-4000, -4000, 9000, 9000), Color(0.075, 0.065, 0.06))
         if _map2:
-                _draw_map2_blocks()
+                if not _tile_active():
+                        _draw_map2_blocks()
                 _draw_map2_seam()
                 _draw_map2_connectors()
                 _draw_world_edge_band()

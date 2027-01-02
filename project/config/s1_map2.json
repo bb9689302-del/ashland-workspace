@@ -93,6 +93,7 @@
     "camp": [1112, 660],
     "player_spawn": [1112, 576],
     "partner_spawn": [1076, 596],
+    "_t086_note": "T-086 采 A-109-PLAN 竖三带（wl x∈[0,40)）后出生/营地零搬迁：camp(34.75,20.6)/spawn(34.75,18)/partner(33.6,18.6) m 均 x<40 天然落废土荒原带；批 1 曾迁 SE scorch 块，与 A-109-PLAN 对表后回迁（差异说明见 A-110-ENG）；三生态区段字段=s2_ecos.json::zones",
     "iron_nodes": [
       { "id": "iron_node_myco_forest_01", "world_px": [2788, 820] },
       { "id": "iron_node_marsh_01", "world_px": [676, 1570] },

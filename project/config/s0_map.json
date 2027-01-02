@@ -32,6 +32,7 @@
       "safe": { "camp_build_radius_m": 8.0, "camp_settle_radius_m": 12.0, "guarantee_radius_m": 30.0 },
       "layout": "seeded",
       "camera_zoom": 1.2,
+      "camera_zoom_range": { "min": 0.6, "max": 2.0, "step_mult": 1.15, "_note": "T-086 host 21:32：滚轮缩放档位（0.6–2.0，每档 ×1.15），input_map 滚轮读写相机 zoom" },
       "_camera_note": "GLM 回执 A-069-GLM（2026-12-23，host 实机 11 条⑨拍板）：zoom 1.0→1.2；可视世界 ≈33.3×18.75m；click_align/pick/放置合法圈/Y-sort 全套回归在 1.2 下复跑（S0施工单批验收项）",
       "spawn": {
         "status": "planner_confirmed",
@@ -82,10 +83,11 @@
       "biome_tier": { "deep_water": 0, "shallow": 0, "camp_ground": 0, "mycelium_dense_a": 2, "mycelium_wet_b": 2, "scorched_open": 1, "open_transition": 1, "path": 0, "connector_deck": 0 },
       "_biome_note": "id8 connector_deck=A-078-GLM 裁定新增（LAW-1212 §6 登记）：栈道/堤道层，spawn/threat 权重 0（不撒点不刷怪不进夜袭出生位），禁建红区依据；map_v1/core 块 0–7 值不变。",
       "anchors": { "camp": [1112, 660], "player_spawn": [1112, 576], "partner_spawn": [1076, 596] },
-      "_anchors_note": "全量锚点（4 铁/3 entry/1 elite+营地三件）真源=s1_map2.json::anchors；连通实测 A-077 v1.1：579,399/579,399=100%，8/8 新锚点可达。",
+      "_anchors_note": "T-086 采 A-109-PLAN 竖三带零搬迁（真源=s1_map2.json::anchors 同步）；camp(34.75,20.6)m 等 x<40 天然落 wl 带；全量锚点（4 铁/3 entry/1 elite+营地三件）真源=s1_map2.json::anchors；连通实测 A-077 v1.1：579,399/579,399=100%，8/8 新锚点可达。",
       "safe": { "camp_build_radius_m": 8.0, "camp_settle_radius_m": 12.0, "guarantee_radius_m": 30.0 },
       "layout": "blocks",
       "camera_zoom": 1.2,
+      "camera_zoom_range": { "min": 0.6, "max": 2.0, "step_mult": 1.15, "_note": "T-086 host 21:32：滚轮缩放档位（0.6–2.0，每档 ×1.15），input_map 滚轮读写相机 zoom" },
       "spawn": {
         "status": "planner_confirmed",
         "_note": "RC2（2026-12-24）：MAP2 档核心块（块 0,0 = map_v1 原掩码 512×320）撒点沿用 map_v1 口径（A-074 追认表），biome_weights 追加第 9 类 id8 connector_deck = 0（栈道不撒点）；外三块（myco/marsh/scorch）不撒 tree/grass/rock，锈铁矿 4 点走 manifest iron_nodes_world_px 锚点（world.gd::layout_entries 追加）。",

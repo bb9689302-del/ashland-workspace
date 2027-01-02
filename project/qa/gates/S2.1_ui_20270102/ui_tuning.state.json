@@ -1,0 +1,63 @@
+{
+  "applied": [],
+  "fit_checks": {
+    "ok": true,
+    "out_of_bounds": [],
+    "viewport": [
+      1280,
+      720
+    ]
+  },
+  "hud_bars": {
+    "_count": 8,
+    "partner": [
+      "hp",
+      "hunger",
+      "stamina",
+      "temp"
+    ],
+    "player": [
+      "hp",
+      "hunger",
+      "stamina",
+      "temp"
+    ]
+  },
+  "overrides": {},
+  "page": "tuning",
+  "shot": {
+    "ok": true,
+    "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_20270102/ui_tuning.png",
+    "size": [
+      1280,
+      720
+    ]
+  },
+  "stack": [],
+  "stage_summary": {
+    "cols": 64,
+    "eco": {
+      "mu": 431,
+      "oa": 525,
+      "wl": 1604
+    },
+    "pool": {
+      "active": 92,
+      "active_per_key": {
+        "decal": 16,
+        "prop": 76
+      },
+      "created_total": 92,
+      "free_total": 0,
+      "overflow": 52,
+      "reused_total": 0
+    },
+    "rows": 40,
+    "seed": 20270102,
+    "walk": {
+      "blocked": 312,
+      "land": 1778,
+      "shallow": 470
+    }
+  }
+}

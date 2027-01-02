@@ -1,0 +1,43 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== S2.1 step1 world foundation ==
+  objects real=64 temp=26 decal=16 blocking=37 invalid=0
+  [PASS] G1 格网 cols/rows 非零（64×40）
+  [PASS] G2 land 全速 speed_mult=1.0
+  [PASS] G3 shallow 减速（0<mult<1）
+  [PASS] G4 blocked speed_mult=0 不可通行
+  [PASS] G5 同 seed 确定性：两次生成格网 kind/walk 一致
+  [PASS] G6 height 字段可查（≥0）
+  [PASS] G7 存在合法生成格（1675）
+  [PASS] G8 存在 blocking 占位物件
+  [PASS] G9 已占用 footprint 格阻挡（can_occupy=false）
+  [PASS] G10 沿边邻格可容纳 1×1 footprint（滑动不卡死）
+  [PASS] G11 存在非 blocking 占位物件
+  [PASS] G12 hit_shape 点选命中该非阻挡物件（命中=4）
+  [PASS] G13 非阻挡物件 footprint 不占地（命中≠阻挡）
+  [PASS] G14 物件层 y_sort_enabled=true
+  [PASS] G15 物件 anchor[1]=1.0（脚底锚点=碰撞=排序锚点）
+  [PASS] G16 物件节点原点落在脚底世界坐标
+  [PASS] O1 真实 props 已上屏（real=64 temp=26 decal=16）
+  [PASS] O2 全部 blocking 物件落点合法（无效 blocking=0）
+  [PASS] O3 物件落点 eco 与定义一致
+  [PASS] O4  blocking 物件未落 blocked 格
+  [PASS] O5 非阻挡/decal 不占 footprint
+  [PASS] O6 真实物件 art 贴图路径可解析
+  [PASS] O7 hit_shape 半径大于 footprint 半径（点选≠碰撞）
+  [PASS] G17 合法格全部可走/未占/可达（）
+  [PASS] G18 flood 连通域非空（2248 格）
+  [PASS] G19 blocked 格不在合法生成列
+  [PASS] P1 池活动节点=2
+  [PASS] P2 release 后 acquire 复用同一节点（非新建）
+  [PASS] P3 复用计数 ≥1（created=2 reused=1）
+  [PASS] P4 视野外 release_outside_view 回收 ≥1（2）
+  [PASS] P5 池上限从 config 读取（24）
+  [PASS] H1 状态四值键位（4）
+  [PASS] H2 技能库未接时 invoke_skill 返回 available=false
+  [PASS] H3 事件总线未注入时内部记录
+  [PASS] H4 兜底池未注入时 say 返回空、不依赖 AI
+  [PASS] H5 未注入事件实例（可测口径）
+  [PASS] L1 新 s2 源码零引用旧 walkmask/烘焙大图/旧图名（命中=[]）
+  [PASS] L2 工程无 .tres（命中=[]）
+== S2.1 step1 foundation: PASS 38 / FAIL 0 ==

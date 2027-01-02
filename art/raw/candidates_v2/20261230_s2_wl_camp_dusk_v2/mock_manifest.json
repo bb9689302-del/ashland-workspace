@@ -1,0 +1,303 @@
+{
+  "id": "wl_camp_dusk_visual_target_v2",
+  "task": "T-095 画面质量门；wl base v2 + decal 破界 + 营地道具/AO + 冷暖光影，离线一屏 mock（非引擎实机）",
+  "status": "offline_mock_v2_pending_host_and_DS; 仅证明美术合成方向，未改运行资产/配置，未 commit",
+  "resolution": [
+    1280,
+    720
+  ],
+  "zoom": 2,
+  "tile": [
+    48,
+    24
+  ],
+  "ground_method": "逐像素逆 iso 投影的不透明连续地面；8 近色 kind 仅导出供 DS 选种，mock 明暗用跨格连续 value-noise + 细颗粒，已弃用离散低频块/随机单格（iso 下成斜几何斑与小菱形点）",
+  "decal_method": "Gemini d431 材质照片按亮度阈值(smoothstep hi188/lo112)只取深色裂缝砖石锈迹，大羽化 + multiply 印地；暖沙照片底不归集为方块/圆晕；疏点 9 件",
+  "layers": [
+    "continuous_ground",
+    "value_noise_shade",
+    "fine_grain",
+    "trample_warm_stamp",
+    "luminance_multiply_decals",
+    "contact_AO",
+    "feet_Ysort",
+    "dusk_cold_grade",
+    "screen_warm_lights",
+    "radial_vignette",
+    "grain"
+  ],
+  "light_reference": {
+    "ambient_multiply": [
+      0.72,
+      0.74,
+      0.9
+    ],
+    "contrast": 1.1,
+    "brightness": -6,
+    "blue_offset": 8,
+    "campfire_outer": {
+      "blend": "screen",
+      "color": [
+        255,
+        158,
+        82
+      ],
+      "rx": 345,
+      "ry": 240,
+      "k": 0.85,
+      "power": 2.0
+    },
+    "campfire_core": {
+      "blend": "screen",
+      "color": [
+        255,
+        214,
+        150
+      ],
+      "rx": 150,
+      "ry": 108,
+      "k": 0.55,
+      "power": 1.7
+    },
+    "ground_pool": {
+      "blend": "screen",
+      "color": [
+        255,
+        132,
+        55
+      ],
+      "rx": 320,
+      "ry": 160,
+      "k": 0.5,
+      "power": 2.1
+    },
+    "stove": {
+      "blend": "screen",
+      "color": [
+        255,
+        140,
+        60
+      ],
+      "rx": 150,
+      "ry": 105,
+      "k": 0.45,
+      "power": 2.0
+    },
+    "vignette": {
+      "max_darken": 0.55,
+      "rn_center": 0.45,
+      "span": 0.8,
+      "power": 1.4
+    },
+    "grain_sigma": 1.8
+  },
+  "sources": {
+    "decals": "art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_d4318d6c40265155.png (4x4)",
+    "props": "art/raw/ref_desktop_20261229_night/doubao/豆包 (5).png stove/crate/workbench/brazier/cart (手工紧框+flood 去底)",
+    "player": "project/godot/assets/jintu/t086/player_walk_8dir_8x8.png 第一行第0帧；P0 占位，P2 八向/动作未开"
+  },
+  "known_gaps_next": [
+    "角色为 t086 单帧占位，精度/比例/动作流畅度不足；P2 八向与 6-8 帧动画未启动（host 令不提前开）",
+    "缺帐篷/简易掩体、风格岩、枯草等自由精灵与前景层次；wl 是否放发光大菌需 GLM 生态口径（醒目菌属 mu/oa）",
+    "道具自带中性灰接触影偏冷，需暖化/统一阴影色；AO 为离线模糊椭圆",
+    "连续噪声/decal 边缘 blend/PointLight2D/CanvasModulate/遮挡与法线/AO 需 DS 在 Godot 内复现并出实机截图，离线参数仅参考",
+    "oa/mu 地表、iso 16 件过渡×2 对、水岸、南缘 lip、连接器桥精灵未做；未改 s2_tiles.json，未跑引擎回归"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5528,
+      "sha256": "cb7f75d84ef1d0b89991f6f4394930c341bc5bd23a77063f3a625a0236cd5769"
+    },
+    {
+      "path": "atlas/iso_wl_ground_v2_8kinds.png",
+      "bytes": 2977,
+      "sha256": "621adb369216ab29c60c92c4527df0097d7bd481016ed35f5b214a823ef98f7a"
+    },
+    {
+      "path": "decals/decal_r1c1.png",
+      "bytes": 105865,
+      "sha256": "746b3208865690054a72f12a86743418bae37106b9df8ab55878baa51c157b65"
+    },
+    {
+      "path": "decals/decal_r1c2.png",
+      "bytes": 107981,
+      "sha256": "4393a779a004208a43c4480aad1b0207ac42bca981fe9e0e7ef4cebfaebfbc48"
+    },
+    {
+      "path": "decals/decal_r1c3.png",
+      "bytes": 106790,
+      "sha256": "921c3ec433e0f07962d749534ad795ddaff1f9842db6614470ca6be7331e999d"
+    },
+    {
+      "path": "decals/decal_r1c4.png",
+      "bytes": 101209,
+      "sha256": "9b20dac777489f3bc244b82476ed14bafc8eac04e3d98eeaa664fd8d6922e461"
+    },
+    {
+      "path": "decals/decal_r2c1.png",
+      "bytes": 100834,
+      "sha256": "bdba43c709686efe91ae8a4f8c6a866e4e4ce83a39e4cc5b9fa3270e7651be88"
+    },
+    {
+      "path": "decals/decal_r2c2.png",
+      "bytes": 102421,
+      "sha256": "1493a1fec78314f419c9e988d3d0a9631f522814f935f1c1436e4feff0dfcabd"
+    },
+    {
+      "path": "decals/decal_r2c3.png",
+      "bytes": 99474,
+      "sha256": "b18ef855517685552fda867f3d6f9a0783898906480dfbb2483617e9eb0bf9d5"
+    },
+    {
+      "path": "decals/decal_r2c4.png",
+      "bytes": 100164,
+      "sha256": "e36038ac8df4a230de4d58b403a289f47dc7e838ec08b40aa738bb166a596326"
+    },
+    {
+      "path": "decals/decal_r3c1.png",
+      "bytes": 106848,
+      "sha256": "63c930320494587ec1f52eedab892ba63199d77eb176d2c189b7a530cba1543e"
+    },
+    {
+      "path": "decals/decal_r3c2.png",
+      "bytes": 108234,
+      "sha256": "a2c2a7f06c8ec2768fe7e70be59ba2f67fdd756f927ad2f913610c764a958fe9"
+    },
+    {
+      "path": "decals/decal_r3c3.png",
+      "bytes": 119077,
+      "sha256": "d22cfe666bd12a11ec172640518de66eb15be3e919de7b63983c78a837104141"
+    },
+    {
+      "path": "decals/decal_r3c4.png",
+      "bytes": 109156,
+      "sha256": "78c2c909f8e6749306c504d894f223a49704354ffd5af2f83ba16743a891419f"
+    },
+    {
+      "path": "decals/decal_r4c1.png",
+      "bytes": 115294,
+      "sha256": "51e125c6bca32b24cf5798b8e7a11f5ee3ddb4eb95e913a617f70469730cb579"
+    },
+    {
+      "path": "decals/decal_r4c2.png",
+      "bytes": 102009,
+      "sha256": "f2a2f23430625a7d6497b672774fb1f42d28d5b2d83fadb0eddcc146345a00e9"
+    },
+    {
+      "path": "decals/decal_r4c3.png",
+      "bytes": 122630,
+      "sha256": "479b794df4afbf46d23b073542f62f10c62cf097c38f633e59c98a481feea155"
+    },
+    {
+      "path": "decals/decal_r4c4.png",
+      "bytes": 111787,
+      "sha256": "88fbe0ceaaf7f29fc36f3439a3dad4f1dd40970a10d86686adda6f62f3184b0c"
+    },
+    {
+      "path": "mock/wl_camp_dusk_mock_1280x720.png",
+      "bytes": 1507572,
+      "sha256": "0aad3cd070a77a06ecda39ff159abe4ed24c6bc7b4ec1396f1204dcea4adf17f"
+    },
+    {
+      "path": "mock/wl_camp_dusk_raw_1280x720.png",
+      "bytes": 1136042,
+      "sha256": "5829b8bfbfc94fb4a09fbfa4adec7d87605412976b049cda46ba6081930af589"
+    },
+    {
+      "path": "props/player_t086_f0.png",
+      "bytes": 365,
+      "sha256": "a2fc10656fb9d977ae8f00e696bdb550368afc417e0855a0ca5a3a55cc9de396"
+    },
+    {
+      "path": "props/prop_campfire_brazier.png",
+      "bytes": 401921,
+      "sha256": "4208df3a66e6b41a4aade06107a752c7f947f8bdeffed5e25c112215b69a78ac"
+    },
+    {
+      "path": "props/prop_cart_tool.png",
+      "bytes": 662684,
+      "sha256": "1690a89e7147ec61869a02e37e65d4d4d76de6fbc78f81f094716bf8a48306b1"
+    },
+    {
+      "path": "props/prop_crate_metal.png",
+      "bytes": 300461,
+      "sha256": "e62e6d51e9e37387942691209898f5101cb55f74f9ef3d16ce275ae49eb8e34e"
+    },
+    {
+      "path": "props/prop_stove_warm.png",
+      "bytes": 308321,
+      "sha256": "771a2743d4b13679c093792c2f232bf57ab8a11176570057d93c3ed610e76352"
+    },
+    {
+      "path": "props/prop_workbench.png",
+      "bytes": 417096,
+      "sha256": "e7cb2238bc1bc3f3bdd220c31ebbd24c93ccdc2f574c80f5fccf6125f7cd20f6"
+    },
+    {
+      "path": "qa/base_v2_continuous_1x.png",
+      "bytes": 898372,
+      "sha256": "a67d8c05e3ac876f04a031e6e40569a99cd6e30fb4cc841a7866cefe335c8abc"
+    },
+    {
+      "path": "qa/slice_decals.jpg",
+      "bytes": 254157,
+      "sha256": "af59f8a33796c4bd0eb8d8f60c95bb38d2c629022bc326cb4d3d7b5aec283705"
+    },
+    {
+      "path": "qa/slice_props.jpg",
+      "bytes": 115292,
+      "sha256": "2bfd60dcaa85fb2825bc3674c2e6328270f561fca698ce9e9a235f812a6a96e9"
+    },
+    {
+      "path": "tiles/wl01_drift.png",
+      "bytes": 1952,
+      "sha256": "c0512c5c432ca55509323efc92351821fef87c1d600b68cbe66c906c6d1d78a7"
+    },
+    {
+      "path": "tiles/wl02_packed.png",
+      "bytes": 1952,
+      "sha256": "17ae8238fb216cefad2167436ee4578bcfe13ac68a03e07a0124efca913a8fba"
+    },
+    {
+      "path": "tiles/wl03_gravel.png",
+      "bytes": 1952,
+      "sha256": "65beb090eb1cf38fa5604994c7bd4207cd26127b878446df98cb2c9d81bbb961"
+    },
+    {
+      "path": "tiles/wl04_hardpan.png",
+      "bytes": 1952,
+      "sha256": "095c7c66d6c3e9151ddbf96afd574da9072154aab976ab9e9e0381d5a8a9dc04"
+    },
+    {
+      "path": "tiles/wl05_dust.png",
+      "bytes": 1952,
+      "sha256": "735d5c3aefb5128c71e8d2a3e18ac814d7a4d27f820b8e3190dd2c6a558fabfb"
+    },
+    {
+      "path": "tiles/wl06_gravel2.png",
+      "bytes": 1952,
+      "sha256": "95826609ee817d0e49df66516eb16096a99433e3e140c758ff2df16abe627717"
+    },
+    {
+      "path": "tiles/wl07_warmsand.png",
+      "bytes": 1952,
+      "sha256": "50bb1967e0aeadb9f97e623405343cce760275ba498a0e7c76db355ac8fbe643"
+    },
+    {
+      "path": "tiles/wl08_rustdust.png",
+      "bytes": 1952,
+      "sha256": "8c2b76cfdb7723bb3dbaefd6320a06d8de0b47bde3fc96c20c9aafd3c3383f2b"
+    },
+    {
+      "path": "tools/build_camp_mock.py",
+      "bytes": 16220,
+      "sha256": "fdd60e10a77c63436422fa7e6665114f416c4dc8b0a0cb239bc1872fccb68cad"
+    },
+    {
+      "path": "tools/slice_assets.py",
+      "bytes": 5982,
+      "sha256": "3505951c2d358503c315cba2c822c115552be6f8fc18734dd54b3155d2be04c5"
+    }
+  ]
+}

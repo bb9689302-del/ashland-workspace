@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "note": "S2.1 全新 UI 全部可见文案真源；代码不写中文文案字面量。缺键由 tokens.txt 返回 ⟨miss:key⟩ 并 push_warning。",
+  "title": {
+    "title": "烬土 Ashland",
+    "subtitle": "灰紫污染菌海 · 断代工业 · 残火暖光",
+    "version_chip": "S2.1 · 步1 世界地基",
+    "btn_enter": "进入荒原",
+    "btn_persona": "搭子角色设定",
+    "btn_api": "API 配置",
+    "btn_quit": "退出"
+  },
+  "common": {
+    "back": "返回",
+    "close": "关闭",
+    "confirm": "确认并保存",
+    "reset_defaults": "恢复默认",
+    "clear_key": "清除 Key",
+    "menu": "菜单 Esc",
+    "placeholder_chip": "占位数据 · 步7接四值同表",
+    "decal_layer_note": "视觉装饰层，不参与碰撞"
+  },
+  "pause": {
+    "title": "暂停菜单",
+    "continue": "继续",
+    "persona": "搭子角色设定",
+    "api": "API 配置",
+    "back_to_menu": "返回主菜单",
+    "quit": "退出"
+  },
+  "api": {
+    "title": "API 配置",
+    "provider": "Provider",
+    "base_url": "Base URL",
+    "api_key": "API Key",
+    "key_set": "已存 sk-****末4位",
+    "key_unset": "未设置（仅 user:// 本地保存）",
+    "model": "模型",
+    "model_custom": "手填 model id",
+    "timeout_ms": "超时 (ms)",
+    "effective": "当前生效：{provider} / {model}",
+    "test_conn": "测试连接",
+    "save": "保存并生效",
+    "free_quota_note": "免费额度以方舟控制台为准；Model ID 带后缀请用手填 model id",
+    "status_ok": "连接成功",
+    "status_fail": "连接失败：",
+    "status_idle": "尚未测试",
+    "ledger_title": "Token 流水",
+    "ledger_session": "会话汇总",
+    "ledger_today": "本日汇总",
+    "ledger_cols": ["时间", "Provider", "模型", "结果", "tok in+out=total", "耗时"],
+    "ledger_empty": "暂无流水",
+    "mask_hint": "Key 仅写入本地 user://，不进仓库 / 日志 / 流水"
+  },
+  "persona": {
+    "title": "搭子角色设定",
+    "persona_group": "核心人设",
+    "skin_group": "形象",
+    "preview": "预览",
+    "partner_name": "角色名",
+    "name_placeholder": "给搭子起个名字",
+    "name_max_hint": "名字长度上限见配置",
+    "fairness_title": "公平性口径（LAW-1210）",
+    "fairness_body": "搭子与玩家同表四值：会饿、会冷、会死，不做无敌宠物；要的是活人感与双向守护，不是无敌跟班。",
+    "channel_note": "言行通道：待接角色卡提示词（pending_card_prompt），当前人设/形象选择先入存档，通道接通后生效。",
+    "saved_toast": "搭子设定已保存",
+    "skin_label": {
+      "archivist": "档案 / 知识管理",
+      "scout": "侦察 / 搜索",
+      "mechanic": "机械 / 拆解",
+      "crafter": "制造 / 后勤",
+      "explorer": "探索 / 探测",
+      "botanist": "采集 / 种植",
+      "survivalist": "生存 / 全能"
+    }
+  },
+  "tuning": {
+    "title": "全局调参（仅调试）",
+    "hint": "覆写只写内存 / user://，不改仓库 config 真源；步7 接线项标注「步7」。",
+    "group_world": "世界生成",
+    "group_live": "实时表现",
+    "group_reserved": "步7预留（步7接线）",
+    "override_chip": "覆写",
+    "reserved_chip": "步7",
+    "reserved_pending": "步7接线后取值",
+    "row_reset": "还原",
+    "close": "关闭",
+    "reset_all": "全部恢复默认（清 user:// 覆写）",
+    "footer_note": "只写内存 / user://，不改仓库 config 真源；仅调试可见",
+    "apply_regen": "应用并重建世界",
+    "regroup_tooltip": "世界生成项松手后重建"
+  },
+  "hud": {
+    "player": "玩家",
+    "partner": "搭子",
+    "clock_day": "第 {day} 日",
+    "clock_seg": "时段",
+    "clock_full": "第 {day} 日 · {seg}（占位）",
+    "hint_enter": "已进入荒原：WASD/方向键平移，滚轮缩放，Esc 打开菜单",
+    "hint_saved": "搭子设定已保存",
+    "hint_tuning": "已按覆写参数重建世界",
+    "hint_placeholder": "四值为占位数据，步7接同表"
+  },
+  "toast": {
+    "default": "提示"
+  },
+  "keys": {
+    "hp": "生命",
+    "hunger": "饱食",
+    "stamina": "体力",
+    "temp": "体温"
+  }
+}

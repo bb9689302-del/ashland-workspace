@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "note": "S2.1 新主壳 s2_app 配置真源；窗口/镜头/渲染/占位/API/搭子/调参入口参数。",
+  "window_title": "烬土 Ashland · S2.1",
+  "start_screen": "title",
+  "window": {
+    "w": 1280,
+    "h": 720,
+    "min_w": 1152,
+    "min_h": 648,
+    "fit_to_screen": true
+  },
+  "camera": {
+    "zoom": 1.0,
+    "zoom_min": 0.4,
+    "zoom_max": 2.4,
+    "zoom_step": 0.1,
+    "pan_speed": 320,
+    "focus": "anchor"
+  },
+  "render": { "max_fps": 60 },
+  "placeholders": {
+    "player": { "color": "#E8C86A", "radius": 12, "label": "玩家（占位）", "label_key": "hud.player" },
+    "partner": { "color": "#7FC8D8", "radius": 12, "label": "搭子（占位）", "label_key": "hud.partner" },
+    "positions": { "player": "anchor_cell", "partner": "camp_cell" },
+    "note": "玩家/搭子为占位标记，步6 真八向到件替换；不冒充真帧"
+  },
+  "hud": {
+    "placeholder_values": {
+      "hp": 72.0,
+      "hunger": 64.0,
+      "stamina": 80.0,
+      "temp": 36.2
+    },
+    "placeholder": true,
+    "note": "四值为占位数据，步7 接入同表四值；HUD 显式标注"
+  },
+  "api": {
+    "user_override_path": "user://model_provider.json",
+    "ledger_path": "user://token_ledger.jsonl",
+    "test_timeout_ms": 30000
+  },
+  "companion": {
+    "save_section": "s2_preset",
+    "default_skin": "survivalist",
+    "default_persona": "persona_generic",
+    "name_max": 8,
+    "channel_note_key": "persona.channel_note"
+  },
+  "tuning": {
+    "user_ui_state": "user://s2_tuning_ui.json",
+    "debug_only": true,
+    "keycode": "F9"
+  }
+}

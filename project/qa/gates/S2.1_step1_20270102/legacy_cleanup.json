@@ -1,0 +1,925 @@
+{
+ "schema_version": 1,
+ "stage": "S2.1 step1",
+ "note": "#8 旧件清退登记：只读扫描；被运行时代码/配置引用的标暂留待替换，不裸删；零引用旧烘焙/掩码/过渡件列待后续步清。新 s2 地基零引用下列旧件。本步未做物理隔离移动。",
+ "items": [
+  {
+   "kind": "config_table",
+   "path": "project/config/map2_blocks_manifest.json",
+   "references": [
+    "systems/game_tables.gd",
+    "config/map2_blocks_manifest.json",
+    "config/s0_map.json",
+    "config/s1_map2.json",
+    "config/s2_ecos.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/map2_connectors.json",
+   "references": [
+    "systems/entity_api.gd",
+    "systems/game_tables.gd",
+    "systems/world.gd",
+    "tests/map1_profile_test.gd",
+    "tests/map2_connectivity_test.gd",
+    "tests/map2_world_test.gd",
+    "config/asset_sources.json",
+    "config/map2_connectors.json",
+    "config/s0_map.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_art_ground.json",
+   "references": [
+    "main.gd",
+    "systems/world.gd",
+    "tests/map1_profile_test.gd",
+    "tests/wp9a_art_test.gd",
+    "ui/night_overlay.gd",
+    "config/asset_sources.json",
+    "config/s0_map.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_events.json",
+   "references": [
+    "tests/wp9_batch3_test.gd",
+    "config/event_v0.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_exec_rules.json",
+   "references": [
+    "systems/game_tables.gd",
+    "systems/macro_runner.gd",
+    "systems/threat_ai.gd",
+    "tests/data_separation_test.gd",
+    "tests/map1_profile_test.gd",
+    "tests/s0_partner_behavior_test.gd",
+    "tests/s1_world_test.gd",
+    "tests/tuning_panel_test.gd"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_items.json",
+   "references": [
+    "main.gd",
+    "bridge/model_gateway.gd",
+    "systems/bag_model.gd",
+    "systems/game_tables.gd",
+    "systems/macro_runner.gd",
+    "systems/world.gd",
+    "tests/data_separation_test.gd",
+    "tests/s0_partner_behavior_test.gd",
+    "tests/s1_world_test.gd",
+    "tests/wp6_5_ai_ops_test.gd",
+    "tests/wp9_batch3_test.gd",
+    "ui/night_overlay.gd",
+    "config/hardcode_whitelist.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_map.json",
+   "references": [
+    "main.gd",
+    "systems/event_v0.gd",
+    "systems/game_tables.gd",
+    "systems/input_map.gd",
+    "systems/macro_runner.gd",
+    "systems/map1_spawner.gd",
+    "systems/threat_ai.gd",
+    "systems/world.gd",
+    "tests/map1_camera_test.gd",
+    "tests/map1_profile_test.gd",
+    "tests/map1_spawn_test.gd",
+    "tests/s1_world_test.gd",
+    "config/hardcode_whitelist.json",
+    "config/s1_map2.json",
+    "config/s1_raid.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_partner.json",
+   "references": [
+    "main.gd",
+    "entities/partner.gd",
+    "systems/game_tables.gd",
+    "systems/macro_runner.gd",
+    "tests/data_separation_test.gd",
+    "tests/map1_profile_test.gd",
+    "tests/s0_partner_behavior_test.gd",
+    "tests/s1_world_test.gd",
+    "tests/wp6_5_ai_ops_test.gd",
+    "tests/wp7_direct_test.gd",
+    "tests/wp9_batch3_test.gd",
+    "config/hardcode_whitelist.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_recipes.json",
+   "references": [
+    "main.gd",
+    "systems/crafting.gd",
+    "tests/s1_crafting_test.gd",
+    "tests/wp9_batch2_test.gd",
+    "config/s1_buildings_runtime.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_resource_nodes.json",
+   "references": [
+    "systems/game_tables.gd",
+    "systems/input_map.gd",
+    "systems/macro_runner.gd",
+    "systems/map1_spawner.gd",
+    "systems/world.gd",
+    "tests/data_separation_test.gd",
+    "tests/map1_spawn_test.gd",
+    "tests/s0_partner_behavior_test.gd",
+    "tests/s1_world_test.gd",
+    "config/hardcode_whitelist.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_status.json",
+   "references": [
+    "main.gd",
+    "entities/partner.gd",
+    "entities/player.gd",
+    "systems/ai_ops.gd",
+    "systems/game_tables.gd",
+    "systems/input_map.gd",
+    "systems/macro_runner.gd",
+    "systems/status_ticker.gd",
+    "systems/threat_ai.gd",
+    "systems/tuning_overrides.gd",
+    "systems/world.gd",
+    "tests/data_separation_test.gd",
+    "tests/map1_walk_test.gd",
+    "tests/s0_partner_behavior_test.gd",
+    "tests/s1_world_test.gd",
+    "tests/tuning_panel_test.gd",
+    "tests/wp6_5_ai_ops_test.gd",
+    "tests/wp9_batch3_test.gd",
+    "ui/ai_ops_window.gd",
+    "ui/hud.gd",
+    "ui/tuning_panel.gd",
+    "config/hardcode_whitelist.json",
+    "config/s0_partner.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_threat.json",
+   "references": [
+    "main.gd",
+    "systems/game_tables.gd",
+    "systems/input_map.gd",
+    "systems/macro_runner.gd",
+    "systems/threat_ai.gd",
+    "tests/data_separation_test.gd",
+    "tests/map1_threat_test.gd",
+    "tests/s0_partner_behavior_test.gd",
+    "tests/s1_world_test.gd",
+    "tests/tuning_panel_test.gd",
+    "tests/wp6_5_ai_ops_test.gd",
+    "tests/wp9a_dryrun.gd",
+    "tests/wp9_batch2_test.gd",
+    "ui/tuning_panel.gd",
+    "config/hardcode_whitelist.json",
+    "config/s0_status.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s0_world.json",
+   "references": [
+    "systems/death_manager.gd",
+    "systems/game_tables.gd",
+    "systems/world.gd",
+    "tests/data_separation_test.gd",
+    "tests/map1_profile_test.gd",
+    "tests/s0_partner_behavior_test.gd",
+    "tests/s1_world_test.gd",
+    "config/hardcode_whitelist.json",
+    "config/s0_art_ground.json",
+    "config/s0_map.json",
+    "config/s0_resource_nodes.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s1_aliveness.json",
+   "references": [
+    "main.gd",
+    "bridge/model_gateway.gd",
+    "systems/aliveness.gd",
+    "systems/dialogue_context.gd",
+    "tests/wp8_aliveness_test.gd",
+    "config/hardcode_whitelist.json",
+    "config/s2_weather.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s1_buildings.json",
+   "references": [
+    "main.gd",
+    "entities/partner.gd",
+    "systems/crafting.gd",
+    "systems/event_bus_v1.gd",
+    "systems/game_tables.gd",
+    "systems/raid_scheduler.gd",
+    "systems/watch_duty.gd",
+    "tests/s1_crafting_test.gd",
+    "config/hardcode_whitelist.json",
+    "config/macros.json",
+    "config/s1_buildings_runtime.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s1_buildings_runtime.json",
+   "references": [
+    "systems/crafting.gd",
+    "systems/event_bus_v1.gd",
+    "systems/game_tables.gd",
+    "systems/raid_scheduler.gd",
+    "systems/watch_duty.gd",
+    "tests/s1_crafting_test.gd",
+    "config/hardcode_whitelist.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s1_map2.json",
+   "references": [
+    "systems/eco_registry.gd",
+    "systems/game_tables.gd",
+    "systems/world.gd",
+    "tests/eco_independence_test.gd",
+    "tests/map1_profile_test.gd",
+    "config/asset_sources.json",
+    "config/s0_map.json",
+    "config/s2_ecos.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s1_mood.json",
+   "references": [
+    "main.gd",
+    "entities/partner.gd",
+    "systems/game_tables.gd",
+    "systems/mood_fx.gd",
+    "systems/sfx_player.gd",
+    "tests/s1_close_test.gd",
+    "tests/s1_mood_bus_test.gd",
+    "tests/s1_wire_test.gd",
+    "config/asset_sources.json",
+    "config/hardcode_whitelist.json",
+    "config/s1_buildings_runtime.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s1_raid.json",
+   "references": [
+    "main.gd",
+    "systems/event_bus_v1.gd",
+    "systems/game_tables.gd",
+    "systems/raid_scheduler.gd",
+    "systems/sfx_player.gd",
+    "systems/threat_ai.gd",
+    "systems/watch_duty.gd",
+    "systems/world_life.gd",
+    "tests/map1_profile_test.gd",
+    "tests/s1_raid_test.gd",
+    "tests/s1_world_test.gd",
+    "tests/tuning_panel_test.gd",
+    "ui/tuning_panel.gd",
+    "config/hardcode_whitelist.json",
+    "config/s1_buildings.json",
+    "config/s1_buildings_runtime.json",
+    "config/s1_world_runtime.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s1_visual.json",
+   "references": [
+    "main.gd",
+    "systems/game_tables.gd",
+    "systems/jintu_actor_sprite.gd",
+    "systems/outline_fx.gd",
+    "systems/persona_state.gd",
+    "systems/world.gd",
+    "tests/chat_input_test.gd",
+    "tests/s1_visual_test.gd",
+    "tests/s1_world_test.gd",
+    "tests/wp9_batch3_test.gd",
+    "ui/chat_input_ui.gd",
+    "ui/hud.gd",
+    "config/hardcode_whitelist.json",
+    "config/s1_world_runtime.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s1_world.json",
+   "references": [
+    "main.gd",
+    "entities/partner_micro.gd",
+    "systems/crafting.gd",
+    "systems/game_tables.gd",
+    "systems/threat_ai.gd",
+    "systems/world.gd",
+    "systems/world_life.gd",
+    "tests/map1_profile_test.gd",
+    "tests/map1_spawn_test.gd",
+    "tests/s1_crafting_test.gd",
+    "tests/s1_world_test.gd",
+    "tests/threat_spawn_map2_test.gd",
+    "tests/tuning_panel_test.gd",
+    "ui/tuning_panel.gd",
+    "config/hardcode_whitelist.json",
+    "config/s0_map.json",
+    "config/s1_buildings_runtime.json",
+    "config/s1_world_runtime.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "config_table",
+   "path": "project/config/s1_world_runtime.json",
+   "references": [
+    "main.gd",
+    "entities/partner_micro.gd",
+    "systems/game_tables.gd",
+    "systems/world.gd",
+    "systems/world_life.gd",
+    "tests/s1_world_test.gd",
+    "tests/tuning_panel_test.gd",
+    "ui/tuning_panel.gd",
+    "config/hardcode_whitelist.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map/map1_biome_mask_512x320.png",
+   "references": [
+    "tests/map1_profile_test.gd",
+    "tests/s2_intake_assets_test.gd",
+    "config/map2_blocks_manifest.json",
+    "config/s0_map.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map/map1_biome_mask_512x320.png.import",
+   "references": [
+    "tests/map1_profile_test.gd",
+    "tests/s2_intake_assets_test.gd",
+    "config/map2_blocks_manifest.json",
+    "config/s0_map.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map/map1_ground_baked_2048x1280.png",
+   "references": [
+    "tests/map1_profile_test.gd",
+    "config/map2_blocks_manifest.json",
+    "config/s0_map.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map/map1_ground_baked_2048x1280.png.import",
+   "references": [
+    "tests/map1_profile_test.gd",
+    "config/map2_blocks_manifest.json",
+    "config/s0_map.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map/map1_walkmask_512x320.png",
+   "references": [
+    "systems/entity_api.gd",
+    "tests/map1_profile_test.gd",
+    "tests/s2_intake_assets_test.gd",
+    "config/map2_blocks_manifest.json",
+    "config/s0_map.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map/map1_walkmask_512x320.png.import",
+   "references": [
+    "systems/entity_api.gd",
+    "tests/map1_profile_test.gd",
+    "tests/s2_intake_assets_test.gd",
+    "config/map2_blocks_manifest.json",
+    "config/s0_map.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/marsh_biome_mask_512x320.png",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/marsh_biome_mask_512x320.png.import",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/marsh_ground_baked_2048x1280.png",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/marsh_ground_baked_2048x1280.png.import",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/marsh_walkmask_512x320.png",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/marsh_walkmask_512x320.png.import",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/myco_forest_biome_mask_512x320.png",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/myco_forest_biome_mask_512x320.png.import",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/myco_forest_ground_baked_2048x1280.png",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/myco_forest_ground_baked_2048x1280.png.import",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/myco_forest_walkmask_512x320.png",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/myco_forest_walkmask_512x320.png.import",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/scorch_waste_biome_mask_512x320.png",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/scorch_waste_biome_mask_512x320.png.import",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/scorch_waste_ground_baked_2048x1280.png",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/scorch_waste_ground_baked_2048x1280.png.import",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/scorch_waste_walkmask_512x320.png",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/scorch_waste_walkmask_512x320.png.import",
+   "references": [
+    "tests/s2_intake_assets_test.gd",
+    "config/asset_sources.json",
+    "config/map2_blocks_manifest.json",
+    "config/s1_map2.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_east_ferry_walkmask.png",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_east_ferry_walkmask.png.import",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_biome.png",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_biome.png.import",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_ground.png",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_ground.png.import",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_walkmask.png",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_walkmask.png.import",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_south_causeway_walkmask.png",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/map2/connectors/conn_south_causeway_walkmask.png.import",
+   "references": [
+    "config/asset_sources.json",
+    "config/map2_connectors.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/terrain/ground_camp_trampled_512.png",
+   "references": [
+    "systems/jintu_art.gd",
+    "systems/world.gd",
+    "tests/wp9a_art_test.gd",
+    "config/asset_sources.json",
+    "config/s0_art_ground.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/terrain/ground_camp_trampled_512.png.import",
+   "references": [
+    "systems/jintu_art.gd",
+    "config/asset_sources.json",
+    "config/s0_art_ground.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/terrain/wp9a_camp_baked_1216x520.png",
+   "references": [
+    "systems/jintu_art.gd",
+    "tests/map1_profile_test.gd",
+    "tests/wp9a_art_test.gd",
+    "config/asset_sources.json",
+    "config/s0_art_ground.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/terrain/wp9a_camp_baked_1216x520.png.import",
+   "references": [
+    "systems/jintu_art.gd",
+    "tests/map1_profile_test.gd",
+    "tests/wp9a_art_test.gd",
+    "config/asset_sources.json",
+    "config/s0_art_ground.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/mu_ground.png",
+   "references": [
+    "config/s2_tiles.json",
+    "config/s2_world_grid.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/mu_ground.png.import",
+   "references": [
+    "config/s2_tiles.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/mu_trans.png",
+   "references": [],
+   "disposition": "待后续步清"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/mu_trans.png.import",
+   "references": [],
+   "disposition": "待后续步清"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/oa_ground.png",
+   "references": [
+    "config/s2_tiles.json",
+    "config/s2_world_grid.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/oa_ground.png.import",
+   "references": [
+    "config/s2_tiles.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/oa_trans.png",
+   "references": [
+    "tests/tile_map_test.gd"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/oa_trans.png.import",
+   "references": [],
+   "disposition": "待后续步清"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/wl_ground.png",
+   "references": [
+    "config/s2_tiles.json",
+    "config/s2_world_grid.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/wl_ground.png.import",
+   "references": [
+    "config/s2_tiles.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/iso/iso_mu_ground.png",
+   "references": [
+    "config/s2_tiles.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/iso/iso_mu_ground.png.import",
+   "references": [
+    "config/s2_tiles.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/iso/iso_oa_ground.png",
+   "references": [
+    "config/s2_tiles.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/iso/iso_oa_ground.png.import",
+   "references": [
+    "config/s2_tiles.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/iso/iso_wl_ground.png",
+   "references": [
+    "config/s2_tiles.json"
+   ],
+   "disposition": "暂留待替换"
+  },
+  {
+   "kind": "legacy_art",
+   "path": "project/godot/assets/jintu/tiles/iso/iso_wl_ground.png.import",
+   "references": [
+    "config/s2_tiles.json"
+   ],
+   "disposition": "暂留待替换"
+  }
+ ]
+}

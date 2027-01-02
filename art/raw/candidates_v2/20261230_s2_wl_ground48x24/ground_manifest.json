@@ -1,0 +1,278 @@
+{
+  "id": "wl_ground_48x24_craft_v1",
+  "task": "T-093/R-086 + T-094 后 host 令：P0 wl 48x24 8-kinds 工艺样",
+  "status": "craft_sample_v1_pending_host_DS",
+  "eco": "wl",
+  "geometry": {
+    "tile_w": 48,
+    "tile_h": 24,
+    "shape": "iso_diamond_2to1_DIAMOND_DOWN",
+    "atlas": "single_row_8_frames_384x24",
+    "ground_cols_suggest": 8,
+    "alpha": "diamond_opaque_rect_corners_zero; no inner edge feather"
+  },
+  "source": {
+    "path": "source/Gemini_Generated_Image_d4318d6c40265155.jpeg",
+    "orig_path": "D:\\GameDev\\project\\ashland-s2\\art\\raw\\ref_desktop_20261229_night\\gemini_new\\Gemini_Generated_Image_d4318d6c40265155.jpeg",
+    "sha256": "bcc7b8d563b2bd0a361ca8cad2b8a4a8c2e1aa706232f9b07a62b1a9c5c8659d",
+    "note": "Gemini d4318d6c 2x2 wl 满铺材质板；强 motif 留 decal"
+  },
+  "pipeline": "crop_homogeneous_box -> low-block/mid/high-frequency recombine -> mean-align -> periodic wrap -> iso UV bilinear -> SSAA down",
+  "kinds": [
+    {
+      "id": "wl01_drift",
+      "label_cn": "风蚀流沙",
+      "source_box_norm": [
+        0.03,
+        0.04,
+        0.28,
+        0.28
+      ],
+      "blocks": 10,
+      "detail_gain": 0.85,
+      "target_mean": [
+        206,
+        170,
+        116
+      ],
+      "mean_match": 0.18,
+      "tile": "tiles\\wl01_drift.png"
+    },
+    {
+      "id": "wl02_packed",
+      "label_cn": "压实沙泥",
+      "source_box_norm": [
+        0.3,
+        0.58,
+        0.48,
+        0.8
+      ],
+      "blocks": 8,
+      "detail_gain": 0.7,
+      "target_mean": [
+        192,
+        154,
+        102
+      ],
+      "mean_match": 0.16,
+      "tile": "tiles\\wl02_packed.png"
+    },
+    {
+      "id": "wl03_gravel",
+      "label_cn": "细砾沙",
+      "source_box_norm": [
+        0.6,
+        0.34,
+        0.78,
+        0.49
+      ],
+      "blocks": 12,
+      "detail_gain": 1.05,
+      "target_mean": [
+        178,
+        144,
+        104
+      ],
+      "mean_match": 0.16,
+      "tile": "tiles\\wl03_gravel.png"
+    },
+    {
+      "id": "wl04_hardpan",
+      "label_cn": "干硬龟壳土",
+      "source_box_norm": [
+        0.55,
+        0.045,
+        0.74,
+        0.21
+      ],
+      "blocks": 10,
+      "detail_gain": 0.7,
+      "target_mean": [
+        164,
+        140,
+        114
+      ],
+      "mean_match": 0.16,
+      "tile": "tiles\\wl04_hardpan.png"
+    },
+    {
+      "id": "wl05_concrete",
+      "label_cn": "沙化混凝土",
+      "source_box_norm": [
+        0.8,
+        0.05,
+        0.975,
+        0.23
+      ],
+      "blocks": 10,
+      "detail_gain": 0.65,
+      "target_mean": [
+        162,
+        146,
+        128
+      ],
+      "mean_match": 0.14,
+      "tile": "tiles\\wl05_concrete.png"
+    },
+    {
+      "id": "wl06_scorch",
+      "label_cn": "焦砾锈土",
+      "source_box_norm": [
+        0.8,
+        0.54,
+        0.98,
+        0.7
+      ],
+      "blocks": 12,
+      "detail_gain": 1.0,
+      "target_mean": [
+        134,
+        116,
+        100
+      ],
+      "mean_match": 0.2,
+      "tile": "tiles\\wl06_scorch.png"
+    },
+    {
+      "id": "wl07_redrock",
+      "label_cn": "赤岩风化沙",
+      "source_box_norm": [
+        0.05,
+        0.55,
+        0.28,
+        0.78
+      ],
+      "blocks": 10,
+      "detail_gain": 0.85,
+      "target_mean": [
+        174,
+        118,
+        84
+      ],
+      "mean_match": 0.18,
+      "tile": "tiles\\wl07_redrock.png"
+    },
+    {
+      "id": "wl08_rustsand",
+      "label_cn": "锈染沙砾",
+      "source_box_norm": [
+        0.68,
+        0.82,
+        0.88,
+        0.98
+      ],
+      "blocks": 12,
+      "detail_gain": 0.95,
+      "target_mean": [
+        186,
+        140,
+        98
+      ],
+      "mean_match": 0.16,
+      "tile": "tiles\\wl08_rustsand.png"
+    }
+  ],
+  "ds_integration": {
+    "replace_candidate": "project/godot/assets/jintu/tiles/iso/iso_wl_ground.png",
+    "set_ground_cols": 8,
+    "ground_rows": 1,
+    "note": "本包不直接改运行资产/配置；DS 复核接缝与选种后替换。建议同生态 8 近色材质用低频成块选种，避免逐格哈希椒盐；强裂纹/车辙/锈铁片走 decal_sets。"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5054,
+      "sha256": "825df48c88109a867d4d9680e5f1f09bb32b6974291d0a49cca9f87c51a51afd"
+    },
+    {
+      "path": "atlas/iso_wl_ground_8kinds.png",
+      "bytes": 9197,
+      "sha256": "2370e9b9f92119335149aaeee7501bb986296e91806a647d529fa072c283425b"
+    },
+    {
+      "path": "qa/qa_kinds_strip_5x.png",
+      "bytes": 40867,
+      "sha256": "d664755a9e6066d1ab44e1e347281b3c3257626a0a81ea17d9acc41b93be8397"
+    },
+    {
+      "path": "qa/qa_patchwork_clustered.png",
+      "bytes": 117483,
+      "sha256": "a05af7c60f11ab4785b7511b37e805c9e594dd74c53553c3624e4aa629382038"
+    },
+    {
+      "path": "qa/qa_patchwork_clustered_1x.png",
+      "bytes": 36714,
+      "sha256": "ef372510f95a41bdc2fb922ca5bfa6f3d95a99d4290e2aa67942053e965769ba"
+    },
+    {
+      "path": "qa/qa_patchwork_hash.png",
+      "bytes": 101357,
+      "sha256": "a9f9d1e2dca213789d7361d98b3d80174cc1971dab4a96511fb0a92240613f66"
+    },
+    {
+      "path": "qa/qa_source_boxes.jpg",
+      "bytes": 208604,
+      "sha256": "7850f16d12e92a20400440ac272355f766740d815ef8ca2ad590325376ca450a"
+    },
+    {
+      "path": "qa/qa_source_to_tile.png",
+      "bytes": 240914,
+      "sha256": "21ec9ad4fc6c46214bf8090747425864f9d4ca7fcba67814855ebb4a197b280a"
+    },
+    {
+      "path": "qa/qa_tileable_seams.png",
+      "bytes": 49534,
+      "sha256": "bf21560a42d75e681083cbca0a1d91b00f47adfc8a8f382d64f24bb5e92d6cae"
+    },
+    {
+      "path": "source/Gemini_Generated_Image_d4318d6c40265155.jpeg",
+      "bytes": 1087077,
+      "sha256": "bcc7b8d563b2bd0a361ca8cad2b8a4a8c2e1aa706232f9b07a62b1a9c5c8659d"
+    },
+    {
+      "path": "tiles/wl01_drift.png",
+      "bytes": 1927,
+      "sha256": "d31c5f937027ac79bc421ad679dfa659d524edec658e71d6cb54a2acb39b0d9c"
+    },
+    {
+      "path": "tiles/wl02_packed.png",
+      "bytes": 1976,
+      "sha256": "f7be877fe683b1519589affc27c677a4e645701b32e950df34906e9275b53c7a"
+    },
+    {
+      "path": "tiles/wl03_gravel.png",
+      "bytes": 2041,
+      "sha256": "a80b3efd42bc621a0754812e031525b4d4ae2eb32dd70f7f32a935ce9944e50b"
+    },
+    {
+      "path": "tiles/wl04_hardpan.png",
+      "bytes": 2021,
+      "sha256": "9cfb88822cd997fca9fe7385576b17f2877980b91062814ea189f2f3f5b0f72f"
+    },
+    {
+      "path": "tiles/wl05_concrete.png",
+      "bytes": 2006,
+      "sha256": "887e5d4bd75c5fcd656219a06ee889773bb5cf5ecda180ff3e9533c0c73ad2ca"
+    },
+    {
+      "path": "tiles/wl06_scorch.png",
+      "bytes": 2175,
+      "sha256": "48695174921e5864ae9e9d0ca14e3d0b3d0037c2be4328967d1255b7b4dbbc24"
+    },
+    {
+      "path": "tiles/wl07_redrock.png",
+      "bytes": 2139,
+      "sha256": "535c7a38e627cfd5a5d7517b11d86da19c8efcec96f64f3eaf12a912dc0dff20"
+    },
+    {
+      "path": "tiles/wl08_rustsand.png",
+      "bytes": 2102,
+      "sha256": "48ec8125b12e043a2b3d6b48092b81d3fb6404c3d2941d203f3d78b6034bcbbd"
+    },
+    {
+      "path": "tools/build_wl_ground.py",
+      "bytes": 14848,
+      "sha256": "78d13b0b47076b4a1b60bb6d49879016deac6b71b73b2d9d8592c9074c78634c"
+    }
+  ]
+}

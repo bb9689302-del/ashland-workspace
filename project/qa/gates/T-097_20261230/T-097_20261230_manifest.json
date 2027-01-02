@@ -1,0 +1,216 @@
+{
+ "task": "T-097 P2 actor dir8 / 7-skin engine skeleton (bridge_t086_pending_real_dir8)",
+ "date": "2026-12-30",
+ "repo": "D:\\GameDev\\project\\ashland-s2",
+ "base_commit": "3f51ba1",
+ "status": "delivered_committed",
+ "art_status": "bridge_t086_pending_real_dir8",
+ "final": false,
+ "scope": "presentation only; logic/walkmask/build/physics untouched; no new backlog",
+ "config": "project/config/s2_actor_dir8.json (enabled=true, player + 7 skins, walk 6-8f @12fps, target 40px)",
+ "tests": {
+  "s2_actor_dir8_test": "PASS 36 / FAIL 0",
+  "s2_preset_test": "PASS 52 / FAIL 0",
+  "iso_render_test": "PASS 74 / FAIL 0",
+  "map2_world_test": "PASS 52 / FAIL 0",
+  "map2_connectivity_test": "PASS 13 / FAIL 0",
+  "s1_close_test": "PASS 31 / FAIL 0",
+  "data_separation_test": "PASS 55 / FAIL 0",
+  "s1_visual_test": "PASS 97 / FAIL 1 (same pre-existing t086 threat sheet_ready failure as T-095 baseline)"
+ },
+ "capture": {
+  "world_archivist": "1280x720",
+  "world_mechanic": "1280x720",
+  "sheet_preview": "1280x720"
+ },
+ "deliverables": [
+  {
+   "path": "project/config/s2_actor_dir8.json",
+   "bytes": 4327,
+   "sha256": "109a337db3abe609ba710ca4eb5aff44878f3ec3e49525a6d072e23c7dfcb8a0"
+  },
+  {
+   "path": "project/config/hardcode_whitelist.json",
+   "bytes": 412701,
+   "sha256": "68c986c47db244bd224a5d38cc6d3423b0ed455182a7f68f136998cafe0f68c1"
+  },
+  {
+   "path": "project/godot/systems/game_tables.gd",
+   "bytes": 109296,
+   "sha256": "f9bfcdda5c369be723b14bd4afb97448325a1de9141de2c01c381c178e829367"
+  },
+  {
+   "path": "project/godot/systems/jintu_actor_sprite.gd",
+   "bytes": 19052,
+   "sha256": "c40ed91a420c2d6043429a6fdb359b0dc21438c55f0618b173da053892e603dc"
+  },
+  {
+   "path": "project/godot/entities/player.gd",
+   "bytes": 13127,
+   "sha256": "9b9dd9ef04ad6b110475bc23747ba9d95704a306ce9271bf999d029bc181927e"
+  },
+  {
+   "path": "project/godot/entities/partner.gd",
+   "bytes": 29934,
+   "sha256": "3f698c512e9428389bd6cdcdcff1669ada5571f3d078eec31fd377cdabb5b83a"
+  },
+  {
+   "path": "project/godot/main.gd",
+   "bytes": 35775,
+   "sha256": "9abb61b0185904e5224239ed6aa2adf041b1868cf23c8c75a3906e2c60fb6c36"
+  },
+  {
+   "path": "project/godot/ui/preset_ui.gd",
+   "bytes": 13537,
+   "sha256": "bf69db62e30d05b3700dc30dd3a7cb96588d9a5f648f74d3eaebc50915e1b07d"
+  },
+  {
+   "path": "project/godot/tests/s2_actor_dir8_test.gd",
+   "bytes": 13759,
+   "sha256": "2d806312a4e16cc74dbda39310d704d061268692a58c969330238ba14d56b5c1"
+  },
+  {
+   "path": "project/godot/tests/iso_render_test.gd",
+   "bytes": 15543,
+   "sha256": "0a4d79f7889eb3a619ed3ca6ac35effc4d418c7ac28cad03f0a19476d5aa1079"
+  },
+  {
+   "path": "project/godot/tests/s1_visual_test.gd",
+   "bytes": 25103,
+   "sha256": "f165614a9ba2dfcf02ebb18ae7dd8ba48a022f7aa803526b31d3822edd279557"
+  },
+  {
+   "path": "project/qa/tools/t097_dir8_capture.gd",
+   "bytes": 7850,
+   "sha256": "d6d88f4569abbb530401e08b4a63de9d414ff7089425ea2c1aaeecab1ea26f36"
+  },
+  {
+   "path": "handoff/t097_p2_actor_dir8_skeleton_20261230.md",
+   "bytes": 9523,
+   "sha256": "395f9811d325ca51e738d2b5460dfc055fe52ce58c188de37e25945289a06705"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png",
+   "bytes": 8122,
+   "sha256": "e8f3a5ca6440e04c5fd9614dfdfd14facaa594f3f08ebbb46935e9849a52fd57"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png.import",
+   "bytes": 1097,
+   "sha256": "6152c938f4c853672287381fb0a83de4587bed1ead912fcf3330c316f7e865de"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/player_attack_8dir_6f.png",
+   "bytes": 12012,
+   "sha256": "9b23800c3d56e9361e19f8ff42d277eb6ad5790a9aae0cf9ab5726c6363e2ff2"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/player_attack_8dir_6f.png.import",
+   "bytes": 1097,
+   "sha256": "a703946bc0023c4f40e94d62303aec0c5baf9d48a1802621096fab704ab882f5"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/player_gather_S_4f.png",
+   "bytes": 976,
+   "sha256": "4b00002761aa876961c33cb80845f9aea3c44620c13ad903432d0701461a705c"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/player_gather_S_4f.png.import",
+   "bytes": 1088,
+   "sha256": "06776251d54167c82ed5e618a919030f790e2267c6c60f8711e40b47d95bf89a"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/player_hit_S_3f.png",
+   "bytes": 733,
+   "sha256": "be7c20b91ddb8c4a4bcd2929940e88cb0ad89abbc2446314805a1c6d8d8c85ae"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/player_hit_S_3f.png.import",
+   "bytes": 1079,
+   "sha256": "fb2fcd39d7f271e3c8d4fba515ab698804cfce01df3a2ad3d4d9ac6d4b46e80a"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/player_walk_8dir_8x8.png",
+   "bytes": 8044,
+   "sha256": "9a5c2a6f066de598e1af9226d578d9b8ece5a08b27739c99bdd99e5670118f03"
+  },
+  {
+   "path": "project/godot/assets/jintu/dir8/bridge/player_walk_8dir_8x8.png.import",
+   "bytes": 1093,
+   "sha256": "3f296712ce70c188438cbfda712d6de9d21839aaf0e73be037b74bc6a6b1d4b3"
+  }
+ ],
+ "evidence": [
+  {
+   "path": "s2_actor_dir8_test.json",
+   "bytes": 2104,
+   "sha256": "b4d431861928b4b72e87e3b5671eb7a4b7b9c5a8d54731d127424a582d54c40a"
+  },
+  {
+   "path": "s2_dir8_capture.json",
+   "bytes": 26696,
+   "sha256": "2f357359cac05aed4e2cc3c9e99a13f54dce1e6deb32e67631dbd324154998bf"
+  },
+  {
+   "path": "s2_dir8_world_archivist.png",
+   "bytes": 1156402,
+   "sha256": "57b4b6b64604ff1aac10c8c2e574d021859c6eda9839ed5d740d350e8c45e4a5"
+  },
+  {
+   "path": "s2_dir8_world_mechanic.png",
+   "bytes": 1155899,
+   "sha256": "0b9fb2f909dfffd3a900c784fbf0c18266301c7558be27710fa1c894fb16bb08"
+  },
+  {
+   "path": "s2_dir8_sheet_preview.png",
+   "bytes": 80663,
+   "sha256": "01f099da1620a9b241b714d60657e517404d202281d69f80a18e57eb7240f177"
+  },
+  {
+   "path": "s2_preset_test.json",
+   "bytes": 33,
+   "sha256": "9e6f7287e2dc0b2899b8c4ef100d77d28e33c7ec2dc1ccf3edbf2f3dfb730d47"
+  },
+  {
+   "path": "iso_render_test.json",
+   "bytes": 2692,
+   "sha256": "68c2248d607d6f0d0c1ad6cc462af91ad5c6472b9a5522e11e28825f9f434883"
+  },
+  {
+   "path": "map2_world_test.json",
+   "bytes": 1640,
+   "sha256": "11a2790691e7646fd705e077eca2c9d177a0bb81fdc4e2a163a4c3b1c14e7714"
+  },
+  {
+   "path": "map2_connectivity_test.json",
+   "bytes": 2694,
+   "sha256": "183caf0462c0b1a07e7f82de6c2f401ea31e26e4adbbc5d9263c7d1dcaac81e7"
+  },
+  {
+   "path": "s1_close_test.json",
+   "bytes": 82,
+   "sha256": "ed0fcd47eb87ec478937229fc6fc6566c145781c626b34a657eeff04e703377b"
+  },
+  {
+   "path": "s1_visual_test.json",
+   "bytes": 765,
+   "sha256": "550ec8bb68378edca2b3f122cb75181aacbd1f0649275733bc4ea886db0dabe4"
+  },
+  {
+   "path": "data_separation_test_result.json",
+   "bytes": 950,
+   "sha256": "b1a255cd09c68a58999163fb10e17faaf35def4d168d4aeaf659b0af4a632e3d"
+  },
+  {
+   "path": "hardcode_scan_after.json",
+   "bytes": 579998,
+   "sha256": "83a54546ee76e9e07924a61591621ea12a623b3b8bd2ba08428df2914cc3eb2d"
+  },
+  {
+   "path": "data_sep_rescan_t097.json",
+   "bytes": 428366,
+   "sha256": "ed4c5ee23111187b7bf15107fc158a940f666ae8c18f67d7259ea07a356c0fce"
+  }
+ ],
+ "commit": "db11cd7"
+}

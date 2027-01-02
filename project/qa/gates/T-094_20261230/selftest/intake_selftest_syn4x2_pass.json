@@ -1,0 +1,125 @@
+{
+ "src": "C:\\Users\\86182\\AppData\\Local\\Temp\\p0_syn_wl_4x2.png",
+ "tile_w": 48,
+ "tile_h": 24,
+ "kinds_expected": 8,
+ "src_sha256": "f93cf5dae9b26cb4fb218c943f99335aa79911bd0cd99bd84467dfc176ea13cb",
+ "src_bytes": 894,
+ "mode": "check",
+ "size": [
+  192,
+  48
+ ],
+ "cols": 4,
+ "rows": 2,
+ "kinds_actual": 8,
+ "tiles": [
+  {
+   "idx": 0,
+   "row": 0,
+   "col": 0,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 1,
+   "row": 0,
+   "col": 1,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 2,
+   "row": 0,
+   "col": 2,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 3,
+   "row": 0,
+   "col": 3,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 4,
+   "row": 1,
+   "col": 0,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 5,
+   "row": 1,
+   "col": 1,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 6,
+   "row": 1,
+   "col": 2,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  },
+  {
+   "idx": 7,
+   "row": 1,
+   "col": 3,
+   "opaque_px": 576,
+   "bbox": [
+    1,
+    0,
+    47,
+    24
+   ]
+  }
+ ],
+ "rgb_mean": [
+  55.0,
+  57.5,
+  45.0
+ ],
+ "passed": true,
+ "errors": [],
+ "target_png": "D:\\GameDev\\project\\ashland-s2\\project\\godot\\assets\\jintu\\tiles\\iso\\iso_wl_ground.png",
+ "s2_tiles": "D:\\GameDev\\project\\ashland-s2\\project\\config\\s2_tiles.json",
+ "checked_at": "2026-12-30",
+ "installed": false
+}

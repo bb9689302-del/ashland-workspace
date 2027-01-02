@@ -1,0 +1,130 @@
+{
+  "ev": {
+    "real": {
+      "connectors": [
+        {
+          "id": "conn_east_ferry",
+          "kind": "ferry_boardwalk",
+          "present": true,
+          "rect": "[P: (1856.0, 448.0), S: (256.0, 256.0)]"
+        },
+        {
+          "id": "conn_south_causeway",
+          "kind": "causeway",
+          "present": true,
+          "rect": "[P: (777.0, 1088.0), S: (256.0, 256.0)]"
+        },
+        {
+          "id": "conn_marsh_scorch_bridge",
+          "kind": "bridge",
+          "present": true,
+          "rect": "[P: (1920.0, 1360.0), S: (256.0, 256.0)]"
+        }
+      ],
+      "core_entries": [
+        {
+          "id": "raid_entry_nw",
+          "pos": [
+            302.0,
+            430.0
+          ],
+          "reachable": true
+        },
+        {
+          "id": "raid_entry_se",
+          "pos": [
+            1826.0,
+            842.0
+          ],
+          "reachable": true
+        }
+      ],
+      "new_anchors": [
+        {
+          "id": "iron_node_myco_forest_01",
+          "pos": [
+            2788.0,
+            820.0
+          ],
+          "reachable": true
+        },
+        {
+          "id": "iron_node_marsh_01",
+          "pos": [
+            676.0,
+            1570.0
+          ],
+          "reachable": true
+        },
+        {
+          "id": "iron_node_scorch_waste_01",
+          "pos": [
+            2662.0,
+            1536.0
+          ],
+          "reachable": true
+        },
+        {
+          "id": "iron_node_scorch_waste_02",
+          "pos": [
+            3645.0,
+            2330.0
+          ],
+          "reachable": true
+        },
+        {
+          "id": "entry_ne_myco_top",
+          "pos": [
+            3072.0,
+            60.0
+          ],
+          "reachable": true
+        },
+        {
+          "id": "entry_sw_marsh_left",
+          "pos": [
+            60.0,
+            1980.0
+          ],
+          "reachable": true
+        },
+        {
+          "id": "entry_se_scorch_right",
+          "pos": [
+            4036.0,
+            1980.0
+          ],
+          "reachable": true
+        },
+        {
+          "id": "elite_scorch_01",
+          "pos": [
+            3072.0,
+            1920.0
+          ],
+          "reachable": true
+        }
+      ],
+      "per_block": {
+        "core": 91469,
+        "marsh": 160250,
+        "myco_forest": 163840,
+        "scorch_waste": 163840,
+        "unknown": 0
+      },
+      "ratio": 1.0,
+      "reachable": 579399,
+      "total": 579399,
+      "walk_per_block": {
+        "core": 91469,
+        "marsh": 160250,
+        "myco_forest": 163840,
+        "scorch_waste": 163840,
+        "unknown": 0
+      }
+    },
+    "unit": {}
+  },
+  "fails": [],
+  "passes": 13
+}

@@ -1,0 +1,71 @@
+{
+  "task": "T-091 P0 旧引用标清 + P0->P1 切换清单 + wl 8-kinds 接样准备 (T-094 2026-12-30)",
+  "repo_head": "0c7768ec8ae02d10c3f4322eff000f90e120917c",
+  "created_at": "2026-12-30 00:13:39",
+  "wl_sample_arrived": false,
+  "evidence_probe": {
+    "map_profile": "map2_v1",
+    "rendering": "headless 12 frames",
+    "loaded_cached": 37,
+    "legacy_ground_loaded": 0,
+    "legacy_sheets_loaded": 5,
+    "t086_loaded": 0
+  },
+  "files": [
+    {
+      "path": "handoff\\p0_legacy_ref_switch_and_wl_intake_20261230.md",
+      "bytes": 5956,
+      "sha256": "9e4e35dbbcd279fde467d8834a04a7d30bea66531c4e1c2de50793db1952c00b"
+    },
+    {
+      "path": "project\\qa\\tools\\p0_wl_intake.py",
+      "bytes": 7853,
+      "sha256": "cfd7dbd1a8dcffeaa4e8dc1766f98f7283bc4e3ddf832c51e2eb2c3eadbfbbe0"
+    },
+    {
+      "path": "project\\qa\\tools\\run_p0_wl_intake.ps1",
+      "bytes": 5672,
+      "sha256": "4b276c97d3c00616bc89fb02d67f1885b5a3c93cc544489efea1274c529fa6bf"
+    },
+    {
+      "path": "project\\qa\\gates\\T-094_20261230\\p0_ref_switch_matrix.csv",
+      "bytes": 6339,
+      "sha256": "53f114b73286324d138674b228e999ff708ebec88f44c727b38036af50f08e15"
+    },
+    {
+      "path": "project\\qa\\gates\\T-094_20261230\\p0_ref_loaded_probe.txt",
+      "bytes": 5506,
+      "sha256": "73233a7bb4f8d96c3a5fd74f7f4802c5a12877a83288e10d8af647d230d3adb8"
+    },
+    {
+      "path": "project\\qa\\gates\\T-094_20261230\\p0_ref_loaded_probe.gd",
+      "bytes": 961,
+      "sha256": "ddb66f90a4e575980b05c69377a4d41e0e36e8b5f80db7963d1ad09bea9a0677"
+    },
+    {
+      "path": "project\\qa\\gates\\T-094_20261230\\p0_ref_dirs8_probe.gd",
+      "bytes": 835,
+      "sha256": "53fdfad617115bffd78692f33cd7aef8a34ad8a98ce439a1032623cae0313fb7"
+    },
+    {
+      "path": "project\\qa\\gates\\T-094_20261230\\selftest\\intake_selftest_syn4x2_pass.json",
+      "bytes": 1699,
+      "sha256": "aa127c6e253aa629e9bee28b22ddce0a528f7ecd23d5e50bf62119c481f68a68"
+    },
+    {
+      "path": "project\\qa\\gates\\T-094_20261230\\selftest\\intake_selftest_syn8_pass.json",
+      "bytes": 1704,
+      "sha256": "9f7b19be0fcd5d0cbc39c156071a6da8d72a25bbc1c84c3f68d747d057f5aedd"
+    },
+    {
+      "path": "project\\qa\\gates\\T-094_20261230\\selftest\\intake_selftest_temp4_fail.json",
+      "bytes": 1285,
+      "sha256": "e2cb9382ffbb243b7210ee9d64ad54bea69f7e2e9c4cc908a803aeb6f47ad5ae"
+    },
+    {
+      "path": "project\\qa\\gates\\T-094_20261230\\selftest\\ps1_checkonly_temp4_fail_report.json",
+      "bytes": 1285,
+      "sha256": "e2cb9382ffbb243b7210ee9d64ad54bea69f7e2e9c4cc908a803aeb6f47ad5ae"
+    }
+  ]
+}

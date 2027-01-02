@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "note": "页面路由表：screen 单页 + overlay 栈；overlay 可指定 parent。Esc 语义由 shell/router 处理。",
+  "start_screen": "title",
+  "screens": {
+    "title": {
+      "kind": "screen",
+      "script": "res://ui_s2/screens/s2_screen_title.gd",
+      "title_key": "title.title",
+      "modal": false,
+      "esc": false
+    },
+    "pause": {
+      "kind": "overlay",
+      "script": "res://ui_s2/screens/s2_screen_pause.gd",
+      "title_key": "pause.title",
+      "modal": true,
+      "esc": true
+    },
+    "api": {
+      "kind": "overlay",
+      "script": "res://ui_s2/screens/s2_screen_api.gd",
+      "title_key": "api.title",
+      "modal": true,
+      "esc": true,
+      "parent": "pause"
+    },
+    "persona": {
+      "kind": "overlay",
+      "script": "res://ui_s2/screens/s2_screen_persona.gd",
+      "title_key": "persona.title",
+      "modal": true,
+      "esc": true,
+      "parent": "pause"
+    }
+  }
+}

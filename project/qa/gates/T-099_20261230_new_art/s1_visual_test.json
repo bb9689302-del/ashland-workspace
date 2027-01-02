@@ -1,0 +1,64 @@
+{
+  "passes": 74,
+  "fails": [
+    "新表 down/up 行号与旧 6×5 表一致（idle 0 / walk 1）；side 复用旧表行",
+    "朝左 (-1,0) → side + flip_h（左右镜像）",
+    "锚点 x 偏移 = -anchor.x*scale（-31.14），镜像轴过脚底中心（cell.x/2）",
+    "flip_h 时 position 不随翻转变（镜像轴仍过脚底中心）",
+    "单次动作（gather）期间方向保持 side，新方向 up 存 pending",
+    "配置驱动行映射：rows_by_facing.side.idle=7 → 取行 7；未配的 walk 回退旧行",
+    "threat 仍 sheet_ready=false（未接入新表）",
+    "player down+idle → player_sheet_down.png 行 0（ready）",
+    "player down+walk → player_sheet_down.png 行 1",
+    "player up+idle → player_sheet_up.png 行 0（不翻）",
+    "player up+walk → player_sheet_up.png 行 1",
+    "player side+idle → 旧 player_sheet.png 行 0",
+    "player side+walk → 旧 player_sheet.png 行 1",
+    "player side 朝左 → flip_h（仍旧表）",
+    "切向不重置计时：down→up 后 _t=0.37/_frame=3/walk 行 1/up 表",
+    "player down+gather 缺帧 → 旧表行 3 + 旧贴图（ready=false）",
+    "player down+run 缺帧 → 旧表行 2 + 旧贴图",
+    "恢复 idle → 回到 down 新表行 0",
+    "companion down+idle → companion_sheet_down.png 行 0",
+    "companion down+walk → 行 1",
+    "companion up+idle → companion_sheet_up.png 行 0",
+    "companion up+walk → 行 1",
+    "companion side+idle → 旧 companion_sheet.png 行 0",
+    "companion side 朝左 → flip_h"
+  ],
+  "ev": {
+    "hotbar_self_use": [
+      {
+        "slot": 3,
+        "item": "berry",
+        "action": "eat",
+        "frame": 100
+      },
+      {
+        "slot": 5,
+        "item": "grass",
+        "action": "reject",
+        "frame": 100,
+        "text": "这个不能直接用"
+      },
+      {
+        "slot": 1,
+        "item": "torch",
+        "action": "hold",
+        "frame": 100
+      },
+      {
+        "slot": 6,
+        "item": "stone",
+        "action": "reject",
+        "frame": 153,
+        "text": "这个不能直接用"
+      }
+    ],
+    "ao_player_w": 44.0000006556511,
+    "outline_px": [
+      1.14583333333333,
+      2.29166666666667
+    ]
+  }
+}

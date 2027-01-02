@@ -1,0 +1,41 @@
+{
+  "passes": 97,
+  "fails": [
+    "threat 仍 sheet_ready=false（未接入新表）"
+  ],
+  "ev": {
+    "hotbar_self_use": [
+      {
+        "slot": 3,
+        "item": "berry",
+        "action": "eat",
+        "frame": 101
+      },
+      {
+        "slot": 5,
+        "item": "grass",
+        "action": "reject",
+        "frame": 101,
+        "text": "这个不能直接用"
+      },
+      {
+        "slot": 1,
+        "item": "torch",
+        "action": "hold",
+        "frame": 101
+      },
+      {
+        "slot": 6,
+        "item": "stone",
+        "action": "reject",
+        "frame": 154,
+        "text": "这个不能直接用"
+      }
+    ],
+    "ao_player_w": 44.0000006556511,
+    "outline_px": [
+      1.14583333333333,
+      2.29166666666667
+    ]
+  }
+}

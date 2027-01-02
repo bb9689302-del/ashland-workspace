@@ -1,0 +1,45 @@
+{
+ "note": "metrics on 1280x720 RGB; prototype is temp_prototype_only; concept is a style target only",
+ "before_e1_iso_spawn": {
+  "size": [
+   1280,
+   720
+  ],
+  "lum_mean": 0.2945,
+  "lum_std": 0.1778,
+  "sat_mean": 0.4296,
+  "sat_p95": 0.6144,
+  "edge_sobel_mean": 0.02628,
+  "edge_sobel_p99": 0.27918,
+  "highfreq_abs_mean": 0.03303,
+  "highfreq_ratio": 0.1122
+ },
+ "after_t095_proto_v6": {
+  "size": [
+   1280,
+   720
+  ],
+  "lum_mean": 0.2724,
+  "lum_std": 0.1417,
+  "sat_mean": 0.3583,
+  "sat_p95": 0.4559,
+  "edge_sobel_mean": 0.02249,
+  "edge_sobel_p99": 0.27918,
+  "highfreq_abs_mean": 0.02754,
+  "highfreq_ratio": 0.1012
+ },
+ "concept_target": {
+  "size": [
+   1280,
+   720
+  ],
+  "lum_mean": 0.3921,
+  "lum_std": 0.1256,
+  "sat_mean": 0.2003,
+  "sat_p95": 0.3882,
+  "edge_sobel_mean": 0.02946,
+  "edge_sobel_p99": 0.26035,
+  "highfreq_abs_mean": 0.03089,
+  "highfreq_ratio": 0.0788
+ }
+}

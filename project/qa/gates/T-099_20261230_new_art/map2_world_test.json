@@ -1,0 +1,90 @@
+{
+  "ev": {
+    "blocks": [
+      {
+        "col": 0.0,
+        "id": "core",
+        "present": true,
+        "row": 0.0
+      },
+      {
+        "col": 1,
+        "id": "myco_forest",
+        "present": true,
+        "row": 0
+      },
+      {
+        "col": 0,
+        "id": "marsh",
+        "present": true,
+        "row": 1
+      },
+      {
+        "col": 1,
+        "id": "scorch_waste",
+        "present": true,
+        "row": 1
+      },
+      {
+        "col": null,
+        "id": "fungal_sea_edge",
+        "present": false,
+        "row": null
+      }
+    ],
+    "entry_markers": [
+      {
+        "id": "entry_ne_myco_top",
+        "pos": "(3072.0, 60.0)"
+      },
+      {
+        "id": "entry_sw_marsh_left",
+        "pos": "(60.0, 1980.0)"
+      },
+      {
+        "id": "entry_se_scorch_right",
+        "pos": "(4036.0, 1980.0)"
+      },
+      {
+        "id": "raid_entry_nw",
+        "pos": "(302.0, 430.0)"
+      },
+      {
+        "id": "raid_entry_se",
+        "pos": "(1826.0, 842.0)"
+      }
+    ],
+    "iron_nodes": [
+      {
+        "id": "iron_node_myco_forest_01",
+        "pos": "(2788.0, 820.0)"
+      },
+      {
+        "id": "iron_node_marsh_01",
+        "pos": "(676.0, 1570.0)"
+      },
+      {
+        "id": "iron_node_scorch_waste_01",
+        "pos": "(2662.0, 1536.0)"
+      },
+      {
+        "id": "iron_node_scorch_waste_02",
+        "pos": "(3645.0, 2330.0)"
+      }
+    ],
+    "marsh_cells": {
+      "blocked": 3590,
+      "land": 139665,
+      "shallow": 20585
+    },
+    "missing_keys": [],
+    "world_rect": [
+      0.0,
+      0.0,
+      4096.0,
+      2560.0
+    ]
+  },
+  "fails": [],
+  "passes": 52
+}

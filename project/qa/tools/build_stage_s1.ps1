@@ -274,7 +274,7 @@ $card = @'
 '@
 Set-Content -LiteralPath (Join-Path $Stage "操作卡_键位.md") -Value $card -Encoding utf8
 
-$bat = "@echo off`r`nrem Jintu S1 stage package launcher (same as double-click ashland.exe)`r`ncd /d `"%~dp0`"`r`nstart `"`" `"%~dp0ashland.exe`" -- --tuning`r`n"
+$bat = "@echo off`r`nrem Jintu S1 stage package launcher (same as double-click ashland.exe)`r`ncd /d `"%~dp0`"`r`nstart `"`" `"%~dp0ashland.exe`"`r`n"
 [System.IO.File]::WriteAllText((Join-Path $Stage "启动烬土.bat"), $bat, [System.Text.Encoding]::ASCII)
 
 $gi = @'

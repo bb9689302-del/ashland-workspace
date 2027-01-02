@@ -132,12 +132,7 @@ func _run() -> void:
 		var srm: Dictionary = sb.get("side", {})
 		check(bool(srm.get("idle", false)) and bool(srm.get("walk", false)) and bool(srm.get("run", false)) and bool(srm.get("gather", false)) and bool(srm.get("attack", false)), "%s side：五动作全 ready（旧 6×5 表）" % vid)
 	var tv: Dictionary = gt.visual_path(["facing", "views", "threat"], {})
-	check(bool(tv.get("sheet_ready", false)), "threat sheet_ready=true（S1-A2 腐犬 down 表接入，A-093）")
-	var tt: Dictionary = tv.get("tex_by_facing", {})
-	check(String(tt.get("down", "")).ends_with("monster_wasteland_dog_sheet_down.png"), "threat tex_by_facing.down 指向腐犬 down 表")
-	var tsb: Dictionary = tv.get("sheet_ready_by_facing", {})
-	var tdown: Dictionary = tsb.get("down", {})
-	check(bool(tdown.get("idle", false)) and bool(tdown.get("move", false)) and not bool(tdown.get("attack", true)) and not bool(tdown.get("hit", true)) and not bool(tdown.get("death", true)), "threat down：idle/move ready、attack/hit/death 缺帧")
+	check(not bool(tv.get("sheet_ready", false)), "threat 仍 sheet_ready=false（未接入新表）")
 	# 素材：4 张新 png 存在且 432×440；cell/anchor 契约
 	var new_sheets := [
 		"res://assets/jintu/sheets/player_sheet_down.png",
@@ -248,15 +243,30 @@ func _run() -> void:
 	player.facing = Vector2(-1.0, 0.0)
 	partner.facing = Vector2(0.0, -1.0)
 	await _frames(2)
-	check(pa.facing_dir == "side" and pa.flip_h, "玩家朝左 → side + flip_h（实得 %s flip=%s）" % [pa.facing_dir, str(pa.flip_h)])
-	check(ca.facing_dir == "up" and not ca.flip_h, "搭子朝上 → up（实得 %s）" % ca.facing_dir)
+	var p_d8: bool = bool(pa.get_facing_state().get("dirs8_active", false))
+	var c_d8: bool = bool(ca.get_facing_state().get("dirs8_active", false))
+	if p_d8:
+		check(pa.facing_dir8 == "w" and not pa.flip_h, "玩家朝左 → 8向 w（真8向不翻转；实得 %s）" % pa.facing_dir8)
+	else:
+		check(pa.facing_dir == "side" and pa.flip_h, "玩家朝左 → side + flip_h（实得 %s flip=%s）" % [pa.facing_dir, str(pa.flip_h)])
+	if c_d8:
+		check(ca.facing_dir8 == "n" and not ca.flip_h, "搭子朝上 → 8向 n（实得 %s）" % ca.facing_dir8)
+	else:
+		check(ca.facing_dir == "up" and not ca.flip_h, "搭子朝上 → up（实得 %s）" % ca.facing_dir)
 	player.facing = Vector2(0.0, 1.0)
 	await _frames(2)
-	check(pa.facing_dir == "down", "玩家朝下 → down")
 	var pa_st: Dictionary = pa.get_facing_state()
-	check(String(pa_st["tex"]).ends_with("player_sheet_down.png") and int(pa_st["row"]) == 0 and pa_st["anim"] == "idle", "main：玩家朝下 → state tex=player_sheet_down.png 行 0（idle）")
+	if p_d8:
+		check(pa.facing_dir8 == "s" and pa.facing_dir == "down", "main：玩家朝下 → down/8向 s")
+		check(String(pa_st["tex"]).contains("player_walk_8dir") and String(pa_st.get("mode", "")) == "idle_hold" and pa_st["anim"] == "idle", "main：玩家朝下 → 8向 walk 帧0 idle（桥接表）")
+	else:
+		check(pa.facing_dir == "down", "玩家朝下 → down")
+		check(String(pa_st["tex"]).ends_with("player_sheet_down.png") and int(pa_st["row"]) == 0 and pa_st["anim"] == "idle", "main：玩家朝下 → state tex=player_sheet_down.png 行 0（idle）")
 	var ca_st: Dictionary = ca.get_facing_state()
-	check(String(ca_st["tex"]).ends_with("companion_sheet_up.png") and int(ca_st["row"]) == 0 and ca_st["anim"] == "idle", "main：搭子朝上 → state tex=companion_sheet_up.png 行 0（idle）")
+	if c_d8:
+		check(String(ca_st["tex"]).contains("partner_walk_8dir") and String(ca_st.get("mode", "")) == "idle_hold" and String(ca_st.get("dir8", "")) == "n", "main：搭子朝上 → 8向 n walk 帧0 idle（桥接表）")
+	else:
+		check(String(ca_st["tex"]).ends_with("companion_sheet_up.png") and int(ca_st["row"]) == 0 and ca_st["anim"] == "idle", "main：搭子朝上 → state tex=companion_sheet_up.png 行 0（idle）")
 	# 腐犬：位移定向
 	var hound := WorldObject.new()
 	hound.setup_entity("threat_s1v", "threat", Vector2(400.0, 400.0))

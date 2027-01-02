@@ -1,0 +1,16 @@
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_status.json::partner_mirror
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] load_dir (res://systems/game_tables.gd:188)
+       [2] reload_shared (res://systems/game_tables.gd:153)
+       [3] _run (res://tests/s1_esc_menu_test.gd:40)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_raid.json::raid.warn_arc_deg（回退 56.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] raid_val (res://systems/game_tables.gd:1942)
+       [2] raid_warn_arc_deg (res://systems/game_tables.gd:1950)
+       [3] _sync_warn_sector (res://ui/hud.gd:567)
+       [4] _refresh_s1d (res://ui/hud.gd:372)
+       [5] _process (res://ui/hud.gd:296)

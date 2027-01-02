@@ -1,0 +1,275 @@
+{
+  "schema_version": 2,
+  "id": "s2_tiles",
+  "task": "T-093 E1：2:1 等距 48×24 渲染壳（等距 TileMapLayer 地表 + IsoYSort + 相机/输入反投影；临时 flat 顶面 atlas 占位）",
+  "status": "e1_iso_render_shell",
+  "art_status": "temp_pipeline_only",
+  "art_note": "当前 iso atlases 为临时 flat 顶面占位：project/qa/tools/build_iso_e1_tiles.py 由 T-090 临时 48px 地表投影到 48×24 菱形（无厚度、无描边；非最终美术，格内仍有旧贴图 motif）。真 48×24 可平铺菱形地表（每生态约 8 kinds）到件后同名替换 res://assets/jintu/tiles/iso/iso_{wl,oa,mu}_ground.png（必要时改 ground_cols/ground_rows），本表与代码零改动。",
+  "enabled": true,
+  "projection": "iso_2_1",
+  "tile_size": [
+    48,
+    24
+  ],
+  "logic_cell_px": 32,
+  "scope_rect_px": [
+    448,
+    192,
+    1344,
+    768
+  ],
+  "scope_note": "E1 切片 scope（逻辑 px，32 对齐）：cells cx 14..55（42 格）× cy 6..29（24 格）= 1008 格。逻辑 x 448..1792 跨 wl→oa 硬边界 x=1280（cx<40 wl，cx>=40 oa）；等距包围盒 x -360..1224 / y 252..1044（1584×792），默认 zoom 1.2 视口 1067×600 完全落在其中。P1 全图时 scope 置 null/删除 → 全图。",
+  "eco_order": [
+    "eco_wl",
+    "eco_oa",
+    "eco_mu"
+  ],
+  "ecos": {
+    "eco_wl": {
+      "label": "废土荒原",
+      "ground_tex": "res://assets/jintu/tiles/iso/iso_wl_ground.png",
+      "ground_cols": 4,
+      "ground_rows": 1
+    },
+    "eco_oa": {
+      "label": "绿洲",
+      "ground_tex": "res://assets/jintu/tiles/iso/iso_oa_ground.png",
+      "ground_cols": 4,
+      "ground_rows": 1
+    },
+    "eco_mu": {
+      "label": "变异灰紫菌林",
+      "ground_tex": "res://assets/jintu/tiles/iso/iso_mu_ground.png",
+      "ground_cols": 4,
+      "ground_rows": 1
+    }
+  },
+  "fallback": {
+    "eco": "eco_wl",
+    "z_index": -1,
+    "variant_primes": [
+      73856093,
+      19349663
+    ]
+  },
+  "dual_grid": {
+    "enabled": false,
+    "bit_tl": 1,
+    "bit_tr": 2,
+    "bit_bl": 4,
+    "bit_br": 8,
+    "note": "T-093：过渡件 = 三生态 iso Dual Grid 16 件（wl↔oa、oa↔mu）+ 水岸重点对，待美术真件到件后接入；E1 为硬边界（无过渡列）"
+  },
+  "decals": [
+    {
+      "name": "oa_shoreline_strip_a",
+      "path": "res://assets/jintu/intake20261230/decals/oa_shoreline_strip_a.png",
+      "pos_px": [
+        1280,
+        256
+      ],
+      "offset_px": [
+        -42.5,
+        -30.6
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_water_edge_pebble_a",
+      "path": "res://assets/jintu/intake20261230/decals/oa_water_edge_pebble_a.png",
+      "pos_px": [
+        1312,
+        256
+      ],
+      "offset_px": [
+        -30.8,
+        -42.5
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_vine_stone_crack_a",
+      "path": "res://assets/jintu/intake20261230/decals/oa_vine_stone_crack_a.png",
+      "pos_px": [
+        1344,
+        256
+      ],
+      "offset_px": [
+        -42.7,
+        -31.0
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_shoreline_strip_b",
+      "path": "res://assets/jintu/intake20261230/decals/oa_shoreline_strip_b.png",
+      "pos_px": [
+        1280,
+        288
+      ],
+      "offset_px": [
+        -29.9,
+        -42.5
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_water_edge_rock_a",
+      "path": "res://assets/jintu/intake20261230/decals/oa_water_edge_rock_a.png",
+      "pos_px": [
+        1312,
+        288
+      ],
+      "offset_px": [
+        -42.5,
+        -42.7
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_grass_root_crack_a",
+      "path": "res://assets/jintu/intake20261230/decals/oa_grass_root_crack_a.png",
+      "pos_px": [
+        1344,
+        288
+      ],
+      "offset_px": [
+        -35.7,
+        -35.2
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_vine_stone_wall_a",
+      "path": "res://assets/jintu/intake20261230/decals/oa_vine_stone_wall_a.png",
+      "pos_px": [
+        1376,
+        288
+      ],
+      "offset_px": [
+        -42.3,
+        -43.0
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_stone_path_succulent_a",
+      "path": "res://assets/jintu/intake20261230/decals/oa_stone_path_succulent_a.png",
+      "pos_px": [
+        1408,
+        288
+      ],
+      "offset_px": [
+        -42.5,
+        -42.9
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_succulent_ground_patch",
+      "path": "res://assets/jintu/intake20261230/decals/oa_succulent_ground_patch.png",
+      "pos_px": [
+        1440,
+        288
+      ],
+      "offset_px": [
+        -42.3,
+        -39.4
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_pebble_scatter",
+      "path": "res://assets/jintu/intake20261230/decals/oa_pebble_scatter.png",
+      "pos_px": [
+        1472,
+        288
+      ],
+      "offset_px": [
+        -40.9,
+        -34.8
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_lily_pond_patch",
+      "path": "res://assets/jintu/intake20261230/decals/oa_lily_pond_patch.png",
+      "pos_px": [
+        1504,
+        288
+      ],
+      "offset_px": [
+        -42.5,
+        -36.0
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_root_crack_star",
+      "path": "res://assets/jintu/intake20261230/decals/oa_root_crack_star.png",
+      "pos_px": [
+        1536,
+        288
+      ],
+      "offset_px": [
+        -40.6,
+        -36.0
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_cross_path_dirt",
+      "path": "res://assets/jintu/intake20261230/decals/oa_cross_path_dirt.png",
+      "pos_px": [
+        1568,
+        288
+      ],
+      "offset_px": [
+        -42.7,
+        -43.2
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_diagonal_dirt_path",
+      "path": "res://assets/jintu/intake20261230/decals/oa_diagonal_dirt_path.png",
+      "pos_px": [
+        1600,
+        288
+      ],
+      "offset_px": [
+        -43.0,
+        -43.0
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_pebble_debris_patch",
+      "path": "res://assets/jintu/intake20261230/decals/oa_pebble_debris_patch.png",
+      "pos_px": [
+        1312,
+        320
+      ],
+      "offset_px": [
+        -42.9,
+        -39.2
+      ],
+      "scale": 0.35
+    },
+    {
+      "name": "oa_cracked_stone_cross",
+      "path": "res://assets/jintu/intake20261230/decals/oa_cracked_stone_cross.png",
+      "pos_px": [
+        1344,
+        320
+      ],
+      "offset_px": [
+        -42.9,
+        -43.2
+      ],
+      "scale": 0.35
+    }
+  ],
+  "decals_note": "decal 层在 IsoYSort 之下、独立于 TileSet；条目 {name, path, pos_px:[逻辑x,逻辑y], offset_px:[dx,dy], scale}。E1 空（wl/oa 斑块与旧路 decal 待豆包按 iso 轴切片到件）",
+  "layer_base_name": "TileBase"
+}

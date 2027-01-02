@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "note": "策划定稿 2026-12-20（host 批准组装）：7 职业 Q 版搭子皮肤=纯外观槽，无数值/生态位差异；角色名由玩家自由命名存存档，本表不存任何角色名/提供方显示名；provider 映射仅为可覆盖默认。源裁切在 art/raw/concept/companion_skins/，组装时复制到 art/final/art/skins/。",
+  "naming": "player_free",
+  "unlock": "none_v1",
+  "slots": {"avatar": "圆形人设卡/对话头像", "front": "详情/组队立绘", "sprite": null},
+  "skins": {
+    "archivist": {"avatar": "res://assets/art/skins/archivist_avatar.png", "front": "res://assets/art/skins/archivist_front.png", "sprite": null, "visual": "墨绿眼镜+资料册+平板"},
+    "scout": {"avatar": "res://assets/art/skins/scout_avatar.png", "front": "res://assets/art/skins/scout_front.png", "sprite": null, "visual": "银白粉发+望远镜+月牙饰"},
+    "mechanic": {"avatar": "res://assets/art/skins/mechanic_avatar.png", "front": "res://assets/art/skins/mechanic_front.png", "sprite": null, "visual": "黑绿+扳手+齿轮天线"},
+    "crafter": {"avatar": "res://assets/art/skins/crafter_avatar.png", "front": "res://assets/art/skins/crafter_front.png", "sprite": null, "visual": "紫发双髻+锤+腰包"},
+    "explorer": {"avatar": "res://assets/art/skins/explorer_avatar.png", "front": "res://assets/art/skins/explorer_front.png", "sprite": null, "visual": "深蓝青+扫描仪"},
+    "botanist": {"avatar": "res://assets/art/skins/botanist_avatar.png", "front": "res://assets/art/skins/botanist_front.png", "sprite": null, "visual": "棕橙围巾+野外手册+叶饰"},
+    "survivalist": {"avatar": "res://assets/art/skins/survivalist_avatar.png", "front": "res://assets/art/skins/survivalist_front.png", "sprite": null, "visual": "蓝紫星饰+多功能工具"}
+  },
+  "provider_default_skin": {
+    "local": "survivalist",
+    "ollama": "survivalist",
+    "openai": "archivist",
+    "chatgpt": "archivist",
+    "kimi": "scout",
+    "grok": "mechanic",
+    "qwen": "crafter",
+    "deepseek": "explorer",
+    "claude": "botanist",
+    "gemini": "survivalist"
+  },
+  "override": "settings.skin_id（玩家可随时换外观，不影响接入与命名）",
+  "persona_relation": "persona 卡管言行/情绪，skin 管外观，二者独立不硬绑定",
+  "avatar_source_size": [170, 170],
+  "front_source_size": [260, 660],
+  "transparent": false,
+  "ui_note": "头像圆形中心裁切不切眼睛/发饰；网格纸底在卡底色上不明显；需透明底另开美术单"
+}

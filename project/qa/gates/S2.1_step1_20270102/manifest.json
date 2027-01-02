@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "stage": "S2.1 step1",
+ "generated_at": "2027-01-02T00:49:24",
+ "new_files": {
+  "project/config/s2_world_grid.json": {
+   "exists": true,
+   "sha256": "36385443de1c6b934e047c5a5f76eb29948dfddf2261a6d9dcb0dda1bb2878b4",
+   "bytes": 5500
+  },
+  "project/config/s2_world_objects.json": {
+   "exists": true,
+   "sha256": "c9775f355795771d485549a4b3effbfb858779bb289304a1f3e3445564bcb892",
+   "bytes": 66566
+  },
+  "project/config/s2_world_hooks.json": {
+   "exists": true,
+   "sha256": "bbb3dc477e94d635c294614089c81aa0b8e4292563b36012c68ac7b01046d8a8",
+   "bytes": 1386
+  },
+  "project/godot/systems/s2/s2_world_config.gd": {
+   "exists": true,
+   "sha256": "901fb25cb3caa3379d726ebcb431cdc5f761726dd75f04fc37827104dbef76b3",
+   "bytes": 963
+  },
+  "project/godot/systems/s2/s2_world_grid.gd": {
+   "exists": true,
+   "sha256": "a858f09835391b638bd128f7e4bbcea574829623920bca7782e8c0f48fac1257",
+   "bytes": 8527
+  },
+  "project/godot/systems/s2/s2_world_objects.gd": {
+   "exists": true,
+   "sha256": "552c2bb25ee1ce2c0648659f16fafe439bd057ec773b04735f8984049596098f",
+   "bytes": 5401
+  },
+  "project/godot/systems/s2/s2_object_pool.gd": {
+   "exists": true,
+   "sha256": "84426703ff27a92db0f1a17a7ea681ba103151339d8c0a27e6b50e96660a882d",
+   "bytes": 2097
+  },
+  "project/godot/systems/s2/s2_hooks.gd": {
+   "exists": true,
+   "sha256": "4d0b98fc0ef52fe687d3cc06a254761601ca9eab4e4af79078dcb38cafbfe954",
+   "bytes": 1904
+  },
+  "project/godot/systems/s2/s2_world_view.gd": {
+   "exists": true,
+   "sha256": "7e755e7cf4b54affe6edaacb2facc226eda9558aa114fe105f0e7ae07d36fa1f",
+   "bytes": 3956
+  },
+  "project/godot/tests/s2_step1_world_foundation_test.gd": {
+   "exists": true,
+   "sha256": "0bdf99012ad86eccb8741247203b77deefc3a22bd4c5f4cf8c7c027c0d801fbc",
+   "bytes": 11412
+  },
+  "project/qa/tools/s2_step1_capture.gd": {
+   "exists": true,
+   "sha256": "5b516026cb3351fdd304cedf9a9a084d89f35613e040c938ba39542fedd85a52",
+   "bytes": 5763
+  },
+  "project/qa/tools/s2_step1_legacy_scan.py": {
+   "exists": true,
+   "sha256": "a77d8747666603191f9a519d1b0362bdf837cc1cec587831119e28677480717c",
+   "bytes": 2700
+  },
+  "project/qa/tools/s2_step1_build_objects_config.py": {
+   "exists": true,
+   "sha256": "1c0d5d4cf293c42d552484ec68d76753336e953aa8403e88cb53c48f1b22ca21",
+   "bytes": 6233
+  }
+ },
+ "changed_files": {
+  "project/config/hardcode_whitelist.json": {
+   "exists": true,
+   "sha256": "964a1f90bdeb2f252b4d971d2b592d3eb0dc625e4fc3563ae7bde7c214294dc1",
+   "bytes": 416120
+  }
+ },
+ "evidence": {
+  "project/qa/gates/S2.1_step1_20270102/s2_step1_world_foundation_test.json": {
+   "exists": true,
+   "sha256": "7adf1466380264e2be91cbc0e84124c1d563b310c7c2ec2c2dfa7c6bf633d403",
+   "bytes": 58508
+  },
+  "project/qa/gates/S2.1_step1_20270102/s2_step1_capture.json": {
+   "exists": true,
+   "sha256": "5ede83152e653b3cfff815c7af5db89d09147334b3b2419100593deedb099d43",
+   "bytes": 54672
+  },
+  "project/qa/gates/S2.1_step1_20270102/legacy_cleanup.json": {
+   "exists": true,
+   "sha256": "dd0b792fa9c636365a4f5fc0da09518729244cf6fe1191baae832b59db5e8ecc",
+   "bytes": 25943
+  },
+  "project/qa/gates/S2.1_step1_20270102/scan_hardcode.json": {
+   "exists": true,
+   "sha256": "489ab43d4345b226a0d04e56450ea163278b962329bc16c0f91d3762a7df73c5",
+   "bytes": 584753
+  },
+  "project/qa/gates/S2.1_step1_20270102/rescan_step1.json": {
+   "exists": true,
+   "sha256": "ed4c5ee23111187b7bf15107fc158a940f666ae8c18f67d7259ea07a356c0fce",
+   "bytes": 428366
+  },
+  "project/qa/gates/S2.1_step1_20270102/import_log.txt": {
+   "exists": true,
+   "sha256": "5864cb3820ad0811da0ac25a1738afda8f08c5c0ce062e56fbd9790ee1a8eb3f",
+   "bytes": 23109
+  },
+  "project/qa/gates/S2.1_step1_20270102/import_log_v2.txt": {
+   "exists": true,
+   "sha256": "9ed0bec2dddc867b8b5f61ab593e13ee00db91bb2e41fc2125964f76c10690d9",
+   "bytes": 1449
+  },
+  "project/qa/gates/S2.1_step1_20270102/s2_step1_panorama.png": {
+   "exists": true,
+   "sha256": "3fb904479bb382a11df52e985968e635347c086dda55adc92695b612b38bdcc0",
+   "bytes": 54137
+  },
+  "project/qa/gates/S2.1_step1_20270102/s2_step1_closeup.png": {
+   "exists": true,
+   "sha256": "8cd7a467ecc4a3e1c8c47ed6f5c6ab21a837476e2fbb5f30fce16fb2c92b304a",
+   "bytes": 47601
+  },
+  "project/qa/gates/S2.1_step1_20270102/s2_step1_panorama_v2.png": {
+   "exists": true,
+   "sha256": "d1f83ffd73a5048c6dc15f0b445cbb59e4757c218047645581a7907c952b34ba",
+   "bytes": 114192
+  },
+  "project/qa/gates/S2.1_step1_20270102/s2_step1_closeup_v2.png": {
+   "exists": true,
+   "sha256": "233d8689cb3bd32e9bdf48cb1a9e51624034254c14612e786a5b888b792a36ed",
+   "bytes": 552682
+  }
+ },
+ "backup": {
+  "project/config/hardcode_whitelist.json": "gate/_backup/hardcode_whitelist.json（改前原件快照）"
+ }
+}

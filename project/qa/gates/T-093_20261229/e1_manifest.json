@@ -1,0 +1,160 @@
+{
+  "task": "T-093 E1 iso render shell",
+  "date": "2026-12-29",
+  "base_commit": "e2d492d",
+  "art_status": "temp_pipeline_only",
+  "files": [
+    {
+      "path": "project/config/s2_tiles.json",
+      "sha256": "98a5be0aad454b71209e66bb8ff56e0c74c1fe71086fbb1e5af41ab6e269de62",
+      "bytes": 2448
+    },
+    {
+      "path": "project/config/hardcode_whitelist.json",
+      "sha256": "27fb3159cae3b82a20d375c85266ce002cb40e7c9b396576d05e9f722c75893a",
+      "bytes": 378303
+    },
+    {
+      "path": "project/godot/systems/iso_view.gd",
+      "sha256": "9474739ffc0ce78606bbfdd9e628f105161b71ac9742e4c79cb71fca7fb16f84",
+      "bytes": 5188
+    },
+    {
+      "path": "project/godot/systems/iso_view.gd.uid",
+      "sha256": "0119d9a44e08feec87597033233dd5aa77097a5031a10bd88ba24b78ff2868a8",
+      "bytes": 20
+    },
+    {
+      "path": "project/godot/systems/iso_render.gd",
+      "sha256": "7696a8a53bf21f4fe2bb54d8889dca943538efa4148f3d9ead4cdd989b51949b",
+      "bytes": 12123
+    },
+    {
+      "path": "project/godot/systems/iso_render.gd.uid",
+      "sha256": "b33693107815142ceb39758587314db7ef52832c9928c3b0eb20abaf94985128",
+      "bytes": 20
+    },
+    {
+      "path": "project/godot/systems/s2_tile_map.gd",
+      "sha256": "ff042f141addc6d74257bd7ac75674be0a4297f16a31a948fb4a8c7d397ec6d2",
+      "bytes": 11163
+    },
+    {
+      "path": "project/godot/systems/world.gd",
+      "sha256": "7973e9c68bf51e861fe9930b976a1adf1a79ac40a67907aeeba08c565ccd3d35",
+      "bytes": 68240
+    },
+    {
+      "path": "project/godot/systems/entity_api.gd",
+      "sha256": "122404eb66039251c8db689ecdf980511ac4571a80aaef60d90c4d8488ebcc7d",
+      "bytes": 21405
+    },
+    {
+      "path": "project/godot/systems/threat_ai.gd",
+      "sha256": "47649cc26ca066fbc31aaee136999dedf0db56720127f1b160a07756d7e0c17d",
+      "bytes": 27303
+    },
+    {
+      "path": "project/godot/main.gd",
+      "sha256": "06fbda3cebf7efedd1b8d86a641ffdc5f8d3bd72749fd7d1424cedeb19af6691",
+      "bytes": 34990
+    },
+    {
+      "path": "project/godot/entities/player.gd",
+      "sha256": "4c68f5661880264b705adbe90a869dc3b45b30caea9aec26e817fb11ea19517f",
+      "bytes": 12646
+    },
+    {
+      "path": "project/godot/ui/hover_outline.gd",
+      "sha256": "acf219b73f3bfe239087e5ae00800c24fe3cf4cf46e7d90841cc8be8e5c7cd2f",
+      "bytes": 6872
+    },
+    {
+      "path": "project/godot/tests/iso_render_test.gd",
+      "sha256": "ffcbcb3a5bcaac230d2e2de03e74c34bed7f9625a214c7451df4c477eff36165",
+      "bytes": 15285
+    },
+    {
+      "path": "project/godot/assets/jintu/tiles/iso/iso_wl_ground.png",
+      "sha256": "0901e87c088f81b0f10a850f5532110295fb2da613cd65ce4f0e06c1a18ac78e",
+      "bytes": 2595
+    },
+    {
+      "path": "project/godot/assets/jintu/tiles/iso/iso_oa_ground.png",
+      "sha256": "9c30b099388380b7647d2375e579c5b1e319550b892caf0e8f42d07a9d44c55f",
+      "bytes": 2803
+    },
+    {
+      "path": "project/godot/assets/jintu/tiles/iso/iso_mu_ground.png",
+      "sha256": "325ea3c47fca65898f8b9cbd08e055b8b7572d6e446937eec0ca802f5cf65e85",
+      "bytes": 2937
+    },
+    {
+      "path": "project/godot/assets/jintu/tiles/iso/iso_wl_ground.png.import",
+      "sha256": "4269bd604b783d569802978313783122213435b9c495f9c402775b3b422b6940",
+      "bytes": 1071
+    },
+    {
+      "path": "project/godot/assets/jintu/tiles/iso/iso_oa_ground.png.import",
+      "sha256": "0f29ca78e85b806020ba7934753216724fd72ecf49d23fc28945174a17d7ab63",
+      "bytes": 1071
+    },
+    {
+      "path": "project/godot/assets/jintu/tiles/iso/iso_mu_ground.png.import",
+      "sha256": "0dd47938e88021de28b53de28d0423a8aec087e8e65803df6c46d3cd538bba67",
+      "bytes": 1070
+    },
+    {
+      "path": "project/qa/tools/build_iso_e1_tiles.py",
+      "sha256": "513da104f0f28c48761e089357ae84b3a461d693603c733120cda5015216ffdd",
+      "bytes": 2526
+    },
+    {
+      "path": "project/qa/tools/e1_iso_capture.gd",
+      "sha256": "97d686c5d797b34bc5ed4f65d1b91caac9b8b488a332fddfad1f1a3f1ccf2556",
+      "bytes": 3595
+    },
+    {
+      "path": "project/qa/tools/build_data_sep_whitelist.py",
+      "sha256": "09f4d09c4498182e9b546a776217f53d3daca75bfbdc5b030dc25008138e4d01",
+      "bytes": 22618
+    },
+    {
+      "path": "handoff/art_e1_iso_render_handoff_20261229.md",
+      "sha256": "0b4db387fb8214e0cf0929685593a3f4dc157756094ccaff96451c6fce602854",
+      "bytes": 8736
+    }
+  ],
+  "evidence": [
+    {
+      "path": "project/qa/gates/T-093_20261229/e1_iso_spawn.png",
+      "sha256": "15ac342cc6cc33192c1cd7cf8cdcd57ec5394dbbfbaeb20bbd936b69a91ae321",
+      "bytes": 719497
+    },
+    {
+      "path": "project/qa/gates/T-093_20261229/e1_iso_spawn_closeup.png",
+      "sha256": "4c8237271d95c8ee7c5584f6c74f0cfefed1745c5e44f5b46dbb752f5f79687a",
+      "bytes": 728232
+    },
+    {
+      "path": "project/qa/gates/T-093_20261229/e1_iso_capture.json",
+      "sha256": "6d5ed374756e11b1261bb8923ac23a5a0d64c86cc952755a81a7afe566ea8376",
+      "bytes": 1950
+    },
+    {
+      "path": "project/qa/gates/T-093_20261229/e1_iso_temp_grounds_preview3x.png",
+      "sha256": "a742e57501fd5453f80bd95a5753fe80c54e53991a2301a8ad3b8b352e2fecf8",
+      "bytes": 7053
+    },
+    {
+      "path": "project/qa/gates/T-093_20261229/iso_render_test.json",
+      "sha256": "c622ecc8780d986d23b86820d0ce8294a590a58eaaa6065efe40198dd6b7efb7",
+      "bytes": 2242
+    },
+    {
+      "path": "project/qa/gates/T-093_20261229/regress/data_separation_test_result.json",
+      "sha256": "868f8b12a0419bc34407d024c42317b4abed8667a00dd8a5846f6e91ed72c0f3",
+      "bytes": 952
+    }
+  ]
+}

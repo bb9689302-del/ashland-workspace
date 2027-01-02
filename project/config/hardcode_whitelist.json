@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
- "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23）",
- "date": "2026-12-27",
+ "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23；T-089 搭子预设改码后复扫重生成 2026-12-28；T-090 P0 tile 切片后复扫重生成 2026-12-28；T-093 E1 2:1 等距渲染壳后复扫重生成 2026-12-29）；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫",
+ "date": "2027-01-02",
  "generated_by": "project/qa/tools/build_data_sep_whitelist.py（输入：project/qa/tools/scan_hardcode.py 扫描 project/godot/**/*.gd 排除 tests）",
- "scan_basis": "A-098/A-099-ENG s2-prop-world 分支重扫（scan_hardcode.py 同口径）",
+ "scan_basis": "S2.1_ui_20270102：新增 ui_s2/ 全套、systems/s2 三新文件、s2_app.gd、s2_app.tscn；数值文案真源在 project/config/*.json",
  "scanner_caliber": "逐行去注释（首个不在字符串内的 #）；屏蔽字符串与 Color(/Vector2(/Rect2(/preload(/res:// 片段；数值字面量 = 浮点（含小数点）或 ≥2 位整数，前后不紧邻字母/数字/下划线/点；同行 # whitelist: 记 whitelist_mark",
  "class_enum": [
   "ui",
@@ -13,8 +13,95 @@
   "s1_deferred"
  ],
  "stats": {
-  "files_scanned": 56,
-  "hits": 2001
+  "files_scanned": 86,
+  "hits": 2445,
+  "entries": 1850,
+  "by_class": {
+   "engine": 974,
+   "presentation": 406,
+   "tolerance": 19,
+   "s1_deferred": 48,
+   "ui": 403
+  },
+  "by_file": {
+   "bridge/http_client.gd": 6,
+   "bridge/model_gateway.gd": 20,
+   "bridge/proc_manager.gd": 15,
+   "bridge/schema_gate.gd": 6,
+   "bridge/state_packet.gd": 1,
+   "bridge/token_budget.gd": 9,
+   "entities/base_entity.gd": 2,
+   "entities/partner.gd": 54,
+   "entities/partner_micro.gd": 39,
+   "entities/player.gd": 27,
+   "entities/world_object.gd": 54,
+   "fx/fx_kit.gd": 38,
+   "main.gd": 11,
+   "qa/tools/s2_ui_capture.gd": 10,
+   "s2_app.gd": 12,
+   "systems/ai_ops.gd": 36,
+   "systems/aliveness.gd": 48,
+   "systems/bag_model.gd": 9,
+   "systems/crafting.gd": 14,
+   "systems/death_manager.gd": 26,
+   "systems/dialogue_context.gd": 2,
+   "systems/eco_registry.gd": 2,
+   "systems/entity_api.gd": 28,
+   "systems/event_bus_v1.gd": 10,
+   "systems/event_v0.gd": 48,
+   "systems/fallback_pool.gd": 16,
+   "systems/game_tables.gd": 215,
+   "systems/input_map.gd": 28,
+   "systems/iso_render.gd": 26,
+   "systems/iso_view.gd": 7,
+   "systems/iso_visual_proto.gd": 94,
+   "systems/jintu_actor_sprite.gd": 28,
+   "systems/jintu_art.gd": 15,
+   "systems/log_writer.gd": 3,
+   "systems/macro_runner.gd": 47,
+   "systems/map1_spawner.gd": 44,
+   "systems/mood_fx.gd": 2,
+   "systems/outline_fx.gd": 17,
+   "systems/props_grid.gd": 6,
+   "systems/raid_scheduler.gd": 50,
+   "systems/s1_base.gd": 46,
+   "systems/s2/s2_api_config.gd": 3,
+   "systems/s2/s2_hooks.gd": 1,
+   "systems/s2/s2_world_grid.gd": 17,
+   "systems/s2/s2_world_objects.gd": 2,
+   "systems/s2/s2_world_stage.gd": 1,
+   "systems/s2_tile_map.gd": 5,
+   "systems/save_manager.gd": 1,
+   "systems/sfx_player.gd": 1,
+   "systems/status_ticker.gd": 10,
+   "systems/threat_ai.gd": 38,
+   "systems/token_ledger.gd": 2,
+   "systems/watch_duty.gd": 22,
+   "systems/world.gd": 72,
+   "systems/world_life.gd": 25,
+   "ui/ai_ops_window.gd": 23,
+   "ui/bag_ui.gd": 15,
+   "ui/chat_input_ui.gd": 29,
+   "ui/death_panel.gd": 10,
+   "ui/esc_menu.gd": 19,
+   "ui/hover_outline.gd": 20,
+   "ui/hud.gd": 100,
+   "ui/model_config_ui.gd": 18,
+   "ui/night_overlay.gd": 55,
+   "ui/preset_ui.gd": 15,
+   "ui/token_ledger_ui.gd": 12,
+   "ui/tuning_panel.gd": 33,
+   "ui/wheel.gd": 31,
+   "ui_s2/s2_hud.gd": 12,
+   "ui_s2/s2_tuning_overlay.gd": 24,
+   "ui_s2/s2_ui_kit.gd": 18,
+   "ui_s2/s2_ui_shell.gd": 4,
+   "ui_s2/s2_ui_tokens.gd": 1,
+   "ui_s2/screens/s2_screen_api.gd": 11,
+   "ui_s2/screens/s2_screen_pause.gd": 7,
+   "ui_s2/screens/s2_screen_persona.gd": 15,
+   "ui_s2/screens/s2_screen_title.gd": 7
+  }
  },
  "entries": [
   {
@@ -656,6 +743,13 @@
   },
   {
    "file": "entities/partner.gd",
+   "symbol": "_setup_physics()",
+   "value": "4.0",
+   "class": "presentation",
+   "reason": "搭子绘制/气泡/沉默动作/美术兜底常量（表现）"
+  },
+  {
+   "file": "entities/partner.gd",
    "symbol": "_stop_px",
    "value": "1.0",
    "class": "tolerance",
@@ -875,6 +969,13 @@
    "file": "entities/partner_micro.gd",
    "symbol": "_step_behavior()",
    "value": "0.0",
+   "class": "presentation",
+   "reason": "S1-B #3 搭子自主微行为状态机（纯表现层，不碰资源）；间隔/时长/踱步上限/3 m 近身/权重全读 s1_world_runtime.json::partner_micro，本文件仅缺省回退与容差"
+  },
+  {
+   "file": "entities/partner_micro.gd",
+   "symbol": "_step_behavior()",
+   "value": "0.0001",
    "class": "presentation",
    "reason": "S1-B #3 搭子自主微行为状态机（纯表现层，不碰资源）；间隔/时长/踱步上限/3 m 近身/权重全读 s1_world_runtime.json::partner_micro，本文件仅缺省回退与容差"
   },
@@ -1147,6 +1248,27 @@
   {
    "file": "entities/player.gd",
    "symbol": "_physics_process()",
+   "value": "0.0001",
+   "class": "tolerance",
+   "reason": "移动死区 0.05/到位阈值 5 px/限长 1.0（容差）"
+  },
+  {
+   "file": "entities/player.gd",
+   "symbol": "_physics_process()",
+   "value": "0.001",
+   "class": "tolerance",
+   "reason": "移动死区 0.05/到位阈值 5 px/限长 1.0（容差）"
+  },
+  {
+   "file": "entities/player.gd",
+   "symbol": "_physics_process()",
+   "value": "0.01",
+   "class": "tolerance",
+   "reason": "移动死区 0.05/到位阈值 5 px/限长 1.0（容差）"
+  },
+  {
+   "file": "entities/player.gd",
+   "symbol": "_physics_process()",
    "value": "0.05",
    "class": "tolerance",
    "reason": "移动死区 0.05/到位阈值 5 px/限长 1.0（容差）"
@@ -1174,10 +1296,24 @@
   },
   {
    "file": "entities/player.gd",
-   "symbol": "_step()",
-   "value": "0.001",
-   "class": "tolerance",
-   "reason": "朝向死区 0.001（容差）"
+   "symbol": "_process()",
+   "value": "420.0",
+   "class": "presentation",
+   "reason": "玩家绘制/动作槽文字/美术兜底常量（表现）；MARGIN 18=游玩区边界内缩与移动死区属容差"
+  },
+  {
+   "file": "entities/player.gd",
+   "symbol": "_setup_physics()",
+   "value": "4.0",
+   "class": "presentation",
+   "reason": "玩家绘制/动作槽文字/美术兜底常量（表现）；MARGIN 18=游玩区边界内缩与移动死区属容差"
+  },
+  {
+   "file": "entities/player.gd",
+   "symbol": "_walk_mul()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "玩家绘制/动作槽文字/美术兜底常量（表现）；MARGIN 18=游玩区边界内缩与移动死区属容差"
   },
   {
    "file": "entities/player.gd",
@@ -1238,7 +1374,28 @@
   {
    "file": "entities/world_object.gd",
    "symbol": "_build_art()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "_build_art()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "_build_art()",
    "value": "12.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "_build_art()",
+   "value": "20.0",
    "class": "presentation",
    "reason": "世界物件绘制/血条/标签表现常量"
   },
@@ -1364,7 +1521,21 @@
   {
    "file": "entities/world_object.gd",
    "symbol": "_draw_legacy()",
+   "value": "28.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "_draw_legacy()",
    "value": "3.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "_draw_legacy()",
+   "value": "30.0",
    "class": "presentation",
    "reason": "世界物件绘制/血条/标签表现常量"
   },
@@ -1391,8 +1562,36 @@
   },
   {
    "file": "entities/world_object.gd",
+   "symbol": "_process()",
+   "value": "1000.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "_tint_color()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
    "symbol": "_variant_index()",
    "value": "10",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "a",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "ao_alpha",
+   "value": "1.0",
    "class": "presentation",
    "reason": "世界物件绘制/血条/标签表现常量"
   },
@@ -1428,6 +1627,27 @@
    "file": "entities/world_object.gd",
    "symbol": "configure()",
    "value": "26.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "configure()",
+   "value": "30.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "configure()",
+   "value": "40.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "configure()",
+   "value": "44.0",
    "class": "presentation",
    "reason": "世界物件绘制/血条/标签表现常量"
   },
@@ -1475,6 +1695,20 @@
   },
   {
    "file": "entities/world_object.gd",
+   "symbol": "near_m",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
+   "symbol": "t",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
    "symbol": "th",
    "value": "20.0",
    "class": "presentation",
@@ -1489,10 +1723,283 @@
   },
   {
    "file": "entities/world_object.gd",
+   "symbol": "want",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "entities/world_object.gd",
    "symbol": "x",
    "value": "10.0",
    "class": "presentation",
    "reason": "世界物件绘制/血条/标签表现常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "<top>",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_clock",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_end_hitstop()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_flash_off()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_process()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.04",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.25",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "14.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_telegraph_material()",
+   "value": "2.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "_trauma",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "a",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "add_trauma()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "add_trauma()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "0.38",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "0.55",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "attach_blob_shadow()",
+   "value": "6.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "cancel_window_ratio()",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "decay",
+   "value": "1.6",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "dur",
+   "value": "0.07",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "dur",
+   "value": "0.08",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "flash()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "flash()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "hitstop()",
+   "value": "0.04",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "input_buffer_s()",
+   "value": "0.18",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "knockback_friction()",
+   "value": "1400.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "knockback_speed()",
+   "value": "420.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "limit_ms",
+   "value": "1000.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "max_off",
+   "value": "12.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "style_mode",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "telegraph()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "telegraph()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "total",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "total",
+   "value": "1.2",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "fx/fx_kit.gd",
+   "symbol": "ts",
+   "value": "0.05",
+   "class": "engine",
+   "reason": "其它工程内部常量"
   },
   {
    "file": "main.gd",
@@ -2517,6 +3024,20 @@
    "reason": "D13 上下文窗 token 预算/轮次窗"
   },
   {
+   "file": "systems/eco_registry.gd",
+   "symbol": "band_m",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/eco_registry.gd",
+   "symbol": "in_transition_band()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
    "file": "systems/entity_api.gd",
    "symbol": "PX_PER_M",
    "value": "32.0",
@@ -2618,6 +3139,13 @@
    "file": "systems/entity_api.gd",
    "symbol": "cr",
    "value": "255.0",
+   "class": "engine",
+   "reason": "EntityAPI 世界换算基准：PX_PER_M 32 px/m、PLAY_RECT 游玩区、边界余量"
+  },
+  {
+   "file": "systems/entity_api.gd",
+   "symbol": "ensure_feet_physics()",
+   "value": "4.0",
    "class": "engine",
    "reason": "EntityAPI 世界换算基准：PX_PER_M 32 px/m、PLAY_RECT 游玩区、边界余量"
   },
@@ -3736,6 +4264,34 @@
   },
   {
    "file": "systems/game_tables.gd",
+   "symbol": "actor_dir8_defaults()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "actor_dir8_defaults()",
+   "value": "12.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "actor_dir8_defaults()",
+   "value": "24",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "actor_dir8_defaults()",
+   "value": "48",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
    "symbol": "after",
    "value": "0.0",
    "class": "engine",
@@ -4016,6 +4572,48 @@
   },
   {
    "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "0.1",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "0.2",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "0.6",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "1.01",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "1.15",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "map_camera_zoom_range()",
+   "value": "2.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
    "symbol": "map_safe_m()",
    "value": "0.0",
    "class": "engine",
@@ -4254,6 +4852,69 @@
   },
   {
    "file": "systems/game_tables.gd",
+   "symbol": "s2_props_actor_collision_radius_px()",
+   "value": "10.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "s2_props_actor_collision_radius_px()",
+   "value": "4.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "s2_props_edge_band_px()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "s2_props_edge_band_px()",
+   "value": "24.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "s2_props_grid_cell_px()",
+   "value": "32.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "s2_props_label_interval_s()",
+   "value": "0.05",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "s2_props_label_interval_s()",
+   "value": "0.2",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "s2_props_wall_thickness_px()",
+   "value": "32.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "s2_props_wall_thickness_px()",
+   "value": "8.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
    "symbol": "severe_below_c()",
    "value": "34.0",
    "class": "engine",
@@ -4333,6 +4994,13 @@
    "file": "systems/game_tables.gd",
    "symbol": "stat_min()",
    "value": "33.0",
+   "class": "engine",
+   "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
+  },
+  {
+   "file": "systems/game_tables.gd",
+   "symbol": "step",
+   "value": "1.15",
    "class": "engine",
    "reason": "GameTables 缺键回退默认值（= 当前表值；表缺键时兜底 + push_warning + missing_keys，不改 GLM 表）"
   },
@@ -4778,6 +5446,902 @@
    "reason": "输入层内部：按键 deadzone 0.2/悬停容差/动作槽计时与浮点格式"
   },
   {
+   "file": "systems/input_map.gd",
+   "symbol": "z",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "输入层内部：按键 deadzone 0.2/悬停容差/动作槽计时与浮点格式"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "POLL_INTERVAL_S",
+   "value": "0.2",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "REDRAW_INTERVAL_S",
+   "value": "0.1",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_overlay_partner()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_overlay_partner()",
+   "value": "13",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_overlay_partner()",
+   "value": "16",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_overlay_partner()",
+   "value": "18",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_overlay_partner()",
+   "value": "2.6",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_overlay_partner()",
+   "value": "4.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_overlay_player()",
+   "value": "13",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_overlay_world_object()",
+   "value": "13",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_poll_acc",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_process()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_redraw_acc",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "_setup_decals()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "fs",
+   "value": "14",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "info()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "ph",
+   "value": "1000.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "sc",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "tw",
+   "value": "13",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "tw2",
+   "value": "13",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "u",
+   "value": "0.33",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "u",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "u",
+   "value": "1.5",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "u2",
+   "value": "0.33",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "u2",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_render.gd",
+   "symbol": "u2",
+   "value": "2.0",
+   "class": "presentation",
+   "reason": "T-093 E1 等距渲染壳：扫描/重绘节流 0.2/0.1 s、文字层偏移与字号（与 player/partner/world_object 原 _draw 同值，纯表现）"
+  },
+  {
+   "file": "systems/iso_view.gd",
+   "symbol": "FALLBACK_CELL_PX",
+   "value": "32.0",
+   "class": "engine",
+   "reason": "T-093 E1 等距投影唯一真源（2:1）：tile_w/tile_h/cell_px 10.0 缺省回退 + to_render/to_logic 公式常量 1.0/0.5/2.0（渲染数学，非玩法数值；尺寸真值读 s2_tiles.json）"
+  },
+  {
+   "file": "systems/iso_view.gd",
+   "symbol": "FALLBACK_TILE_H",
+   "value": "24",
+   "class": "engine",
+   "reason": "T-093 E1 等距投影唯一真源（2:1）：tile_w/tile_h/cell_px 10.0 缺省回退 + to_render/to_logic 公式常量 1.0/0.5/2.0（渲染数学，非玩法数值；尺寸真值读 s2_tiles.json）"
+  },
+  {
+   "file": "systems/iso_view.gd",
+   "symbol": "FALLBACK_TILE_W",
+   "value": "48",
+   "class": "engine",
+   "reason": "T-093 E1 等距投影唯一真源（2:1）：tile_w/tile_h/cell_px 10.0 缺省回退 + to_render/to_logic 公式常量 1.0/0.5/2.0（渲染数学，非玩法数值；尺寸真值读 s2_tiles.json）"
+  },
+  {
+   "file": "systems/iso_view.gd",
+   "symbol": "hh",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "T-093 E1 等距投影唯一真源（2:1）：tile_w/tile_h/cell_px 10.0 缺省回退 + to_render/to_logic 公式常量 1.0/0.5/2.0（渲染数学，非玩法数值；尺寸真值读 s2_tiles.json）"
+  },
+  {
+   "file": "systems/iso_view.gd",
+   "symbol": "hw",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "T-093 E1 等距投影唯一真源（2:1）：tile_w/tile_h/cell_px 10.0 缺省回退 + to_render/to_logic 公式常量 1.0/0.5/2.0（渲染数学，非玩法数值；尺寸真值读 s2_tiles.json）"
+  },
+  {
+   "file": "systems/iso_view.gd",
+   "symbol": "u",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "T-093 E1 等距投影唯一真源（2:1）：tile_w/tile_h/cell_px 10.0 缺省回退 + to_render/to_logic 公式常量 1.0/0.5/2.0（渲染数学，非玩法数值；尺寸真值读 s2_tiles.json）"
+  },
+  {
+   "file": "systems/iso_view.gd",
+   "symbol": "v",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "T-093 E1 等距投影唯一真源（2:1）：tile_w/tile_h/cell_px 10.0 缺省回退 + to_render/to_logic 公式常量 1.0/0.5/2.0（渲染数学，非玩法数值；尺寸真值读 s2_tiles.json）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "<top>",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "TEX_RADIUS_PX",
+   "value": "128.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_anim_t",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_ao_width()",
+   "value": "28.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_fire_base_energy",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_fire_flicker",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_process()",
+   "value": "0.35",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_process()",
+   "value": "3.2",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "0.012",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "0.035",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "0.35",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "0.6180339",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "0.75",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "10.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "4.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "46.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_decor()",
+   "value": "5.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "0.052",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "0.60",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "0.72",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "0.75",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "12.34",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "195.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "24.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "32.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "48.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "70.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_ground_fx()",
+   "value": "8.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_lighting()",
+   "value": "0.07",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_lighting()",
+   "value": "0.5",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_lighting()",
+   "value": "0.9",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_lighting()",
+   "value": "1.85",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_lighting()",
+   "value": "2.2",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_post()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_post()",
+   "value": "0.03",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_post()",
+   "value": "0.16",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_post()",
+   "value": "0.24",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_post()",
+   "value": "0.52",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_post()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_post()",
+   "value": "1.06",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_setup_post()",
+   "value": "3.2",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "_t",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "a",
+   "value": "0.45",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "a",
+   "value": "0.55",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "a",
+   "value": "0.75",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "a",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "a",
+   "value": "1.3",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "a",
+   "value": "2.399963",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "a",
+   "value": "9.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "alpha",
+   "value": "0.44",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "alpha",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "aspect",
+   "value": "0.42",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "cc",
+   "value": "1112.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "cc",
+   "value": "640.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "cgsc",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "clp",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "clp",
+   "value": "1112.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "clp",
+   "value": "640.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "cnt",
+   "value": "14",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "csc",
+   "value": "1.3",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "ext",
+   "value": "320.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "f",
+   "value": "0.5",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "f",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "f",
+   "value": "1.3",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "f",
+   "value": "13.7",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "f",
+   "value": "9.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "flp",
+   "value": "1112.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "flp",
+   "value": "650.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "freeze_for_capture()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "freeze_for_capture()",
+   "value": "3.2",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "gsc",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "lp2",
+   "value": "1112.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "lp2",
+   "value": "650.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "lp_raw",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "mlp",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "moff",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "moff",
+   "value": "12.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "msc",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "off",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "ph",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "rad",
+   "value": "230.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "rise_px",
+   "value": "46.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "sc",
+   "value": "0.4",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "sc",
+   "value": "0.6",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "sz",
+   "value": "0.3",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "sz",
+   "value": "0.7",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "sz",
+   "value": "8.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "t",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "u",
+   "value": "0.1",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "u",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
+   "file": "systems/iso_visual_proto.gd",
+   "symbol": "y_off",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "T-095 visual target prototype（temp 表现层）：地表软混合/光照/后处理/AO/装饰节流与对齐常量（数值真值读 config/s2_visual_proto.json；纯表现，不改逻辑）"
+  },
+  {
    "file": "systems/jintu_actor_sprite.gd",
    "symbol": "FPS",
    "value": "10.0",
@@ -4814,6 +6378,27 @@
   },
   {
    "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "_d8_scale_s",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "_feet_off_v",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "_init_dirs8()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
    "symbol": "_load_facing_cfg()",
    "value": "0.01",
    "class": "presentation",
@@ -4842,6 +6427,48 @@
   },
   {
    "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "_target_px",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "apply_dir8_profile()",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "apply_dir8_profile()",
+   "value": "1.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "apply_dir8_profile()",
+   "value": "12.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "dir8_fps",
+   "value": "12.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "dir8_target_h",
+   "value": "0.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
    "symbol": "f",
    "value": "6.0",
    "class": "presentation",
@@ -4851,6 +6478,20 @@
    "file": "systems/jintu_actor_sprite.gd",
    "symbol": "fl",
    "value": "0.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "get_facing_state()",
+   "value": "6.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "idx",
+   "value": "0.25",
    "class": "presentation",
    "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
   },
@@ -4886,6 +6527,13 @@
    "file": "systems/jintu_actor_sprite.gd",
    "symbol": "side_ratio",
    "value": "1.0",
+   "class": "presentation",
+   "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
+  },
+  {
+   "file": "systems/jintu_actor_sprite.gd",
+   "symbol": "want_h",
+   "value": "0.0",
    "class": "presentation",
    "reason": "v2 sheet 播放器帧率/锚点/脚底偏移（表现）"
   },
@@ -5786,9 +7434,65 @@
    "reason": "S1-A #2 轮廓/AO 参数缺省回退与明度差口径（表现；数值读 s1_visual.json，pending_art 待豆包参数表）"
   },
   {
+   "file": "systems/props_grid.gd",
+   "symbol": "_cell_key()",
+   "value": "65536",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/props_grid.gd",
+   "symbol": "cell_px",
+   "value": "32.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/props_grid.gd",
+   "symbol": "configure()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/props_grid.gd",
+   "symbol": "gx1",
+   "value": "0.01",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/props_grid.gd",
+   "symbol": "gy1",
+   "value": "0.01",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/props_grid.gd",
+   "symbol": "register_rect()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
    "file": "systems/raid_scheduler.gd",
    "symbol": "_aggro_px()",
    "value": "6.0",
+   "class": "engine",
+   "reason": "S1-D 夜袭调度内部：状态机节拍/血条段数/入口 tie-break/掉落逻辑常量（数值读 s1_raid.json + s1_buildings_runtime.json）"
+  },
+  {
+   "file": "systems/raid_scheduler.gd",
+   "symbol": "_approach()",
+   "value": "0.0001",
+   "class": "engine",
+   "reason": "S1-D 夜袭调度内部：状态机节拍/血条段数/入口 tie-break/掉落逻辑常量（数值读 s1_raid.json + s1_buildings_runtime.json）"
+  },
+  {
+   "file": "systems/raid_scheduler.gd",
+   "symbol": "_approach()",
+   "value": "0.01",
    "class": "engine",
    "reason": "S1-D 夜袭调度内部：状态机节拍/血条段数/入口 tie-break/掉落逻辑常量（数值读 s1_raid.json + s1_buildings_runtime.json）"
   },
@@ -6444,6 +8148,188 @@
    "reason": "S1-D 建筑系统内部：网格吸附/拆返/修补/遮挡判定/储物箱/床/净化圈逻辑常量（数值读 s1_buildings.json + s1_buildings_runtime.json，本文件仅缺省回退与容差）"
   },
   {
+   "file": "systems/s2/s2_hooks.gd",
+   "symbol": "default_status()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "_build_cells()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "_build_cells()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "best_d",
+   "value": "9.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "blocked_frac",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "center",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "d_m",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "height()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "keepout",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "legal_spawn_cells()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "min_dist",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "px_per_m",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "rad",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "setup()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "shallow_frac",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "speed_mult()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "tile_h",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_grid.gd",
+   "symbol": "tile_w",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_objects.gd",
+   "symbol": "hit_radius_px()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2/s2_world_objects.gd",
+   "symbol": "r_m",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "systems/s2_tile_map.gd",
+   "symbol": "_apply_cfg()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "T-093 E1 等距 TileMapLayer（48×24 iso）：tile_w/tile_h/logic_cell_px 缺省回退与空矩形判定 0.0（真值读 s2_tiles.json，本文件仅工程容错）"
+  },
+  {
+   "file": "systems/s2_tile_map.gd",
+   "symbol": "_load_eco_rects()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "T-093 E1 等距 TileMapLayer（48×24 iso）：tile_w/tile_h/logic_cell_px 缺省回退与空矩形判定 0.0（真值读 s2_tiles.json，本文件仅工程容错）"
+  },
+  {
+   "file": "systems/s2_tile_map.gd",
+   "symbol": "cell_px",
+   "value": "32.0",
+   "class": "engine",
+   "reason": "T-093 E1 等距 TileMapLayer（48×24 iso）：tile_w/tile_h/logic_cell_px 缺省回退与空矩形判定 0.0（真值读 s2_tiles.json，本文件仅工程容错）"
+  },
+  {
+   "file": "systems/s2_tile_map.gd",
+   "symbol": "tile_h",
+   "value": "24",
+   "class": "engine",
+   "reason": "T-093 E1 等距 TileMapLayer（48×24 iso）：tile_w/tile_h/logic_cell_px 缺省回退与空矩形判定 0.0（真值读 s2_tiles.json，本文件仅工程容错）"
+  },
+  {
+   "file": "systems/s2_tile_map.gd",
+   "symbol": "tile_w",
+   "value": "48",
+   "class": "engine",
+   "reason": "T-093 E1 等距 TileMapLayer（48×24 iso）：tile_w/tile_h/logic_cell_px 缺省回退与空矩形判定 0.0（真值读 s2_tiles.json，本文件仅工程容错）"
+  },
+  {
+   "file": "systems/save_manager.gd",
+   "symbol": "AUTOSAVE_MIN_INTERVAL_MS",
+   "value": "5000",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
    "file": "systems/sfx_player.gd",
    "symbol": "play()",
    "value": "256",
@@ -6564,6 +8450,20 @@
   },
   {
    "file": "systems/threat_ai.gd",
+   "symbol": "_move_unit()",
+   "value": "0.0001",
+   "class": "engine",
+   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
+  },
+  {
+   "file": "systems/threat_ai.gd",
+   "symbol": "_move_unit()",
+   "value": "0.01",
+   "class": "engine",
+   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
+  },
+  {
+   "file": "systems/threat_ai.gd",
    "symbol": "_nearest_target()",
    "value": "0.0",
    "class": "engine",
@@ -6607,7 +8507,21 @@
   {
    "file": "systems/threat_ai.gd",
    "symbol": "_process()",
+   "value": "0.25",
+   "class": "engine",
+   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
+  },
+  {
+   "file": "systems/threat_ai.gd",
+   "symbol": "_process()",
    "value": "1.0",
+   "class": "engine",
+   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
+  },
+  {
+   "file": "systems/threat_ai.gd",
+   "symbol": "_process()",
+   "value": "300",
    "class": "engine",
    "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
   },
@@ -6629,6 +8543,13 @@
    "file": "systems/threat_ai.gd",
    "symbol": "configure()",
    "value": "55",
+   "class": "engine",
+   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
+  },
+  {
+   "file": "systems/threat_ai.gd",
+   "symbol": "hp",
+   "value": "60.0",
    "class": "engine",
    "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
   },
@@ -6734,13 +8655,6 @@
    "file": "systems/threat_ai.gd",
    "symbol": "spawn_tick()",
    "value": "1.0",
-   "class": "engine",
-   "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
-  },
-  {
-   "file": "systems/threat_ai.gd",
-   "symbol": "spawn_tick()",
-   "value": "60.0",
    "class": "engine",
    "reason": "腐犬 AI 内部：表值缺省回退/日志量化/容差（数值读 s0_threat.json + s0_status.movement）"
   },
@@ -6942,6 +8856,27 @@
   },
   {
    "file": "systems/world.gd",
+   "symbol": "_bake_conn_status()",
+   "value": "192",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_bake_conn_status()",
+   "value": "250",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_bake_conn_status()",
+   "value": "64",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
    "symbol": "_dawn_tick()",
    "value": "0.001",
    "class": "engine",
@@ -7012,6 +8947,34 @@
   },
   {
    "file": "systems/world.gd",
+   "symbol": "_draw_map2_blocks()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_draw_tex_minus_rect()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_draw_world_edge_band()",
+   "value": "2.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_fx_feedback()",
+   "value": "0.3",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
    "symbol": "_regen_jitter_s()",
    "value": "0.5",
    "class": "engine",
@@ -7040,6 +9003,20 @@
   },
   {
    "file": "systems/world.gd",
+   "symbol": "_spawn_eco_props()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_spawn_eco_props()",
+   "value": "0.1",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
    "symbol": "_spawn_layout()",
    "value": "0.0",
    "class": "engine",
@@ -7047,8 +9024,64 @@
   },
   {
    "file": "systems/world.gd",
+   "symbol": "_spawn_props()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_spawn_props()",
+   "value": "0.1",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_spawn_walkmask_walls()",
+   "value": "0.1",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_spawn_walkmask_walls()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_spawn_walkmask_walls()",
+   "value": "192.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_spawn_walkmask_walls()",
+   "value": "250.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "_spawn_walkmask_walls()",
+   "value": "64.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
    "symbol": "a",
    "value": "0.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "a",
+   "value": "0.85",
    "class": "engine",
    "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
   },
@@ -7082,8 +9115,29 @@
   },
   {
    "file": "systems/world.gd",
+   "symbol": "cell",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
    "symbol": "d",
    "value": "0.5",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "d",
+   "value": "2.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "d",
+   "value": "4.0",
    "class": "engine",
    "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
   },
@@ -7119,6 +9173,13 @@
    "file": "systems/world.gd",
    "symbol": "fc_arr",
    "value": "18",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "fp",
+   "value": "1.0",
    "class": "engine",
    "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
   },
@@ -7187,6 +9248,20 @@
   },
   {
    "file": "systems/world.gd",
+   "symbol": "props_info()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "py",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
    "symbol": "r",
    "value": "16.0",
    "class": "engine",
@@ -7222,6 +9297,34 @@
   },
   {
    "file": "systems/world.gd",
+   "symbol": "steps",
+   "value": "4.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "th_default",
+   "value": "192.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "th_default",
+   "value": "250.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "th_default",
+   "value": "64.0",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
    "symbol": "u",
    "value": "1.0",
    "class": "engine",
@@ -7231,6 +9334,13 @@
    "file": "systems/world.gd",
    "symbol": "update_regen()",
    "value": "0.0001",
+   "class": "engine",
+   "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
+  },
+  {
+   "file": "systems/world.gd",
+   "symbol": "v",
+   "value": "255.0",
    "class": "engine",
    "reason": "世界层内部：布局坐标/日志量化/缺省回退（资源数值读 s0_resource_nodes.json）"
   },
@@ -8069,6 +10179,13 @@
   },
   {
    "file": "ui/esc_menu.gd",
+   "symbol": "btn_preset",
+   "value": "15",
+   "class": "ui",
+   "reason": "S1-A #8 Esc 菜单布局/配色/字号（纯 UI）"
+  },
+  {
+   "file": "ui/esc_menu.gd",
    "symbol": "btn_settings",
    "value": "15",
    "class": "ui",
@@ -8379,6 +10496,13 @@
    "file": "ui/hud.gd",
    "symbol": "_build_s1d()",
    "value": "22",
+   "class": "ui",
+   "reason": "HUD 布局/字号/配色/表盘节拍（纯 UI；阈值读表）"
+  },
+  {
+   "file": "ui/hud.gd",
+   "symbol": "_build_top_bar()",
+   "value": "12",
    "class": "ui",
    "reason": "HUD 布局/字号/配色/表盘节拍（纯 UI；阈值读表）"
   },
@@ -9419,6 +11543,111 @@
    "reason": "夜色/严寒/暖光覆盖层视觉常量（渐隐时长/alpha/环数/音效；纯表现）"
   },
   {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_BTN_CM",
+   "value": "10",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_BTN_CM",
+   "value": "16",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_BTN_PM",
+   "value": "12",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_BTN_PM",
+   "value": "14",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_PANEL_CM",
+   "value": "14",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_PANEL_CM",
+   "value": "16",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "KIT_PANEL_PM",
+   "value": "18",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "_build_content()",
+   "value": "12",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "_build_content()",
+   "value": "14",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "_build_content()",
+   "value": "18",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "_kit_style()",
+   "value": "0.0",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "b",
+   "value": "14",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "card",
+   "value": "12",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "confirm",
+   "value": "16",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
+   "file": "ui/preset_ui.gd",
+   "symbol": "lbl",
+   "value": "12",
+   "class": "ui",
+   "reason": "T-089 搭子预设界面布局/字号/配色（纯 UI；6 人设卡 + 7 形象卡 + 角色名输入）"
+  },
+  {
    "file": "ui/token_ledger_ui.gd",
    "symbol": "MAX_ROWS",
    "value": "200",
@@ -9501,6 +11730,237 @@
    "value": "84.0",
    "class": "ui",
    "reason": "Ark-A2 Token 流水窗布局/配色/字号/行上限/时间戳切分（纯 UI）"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "FS",
+   "value": "12",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "LABEL_W",
+   "value": "160.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "LAYER",
+   "value": "90",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "PANEL_W",
+   "value": "440.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "PANEL_X",
+   "value": "20.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "PANEL_Y",
+   "value": "60.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "ROW_H",
+   "value": "24.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "SCROLL_H",
+   "value": "520.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "SLIDER_W",
+   "value": "200.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "TITLE_FS",
+   "value": "15",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "VAL_W",
+   "value": "110.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_def_day_len()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_def_day_len()",
+   "value": "480.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_def_daylight()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_def_daylight()",
+   "value": "300.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_fmt()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "0.005",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "0.0222",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "0.1",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "0.2",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "10.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "100.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "120",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "1200.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "1800.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "30.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "300.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "5.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "60.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
+  },
+  {
+   "file": "ui/tuning_panel.gd",
+   "symbol": "_specs()",
+   "value": "600.0",
+   "class": "engine",
+   "reason": "其它工程内部常量"
   },
   {
    "file": "ui/wheel.gd",
@@ -9720,326 +12180,879 @@
    "reason": "Q 轮盘几何/配色/扇区（纯 UI）"
   },
   {
-   "file": "systems/save_manager.gd",
-   "symbol": "AUTOSAVE_MIN_INTERVAL_MS",
-   "value": "5000",
-   "class": "engine",
-   "reason": "B0 存档自动落盘最小间隔 ms（节流引擎参数，非玩法数值）"
+   "file": "s2_app.gd",
+   "symbol": "_ready()",
+   "value": "60",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "entities/partner.gd",
-   "symbol": "_setup_physics()",
-   "value": "4.0",
-   "class": "presentation",
-   "reason": "T-082 搭子物理移动：fixture 冻结档 clamp 余量（旧行为保留）（A-099-ENG）"
+   "file": "s2_app.gd",
+   "symbol": "_reset_live_values()",
+   "value": "60",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "entities/player.gd",
-   "symbol": "_setup_physics()",
-   "value": "4.0",
-   "class": "presentation",
-   "reason": "T-082 物理移动：速度比/移动死区容差（速度真源 s0_status）（A-099-ENG）"
+   "file": "s2_app.gd",
+   "symbol": "zmin",
+   "value": "0.4",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "entities/player.gd",
-   "symbol": "_walk_mul()",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "T-082 物理移动：速度比/移动死区容差（速度真源 s0_status）（A-099-ENG）"
+   "file": "s2_app.gd",
+   "symbol": "zmax",
+   "value": "2.4",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "entities/player.gd",
-   "symbol": "_physics_process()",
-   "value": "0.001",
-   "class": "presentation",
-   "reason": "T-082 物理移动：速度比/移动死区容差（速度真源 s0_status）（A-099-ENG）"
+   "file": "s2_app.gd",
+   "symbol": "speed",
+   "value": "320.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "entities/player.gd",
-   "symbol": "_physics_process()",
-   "value": "0.0001",
-   "class": "presentation",
-   "reason": "T-082 物理移动：速度比/移动死区容差（速度真源 s0_status）（A-099-ENG）"
-  },
-  {
-   "file": "entities/player.gd",
-   "symbol": "_physics_process()",
-   "value": "0.01",
-   "class": "presentation",
-   "reason": "T-082 物理移动：速度比/移动死区容差（速度真源 s0_status）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "t",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "a",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "_tint_color()",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "near_m",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "want",
-   "value": "0.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "configure()",
-   "value": "40.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "configure()",
-   "value": "44.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "configure()",
-   "value": "30.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
+   "file": "s2_app.gd",
    "symbol": "_process()",
-   "value": "1000.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
+   "value": "0.01",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "entities/world_object.gd",
-   "symbol": "ao_alpha",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
+   "file": "s2_app.gd",
+   "symbol": "step",
+   "value": "0.1",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "entities/world_object.gd",
-   "symbol": "_build_art()",
-   "value": "1.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "_build_art()",
+   "file": "s2_app.gd",
+   "symbol": "get_app_state()",
    "value": "0.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "entities/world_object.gd",
-   "symbol": "_build_art()",
-   "value": "20.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "_draw_legacy()",
-   "value": "30.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "entities/world_object.gd",
-   "symbol": "_draw_legacy()",
-   "value": "28.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层：占位绘制/命中圈/辨识表现常量（AO/近距提示读 s2_props.json，仅兜底与容差）（A-099-ENG）"
-  },
-  {
-   "file": "systems/game_tables.gd",
-   "symbol": "s2_props_grid_cell_px()",
-   "value": "32.0",
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "_run()",
+   "value": "777777.0",
    "class": "engine",
-   "reason": "T-081 s2_props 访问器缺省回退（真源读表，缺键兜底）（A-099-ENG）"
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/game_tables.gd",
-   "symbol": "s2_props_label_interval_s()",
-   "value": "0.05",
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "_run()",
+   "value": "40.0",
    "class": "engine",
-   "reason": "T-081 s2_props 访问器缺省回退（真源读表，缺键兜底）（A-099-ENG）"
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/game_tables.gd",
-   "symbol": "s2_props_label_interval_s()",
-   "value": "0.2",
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "_run()",
+   "value": "30",
    "class": "engine",
-   "reason": "T-081 s2_props 访问器缺省回退（真源读表，缺键兜底）（A-099-ENG）"
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/game_tables.gd",
-   "symbol": "s2_props_edge_band_px()",
-   "value": "0.0",
+   "file": "systems/s2/s2_api_config.gd",
+   "symbol": "effective_conf()",
+   "value": "30000",
    "class": "engine",
-   "reason": "T-081 s2_props 访问器缺省回退（真源读表，缺键兜底）（A-099-ENG）"
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/game_tables.gd",
-   "symbol": "s2_props_edge_band_px()",
-   "value": "24.0",
+   "file": "systems/s2/s2_api_config.gd",
+   "symbol": "_on_request_completed()",
+   "value": "200",
    "class": "engine",
-   "reason": "T-081 s2_props 访问器缺省回退（真源读表，缺键兜底）（A-099-ENG）"
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/game_tables.gd",
-   "symbol": "s2_props_actor_collision_radius_px()",
-   "value": "4.0",
+   "file": "systems/s2/s2_api_config.gd",
+   "symbol": "_on_request_completed()",
+   "value": "300",
    "class": "engine",
-   "reason": "T-081 s2_props 访问器缺省回退（真源读表，缺键兜底）（A-099-ENG）"
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/game_tables.gd",
-   "symbol": "s2_props_actor_collision_radius_px()",
+   "file": "systems/s2/s2_world_stage.gd",
+   "symbol": "r",
    "value": "10.0",
    "class": "engine",
-   "reason": "T-081 s2_props 访问器缺省回退（真源读表，缺键兜底）（A-099-ENG）"
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/game_tables.gd",
-   "symbol": "s2_props_wall_thickness_px()",
-   "value": "8.0",
-   "class": "engine",
-   "reason": "T-081 s2_props 访问器缺省回退（真源读表，缺键兜底）（A-099-ENG）"
-  },
-  {
-   "file": "systems/game_tables.gd",
-   "symbol": "s2_props_wall_thickness_px()",
-   "value": "32.0",
-   "class": "engine",
-   "reason": "T-081 s2_props 访问器缺省回退（真源读表，缺键兜底）（A-099-ENG）"
-  },
-  {
-   "file": "systems/props_grid.gd",
-   "symbol": "cell_px",
-   "value": "32.0",
-   "class": "engine",
-   "reason": "T-081 实心网格内部：格键编码/取整容差（格宽读表）（A-099-ENG）"
-  },
-  {
-   "file": "systems/props_grid.gd",
-   "symbol": "configure()",
-   "value": "1.0",
-   "class": "engine",
-   "reason": "T-081 实心网格内部：格键编码/取整容差（格宽读表）（A-099-ENG）"
-  },
-  {
-   "file": "systems/props_grid.gd",
-   "symbol": "_cell_key()",
-   "value": "65536",
-   "class": "engine",
-   "reason": "T-081 实心网格内部：格键编码/取整容差（格宽读表）（A-099-ENG）"
-  },
-  {
-   "file": "systems/props_grid.gd",
-   "symbol": "register_rect()",
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "bar",
    "value": "0.0",
-   "class": "engine",
-   "reason": "T-081 实心网格内部：格键编码/取整容差（格宽读表）（A-099-ENG）"
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/props_grid.gd",
-   "symbol": "gx1",
-   "value": "0.01",
-   "class": "engine",
-   "reason": "T-081 实心网格内部：格键编码/取整容差（格宽读表）（A-099-ENG）"
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "_build()",
+   "value": "0.15",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/props_grid.gd",
-   "symbol": "gy1",
-   "value": "0.01",
-   "class": "engine",
-   "reason": "T-081 实心网格内部：格键编码/取整容差（格宽读表）（A-099-ENG）"
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "slider",
+   "value": "0.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/world.gd",
-   "symbol": "fp",
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "slider",
    "value": "1.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层与边界墙：证据日志 snapped 容差/footprint 缺省/墙几何（尺寸真源读 s2_props.json）（A-099-ENG）"
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_props()",
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "slider",
    "value": "0.1",
-   "class": "presentation",
-   "reason": "T-081/082 物件层与边界墙：证据日志 snapped 容差/footprint 缺省/墙几何（尺寸真源读 s2_props.json）（A-099-ENG）"
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/world.gd",
-   "symbol": "_spawn_props()",
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "param_value()",
    "value": "0.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层与边界墙：证据日志 snapped 容差/footprint 缺省/墙几何（尺寸真源读 s2_props.json）（A-099-ENG）"
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/world.gd",
-   "symbol": "props_info()",
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "_on_fab_input()",
+   "value": "4.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "_button_feedback()",
+   "value": "2.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "sw",
+   "value": "180",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "value",
    "value": "0.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层与边界墙：证据日志 snapped 容差/footprint 缺省/墙几何（尺寸真源读 s2_props.json）（A-099-ENG）"
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/world.gd",
-   "symbol": "steps",
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "f",
+   "value": "1.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "f",
+   "value": "0.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "w",
+   "value": "120",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "h",
+   "value": "10",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "stat_bar()",
+   "value": "100.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_tokens.gd",
+   "symbol": "dur()",
+   "value": "0.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "build()",
+   "value": "0.7",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "t_ms",
+   "value": "30000",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_pause.gd",
+   "symbol": "build()",
+   "value": "0.7",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_pause.gd",
+   "symbol": "build()",
+   "value": "12",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "build()",
+   "value": "0.7",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "build()",
+   "value": "40",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "build()",
+   "value": "30",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_title.gd",
+   "symbol": "build()",
+   "value": "20",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "_shot()",
+   "value": "120",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "_run()",
+   "value": "400",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "_navigate()",
+   "value": "777777.0",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "_navigate()",
+   "value": "40.0",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "_navigate()",
+   "value": "20",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "s2_app.gd",
+   "symbol": "vw",
+   "value": "1280",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "s2_app.gd",
+   "symbol": "vh",
+   "value": "720",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "s2_app.gd",
+   "symbol": "min_w",
+   "value": "1152",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "s2_app.gd",
+   "symbol": "min_h",
+   "value": "648",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "vw",
+   "value": "1280",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_capture.gd",
+   "symbol": "vh",
+   "value": "720",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "block_w",
+   "value": "230",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "bar",
+   "value": "100.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "vw",
+   "value": "1280",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "vh",
+   "value": "720",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "block_w",
+   "value": "346",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "block_h",
+   "value": "210",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "menu_w",
+   "value": "120",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "clock_w",
+   "value": "180",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "hint_w",
+   "value": "760",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "hint_bot",
+   "value": "20",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_hud.gd",
+   "symbol": "hint_h",
+   "value": "40",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "dw",
+   "value": "440",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "margin",
+   "value": "16",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "vw",
+   "value": "1280",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "vh",
+   "value": "720",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "label_w",
+   "value": "150",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "value_w",
+   "value": "64",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "reset_sz",
+   "value": "28",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "_base_value()",
+   "value": "0.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "sw",
+   "value": "150",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "value_max",
+   "value": "100.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "cur",
+   "value": "0.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "_init()",
+   "value": "1.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "shown",
+   "value": "10.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "<top>",
+   "value": "100.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "w",
+   "value": "200",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "h",
+   "value": "14",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "panel_w",
+   "value": "1040",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "panel_h",
+   "value": "640",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "label_w",
+   "value": "96",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "row_gap",
+   "value": "10",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "vw",
+   "value": "1280",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "vh",
+   "value": "720",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_pause.gd",
+   "symbol": "panel_w",
+   "value": "340",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_pause.gd",
+   "symbol": "panel_h",
+   "value": "300",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_pause.gd",
+   "symbol": "menu_gap",
+   "value": "10",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_pause.gd",
+   "symbol": "vw",
+   "value": "1280",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_pause.gd",
+   "symbol": "vh",
+   "value": "720",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "panel_w",
+   "value": "1180",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "panel_h",
+   "value": "660",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "vw",
+   "value": "1280",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "vh",
+   "value": "720",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "pcw",
+   "value": "176",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "pch",
+   "value": "96",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "scw",
+   "value": "152",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "ph",
+   "value": "150",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_title.gd",
+   "symbol": "col_x",
+   "value": "96",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_title.gd",
+   "symbol": "panel_w",
+   "value": "360",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_title.gd",
+   "symbol": "btn_w",
+   "value": "360",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_title.gd",
+   "symbol": "emblem",
+   "value": "120",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_title.gd",
+   "symbol": "vw",
+   "value": "1280",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_title.gd",
+   "symbol": "build()",
+   "value": "0.92",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "slider()",
+   "value": "16",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_shell.gd",
+   "symbol": "tw",
+   "value": "360",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_shell.gd",
+   "symbol": "th",
+   "value": "40",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_shell.gd",
+   "symbol": "vw",
+   "value": "1280",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_ui_shell.gd",
+   "symbol": "vh",
+   "value": "720",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "opt_w",
+   "value": "170",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "custom_w",
+   "value": "220",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "label_w",
+   "value": "128",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "value_w",
+   "value": "76",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "chip_w",
+   "value": "34",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "reset_sz",
+   "value": "26",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "_legacy_default()",
+   "value": "480.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "_legacy_default()",
+   "value": "300.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "_legacy_default()",
+   "value": "0.0222",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "_legacy_default()",
+   "value": "8.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "_legacy_default()",
    "value": "4.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层与边界墙：证据日志 snapped 容差/footprint 缺省/墙几何（尺寸真源读 s2_props.json）（A-099-ENG）"
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/world.gd",
-   "symbol": "d",
-   "value": "4.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层与边界墙：证据日志 snapped 容差/footprint 缺省/墙几何（尺寸真源读 s2_props.json）（A-099-ENG）"
+   "file": "ui_s2/s2_tuning_overlay.gd",
+   "symbol": "_legacy_default()",
+   "value": "120.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/world.gd",
-   "symbol": "d",
-   "value": "2.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层与边界墙：证据日志 snapped 容差/footprint 缺省/墙几何（尺寸真源读 s2_props.json）（A-099-ENG）"
+   "file": "ui_s2/s2_ui_kit.gd",
+   "symbol": "panel()",
+   "value": "10.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/world.gd",
-   "symbol": "a",
-   "value": "0.85",
-   "class": "presentation",
-   "reason": "T-081/082 物件层与边界墙：证据日志 snapped 容差/footprint 缺省/墙几何（尺寸真源读 s2_props.json）（A-099-ENG）"
+   "file": "ui_s2/screens/s2_screen_api.gd",
+   "symbol": "_refresh_ledger()",
+   "value": "19",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   },
   {
-   "file": "systems/world.gd",
-   "symbol": "_draw_world_edge_band()",
-   "value": "2.0",
-   "class": "presentation",
-   "reason": "T-081/082 物件层与边界墙：证据日志 snapped 容差/footprint 缺省/墙几何（尺寸真源读 s2_props.json）（A-099-ENG）"
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "pch",
+   "value": "104",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "scw",
+   "value": "150",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "ph",
+   "value": "200",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "ui_s2/screens/s2_screen_persona.gd",
+   "symbol": "_apply_slot()",
+   "value": "10.0",
+   "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   }
  ]
 }

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-23",
+  "measured": {
+    "partner": {
+      "dx_px": 110.0,
+      "err_pct": 0.0,
+      "method": "M_FOLLOW 跟随 60 physics frames = 1.0 s",
+      "speeds_px_s": 110.0
+    },
+    "player": {
+      "dx_px": 220.0,
+      "err_pct": 0.0,
+      "method": "hold D 120 physics frames = 2.0 s（1/60 固定步长）",
+      "speeds_px_s": 110.0
+    },
+    "threat_01": {
+      "err_pct": 0.0,
+      "method": "threat_ai 昼索敌(4 m)→chase 墙钟 0.504 s",
+      "moved_px": 30.62,
+      "speeds_px_s": 60.8
+    }
+  },
+  "player_faster_than_threat": true,
+  "ratio": 1.81,
+  "table": {
+    "mps": {
+      "partner": 3.44,
+      "player": 3.44,
+      "threat": 1.9
+    },
+    "partner_px_s": 110.0,
+    "player_px_s": 110.0,
+    "px_per_m": 32.0,
+    "threat_px_s": 60.8
+  }
+}
