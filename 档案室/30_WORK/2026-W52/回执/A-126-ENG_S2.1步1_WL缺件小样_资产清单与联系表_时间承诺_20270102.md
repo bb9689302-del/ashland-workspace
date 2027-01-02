@@ -96,4 +96,5 @@ superseded_by: null
 ## 6. 同步记录
 
 - 仓库 `https://github.com/bb9689302-del/ashland-workspace`（LAW-1801；`tools\bin\sync_github.ps1`，不 force-push 主干）
-- 本次 tag：`v20270102_s2.1_wl_asset_sample`；commit：同步后回填（本文件随第二次同步更新）
+- 本次 tag：`v20270102_s2.1_wl_asset_sample`；首次提交 `e551958`（94 files：WL 小样 15 + `art/raw/ref_desktop_20261229_night/` 41 + `art/processed/20270102_s2_1_wl_asset_sample/` + `project/qa/gates/S2.1_wl_asset_sample_20270102/` + `docs/art_inventory/` + 回执 A-126 + id_registry）；本文件回填后再提交一次，tag 重新指向最终提交。
+- 复核入口（Muse 云电脑拉最新 main 后）：`git pull` → 看 `docs/art_inventory/README.md`、`docs/art_inventory/contacts/*.png`、`project/qa/gates/S2.1_wl_asset_sample_20270102/*.png`、本回执。
