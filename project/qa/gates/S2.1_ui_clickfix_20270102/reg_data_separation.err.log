@@ -1,0 +1,248 @@
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_map.json::profiles.<fixture_wp9>.camera_zoom（回退 1.2）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] map_camera_zoom (res://systems/game_tables.gd:1349)
+       [2] _build_art (res://entities/player.gd:135)
+       [3] _entity_ready_extra (res://entities/player.gd:38)
+       [4] setup_entity (res://entities/base_entity.gd:29)
+       [5] _ready (res://entities/player.gd:31)
+       [6] _run (res://tests/data_separation_test.gd:421)
+WARNING: MacroRunner: M_REPAIR 为非 runner 执行的说明性宏（atoms 不可按 atom 文法解析），已跳过注册
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _load_configs (res://systems/macro_runner.gd:216)
+       [1] configure (res://systems/macro_runner.gd:162)
+       [2] _ready (res://main.gd:185)
+       [3] _run (res://tests/data_separation_test.gd:421)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_buildings.json::build_guide_order（回退 工作台→营火→储物箱→围挡→拒马→石墙→行军床）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] s1_build_guide_order (res://systems/game_tables.gd:1917)
+       [2] guide_state (res://systems/s1_base.gd:352)
+       [3] _refresh_s1d (res://ui/hud.gd:338)
+       [4] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_buildings_runtime.json::build.guide_wall_count（回退 4.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] s1b_num (res://systems/game_tables.gd:1731)
+       [2] guide_state (res://systems/s1_base.gd:357)
+       [3] _refresh_s1d (res://ui/hud.gd:338)
+       [4] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_raid.json::raid.pre_warn_s（回退 90.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] raid_val (res://systems/game_tables.gd:1942)
+       [2] raid_warn_s (res://systems/game_tables.gd:1946)
+       [3] warn_info (res://systems/raid_scheduler.gd:197)
+       [4] hud_state (res://systems/raid_scheduler.gd:575)
+       [5] _refresh_s1d (res://ui/hud.gd:345)
+       [6] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_raid.json::raid.warn_arc_deg（回退 56.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] raid_val (res://systems/game_tables.gd:1942)
+       [2] raid_warn_arc_deg (res://systems/game_tables.gd:1950)
+       [3] _sync_warn_sector (res://ui/hud.gd:567)
+       [4] _refresh_s1d (res://ui/hud.gd:372)
+       [5] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_buildings.json::build_guide_order（回退 工作台→营火→储物箱→围挡→拒马→石墙→行军床）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] s1_build_guide_order (res://systems/game_tables.gd:1917)
+       [2] guide_state (res://systems/s1_base.gd:352)
+       [3] _refresh_s1d (res://ui/hud.gd:338)
+       [4] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_buildings_runtime.json::build.guide_wall_count（回退 4.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] s1b_num (res://systems/game_tables.gd:1731)
+       [2] guide_state (res://systems/s1_base.gd:357)
+       [3] _refresh_s1d (res://ui/hud.gd:338)
+       [4] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_raid.json::raid.pre_warn_s（回退 90.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] raid_val (res://systems/game_tables.gd:1942)
+       [2] raid_warn_s (res://systems/game_tables.gd:1946)
+       [3] warn_info (res://systems/raid_scheduler.gd:197)
+       [4] hud_state (res://systems/raid_scheduler.gd:575)
+       [5] _refresh_s1d (res://ui/hud.gd:345)
+       [6] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_raid.json::raid.warn_arc_deg（回退 56.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] raid_val (res://systems/game_tables.gd:1942)
+       [2] raid_warn_arc_deg (res://systems/game_tables.gd:1950)
+       [3] _sync_warn_sector (res://ui/hud.gd:567)
+       [4] _refresh_s1d (res://ui/hud.gd:372)
+       [5] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_status.json::movement.player_px_s（回退 110.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] movement_px_s (res://systems/game_tables.gd:725)
+       [2] _run (res://tests/data_separation_test.gd:603)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_status.json::movement.partner_px_s（回退 110.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] movement_px_s (res://systems/game_tables.gd:725)
+       [2] _run (res://tests/data_separation_test.gd:603)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_status.json::movement.threat_px_s（回退 60.8）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] movement_px_s (res://systems/game_tables.gd:725)
+       [2] _run (res://tests/data_separation_test.gd:603)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.executor_constants.FEED_MS（回退 1500.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_const_float (res://systems/game_tables.gd:736)
+       [2] feed_ms (res://systems/game_tables.gd:741)
+       [3] _run (res://tests/data_separation_test.gd:604)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.executor_constants.HOLD_WAIT_MS（回退 300.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_const_float (res://systems/game_tables.gd:736)
+       [2] hold_wait_ms (res://systems/game_tables.gd:745)
+       [3] _run (res://tests/data_separation_test.gd:604)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.executor_constants.HOME_STOP_PX（回退 24.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_const_float (res://systems/game_tables.gd:736)
+       [2] home_stop_px (res://systems/game_tables.gd:749)
+       [3] _run (res://tests/data_separation_test.gd:604)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.executor_constants.KEEP_M.feed（回退 1.2）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] keep_m (res://systems/game_tables.gd:771)
+       [2] _run (res://tests/data_separation_test.gd:605)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.executor_constants.KEEP_M.work（回退 1.4）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] keep_m (res://systems/game_tables.gd:771)
+       [2] _run (res://tests/data_separation_test.gd:605)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.executor_constants.KEEP_M.attack（回退 1.6）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] keep_m (res://systems/game_tables.gd:771)
+       [2] _run (res://tests/data_separation_test.gd:605)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.feed_food_id（回退 berry）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] feed_food_id (res://systems/game_tables.gd:779)
+       [2] _run (res://tests/data_separation_test.gd:606)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_resource_nodes.json::pickup_radius_m（回退 2.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] pickup_radius_m (res://systems/game_tables.gd:786)
+       [2] _run (res://tests/data_separation_test.gd:606)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_world.json::placement.outline_grid（回退 1×1 格 → 16 px）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] placement_half_px (res://systems/game_tables.gd:796)
+       [2] _run (res://tests/data_separation_test.gd:606)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_items.json::bag.bag_slots（回退 12）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] bag_slots (res://systems/game_tables.gd:804)
+       [2] _run (res://tests/data_separation_test.gd:606)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.follow_keep_m（回退 2.5）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] partner_val (res://systems/game_tables.gd:609)
+       [2] partner_follow_keep_m (res://systems/game_tables.gd:620)
+       [3] _run (res://tests/data_separation_test.gd:607)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_partner.json::partner.chase_max_m（回退 8.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] partner_val (res://systems/game_tables.gd:609)
+       [2] partner_chase_max_m (res://systems/game_tables.gd:626)
+       [3] _run (res://tests/data_separation_test.gd:607)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_status.json::temp.frostbite_below_c（回退 35.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] _st_float (res://systems/game_tables.gd:229)
+       [2] frostbite_below_c (res://systems/game_tables.gd:576)
+       [3] _run (res://tests/data_separation_test.gd:607)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_exec_rules.json::macro.breaker_ms（回退 5000.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_rule (res://systems/game_tables.gd:818)
+       [2] exec_rule_int (res://systems/game_tables.gd:822)
+       [3] _run (res://tests/data_separation_test.gd:608)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_exec_rules.json::macro.no_progress_limit（回退 3.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_rule (res://systems/game_tables.gd:818)
+       [2] exec_rule_int (res://systems/game_tables.gd:822)
+       [3] _run (res://tests/data_separation_test.gd:608)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_exec_rules.json::macro.block_ms（回退 2000.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_rule (res://systems/game_tables.gd:818)
+       [2] exec_rule_int (res://systems/game_tables.gd:822)
+       [3] _run (res://tests/data_separation_test.gd:608)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_exec_rules.json::macro.detour_ms（回退 600.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_rule (res://systems/game_tables.gd:818)
+       [2] exec_rule_int (res://systems/game_tables.gd:822)
+       [3] _run (res://tests/data_separation_test.gd:608)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_exec_rules.json::macro.max_attacks（回退 20.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_rule (res://systems/game_tables.gd:818)
+       [2] exec_rule_int (res://systems/game_tables.gd:822)
+       [3] _run (res://tests/data_separation_test.gd:608)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_exec_rules.json::threat.strike_grace_m（回退 0.6）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_rule (res://systems/game_tables.gd:818)
+       [2] _run (res://tests/data_separation_test.gd:609)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_exec_rules.json::tolerance.arrive_eps_px（回退 4.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_rule (res://systems/game_tables.gd:818)
+       [2] _run (res://tests/data_separation_test.gd:609)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_exec_rules.json::tolerance.progress_eps_px（回退 3.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_rule (res://systems/game_tables.gd:818)
+       [2] _run (res://tests/data_separation_test.gd:609)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_exec_rules.json::tolerance.detour_px（回退 96.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] exec_rule (res://systems/game_tables.gd:818)
+       [2] _run (res://tests/data_separation_test.gd:609)

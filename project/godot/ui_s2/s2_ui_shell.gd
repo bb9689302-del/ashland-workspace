@@ -24,7 +24,6 @@ var tuning_layer: Control
 var toast_layer: Control
 var hud: S2Hud
 var tuning: S2TuningOverlay
-var dim: ColorRect
 
 var _in_game: bool = false
 var _toast_timers: Array = []
@@ -39,25 +38,18 @@ func setup(p_app: Node2D, p_api: Node, p_companion: S2CompanionState) -> void:
 
 	screen_host = Control.new()
 	screen_host.name = "ScreenHost"
-	screen_host.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud_layer = Control.new()
 	hud_layer.name = "HudLayer"
-	hud_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay_host = Control.new()
 	overlay_host.name = "OverlayHost"
-	overlay_host.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim = ColorRect.new()
-	dim.name = "OverlayDim"
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.color = tokens.col("overlay_dim")
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	dim.visible = false
 	tuning_layer = Control.new()
 	tuning_layer.name = "TuningLayer"
-	tuning_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	toast_layer = Control.new()
 	toast_layer.name = "ToastLayer"
-	toast_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# 五个层容器只做排版锚点，绝不参与命中：默认 mouse_filter=STOP 的全屏 Control 会吞掉下层点击（S2.1 UI 点不动根因）。
+	for layer in [screen_host, hud_layer, overlay_host, tuning_layer, toast_layer]:
+		layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(screen_host)
 	add_child(hud_layer)
 	add_child(overlay_host)
@@ -106,21 +98,16 @@ func close_page() -> void:
 	var id := router.close()
 	if id != "":
 		_remove_page(id)
-	_refresh_dim()
 
 func close_all() -> void:
 	for id in router.stack_ids().duplicate():
 		if router.current_screen() != id:
 			router.close(id)
 	_clear_host(overlay_host)
-	_refresh_dim()
-
-func _refresh_dim() -> void:
-	if dim != null:
-		dim.visible = not router.top_id().is_empty()
 
 func toast(text: String) -> void:
 	var t := kit.toast(text)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tw := tokens.theme_int("pages.toast.panel_w", 360)
 	var th := tokens.theme_int("pages.toast.height", 40)
 	var vw := tokens.theme_int("pages.viewport.w", 1280)
@@ -153,13 +140,14 @@ func _open_router_page(id: String, params: Dictionary = {}) -> Control:
 	var def := router.screen_def(id)
 	var host: Control = overlay_host if String(def.get("kind", "")) == "overlay" else screen_host
 	host.add_child(page)
-	page.set_anchors_preset(Control.PRESET_FULL_RECT)
-	page.size = host.size
+	# 已入树节点必须用 set_anchors_and_offsets_preset：只调 set_anchors_preset 会把 offsets 算成「保持 0 尺寸」。
+	# 页面根只做容器：不吞点击（overlay 的模态拦截由页面自己的全屏 dim 负责）。
+	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if page.has_method("setup"):
 		page.setup(kit, tokens, self, id)
 	if page.has_method("build"):
 		page.build()
-	_refresh_dim()
 	return page
 
 func _on_page_opened(id: String) -> void:

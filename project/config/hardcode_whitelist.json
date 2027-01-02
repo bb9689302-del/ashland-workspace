@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23；T-089 搭子预设改码后复扫重生成 2026-12-28；T-090 P0 tile 切片后复扫重生成 2026-12-28；T-093 E1 2:1 等距渲染壳后复扫重生成 2026-12-29）；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫",
+ "task": "S0 数据分离收口 · 硬编码白名单（步骤 2–3 改码后由扫描生成；WP9.5 搭子行为改版后复扫重生成 2026-12-23；MAP1 有限地图 MAP1a–c 改码后复扫重生成 2026-12-23；T-089 搭子预设改码后复扫重生成 2026-12-28；T-090 P0 tile 切片后复扫重生成 2026-12-28；T-093 E1 2:1 等距渲染壳后复扫重生成 2026-12-29）；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫；S2.1 全新 UI 框架 + 调参面板 + 新主入口（20270102）增量复扫",
  "date": "2027-01-02",
  "generated_by": "project/qa/tools/build_data_sep_whitelist.py（输入：project/qa/tools/scan_hardcode.py 扫描 project/godot/**/*.gd 排除 tests）",
  "scan_basis": "S2.1_ui_20270102：新增 ui_s2/ 全套、systems/s2 三新文件、s2_app.gd、s2_app.tscn；数值文案真源在 project/config/*.json",
@@ -13,11 +13,11 @@
   "s1_deferred"
  ],
  "stats": {
-  "files_scanned": 86,
-  "hits": 2445,
-  "entries": 1850,
+  "files_scanned": 87,
+  "hits": 2456,
+  "entries": 1860,
   "by_class": {
-   "engine": 974,
+   "engine": 984,
    "presentation": 406,
    "tolerance": 19,
    "s1_deferred": 48,
@@ -38,6 +38,7 @@
    "fx/fx_kit.gd": 38,
    "main.gd": 11,
    "qa/tools/s2_ui_capture.gd": 10,
+   "qa/tools/s2_ui_click_gate.gd": 10,
    "s2_app.gd": 12,
    "systems/ai_ops.gd": 36,
    "systems/aliveness.gd": 48,
@@ -13052,6 +13053,76 @@
    "symbol": "_apply_slot()",
    "value": "10.0",
    "class": "ui",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "_wheel_at()",
+   "value": "1.0",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "_click_control()",
+   "value": "0.0",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "y",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "x0",
+   "value": "0.5",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "_run()",
+   "value": "12",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "_run()",
+   "value": "20.0",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "_run()",
+   "value": "0.8",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "_run()",
+   "value": "1280",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "_run()",
+   "value": "720",
+   "class": "engine",
+   "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
+  },
+  {
+   "file": "qa/tools/s2_ui_click_gate.gd",
+   "symbol": "_stage_quit()",
+   "value": "240",
+   "class": "engine",
    "reason": "S2.1 全新 UI 框架（20270102）：纯 UI/工程常量，数值文案真源在 config"
   }
  ]

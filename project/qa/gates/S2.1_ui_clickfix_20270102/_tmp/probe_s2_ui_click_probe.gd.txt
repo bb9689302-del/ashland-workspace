@@ -1,0 +1,64 @@
+extends SceneTree
+## 临时诊断探针 v2：对比 Input.parse_input_event 与 root.push_input 两条真实输入通道。
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _frames(n: int) -> void:
+	for i in n:
+		await process_frame
+
+func _find_button(node: Node, text: String) -> Button:
+	if node is Button and (node as Button).text == text:
+		return node as Button
+	for c in node.get_children():
+		var r := _find_button(c, text)
+		if r != null:
+			return r
+	return null
+
+func _send(btn: Button, via: String, pos: Vector2) -> void:
+	var mm := InputEventMouseMotion.new()
+	mm.position = pos
+	mm.global_position = pos
+	var down := InputEventMouseButton.new()
+	down.button_index = MOUSE_BUTTON_LEFT
+	down.pressed = true
+	down.position = pos
+	down.global_position = pos
+	var up := InputEventMouseButton.new()
+	up.button_index = MOUSE_BUTTON_LEFT
+	up.pressed = false
+	up.position = pos
+	up.global_position = pos
+	for ev in [mm, down, up]:
+		if via == "parse":
+			Input.parse_input_event(ev)
+		else:
+			root.push_input(ev)
+		await _frames(2)
+
+func _run() -> void:
+	var scene: PackedScene = load("res://scenes/s2_app.tscn")
+	var app: Node = scene.instantiate()
+	root.add_child(app)
+	await _frames(6)
+	var shell = app.ui_shell()
+	var page: Control = shell.router.page("title")
+	var toks = S2UiTokens.new()
+	var btn := _find_button(page, toks.txt("title.btn_enter"))
+	print("root.size=", root.size, " visible_rect=", root.get_visible_rect(), " btn rect=", btn.get_global_rect())
+	print("window focused=", root.has_focus(), " gui_disable_input=", root.gui_disable_input)
+	var hits := [0]
+	btn.button_down.connect(func(): hits[0] += 1; print("  [sig] button_down"))
+	btn.pressed.connect(func(): hits[0] += 1; print("  [sig] pressed"))
+	var pos: Vector2 = btn.get_global_rect().get_center()
+
+	print("== via Input.parse_input_event ==")
+	await _send(btn, "parse", pos)
+	print("  hovered=", root.gui_get_hovered_control(), " state=", shell.get_state(), " hits=", hits[0])
+
+	print("== via root.push_input ==")
+	await _send(btn, "push", pos)
+	print("  hovered=", root.gui_get_hovered_control(), " state=", shell.get_state(), " hits=", hits[0])
+	quit(0)

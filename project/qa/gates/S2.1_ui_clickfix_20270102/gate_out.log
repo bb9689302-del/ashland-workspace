@@ -1,0 +1,47 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 - Build 30.0.101.1960 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+[PASS] G0.layers_click_through 五层容器 mouse_filter 全为 IGNORE(2)，不吞点击 :: {"HudLayer":2,"OverlayHost":2,"ScreenHost":2,"ToastLayer":2,"TuningLayer":2}
+[PASS] G0.page_full_rect 页面根撑满视口 1280x720 :: {"size":"(1280.0, 720.0)"}
+[PASS] G0.hud_root_click_through HUD 根节点 MOUSE_FILTER_IGNORE（只有菜单钮可点） :: {"filter":2}
+[PASS] G0.tuning_root_click_through 调参层根节点 MOUSE_FILTER_IGNORE（只有 FAB/抽屉可点） :: {"filter":2}
+[PASS] S1.find_enter 标题页找到「进入荒原」按钮
+[PASS] S1.click_enter 真实点击「进入荒原」→ in_game=true、HUD 可见、标题页已撤 :: {"current_screen":"","hud_visible":true,"in_game":true,"overlay_stack":[],"tuning_open":false}
+[PASS] S2.find_menu HUD 找到「菜单」按钮
+[PASS] S2.click_menu 真实点击 HUD 菜单钮 → overlay_stack=[pause] :: {"stack":["pause"]}
+[PASS] S3.find_persona_btn 暂停页找到「搭子角色设定」按钮
+[PASS] S3.click_persona_btn 真实点击 → overlay_stack=[pause, persona] :: {"stack":["pause","persona"]}
+[PASS] S4.click_persona_card 真实点击另一张人设卡 → 选中项改变（尚未落盘） :: {"picked":"persona_sunyou","saved":"persona_generic","sel":"persona_sunyou"}
+[PASS] S4.click_skin_card 真实点击另一张形象卡 → 选中形象改变 :: {"picked":"archivist","sel":"archivist"}
+[PASS] S4.wheel_scroll 真实滚轮下滚 → 名字输入框滚入可视区 :: {"edit_rect":"[P: (106.0, 566.0), S: (69.0, 34.0)]","scroll":"112"}
+[PASS] S4.wheel_keeps_selection 滚轮划过卡片区后已选人设/形象不被改动 :: {"persona":"persona_sunyou","skin":"archivist"}
+[PASS] S4.click_name_focus 点击名字输入框 → 获得键盘焦点 :: {"focus":"@LineEdit@615:<LineEdit#120728849543>"}
+[PASS] S4.type_name 真实键盘输入两字 → 输入框文本更新 :: {"text":"灰雀"}
+[PASS] S4.find_confirm 搭子设定页找到「确认并保存」按钮
+[PASS] S4.click_confirm 真实点击「确认并保存」→ 存档态改变并关闭 persona :: {"stack":["pause"],"state":{"channel_note":"言行通道尚未接 card prompt；当前为占位人设，待 S2.2 接线","channel_status":"pending_card_prompt","display_name":"灰雀","partner_name":"灰雀","pending":{"partner_name":"灰雀","persona_id":"persona_sunyou","skin_id":"archivist"},"persona_id":"persona_sunyou","persona_name":"损友","skin_avatar":"res://assets/art/skins/archivist_avatar.png","skin_front":"res://assets/art/skins/archivist_front.png","skin_id":"archivist"}}
+[PASS] S4.hud_identity HUD 搭子显示名随确认刷新 :: {"hud_name":"灰雀"}
+[PASS] S4.toast_shown 确认后出现 toast 提示 :: {"toast_children":1}
+[PASS] S5.click_resume 真实点击「继续」→ overlay 清空、仍在局内 :: {"stack":[],"state":{"current_screen":"","hud_visible":true,"in_game":true,"overlay_stack":[],"tuning_open":false}}
+[PASS] S6.esc_open_pause 真实键盘 Esc → 打开暂停 overlay :: {"stack":["pause"]}
+[PASS] S6.esc_close_pause 再次 Esc → 关闭暂停 overlay :: {"stack":[]}
+[PASS] S7.find_api_btn 暂停页找到「API 配置」按钮
+[PASS] S7.click_api_btn 真实点击 → overlay_stack=[pause, api] :: {"stack":["pause","api"]}
+[PASS] S7.click_save 真实点击「保存并生效」→ 状态行变为已保存 :: {"after":"连接成功","before":"尚未测试"}
+[PASS] S7.override_written 保存写入 user override（隔离路径） :: {"path":"D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_clickfix_20270102\\_tmp\\model_provider.json"}
+[PASS] S7.click_reset_defaults 真实点击「恢复默认」→ override 清空 :: {"override_keys":[]}
+[PASS] S7.click_test_conn 真实点击「测试连接」→ 未就绪即时回执（no_model） :: {"reason":"no_model","status":"连接失败：no_model"}
+[PASS] S7.click_back 真实点击「返回」→ 回到 pause :: {"stack":["pause"]}
+[PASS] S8.find_home 暂停页找到「返回主菜单」按钮
+[PASS] S8.click_home 真实点击「返回主菜单」→ 回标题页、HUD 隐藏、in_game=false :: {"current_screen":"title","hud_visible":false,"in_game":false,"overlay_stack":[],"tuning_open":false}
+[PASS] S9.title_api_open 标题页点「API 配置」→ 打开 api overlay :: {"stack":["title","api"]}
+[PASS] S9.title_api_back api 点「返回」→ 回标题页 :: {"stack":["title"]}
+[PASS] S9.title_persona_open 标题页点「搭子角色设定」→ 打开 persona overlay :: {"stack":["title","persona"]}
+[PASS] S9.title_persona_back persona 点「返回」→ 回标题页 :: {"stack":["title"]}
+[PASS] S10.find_fab 调参 FAB 可见可点
+[PASS] S10.click_fab_open 真实点击 FAB → 抽屉打开 :: {"open":true}
+[PASS] S10.find_slider 抽屉内找到可见可拖的滑杆 :: {"key":"s2_world_grid.seed"}
+[PASS] S10.drag_slider 真实拖动滑杆 → 数值变化且出现「已覆写」标记 :: {"after":978723404.0,"before":20270102.0,"key":"s2_world_grid.seed","overridden":true}
+[PASS] S10.find_reset_all 找到「全部重置」按钮
+[PASS] S10.click_reset_all 真实点击「全部重置」→ 覆写表清空、标记消失 :: {"overrides":[]}
+[PASS] S10.click_drawer_close 真实点击抽屉「关闭」→ 面板收起 :: {"open":false}
+== click gate done: total=43 fails=0 ==

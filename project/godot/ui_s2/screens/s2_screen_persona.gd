@@ -56,7 +56,8 @@ func build() -> void:
 		card.custom_minimum_size = Vector2(pcw, pch)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.gui_input.connect(func(ev: InputEvent):
-			if ev is InputEventMouseButton and ev.pressed:
+			# 只认鼠标左键按下：滚轮/右键划过卡片不得改选择（真实滚轮验收抓到的缺陷）。
+			if ev is InputEventMouseButton and ev.pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 				_sel_persona = pid
 				_rebuild_persona_highlight()
 				_refresh_preview()
@@ -79,7 +80,8 @@ func build() -> void:
 		card.custom_minimum_size = Vector2(scw, pch)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.gui_input.connect(func(ev: InputEvent):
-			if ev is InputEventMouseButton and ev.pressed:
+			# 只认鼠标左键按下：滚轮滚过形象卡不得改选择（真实滚轮验收抓到的缺陷）。
+			if ev is InputEventMouseButton and ev.pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 				_sel_skin = sid
 				_rebuild_skin_highlight()
 				_refresh_preview()

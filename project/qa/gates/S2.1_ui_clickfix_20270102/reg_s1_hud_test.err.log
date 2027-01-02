@@ -1,0 +1,29 @@
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_status.json::partner_mirror
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] load_dir (res://systems/game_tables.gd:188)
+       [2] reload_shared (res://systems/game_tables.gd:153)
+       [3] _run (res://tests/s1_hud_test.gd:40)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s1_raid.json::raid.warn_arc_deg（回退 56.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] raid_val (res://systems/game_tables.gd:1942)
+       [2] raid_warn_arc_deg (res://systems/game_tables.gd:1950)
+       [3] _sync_warn_sector (res://ui/hud.gd:567)
+       [4] _refresh_s1d (res://ui/hud.gd:372)
+       [5] _process (res://ui/hud.gd:296)
+WARNING: GameTables 缺字段（工程侧回退，不改 GLM 表）：s0_status.json::temp.frostbite_below_c（回退 35.0）
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _miss (res://systems/game_tables.gd:215)
+       [1] _st_float (res://systems/game_tables.gd:229)
+       [2] frostbite_below_c (res://systems/game_tables.gd:576)
+       [3] temp_flash_below (res://ui/hud.gd:55)
+       [4] _refresh_stats (res://ui/hud.gd:732)
+       [5] _run (res://tests/s1_hud_test.gd:64)
+WARNING: 2 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

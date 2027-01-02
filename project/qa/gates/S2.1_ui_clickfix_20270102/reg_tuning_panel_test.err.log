@@ -1,0 +1,5 @@
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:601)
+   GDScript backtrace (most recent call first):
+       [0] load_from_user (res://systems/tuning_overrides.gd:57)
+       [1] _run (res://tests/tuning_panel_test.gd:82)

@@ -1,0 +1,410 @@
+{
+  "fails": 0,
+  "gate": "S2.1_ui_real_click",
+  "input_mode": "Input.parse_input_event (mouse motion/button, key)",
+  "pass": true,
+  "steps": [
+    {
+      "desc": "五层容器 mouse_filter 全为 IGNORE(2)，不吞点击",
+      "detail": {
+        "HudLayer": 2,
+        "OverlayHost": 2,
+        "ScreenHost": 2,
+        "ToastLayer": 2,
+        "TuningLayer": 2
+      },
+      "id": "G0.layers_click_through",
+      "ok": true
+    },
+    {
+      "desc": "页面根撑满视口 1280x720",
+      "detail": {
+        "size": "(1280.0, 720.0)"
+      },
+      "id": "G0.page_full_rect",
+      "ok": true
+    },
+    {
+      "desc": "HUD 根节点 MOUSE_FILTER_IGNORE（只有菜单钮可点）",
+      "detail": {
+        "filter": 2
+      },
+      "id": "G0.hud_root_click_through",
+      "ok": true
+    },
+    {
+      "desc": "调参层根节点 MOUSE_FILTER_IGNORE（只有 FAB/抽屉可点）",
+      "detail": {
+        "filter": 2
+      },
+      "id": "G0.tuning_root_click_through",
+      "ok": true
+    },
+    {
+      "desc": "标题页找到「进入荒原」按钮",
+      "detail": {},
+      "id": "S1.find_enter",
+      "ok": true
+    },
+    {
+      "desc": "真实点击「进入荒原」→ in_game=true、HUD 可见、标题页已撤",
+      "detail": {
+        "current_screen": "",
+        "hud_visible": true,
+        "in_game": true,
+        "overlay_stack": [],
+        "tuning_open": false
+      },
+      "id": "S1.click_enter",
+      "ok": true
+    },
+    {
+      "desc": "HUD 找到「菜单」按钮",
+      "detail": {},
+      "id": "S2.find_menu",
+      "ok": true
+    },
+    {
+      "desc": "真实点击 HUD 菜单钮 → overlay_stack=[pause]",
+      "detail": {
+        "stack": [
+          "pause"
+        ]
+      },
+      "id": "S2.click_menu",
+      "ok": true
+    },
+    {
+      "desc": "暂停页找到「搭子角色设定」按钮",
+      "detail": {},
+      "id": "S3.find_persona_btn",
+      "ok": true
+    },
+    {
+      "desc": "真实点击 → overlay_stack=[pause, persona]",
+      "detail": {
+        "stack": [
+          "pause",
+          "persona"
+        ]
+      },
+      "id": "S3.click_persona_btn",
+      "ok": true
+    },
+    {
+      "desc": "真实点击另一张人设卡 → 选中项改变（尚未落盘）",
+      "detail": {
+        "picked": "persona_sunyou",
+        "saved": "persona_generic",
+        "sel": "persona_sunyou"
+      },
+      "id": "S4.click_persona_card",
+      "ok": true
+    },
+    {
+      "desc": "真实点击另一张形象卡 → 选中形象改变",
+      "detail": {
+        "picked": "archivist",
+        "sel": "archivist"
+      },
+      "id": "S4.click_skin_card",
+      "ok": true
+    },
+    {
+      "desc": "真实滚轮下滚 → 名字输入框滚入可视区",
+      "detail": {
+        "edit_rect": "[P: (106.0, 566.0), S: (69.0, 34.0)]",
+        "scroll": "112"
+      },
+      "id": "S4.wheel_scroll",
+      "ok": true
+    },
+    {
+      "desc": "滚轮划过卡片区后已选人设/形象不被改动",
+      "detail": {
+        "persona": "persona_sunyou",
+        "skin": "archivist"
+      },
+      "id": "S4.wheel_keeps_selection",
+      "ok": true
+    },
+    {
+      "desc": "点击名字输入框 → 获得键盘焦点",
+      "detail": {
+        "focus": "@LineEdit@615:<LineEdit#120728849543>"
+      },
+      "id": "S4.click_name_focus",
+      "ok": true
+    },
+    {
+      "desc": "真实键盘输入两字 → 输入框文本更新",
+      "detail": {
+        "text": "灰雀"
+      },
+      "id": "S4.type_name",
+      "ok": true
+    },
+    {
+      "desc": "搭子设定页找到「确认并保存」按钮",
+      "detail": {},
+      "id": "S4.find_confirm",
+      "ok": true
+    },
+    {
+      "desc": "真实点击「确认并保存」→ 存档态改变并关闭 persona",
+      "detail": {
+        "stack": [
+          "pause"
+        ],
+        "state": {
+          "channel_note": "言行通道尚未接 card prompt；当前为占位人设，待 S2.2 接线",
+          "channel_status": "pending_card_prompt",
+          "display_name": "灰雀",
+          "partner_name": "灰雀",
+          "pending": {
+            "partner_name": "灰雀",
+            "persona_id": "persona_sunyou",
+            "skin_id": "archivist"
+          },
+          "persona_id": "persona_sunyou",
+          "persona_name": "损友",
+          "skin_avatar": "res://assets/art/skins/archivist_avatar.png",
+          "skin_front": "res://assets/art/skins/archivist_front.png",
+          "skin_id": "archivist"
+        }
+      },
+      "id": "S4.click_confirm",
+      "ok": true
+    },
+    {
+      "desc": "HUD 搭子显示名随确认刷新",
+      "detail": {
+        "hud_name": "灰雀"
+      },
+      "id": "S4.hud_identity",
+      "ok": true
+    },
+    {
+      "desc": "确认后出现 toast 提示",
+      "detail": {
+        "toast_children": 1
+      },
+      "id": "S4.toast_shown",
+      "ok": true
+    },
+    {
+      "desc": "真实点击「继续」→ overlay 清空、仍在局内",
+      "detail": {
+        "stack": [],
+        "state": {
+          "current_screen": "",
+          "hud_visible": true,
+          "in_game": true,
+          "overlay_stack": [],
+          "tuning_open": false
+        }
+      },
+      "id": "S5.click_resume",
+      "ok": true
+    },
+    {
+      "desc": "真实键盘 Esc → 打开暂停 overlay",
+      "detail": {
+        "stack": [
+          "pause"
+        ]
+      },
+      "id": "S6.esc_open_pause",
+      "ok": true
+    },
+    {
+      "desc": "再次 Esc → 关闭暂停 overlay",
+      "detail": {
+        "stack": []
+      },
+      "id": "S6.esc_close_pause",
+      "ok": true
+    },
+    {
+      "desc": "暂停页找到「API 配置」按钮",
+      "detail": {},
+      "id": "S7.find_api_btn",
+      "ok": true
+    },
+    {
+      "desc": "真实点击 → overlay_stack=[pause, api]",
+      "detail": {
+        "stack": [
+          "pause",
+          "api"
+        ]
+      },
+      "id": "S7.click_api_btn",
+      "ok": true
+    },
+    {
+      "desc": "真实点击「保存并生效」→ 状态行变为已保存",
+      "detail": {
+        "after": "连接成功",
+        "before": "尚未测试"
+      },
+      "id": "S7.click_save",
+      "ok": true
+    },
+    {
+      "desc": "保存写入 user override（隔离路径）",
+      "detail": {
+        "path": "D:\\Ashland_Full_20261230\\project\\qa\\gates\\S2.1_ui_clickfix_20270102\\_tmp\\model_provider.json"
+      },
+      "id": "S7.override_written",
+      "ok": true
+    },
+    {
+      "desc": "真实点击「恢复默认」→ override 清空",
+      "detail": {
+        "override_keys": []
+      },
+      "id": "S7.click_reset_defaults",
+      "ok": true
+    },
+    {
+      "desc": "真实点击「测试连接」→ 未就绪即时回执（no_model）",
+      "detail": {
+        "reason": "no_model",
+        "status": "连接失败：no_model"
+      },
+      "id": "S7.click_test_conn",
+      "ok": true
+    },
+    {
+      "desc": "真实点击「返回」→ 回到 pause",
+      "detail": {
+        "stack": [
+          "pause"
+        ]
+      },
+      "id": "S7.click_back",
+      "ok": true
+    },
+    {
+      "desc": "暂停页找到「返回主菜单」按钮",
+      "detail": {},
+      "id": "S8.find_home",
+      "ok": true
+    },
+    {
+      "desc": "真实点击「返回主菜单」→ 回标题页、HUD 隐藏、in_game=false",
+      "detail": {
+        "current_screen": "title",
+        "hud_visible": false,
+        "in_game": false,
+        "overlay_stack": [],
+        "tuning_open": false
+      },
+      "id": "S8.click_home",
+      "ok": true
+    },
+    {
+      "desc": "标题页点「API 配置」→ 打开 api overlay",
+      "detail": {
+        "stack": [
+          "title",
+          "api"
+        ]
+      },
+      "id": "S9.title_api_open",
+      "ok": true
+    },
+    {
+      "desc": "api 点「返回」→ 回标题页",
+      "detail": {
+        "stack": [
+          "title"
+        ]
+      },
+      "id": "S9.title_api_back",
+      "ok": true
+    },
+    {
+      "desc": "标题页点「搭子角色设定」→ 打开 persona overlay",
+      "detail": {
+        "stack": [
+          "title",
+          "persona"
+        ]
+      },
+      "id": "S9.title_persona_open",
+      "ok": true
+    },
+    {
+      "desc": "persona 点「返回」→ 回标题页",
+      "detail": {
+        "stack": [
+          "title"
+        ]
+      },
+      "id": "S9.title_persona_back",
+      "ok": true
+    },
+    {
+      "desc": "调参 FAB 可见可点",
+      "detail": {},
+      "id": "S10.find_fab",
+      "ok": true
+    },
+    {
+      "desc": "真实点击 FAB → 抽屉打开",
+      "detail": {
+        "open": true
+      },
+      "id": "S10.click_fab_open",
+      "ok": true
+    },
+    {
+      "desc": "抽屉内找到可见可拖的滑杆",
+      "detail": {
+        "key": "s2_world_grid.seed"
+      },
+      "id": "S10.find_slider",
+      "ok": true
+    },
+    {
+      "desc": "真实拖动滑杆 → 数值变化且出现「已覆写」标记",
+      "detail": {
+        "after": 978723404.0,
+        "before": 20270102.0,
+        "key": "s2_world_grid.seed",
+        "overridden": true
+      },
+      "id": "S10.drag_slider",
+      "ok": true
+    },
+    {
+      "desc": "找到「全部重置」按钮",
+      "detail": {},
+      "id": "S10.find_reset_all",
+      "ok": true
+    },
+    {
+      "desc": "真实点击「全部重置」→ 覆写表清空、标记消失",
+      "detail": {
+        "overrides": []
+      },
+      "id": "S10.click_reset_all",
+      "ok": true
+    },
+    {
+      "desc": "真实点击抽屉「关闭」→ 面板收起",
+      "detail": {
+        "open": false
+      },
+      "id": "S10.click_drawer_close",
+      "ok": true
+    }
+  ],
+  "total": 43,
+  "viewport": [
+    1280,
+    720
+  ]
+}

@@ -1,0 +1,61 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+== S1-D wire test ==
+  [PASS] main.gd 装配：s1_base / raid / watch / bus_v1 / mood_fx 五个系统均已创建
+  [PASS] --script 回归默认关（s1d_enabled=false → base/raid/watch/crafting S1 均关；真实运行默认开）
+  [PASS] 接线：input_map / hud 已注入 base·watch·raid·crafting（world_life.raid 已注入=true）
+  [PASS] world_life.raid = raid（常规刷怪暂停钩子）
+  [PASS] 时钟：EventV0 day_len=480.0 daylight=300.0
+-- wheel 5 + watch
+  [PASS] 轮盘 5 扇区：follow/hold/return/watch/stop（第 4 扇区=守夜）
+  [PASS] Q 打开轮盘（键位未改）
+  [PASS] 左下手势点 (564,473) → 守夜扇区（id=watch）
+  [PASS] 右下 (716,473)（54° 扇心）→ 回营（id=return）
+  [PASS] 正下 (640,498)（90° 边界，取先到扇区）→ 回营（id=return）
+  [PASS] 守夜·未指向 → 警戒位=营地外沿 4 m（128.0 px）
+  [PASS] 选守夜 → 搭子 M_HOLD 走向警戒位，last_command target=watch（轮盘：守夜 → 警戒位 (520, 676)（营火光圈外沿 4m））
+  [PASS] 守夜·指向点 → 警戒位=玩家当前指向点（584,548）
+  [PASS] 轮盘改选「跟随」→ 自动解除守夜并回 M_FOLLOW
+-- build mode 6
+  [PASS] V 开关 建造模式 → 默认选 工作台
+  [PASS] 建造模式连摆 8 件（工作台/营火/储物箱/行军床/菌木围挡×4）全部成功：["bldg_01", "bldg_02", "bldg_03", "bldg_04", "bldg_05", "bldg_06", "bldg_07", "bldg_08"]（未落位=[]）
+  [PASS] 8 件不错位：id 互异、锚格互不重叠（["(8, 12)", "(8, 14)", "(8, 15)", "(8, 17)", "(8, 19)", "(10, 12)", "(10, 14)", "(10, 15)"]）
+  [PASS] 红绿校验：重叠点重摆 → ok=false color=red（reason=overlap）不新增
+  [PASS] 红绿校验：超 12m 点 → ok=false color=red（reason=too_far）不新增
+  [PASS] RC2 红格：渡口 rect 内放置 → ok=false color=red reason=no_build text「栈桥/渡口上不能建」不新增（实得 reason=no_build / text=栈桥/渡口上不能建）
+  [PASS] 右键退出建造模式
+  [PASS] HUD 建家引导一行条（前 7 件=成型，现 5/7）：「建家引导 5/7：工作台✓ 营火✓ 储物箱✓ 菌木围挡✓ 拒马○ 石墙○ 行军床✓」
+  [PASS] 建家引导一行条不含长线件净化装置（不计成型）
+  [PASS] crafting 前置站同步：已有工作台+营火（可造 需工作台/需营火 配方）
+  [PASS] 遮挡渲染：搭子被菌木围挡遮 → actor alpha=0.35、保留脚下描边环
+  [PASS] 未遮挡 → alpha 回 1.0
+-- raid via main tick
+  [PASS] 第 3 夜入夜 → 预警态 warn（90s）
+  [PASS] 预警：搭子播报「夜袭要来！预计 3–3 只，东方向！」
+  [PASS] 预警 → 事件总线 raid_incoming 接单（priority 2，每夜 1 次）
+  [PASS] HUD 夜袭横幅（预警）：「夜袭预警 · 预计 3–3 只 · 东方向」
+  [PASS] 夜袭预警期间常规刷怪暂停（world_life.run_spawn_tick → raid_active）
+  [PASS] 90s 后开袭：3 只（第 3 夜表值 3→3）
+  [PASS] HUD 夜袭横幅（交战）：「夜袭中 剩余 3 只」
+  [PASS] HUD 交战血条：3 条（[{ "id": "raid_3_00", "kind": "threat", "hp": 60.0, "hp_max": 60.0 }, { "id": "raid_3_01", "kind": "threat", "hp": 60.0, "hp_max": 60.0 }, { "id": "raid_3_02", "kind": "threat", "hp": 60.0, "hp_max": 60.0 }]）
+  [PASS] 夜袭单位实体 kind=raid_threat（不被 ThreatAI 接管）
+  [PASS] 玩家左键点夜袭单位 → -30 hp（60→30）
+  [PASS] 第 2 刀击杀（腐犬 60hp 两刀），剩余 2 只 kills=1
+  [PASS] 全灭 → 收尾 raid_end（op=raid_end）
+  [PASS] 清场后 HUD 横幅/血条清空
+  [PASS] 清场后常规刷怪恢复（normal_spawn_paused=false）
+-- damaged / repair panel
+  [PASS] hp<50% → 事件总线 base_damaged（p3）接单（op=accept reason=）
+  [PASS] 搭子播报 base_damaged：「基地受损！」
+  [PASS] base_damaged 接单 → MoodFx 切 sad / mood_sad（sad/mood_sad）
+  [PASS] 黎明自动弹受损清单：1 件 bldg_05（{ "wood": 1, "grass": 1 }）
+  [PASS] 受损清单 [一键加入追踪] → crafting 追踪 wall_wood（["wall_wood"]）
+  [PASS] 受损清单点击 → 8s 引导修补 start_repair ok
+  [PASS] 8.5s 后修补完成 hp 回满 300/300
+-- mood asset
+  [PASS] mood_sad 素材已拷入 res://assets/jintu/companion/mood_sad.png
+  [PASS] s1_mood.json v2 6 枚举 ↔ 6 图 1:1 且 6 张素材文件均在位：["mood_neutral", "mood_scared", "mood_happy", "mood_sad", "mood_sleepy", "mood_angry"]
+  [PASS] MoodFx 接线：calm → 1s 内 alert（危机抢占 reason=preempt）当前 mood=alert art=mood_scared
+== S1-D WIRE: PASS（PASS 50 / FAIL 0）==
+[main] _exit_tree → shutdown ProcManager (state=idle pid=-1 port=-1)
+[main] _exit_tree 完成：state=idle llama.pid exists=false

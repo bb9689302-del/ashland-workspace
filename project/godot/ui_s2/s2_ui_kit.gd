@@ -108,6 +108,7 @@ func icon_button(text: String, tip: String) -> Button:
 func chip(text: String, variant: String = "neutral") -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", _style("chip", tokens.col("panel_alt"), tokens.col("brass")))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", tokens.fs("tiny"))
@@ -171,7 +172,16 @@ func spacer(h: int) -> Control:
 	c.custom_minimum_size = Vector2(0, h)
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
+
+## 只读展示区块的整棵子树设为不参与命中（子控件仍照常渲染）；BaseButton 一律保留可点，不向下穿透。
+static func click_through(node: Control) -> void:
+	if not (node is BaseButton):
+		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for ch in node.get_children():
+		if ch is Control:
+			click_through(ch as Control)
 
 func fab(tex_name: String) -> Button:
 	var sz := tokens.size("fab")
@@ -215,15 +225,18 @@ class S2StatBar:
 		add_child(label)
 		var track_box := Control.new()
 		track_box.custom_minimum_size = Vector2(bar_w, bar_h)
+		track_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		track = ColorRect.new()
 		track.color = kit.tokens.col("inset")
 		track.anchor_right = 1.0
 		track.anchor_bottom = 1.0
+		track.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		track_box.add_child(track)
 		fill = ColorRect.new()
 		var ck: String = str(kit.tokens.theme_raw("stats.color." + key))
 		fill.color = kit.tokens.col(ck)
 		fill.anchor_bottom = 1.0
+		fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		track_box.add_child(fill)
 		add_child(track_box)
 		value = kit.label("0/100", "num", "text")
@@ -234,7 +247,8 @@ class S2StatBar:
 		value_max = vmax
 		cur = v
 		var f := clampf(v / maxf(vmax, 1.0), 0.0, 1.0)
-		fill.size = Vector2(bar_w * f, bar_h)
+		# fill 的 anchor_bottom=1、左右 anchor 相等：宽度只能改 offset_right，直接写 size 会被 anchors 回退并告警。
+		fill.offset_right = bar_w * f
 		var shown = int(round(v)) if vmax > 10.0 else v
 		value.text = str(shown) + "/" + str(int(round(vmax)))
 

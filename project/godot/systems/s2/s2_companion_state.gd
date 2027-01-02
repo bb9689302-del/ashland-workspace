@@ -111,7 +111,9 @@ func confirm_selection() -> Dictionary:
 	_saved = _pending.duplicate()
 	if _save != null:
 		_save.write_section(SAVE_SECTION, _saved)
-	return _saved.duplicate()
+	# 返回 get_state()（含 display_name/persona_name/skin_avatar 等派生字段）：persona_saved 的订阅方（HUD）靠这些刷新，
+	# 只回 _saved 原始三键会让 HUD 名字/人设/头像永不更新（真实点击验收抓到的缺陷）。
+	return get_state()
 
 func _persona_by_id(pid: String) -> Dictionary:
 	for c in _persona_cards:

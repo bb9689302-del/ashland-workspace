@@ -33,6 +33,8 @@ func setup(p_kit: S2UiKit, p_tokens: S2UiTokens, p_shell: S2UiShell) -> void:
 	shell = p_shell
 	_load_world_defaults()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# 全屏调参层容器本身不参与命中（否则吞掉下方页面点击）；只有 FAB 与抽屉是可交互子控件。
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
 	_refresh_debug_visibility()
 

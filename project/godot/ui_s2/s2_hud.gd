@@ -27,6 +27,8 @@ func setup(p_kit: S2UiKit, p_tokens: S2UiTokens, p_shell: S2UiShell) -> void:
 	tokens = p_tokens
 	shell = p_shell
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# HUD 根是全屏节点：自己不参与命中，只有菜单钮等真按钮可点；展示块走 click_through。
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	_build()
 
@@ -78,6 +80,7 @@ func _build() -> void:
 	_player_block.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_player_block.position = Vector2(md, md)
 	add_child(_player_block)
+	S2UiKit.click_through(_player_block)
 
 	# 菜单钮（右上）
 	var menu_w := tokens.theme_int("pages.hud.menu_w", 120)
@@ -112,6 +115,7 @@ func _build() -> void:
 	pvb.add_child(avatar_row)
 	pvb.move_child(avatar_row, 1)
 	add_child(_partner_block)
+	S2UiKit.click_through(_partner_block)
 
 	# 时段钟（顶部居中）
 	var clock_w := tokens.theme_int("pages.hud.clock_w", 180)
@@ -122,6 +126,7 @@ func _build() -> void:
 	_clock = kit.label(_clock_text(), "body", "sec")
 	clock_panel.add_child(_clock)
 	add_child(clock_panel)
+	S2UiKit.click_through(clock_panel)
 
 	# 情境提示条（底部居中，完整可见）
 	var hint_w := tokens.theme_int("pages.hud.hint_w", 760)
@@ -135,6 +140,7 @@ func _build() -> void:
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint_bar.add_child(_hint)
 	add_child(_hint_bar)
+	S2UiKit.click_through(_hint_bar)
 
 func _clock_text() -> String:
 	var seg := tokens.txt("hud.clock_seg")
