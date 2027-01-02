@@ -1,0 +1,461 @@
+﻿section,path,eco,group,status,cur_w,cur_h,target,notes
+game,project/godot/assets/art/skins/archivist_avatar.png,char,skins,人设页立绘/头像（不进世界）,170,170,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/archivist_front.png,char,skins,人设页立绘/头像（不进世界）,260,660,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/botanist_avatar.png,char,skins,人设页立绘/头像（不进世界）,170,170,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/botanist_front.png,char,skins,人设页立绘/头像（不进世界）,260,660,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/crafter_avatar.png,char,skins,人设页立绘/头像（不进世界）,170,170,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/crafter_front.png,char,skins,人设页立绘/头像（不进世界）,260,660,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/explorer_avatar.png,char,skins,人设页立绘/头像（不进世界）,170,170,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/explorer_front.png,char,skins,人设页立绘/头像（不进世界）,260,660,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/mechanic_avatar.png,char,skins,人设页立绘/头像（不进世界）,170,170,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/mechanic_front.png,char,skins,人设页立绘/头像（不进世界）,260,660,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/scout_avatar.png,char,skins,人设页立绘/头像（不进世界）,170,170,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/scout_front.png,char,skins,人设页立绘/头像（不进世界）,260,660,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/survivalist_avatar.png,char,skins,人设页立绘/头像（不进世界）,170,170,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/art/skins/survivalist_front.png,char,skins,人设页立绘/头像（不进世界）,260,660,设定/对话 UI 用，不缩进世界,
+game,project/godot/assets/jintu/companion/mood_angry.png,char,companion_hud,temp（HUD 情绪头像）,512,512,HUD 用 512 方图（不进世界）,
+game,project/godot/assets/jintu/companion/mood_happy.png,char,companion_hud,temp（HUD 情绪头像）,512,512,HUD 用 512 方图（不进世界）,
+game,project/godot/assets/jintu/companion/mood_neutral.png,char,companion_hud,temp（HUD 情绪头像）,512,512,HUD 用 512 方图（不进世界）,
+game,project/godot/assets/jintu/companion/mood_sad.png,char,companion_hud,temp（HUD 情绪头像）,512,512,HUD 用 512 方图（不进世界）,
+game,project/godot/assets/jintu/companion/mood_scared.png,char,companion_hud,temp（HUD 情绪头像）,512,512,HUD 用 512 方图（不进世界）,
+game,project/godot/assets/jintu/companion/mood_sleepy.png,char,companion_hud,temp（HUD 情绪头像）,512,512,HUD 用 512 方图（不进世界）,
+game,project/godot/assets/jintu/dir8/bridge/partner_walk_8dir_8x8.png,char,dir8_temp,temp（桥接/单帧，待真八向）,384,384,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/dir8/bridge/player_attack_8dir_6f.png,char,dir8_temp,temp（桥接/单帧，待真八向）,288,384,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/dir8/bridge/player_gather_S_4f.png,char,dir8_temp,temp（桥接/单帧，待真八向）,192,48,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/dir8/bridge/player_hit_S_3f.png,char,dir8_temp,temp（桥接/单帧，待真八向）,144,48,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/dir8/bridge/player_walk_8dir_8x8.png,char,dir8_temp,temp（桥接/单帧，待真八向）,384,384,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/dir8/player/player_stand_8dir_1f.png,char,dir8_temp,temp（桥接/单帧，待真八向）,48,384,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/fx/shadow_building.png,common,fx_shadow,temp（阴影贴图）,128,64,随宿主占地宽：1×1→48px，2×2→96px,
+game,project/godot/assets/jintu/fx/shadow_rock.png,common,fx_shadow,temp（阴影贴图）,96,48,随宿主占地宽：1×1→48px，2×2→96px,
+game,project/godot/assets/jintu/fx/shadow_soft.png,common,fx_shadow,temp（阴影贴图）,128,64,随宿主占地宽：1×1→48px，2×2→96px,
+game,project/godot/assets/jintu/fx/shadow_tree.png,common,fx_shadow,temp（阴影贴图）,192,64,随宿主占地宽：1×1→48px，2×2→96px,
+game,project/godot/assets/jintu/icons/berry.png,common,icons,final（UI 图标）,256,256,UI 用，原尺寸,
+game,project/godot/assets/jintu/icons/flint.png,common,icons,final（UI 图标）,256,256,UI 用，原尺寸,
+game,project/godot/assets/jintu/icons/grass.png,common,icons,final（UI 图标）,256,256,UI 用，原尺寸,
+game,project/godot/assets/jintu/icons/stone.png,common,icons,final（UI 图标）,256,256,UI 用，原尺寸,
+game,project/godot/assets/jintu/icons/wood.png,common,icons,final（UI 图标）,256,256,UI 用，原尺寸,
+game,project/godot/assets/jintu/intake20261230/decals/oa_cracked_stone_cross.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,245,247,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_cross_path_dirt.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,244,247,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_diagonal_dirt_path.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,246,246,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_grass_root_crack_a.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,204,201,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_lily_pond_patch.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,243,206,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_pebble_debris_patch.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,245,224,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_pebble_scatter.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,234,199,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_root_crack_star.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,232,206,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_shoreline_strip_a.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,243,175,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_shoreline_strip_b.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,171,243,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_stone_path_succulent_a.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,243,245,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_succulent_ground_patch.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,242,225,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_vine_stone_crack_a.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,244,177,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_vine_stone_wall_a.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,242,246,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_water_edge_pebble_a.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,176,243,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/decals/oa_water_edge_rock_a.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,243,244,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/mu_cracked_pod.png,mu,intake20261230,切片源存档（与 s2_1 同 sha 副本）,257,198,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/mu_hollow_stump.png,mu,intake20261230,切片源存档（与 s2_1 同 sha 副本）,257,174,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/mu_pod_cluster.png,mu,intake20261230,切片源存档（与 s2_1 同 sha 副本）,256,219,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/mu_root_bundle.png,mu,intake20261230,切片源存档（与 s2_1 同 sha 副本）,224,183,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/mu_sapling_root_hole.png,mu,intake20261230,切片源存档（与 s2_1 同 sha 副本）,256,177,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/mu_slime_pod_cluster.png,mu,intake20261230,切片源存档（与 s2_1 同 sha 副本）,211,177,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/mu_valve_root.png,mu,intake20261230,切片源存档（与 s2_1 同 sha 副本）,240,230,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/mu_valve_root_b.png,mu,intake20261230,切片源存档（与 s2_1 同 sha 副本）,235,227,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/mu_valve_root_pods.png,mu,intake20261230,切片源存档（与 s2_1 同 sha 副本）,240,224,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_battery_rack_intact.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,258,208,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_concrete_highway_bridge.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,485,462,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_crane_work_boat.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,488,423,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_damaged_bunker_stilt.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,451,274,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_low_stone_wall.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,274,164,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_overgrown_pod_house.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,490,274,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_pipe_root_bundle.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,328,225,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_rock_cliff_broken_rails.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,490,397,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_ruined_pump_pipe_building.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,501,393,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_rusty_ramp_bridge.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,443,432,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_steel_truss_walkway.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,426,456,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_stilt_house_intact.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,450,367,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_succulent_banyan_tree.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,440,461,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_unfinished_frame_stilt.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,461,361,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_vine_chainlink_fence.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,318,257,—,不直接引用
+game,project/godot/assets/jintu/intake20261230/props/oa_vine_wall_segment.png,oa,intake20261230,切片源存档（与 s2_1 同 sha 副本）,312,233,—,不直接引用
+game,project/godot/assets/jintu/map/map1_biome_mask_512x320.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,512,320,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map/map1_ground_baked_2048x1280.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,2048,1280,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map/map1_walkmask_512x320.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,512,320,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/marsh_biome_mask_512x320.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,512,320,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/marsh_ground_baked_2048x1280.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,2048,1280,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/marsh_walkmask_512x320.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,512,320,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/myco_forest_biome_mask_512x320.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,512,320,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/myco_forest_ground_baked_2048x1280.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,2048,1280,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/myco_forest_walkmask_512x320.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,512,320,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/scorch_waste_biome_mask_512x320.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,512,320,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/scorch_waste_ground_baked_2048x1280.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,2048,1280,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/scorch_waste_walkmask_512x320.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,512,320,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/connectors/conn_east_ferry_biome.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,64,64,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/connectors/conn_east_ferry_ground.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,256,256,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/connectors/conn_east_ferry_walkmask.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,64,64,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_biome.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,64,64,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_ground.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,256,256,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/connectors/conn_marsh_scorch_bridge_walkmask.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,64,64,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/connectors/conn_south_causeway_biome.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,64,64,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/connectors/conn_south_causeway_ground.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,256,256,—,随 S0/S1 作废
+game,project/godot/assets/jintu/map2/connectors/conn_south_causeway_walkmask.png,common,legacy_map,作废（旧 MAP 贴图/掩码，待清退）,64,64,—,随 S0/S1 作废
+game,project/godot/assets/jintu/props/grass.png,wl,legacy_props_s1,作废（旧 S1 道具，待清退）,80,68,—,被 wl_dead_tree / wl_rock_pile 取代
+game,project/godot/assets/jintu/props/rock.png,wl,legacy_props_s1,作废（旧 S1 道具，待清退）,56,34,—,被 wl_dead_tree / wl_rock_pile 取代
+game,project/godot/assets/jintu/props/tree_a_tall_96x144.png,wl,legacy_props_s1,作废（旧 S1 道具，待清退）,96,144,—,被 wl_dead_tree / wl_rock_pile 取代
+game,project/godot/assets/jintu/props/tree_b_wide_96x144.png,wl,legacy_props_s1,作废（旧 S1 道具，待清退）,96,144,—,被 wl_dead_tree / wl_rock_pile 取代
+game,project/godot/assets/jintu/props/tree_c_cluster_96x144.png,wl,legacy_props_s1,作废（旧 S1 道具，待清退）,96,144,—,被 wl_dead_tree / wl_rock_pile 取代
+game,project/godot/assets/jintu/proto/campfire_proto.png,common,legacy_proto,作废（原型占位，待清退）,64,64,—,原型阶段占位
+game,project/godot/assets/jintu/proto/glow_soft_white.png,common,legacy_proto,作废（原型占位，待清退）,256,256,—,原型阶段占位
+game,project/godot/assets/jintu/proto/light_radial.png,common,legacy_proto,作废（原型占位，待清退）,256,256,—,原型阶段占位
+game,project/godot/assets/jintu/proto/mushroom_cyan_proto.png,mu,legacy_proto,作废（原型占位，待清退）,48,48,—,原型阶段占位
+game,project/godot/assets/jintu/proto/proto_mu_decal_02.png,mu,legacy_proto,作废（原型占位，待清退）,236,163,—,原型阶段占位
+game,project/godot/assets/jintu/proto/proto_mu_decal_09.png,mu,legacy_proto,作废（原型占位，待清退）,220,218,—,原型阶段占位
+game,project/godot/assets/jintu/proto/proto_mu_decal_10.png,mu,legacy_proto,作废（原型占位，待清退）,221,213,—,原型阶段占位
+game,project/godot/assets/jintu/proto/proto_mu_decal_15.png,mu,legacy_proto,作废（原型占位，待清退）,236,236,—,原型阶段占位
+game,project/godot/assets/jintu/proto/spore_dot.png,common,legacy_proto,作废（原型占位，待清退）,16,16,—,原型阶段占位
+game,project/godot/assets/jintu/proto/wl8_inpaint_atlas.png,wl,legacy_proto,作废（原型占位，待清退）,384,24,—,原型阶段占位
+game,project/godot/assets/jintu/s2_1/decals/oa_cracked_stone_cross.png,oa,s2_1_decals,final,245,247,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_cross_path_dirt.png,oa,s2_1_decals,final,244,247,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_diagonal_dirt_path.png,oa,s2_1_decals,final,246,246,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_grass_root_crack_a.png,oa,s2_1_decals,final,204,201,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_lily_pond_patch.png,oa,s2_1_decals,final,243,206,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_pebble_debris_patch.png,oa,s2_1_decals,final,245,224,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_pebble_scatter.png,oa,s2_1_decals,final,234,199,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_root_crack_star.png,oa,s2_1_decals,final,232,206,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_shoreline_strip_a.png,oa,s2_1_decals,final,243,175,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_shoreline_strip_b.png,oa,s2_1_decals,final,171,243,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_stone_path_succulent_a.png,oa,s2_1_decals,final,243,245,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_succulent_ground_patch.png,oa,s2_1_decals,final,242,225,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_vine_stone_crack_a.png,oa,s2_1_decals,final,244,177,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_vine_stone_wall_a.png,oa,s2_1_decals,final,242,246,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_water_edge_pebble_a.png,oa,s2_1_decals,final,176,243,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/decals/oa_water_edge_rock_a.png,oa,s2_1_decals,final,243,244,平铺 0 格；宽 ≤48px（目标）,本轮藏（画面不用）
+game,project/godot/assets/jintu/s2_1/ground/wl01_drift.png,wl,s2_1_ground_wl,小样 v1（待 Muse 判）,48,24,48×24（1×1 格地表 tile）,kind=wl01_drift；组 base（低对比亮度对齐）；lum=147.2 sd=1.63
+game,project/godot/assets/jintu/s2_1/ground/wl02_packed.png,wl,s2_1_ground_wl,小样 v1（待 Muse 判）,48,24,48×24（1×1 格地表 tile）,kind=wl02_packed；组 base（低对比亮度对齐）；lum=145.0 sd=2.41
+game,project/godot/assets/jintu/s2_1/ground/wl03_gravel.png,wl,s2_1_ground_wl,小样 v1（待 Muse 判）,48,24,48×24（1×1 格地表 tile）,kind=wl03_gravel；组 base（低对比亮度对齐）；lum=146.0 sd=3.69
+game,project/godot/assets/jintu/s2_1/ground/wl04_hardpan.png,wl,s2_1_ground_wl,小样 v1（待 Muse 判）,48,24,48×24（1×1 格地表 tile）,kind=wl04_hardpan；组 base（低对比亮度对齐）；lum=145.2 sd=2.64
+game,project/godot/assets/jintu/s2_1/ground/wl05_concrete.png,wl,s2_1_ground_wl,小样 v1（待 Muse 判）,48,24,48×24（1×1 格地表 tile）,kind=wl05_concrete；组 accent（点缀）；lum=133.3 sd=2.72
+game,project/godot/assets/jintu/s2_1/ground/wl06_scorch.png,wl,s2_1_ground_wl,小样 v1（待 Muse 判）,48,24,48×24（1×1 格地表 tile）,kind=wl06_scorch；组 accent（点缀）；lum=103.3 sd=3.29
+game,project/godot/assets/jintu/s2_1/ground/wl07_redrock.png,wl,s2_1_ground_wl,小样 v1（待 Muse 判）,48,24,48×24（1×1 格地表 tile）,kind=wl07_redrock；组 accent（点缀）；lum=120.5 sd=2.84
+game,project/godot/assets/jintu/s2_1/ground/wl08_rustsand.png,wl,s2_1_ground_wl,小样 v1（待 Muse 判）,48,24,48×24（1×1 格地表 tile）,kind=wl08_rustsand；组 accent（点缀）；lum=129.2 sd=2.79
+game,project/godot/assets/jintu/s2_1/props/mu_biomass_mother_bulb.png,mu,s2_1_props,temp_candidate,491,429,96px 高（4格，2×2）≈ 110×96,quality=temp_candidate；旧 target_h_mid=64；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_cracked_pod.png,mu,s2_1_props,final,257,198,48px 高（2格，1×1）≈ 62×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/mu_crystal_ore_rock.png,mu,s2_1_props,temp_candidate,324,272,48px 高（2格，1×1）≈ 57×48,quality=temp_candidate；旧 target_h_mid=40；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_fungi_log_bundle.png,mu,s2_1_props,temp_candidate,338,282,48px 高（2格，1×1）≈ 58×48,quality=temp_candidate；旧 target_h_mid=40；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_glow_mushroom_deadwood.png,mu,s2_1_props,temp_candidate,284,250,24px 高（1格，1×1）≈ 27×24,quality=temp_candidate；旧 target_h_mid=22；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_glowcap_cyan_cluster.png,mu,s2_1_props,temp_candidate,310,274,48px 高（2格，1×1）≈ 54×48,quality=temp_candidate；旧 target_h_mid=40；处置=留用（替换前临时）
+game,project/godot/assets/jintu/s2_1/props/mu_hollow_stump.png,mu,s2_1_props,final,257,174,24px 高（1格，1×1）≈ 35×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/mu_hollow_stump_shelf_fungi.png,mu,s2_1_props,temp_candidate,307,285,48px 高（2格，1×1）≈ 52×48,quality=temp_candidate；旧 target_h_mid=40；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_pod_cluster.png,mu,s2_1_props,final,256,219,48px 高（2格，1×1）≈ 56×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/mu_purple_cap_stump.png,mu,s2_1_props,temp_candidate,285,254,24px 高（1格，1×1）≈ 27×24,quality=temp_candidate；旧 target_h_mid=22；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_rock_platform_moss.png,mu,s2_1_props,temp_candidate,486,440,96px 高（4格，2×2）≈ 106×96,quality=temp_candidate；旧 target_h_mid=64；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_root_arch_gate.png,mu,s2_1_props,temp_candidate,489,461,96px 高（4格，2×2）≈ 102×96,quality=temp_candidate；旧 target_h_mid=64；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_root_bundle.png,mu,s2_1_props,final,224,183,24px 高（1格，1×1）≈ 29×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/mu_sapling_root_hole.png,mu,s2_1_props,final,256,177,24px 高（1格，1×1）≈ 35×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/mu_scrap_gantry_wreck.png,mu,s2_1_props,temp_candidate,495,433,96px 高（4格，2×2）≈ 110×96,quality=temp_candidate；旧 target_h_mid=64；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_slime_pod_cluster.png,mu,s2_1_props,final,211,177,24px 高（1格，1×1）≈ 29×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/mu_trumpet_mushroom_white.png,mu,s2_1_props,temp_candidate,260,248,24px 高（1格，1×1）≈ 25×24,quality=temp_candidate；旧 target_h_mid=22；处置=藏
+game,project/godot/assets/jintu/s2_1/props/mu_valve_root.png,mu,s2_1_props,final,240,230,48px 高（2格，1×1）≈ 50×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/mu_valve_root_b.png,mu,s2_1_props,final,235,227,48px 高（2格，1×1）≈ 50×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/mu_valve_root_pods.png,mu,s2_1_props,final,240,224,48px 高（2格，1×1）≈ 51×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_abandoned_enclosure.png,oa,s2_1_props,final,257,208,48px 高（2格，1×1）≈ 59×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_armor_wall_panel.png,oa,s2_1_props,final,230,213,48px 高（2格，1×1）≈ 52×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_battery_rack_broken.png,oa,s2_1_props,final,257,209,48px 高（2格，1×1）≈ 59×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_battery_rack_intact.png,oa,s2_1_props,final,258,208,48px 高（2格，1×1）≈ 60×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_blast_door.png,oa,s2_1_props,final,184,189,48px 高（2格，1×1）≈ 47×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_broken_fence_root.png,oa,s2_1_props,final,333,251,48px 高（2格，1×1）≈ 64×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_broken_leaking_pipe.png,oa,s2_1_props,final,333,263,48px 高（2格，1×1）≈ 61×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_broken_pipe.png,oa,s2_1_props,final,232,172,48px 高（2格，1×1）≈ 65×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_broken_rack_frame.png,oa,s2_1_props,final,259,182,24px 高（1格，1×1）≈ 34×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_cable_junction_box.png,oa,s2_1_props,final,145,147,24px 高（1格，1×1）≈ 24×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_campfire_tripod_pot.png,oa,s2_1_props,temp_candidate,311,316,48px 高（2格，1×1）≈ 47×48,quality=temp_candidate；旧 target_h_mid=40；处置=留用（替换前临时）
+game,project/godot/assets/jintu/s2_1/props/oa_collapsed_wall_rubble.png,oa,s2_1_props,final,330,220,48px 高（2格，1×1）≈ 72×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_concrete_highway_bridge.png,oa,s2_1_props,final,485,462,96px 高（4格，2×2）≈ 101×96,quality=final；旧 target_h_mid=64；处置=缩放；桥/步道按 3×1 占地
+game,project/godot/assets/jintu/s2_1/props/oa_corner_wall_panel.png,oa,s2_1_props,final,232,174,48px 高（2格，1×1）≈ 64×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_corrugated_barricade.png,oa,s2_1_props,final,242,195,48px 高（2格，1×1）≈ 60×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_cracked_wall_root.png,oa,s2_1_props,final,313,234,48px 高（2格，1×1）≈ 64×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_crane_work_boat.png,oa,s2_1_props,final,488,423,96px 高（4格，2×2）≈ 111×96,quality=final；旧 target_h_mid=64；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_crate_backpack_stack.png,oa,s2_1_props,temp_candidate,321,249,24px 高（1格，1×1）≈ 31×24,quality=temp_candidate；旧 target_h_mid=22；处置=留用（替换前临时）
+game,project/godot/assets/jintu/s2_1/props/oa_damaged_bunker_stilt.png,oa,s2_1_props,final,451,274,96px 高（4格，2×2）≈ 158×96,quality=final；旧 target_h_mid=64；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_deadwood_hollow_log.png,oa,s2_1_props,temp_candidate,536,407,96px 高（4格，2×2）≈ 126×96,quality=temp_candidate；旧 target_h_mid=64；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_defense_barricade_scrap_wire.png,oa,s2_1_props,temp_candidate,355,272,48px 高（2格，1×1）≈ 63×48,quality=temp_candidate；旧 target_h_mid=40；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_fence_rubble.png,oa,s2_1_props,final,332,198,24px 高（1格，1×1）≈ 40×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_firewood_stack.png,oa,s2_1_props,temp_candidate,296,228,24px 高（1格，1×1）≈ 31×24,quality=temp_candidate；旧 target_h_mid=22；处置=留用（替换前临时）
+game,project/godot/assets/jintu/s2_1/props/oa_furnace_generator_rig.png,oa,s2_1_props,temp_candidate,472,447,96px 高（4格，2×2）≈ 101×96,quality=temp_candidate；旧 target_h_mid=64；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_gear_pile.png,oa,s2_1_props,temp_candidate,314,240,24px 高（1格，1×1）≈ 31×24,quality=temp_candidate；旧 target_h_mid=22；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_grave_cairn_cross.png,oa,s2_1_props,temp_candidate,301,299,48px 高（2格，1×1）≈ 48×48,quality=temp_candidate；旧 target_h_mid=40；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_hatch_cover.png,oa,s2_1_props,final,235,153,48px 高（2格，1×1）≈ 74×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_lantern_crate_fuel.png,oa,s2_1_props,temp_candidate,272,281,48px 高（2格，1×1）≈ 46×48,quality=temp_candidate；旧 target_h_mid=40；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_low_stone_wall.png,oa,s2_1_props,final,274,164,48px 高（2格，1×1）≈ 80×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_old_wheel_brush.png,oa,s2_1_props,final,255,167,24px 高（1格，1×1）≈ 37×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_overgrown_pod_house.png,oa,s2_1_props,final,490,274,96px 高（4格，2×2）≈ 172×96,quality=final；旧 target_h_mid=64；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_pipe_fittings_wire.png,oa,s2_1_props,final,226,198,24px 高（1格，1×1）≈ 27×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_pipe_root_bundle.png,oa,s2_1_props,final,328,225,48px 高（2格，1×1）≈ 70×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_rock_cliff_broken_rails.png,oa,s2_1_props,final,490,397,96px 高（4格，2×2）≈ 118×96,quality=final；旧 target_h_mid=64；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_rock_cluster.png,oa,s2_1_props,final,227,190,24px 高（1格，1×1）≈ 29×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_rock_scatter_small.png,oa,s2_1_props,temp_candidate,319,224,24px 高（1格，1×1）≈ 34×24,quality=temp_candidate；旧 target_h_mid=22；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_ruined_pump_pipe_building.png,oa,s2_1_props,final,501,393,96px 高（4格，2×2）≈ 122×96,quality=final；旧 target_h_mid=64；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_rusted_plate_scatter.png,oa,s2_1_props,final,249,157,24px 高（1格，1×1）≈ 38×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_rusted_signpost.png,oa,s2_1_props,temp_candidate,226,283,48px 高（2格，1×1）≈ 38×48,quality=temp_candidate；旧 target_h_mid=40；处置=留用（替换前临时）
+game,project/godot/assets/jintu/s2_1/props/oa_rusty_ramp_bridge.png,oa,s2_1_props,final,443,432,96px 高（4格，2×2）≈ 98×96,quality=final；旧 target_h_mid=64；处置=缩放；桥/步道按 3×1 占地
+game,project/godot/assets/jintu/s2_1/props/oa_satellite_dish.png,oa,s2_1_props,final,182,172,48px 高（2格，1×1）≈ 51×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_shelter_tarp_rock.png,oa,s2_1_props,temp_candidate,509,415,96px 高（4格，2×2）≈ 118×96,quality=temp_candidate；旧 target_h_mid=64；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_steel_truss_walkway.png,oa,s2_1_props,final,426,456,96px 高（4格，2×2）≈ 90×96,quality=final；旧 target_h_mid=64；处置=缩放；桥/步道按 3×1 占地
+game,project/godot/assets/jintu/s2_1/props/oa_stilt_house_intact.png,oa,s2_1_props,final,450,367,96px 高（4格，2×2）≈ 118×96,quality=final；旧 target_h_mid=64；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_succulent_banyan_tree.png,oa,s2_1_props,final,440,461,96px 高（4格，2×2）≈ 92×96,quality=final；旧 target_h_mid=64；处置=缩放；树干 1×1，树冠可溢 2×2
+game,project/godot/assets/jintu/s2_1/props/oa_succulent_root_rosette.png,oa,s2_1_props,final,253,168,24px 高（1格，1×1）≈ 36×24,quality=final；旧 target_h_mid=22；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_unfinished_frame_stilt.png,oa,s2_1_props,final,461,361,96px 高（4格，2×2）≈ 123×96,quality=final；旧 target_h_mid=64；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_valve_pipe_rubble.png,oa,s2_1_props,final,334,223,48px 高（2格，1×1）≈ 72×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_vent_panel.png,oa,s2_1_props,final,188,213,48px 高（2格，1×1）≈ 42×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_vine_chainlink_fence.png,oa,s2_1_props,final,318,257,48px 高（2格，1×1）≈ 59×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_vine_wall_segment.png,oa,s2_1_props,final,312,233,48px 高（2格，1×1）≈ 64×48,quality=final；旧 target_h_mid=40；处置=缩放
+game,project/godot/assets/jintu/s2_1/props/oa_watchtower_scaffold.png,oa,s2_1_props,temp_candidate,431,507,96px 高（4格，2×2）≈ 82×96,quality=temp_candidate；旧 target_h_mid=64；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_water_filter_rig.png,oa,s2_1_props,temp_candidate,300,317,48px 高（2格，1×1）≈ 45×48,quality=temp_candidate；旧 target_h_mid=40；处置=藏
+game,project/godot/assets/jintu/s2_1/props/oa_workbench_tools.png,oa,s2_1_props,temp_candidate,304,270,48px 高（2格，1×1）≈ 54×48,quality=temp_candidate；旧 target_h_mid=40；处置=留用（替换前临时）
+game,project/godot/assets/jintu/s2_1/props/wl_dead_tree.png,wl,s2_1_props_wl,小样 v1（待 Muse 判）,83,96,已按目标缩放 83×96（高 4.0 格，1x1）,真源 Gemini_Generated_Image_97b958403a913c5b.jpeg；原生 169×195，比例 0.492
+game,project/godot/assets/jintu/s2_1/props/wl_pickup_truck.png,wl,s2_1_props_wl,小样 v1（待 Muse 判）,69,48,已按目标缩放 69×48（高 2.0 格，2x1）,真源 Gemini_Generated_Image_97b958403a913c5b.jpeg；原生 170×118，比例 0.407
+game,project/godot/assets/jintu/s2_1/props/wl_pump_generator.png,wl,s2_1_props_wl,小样 v1（待 Muse 判）,46,36,已按目标缩放 46×36（高 1.5 格，1x1）,真源 Gemini_Generated_Image_97b958403a913c5b.jpeg；原生 170×134，比例 0.269
+game,project/godot/assets/jintu/s2_1/props/wl_rock_pile.png,wl,s2_1_props_wl,小样 v1（待 Muse 判）,44,36,已按目标缩放 44×36（高 1.5 格，1x1）,真源 Gemini_Generated_Image_97b958403a913c5b.jpeg；原生 171×140，比例 0.257
+game,project/godot/assets/jintu/s2_1/props/wl_ruin_arch_rebar.png,wl,s2_1_props_wl,小样 v1（待 Muse 判）,72,72,已按目标缩放 72×72（高 3.0 格，2x2）,真源 Gemini_Generated_Image_97b958403a913c5b.jpeg；原生 170×170，比例 0.423
+game,project/godot/assets/jintu/s2_1/props/wl_tarp_shack.png,wl,s2_1_props_wl,小样 v1（待 Muse 判）,114,96,已按目标缩放 114×96（高 4.0 格，2x2）,真源 Gemini_Generated_Image_97b958403a913c5b.jpeg；原生 171×144，比例 0.667
+game,project/godot/assets/jintu/s2_1/props/wl_watchtower_scaffold.png,wl,s2_1_props_wl,小样 v1（待 Muse 判）,124,120,已按目标缩放 124×120（高 5.0 格，2x2）,真源 Gemini_Generated_Image_97b958403a913c5b.jpeg；原生 171×166，比例 0.723
+game,project/godot/assets/jintu/sheets/companion_sheet.png,char,legacy_sheets,作废（旧角色表，待清退）,432,440,—,旧 S1 角色表
+game,project/godot/assets/jintu/sheets/companion_sheet_down.png,char,legacy_sheets,作废（旧角色表，待清退）,432,440,—,旧 S1 角色表
+game,project/godot/assets/jintu/sheets/companion_sheet_up.png,char,legacy_sheets,作废（旧角色表，待清退）,432,440,—,旧 S1 角色表
+game,project/godot/assets/jintu/sheets/player_sheet.png,char,legacy_sheets,作废（旧角色表，待清退）,432,440,—,旧 S1 角色表
+game,project/godot/assets/jintu/sheets/player_sheet_down.png,char,legacy_sheets,作废（旧角色表，待清退）,432,440,—,旧 S1 角色表
+game,project/godot/assets/jintu/sheets/player_sheet_up.png,char,legacy_sheets,作废（旧角色表，待清退）,432,440,—,旧 S1 角色表
+game,project/godot/assets/jintu/t086/partner_walk_8dir_8x8.png,char,dir8_temp,temp（桥接/单帧，待真八向）,384,384,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/t086/player_attack_8dir_6f.png,char,dir8_temp,temp（桥接/单帧，待真八向）,288,384,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/t086/player_gather_S_4f.png,char,dir8_temp,temp（桥接/单帧，待真八向）,192,48,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/t086/player_hit_S_3f.png,char,dir8_temp,temp（桥接/单帧，待真八向）,144,48,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/t086/player_walk_8dir_8x8.png,char,dir8_temp,temp（桥接/单帧，待真八向）,384,384,48×48 单帧（角色高 2 格 = 48px）,步6 真八向替换
+game,project/godot/assets/jintu/terrain/ground_camp_trampled_512.png,oa,legacy_terrain,作废（旧烘焙地表，待清退）,512,512,—,S1 旧 camp 烘焙
+game,project/godot/assets/jintu/terrain/wp9a_camp_baked_1216x520.png,oa,legacy_terrain,作废（旧烘焙地表，待清退）,1216,520,—,S1 旧 camp 烘焙
+game,project/godot/assets/jintu/tiles/mu_ground.png,mu,tiles_legacy,作废（旧 48px 正方格，待清退）,192,48,—,旧口径产物，不进新画面
+game,project/godot/assets/jintu/tiles/mu_trans.png,mu,tiles_legacy,作废（旧 48px 正方格，待清退）,192,192,—,旧口径产物，不进新画面
+game,project/godot/assets/jintu/tiles/oa_ground.png,oa,tiles_legacy,作废（旧 48px 正方格，待清退）,192,48,—,旧口径产物，不进新画面
+game,project/godot/assets/jintu/tiles/oa_trans.png,oa,tiles_legacy,作废（旧 48px 正方格，待清退）,192,192,—,旧口径产物，不进新画面
+game,project/godot/assets/jintu/tiles/wl_ground.png,wl,tiles_legacy,作废（旧 48px 正方格，待清退）,192,48,—,旧口径产物，不进新画面
+game,project/godot/assets/jintu/tiles/iso/iso_mu_ground.png,mu,tiles_iso_placeholder,temp（占位地表，藏/不用于本屏）,192,24,待 48×24 真件替换,旧 iso 占位
+game,project/godot/assets/jintu/tiles/iso/iso_oa_ground.png,oa,tiles_iso_placeholder,temp（占位地表，藏/不用于本屏）,192,24,待 48×24 真件替换,旧 iso 占位
+game,project/godot/assets/jintu/tiles/iso/iso_wl_ground.png,wl,tiles_iso_placeholder,temp（占位地表，藏/不用于本屏）,192,24,待 48×24 真件替换,旧 iso 占位
+game,project/godot/assets/jintu/ui/banner_info.png,common,jintu/ui,final（UI kit）,380,76,UI 原尺寸,
+game,project/godot/assets/jintu/ui/banner_warn.png,common,jintu/ui,final（UI kit）,380,76,UI 原尺寸,
+game,project/godot/assets/jintu/ui/bar_fill.png,common,jintu/ui,final（UI kit）,120,14,UI 原尺寸,
+game,project/godot/assets/jintu/ui/bar_track.png,common,jintu/ui,final（UI kit）,120,14,UI 原尺寸,
+game,project/godot/assets/jintu/ui/btn_danger_hover.png,common,jintu/ui,final（UI kit）,160,48,UI 原尺寸,
+game,project/godot/assets/jintu/ui/btn_danger_normal.png,common,jintu/ui,final（UI kit）,160,48,UI 原尺寸,
+game,project/godot/assets/jintu/ui/btn_danger_pressed.png,common,jintu/ui,final（UI kit）,160,48,UI 原尺寸,
+game,project/godot/assets/jintu/ui/btn_primary_hover.png,common,jintu/ui,final（UI kit）,160,48,UI 原尺寸,
+game,project/godot/assets/jintu/ui/btn_primary_normal.png,common,jintu/ui,final（UI kit）,160,48,UI 原尺寸,
+game,project/godot/assets/jintu/ui/btn_primary_pressed.png,common,jintu/ui,final（UI kit）,160,48,UI 原尺寸,
+game,project/godot/assets/jintu/ui/btn_secondary_hover.png,common,jintu/ui,final（UI kit）,160,48,UI 原尺寸,
+game,project/godot/assets/jintu/ui/btn_secondary_normal.png,common,jintu/ui,final（UI kit）,160,48,UI 原尺寸,
+game,project/godot/assets/jintu/ui/btn_secondary_pressed.png,common,jintu/ui,final（UI kit）,160,48,UI 原尺寸,
+game,project/godot/assets/jintu/ui/icon_cold.png,common,jintu/ui,final（UI kit）,64,64,UI 原尺寸,
+game,project/godot/assets/jintu/ui/icon_fire.png,common,jintu/ui,final（UI kit）,64,64,UI 原尺寸,
+game,project/godot/assets/jintu/ui/icon_hp.png,common,jintu/ui,final（UI kit）,64,64,UI 原尺寸,
+game,project/godot/assets/jintu/ui/icon_hunger.png,common,jintu/ui,final（UI kit）,64,64,UI 原尺寸,
+game,project/godot/assets/jintu/ui/icon_stamina.png,common,jintu/ui,final（UI kit）,64,64,UI 原尺寸,
+game,project/godot/assets/jintu/ui/icon_temp.png,common,jintu/ui,final（UI kit）,64,64,UI 原尺寸,
+game,project/godot/assets/jintu/ui/panel.png,common,jintu/ui,final（UI kit）,72,72,UI 原尺寸,
+game,project/godot/assets/jintu/ui/panel_inset.png,common,jintu/ui,final（UI kit）,72,72,UI 原尺寸,
+game,project/godot/assets/jintu/ui/slot_disabled.png,common,jintu/ui,final（UI kit）,72,60,UI 原尺寸,
+game,project/godot/assets/jintu/ui/slot_hover.png,common,jintu/ui,final（UI kit）,72,60,UI 原尺寸,
+game,project/godot/assets/jintu/ui/slot_normal.png,common,jintu/ui,final（UI kit）,72,60,UI 原尺寸,
+game,project/godot/assets/jintu/ui/slot_selected.png,common,jintu/ui,final（UI kit）,72,60,UI 原尺寸,
+game,project/godot/assets/jintu/ui/tab_active.png,common,jintu/ui,final（UI kit）,132,40,UI 原尺寸,
+game,project/godot/assets/jintu/ui/tab_inactive.png,common,jintu/ui,final（UI kit）,132,40,UI 原尺寸,
+game,project/godot/assets/jintu/ui/toggle_off.png,common,jintu/ui,final（UI kit）,52,28,UI 原尺寸,
+game,project/godot/assets/jintu/ui/toggle_on.png,common,jintu/ui,final（UI kit）,52,28,UI 原尺寸,
+game,project/godot/assets/ui_s2/bar_fill.png,common,ui_s2,final（UI kit）,32,18,UI 原尺寸,
+game,project/godot/assets/ui_s2/bar_track.png,common,ui_s2,final（UI kit）,32,18,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_danger_hover.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_danger_normal.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_danger_pressed.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_primary_disabled.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_primary_hover.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_primary_normal.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_primary_pressed.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_secondary_disabled.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_secondary_hover.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_secondary_normal.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/btn_secondary_pressed.png,common,ui_s2,final（UI kit）,48,36,UI 原尺寸,
+game,project/godot/assets/ui_s2/chip.png,common,ui_s2,final（UI kit）,32,24,UI 原尺寸,
+game,project/godot/assets/ui_s2/emblem.png,common,ui_s2,final（UI kit）,256,256,UI 原尺寸,
+game,project/godot/assets/ui_s2/fab_hover.png,common,ui_s2,final（UI kit）,96,96,UI 原尺寸,
+game,project/godot/assets/ui_s2/fab_ring.png,common,ui_s2,final（UI kit）,96,96,UI 原尺寸,
+game,project/godot/assets/ui_s2/glow_soft.png,common,ui_s2,final（UI kit）,128,128,UI 原尺寸,
+game,project/godot/assets/ui_s2/header_strip.png,common,ui_s2,final（UI kit）,64,28,UI 原尺寸,
+game,project/godot/assets/ui_s2/panel_frame.png,common,ui_s2,final（UI kit）,64,64,UI 原尺寸,
+game,project/godot/assets/ui_s2/panel_inset.png,common,ui_s2,final（UI kit）,48,48,UI 原尺寸,
+game,project/godot/assets/ui_s2/slot.png,common,ui_s2,final（UI kit）,64,64,UI 原尺寸,
+game,project/godot/assets/ui_s2/slot_selected.png,common,ui_s2,final（UI kit）,64,64,UI 原尺寸,
+game,project/godot/assets/ui_s2/tab_active.png,common,ui_s2,final（UI kit）,48,32,UI 原尺寸,
+game,project/godot/assets/ui_s2/tab_inactive.png,common,ui_s2,final（UI kit）,48,32,UI 原尺寸,
+game,project/godot/assets/ui_s2/vignette.png,common,ui_s2,final（UI kit）,320,180,UI 原尺寸,
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/build/down_row0_idle.png,混合/未标,candidates_v2,raw_candidate,384,240,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/build/down_row1_move.png,混合/未标,candidates_v2,raw_candidate,384,240,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_idle_v3/f00.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_idle_v3/f01.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_idle_v3/f02.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_idle_v3/f03.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_move_v1/f00.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_move_v1/f01.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_move_v1/f02.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_move_v1/f03.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_move_v1/f04.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/cutouts/down_move_v1/f05.png,混合/未标,candidates_v2,raw_candidate,64,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/final/art/jintu/sheets/monster_wasteland_dog_sheet_down.png,混合/未标,candidates_v2,raw_candidate,384,240,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/qa/hound_down_idle_x4.png,混合/未标,candidates_v2,raw_candidate,1536,960,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/qa/hound_down_move_x4_v1.png,混合/未标,candidates_v2,raw_candidate,1536,960,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/qa/hound_down_sheet_x4.png,混合/未标,candidates_v2,raw_candidate,1536,960,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/refs/hound_identity_key8x.png,混合/未标,candidates_v2,raw_candidate,512,384,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/refs/hound_side_idle.png,混合/未标,candidates_v2,raw_candidate,384,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/refs/hound_side_idle_key4x.png,混合/未标,candidates_v2,raw_candidate,1536,192,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/refs/hound_side_move.png,混合/未标,candidates_v2,raw_candidate,384,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/refs/hound_side_move_key4x.png,混合/未标,candidates_v2,raw_candidate,1536,192,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/strips/hound_down_idle_strip_v1.png,混合/未标,candidates_v2,raw_candidate,2660,886,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/strips/hound_down_idle_strip_v2.png,混合/未标,candidates_v2,raw_candidate,2660,886,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/strips/hound_down_idle_strip_v3.png,混合/未标,candidates_v2,raw_candidate,2660,886,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261224_s1_hound_dirs_pack/strips/hound_down_move_strip_v1.png,混合/未标,candidates_v2,raw_candidate,3072,768,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/qa/qa_contact_mu_decal.png,mu,candidates_v2,raw_candidate,880,880,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/qa/qa_grid_mu_decal.png,mu,candidates_v2,raw_candidate,1024,1024,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/qa/qa_on_mu_ground.png,mu,candidates_v2,raw_candidate,960,1048,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_00.png,mu,candidates_v2,raw_candidate,236,175,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_01.png,mu,candidates_v2,raw_candidate,168,236,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_02.png,mu,candidates_v2,raw_candidate,236,163,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_03.png,mu,candidates_v2,raw_candidate,154,236,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_04.png,mu,candidates_v2,raw_candidate,212,213,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_05.png,mu,candidates_v2,raw_candidate,214,216,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_06.png,mu,candidates_v2,raw_candidate,222,236,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_07.png,mu,candidates_v2,raw_candidate,237,202,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_08.png,mu,candidates_v2,raw_candidate,224,216,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_09.png,mu,candidates_v2,raw_candidate,220,218,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_10.png,mu,candidates_v2,raw_candidate,221,213,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_11.png,mu,candidates_v2,raw_candidate,236,236,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_12.png,mu,candidates_v2,raw_candidate,236,187,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_13.png,mu,candidates_v2,raw_candidate,236,236,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_14.png,mu,candidates_v2,raw_candidate,236,236,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_gemini_slices/slices/mu_decal/mu_decal_15.png,mu,candidates_v2,raw_candidate,236,236,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_s2_iso48x24/mock/mock_compare.png,混合/未标,candidates_v2,raw_candidate,2208,1020,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_s2_iso48x24/mock/mock_iso48x24.png,混合/未标,candidates_v2,raw_candidate,1080,940,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261229_s2_iso48x24/mock/mock_square48.png,混合/未标,candidates_v2,raw_candidate,1080,940,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_iso_asset_board_v4/generated/iso_camp_board_v1.png,oa,candidates_v2,raw_candidate,2048,2048,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/atlas/iso_wl_ground_v2_8kinds.png,wl,candidates_v2,raw_candidate,384,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r1c1.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r1c2.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r1c3.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r1c4.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r2c1.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r2c2.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r2c3.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r2c4.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r3c1.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r3c2.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r3c3.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r3c4.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r4c1.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r4c2.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r4c3.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/decals/decal_r4c4.png,wl,candidates_v2,raw_candidate,256,256,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/mock/wl_camp_dusk_mock_1280x720.png,wl,candidates_v2,raw_candidate,1280,720,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/mock/wl_camp_dusk_raw_1280x720.png,wl,candidates_v2,raw_candidate,1280,720,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/props/player_t086_f0.png,wl,candidates_v2,raw_candidate,48,48,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/props/prop_campfire_brazier.png,wl,candidates_v2,raw_candidate,444,753,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/props/prop_cart_tool.png,wl,candidates_v2,raw_candidate,680,784,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/props/prop_crate_metal.png,wl,candidates_v2,raw_candidate,488,461,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/props/prop_stove_warm.png,wl,candidates_v2,raw_candidate,404,579,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/props/prop_workbench.png,wl,candidates_v2,raw_candidate,590,559,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/qa/base_v2_continuous_1x.png,wl,candidates_v2,raw_candidate,1280,720,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/qa/slice_decals.jpg,wl,candidates_v2,raw_candidate,1200,1064,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/qa/slice_props.jpg,wl,candidates_v2,raw_candidate,900,652,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/tiles/wl01_drift.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/tiles/wl02_packed.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/tiles/wl03_gravel.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/tiles/wl04_hardpan.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/tiles/wl05_dust.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/tiles/wl06_gravel2.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/tiles/wl07_warmsand.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_camp_dusk_v2/tiles/wl08_rustdust.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/atlas/iso_wl_ground_8kinds.png,wl,candidates_v2,raw_candidate,384,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/qa/qa_kinds_strip_5x.png,wl,candidates_v2,raw_candidate,1040,348,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/qa/qa_patchwork_clustered.png,wl,candidates_v2,raw_candidate,1416,720,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/qa/qa_patchwork_clustered_1x.png,wl,candidates_v2,raw_candidate,708,360,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/qa/qa_patchwork_hash.png,wl,candidates_v2,raw_candidate,1416,720,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/qa/qa_source_boxes.jpg,wl,candidates_v2,raw_candidate,768,768,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/qa/qa_source_to_tile.png,wl,candidates_v2,raw_candidate,1200,190,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/qa/qa_tileable_seams.png,wl,candidates_v2,raw_candidate,448,806,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/source/Gemini_Generated_Image_d4318d6c40265155.jpeg,wl,candidates_v2,raw_candidate,1024,1024,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/tiles/wl01_drift.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/tiles/wl02_packed.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/tiles/wl03_gravel.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/tiles/wl04_hardpan.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/tiles/wl05_concrete.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/tiles/wl06_scorch.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/tiles/wl07_redrock.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_ground48x24/tiles/wl08_rustsand.png,wl,candidates_v2,raw_candidate,48,24,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/candidates_v2/20261230_s2_wl_style_anchor_v3/generated/wl_camp_style_anchor_v1.png,wl,candidates_v2,raw_candidate,2560,1440,—（源板/候选，不直接入游）,候选/工艺样/旧 mock（含 wl_ground48x24、wl_camp_dusk_v2 旧 mock、hound 旧包等）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_2702795c0d54d9cc (1).png,混合/未标,new_gemini_20261230,raw_src_sliced,1344,756,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_2702795c0d54d9cc (2).png,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_2702795c0d54d9cc.jpeg,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_2702795c0d54d9cc.png,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_8404976c0190890f (1).png,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_8404976c0190890f.jpeg,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_8404976c0190890f.png,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_c5fe7ef7e2b6131a (1).png,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_c5fe7ef7e2b6131a (2).png,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_c5fe7ef7e2b6131a.jpeg,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/new_gemini_20261230/Gemini_Generated_Image_c5fe7ef7e2b6131a.png,混合/未标,new_gemini_20261230,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,新批切片真源（20261230，产出 s2_1 74 切片）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (1).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (10).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (11).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2048,2048,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (12).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2048,2048,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (13).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2048,2048,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (14).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2048,2048,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (15).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2048,2048,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (16).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2048,2048,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (17).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2048,2048,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (18).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2048,2048,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (19).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2048,2048,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (2).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (3).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (4).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (5).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (6).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (7).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (8).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/doubao/豆包 (9).png,混合/未标,ref_desktop_20261229_night/doubao,raw_src_unsliced,2508,1672,—（源板/候选，不直接入游）,豆包生成批次 19 张（20261229 夜，host 桌面批次）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_2637ebed98f3e3d2 (1).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_2637ebed98f3e3d2 (2).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_2637ebed98f3e3d2.png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_5b3c8db8e855687f.jpeg,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1344,756,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_5eecb604cdc78e91 (1).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_5eecb604cdc78e91 (2).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_5eecb604cdc78e91.jpeg,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_5eecb604cdc78e91.png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_6afe5e94fd824248.png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_746d1e4b2e48dcec (1).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1344,756,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_746d1e4b2e48dcec (2).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_746d1e4b2e48dcec.jpeg,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_746d1e4b2e48dcec.png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_d4318d6c40265155 (1).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1344,756,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_d4318d6c40265155 (2).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_d4318d6c40265155.jpeg,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_d4318d6c40265155.png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_d93f18d38f3bcd3f (1).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_d93f18d38f3bcd3f (2).png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_d93f18d38f3bcd3f.jpeg,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_desktop_20261229_night/gemini_new/Gemini_Generated_Image_d93f18d38f3bcd3f.png,混合/未标,ref_desktop_20261229_night/gemini_new,raw_src_unsliced,1024,1024,—（源板/候选，不直接入游）,Gemini 新批 21 张（20261229 夜，含 WL 满铺材质板 d4318d6c 等 6 组多版本）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_97b958403a913c5b (1).jpeg,混合/未标,ref_gemini_20261229,raw_src_sliced,1344,756,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_97b958403a913c5b.jpeg,混合/未标,ref_gemini_20261229,raw_src_sliced,1344,756,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_cd3a615c2c4c1cbc (1).jpeg,混合/未标,ref_gemini_20261229,raw_src_sliced,1344,756,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_cd3a615c2c4c1cbc (1).png,混合/未标,ref_gemini_20261229,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_cd3a615c2c4c1cbc.jpeg,混合/未标,ref_gemini_20261229,raw_src_sliced,1344,756,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_cd3a615c2c4c1cbc.png,混合/未标,ref_gemini_20261229,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_d6587deb400829c4 (1).png,混合/未标,ref_gemini_20261229,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_d6587deb400829c4 (2).png,混合/未标,ref_gemini_20261229,raw_src_sliced,1344,756,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_d6587deb400829c4.png,混合/未标,ref_gemini_20261229,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_f07c87d624d37080 (1).png,混合/未标,ref_gemini_20261229,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_f07c87d624d37080 (2).png,混合/未标,ref_gemini_20261229,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_f07c87d624d37080 (3).png,混合/未标,ref_gemini_20261229,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/Gemini_Generated_Image_f07c87d624d37080.png,混合/未标,ref_gemini_20261229,raw_src_sliced,1024,1024,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）
+raw,art/raw/ref_gemini_20261229/_overview_contact.jpg,混合/未标,ref_gemini_20261229,raw_src_sliced,1280,1360,—（源板/候选，不直接入游）,wl/oa/mu 三生态真源板（Gemini 20261229，旧 13 件 + 总览/清单）

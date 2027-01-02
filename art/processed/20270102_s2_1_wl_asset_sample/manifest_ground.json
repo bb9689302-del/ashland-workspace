@@ -1,0 +1,79 @@
+{
+  "id": "wl_ground_48x24_sample_v1",
+  "source": "art/raw/candidates_v2/20261230_s2_wl_ground48x24/tiles (Gemini d4318d6c 满铺材质板工艺样)",
+  "tile": [
+    48,
+    24
+  ],
+  "sand_color": [
+    178.0,
+    141.0,
+    98.0
+  ],
+  "kinds": [
+    {
+      "id": "wl01_drift",
+      "cn": "风蚀流沙",
+      "group": "base",
+      "lum": 147.2,
+      "sd": 1.63,
+      "grain": 0.85
+    },
+    {
+      "id": "wl02_packed",
+      "cn": "压实沙泥",
+      "group": "base",
+      "lum": 145.0,
+      "sd": 2.41,
+      "grain": 1.0
+    },
+    {
+      "id": "wl03_gravel",
+      "cn": "细砾沙",
+      "group": "base",
+      "lum": 146.0,
+      "sd": 3.69,
+      "grain": 1.15
+    },
+    {
+      "id": "wl04_hardpan",
+      "cn": "干硬龟壳土",
+      "group": "base",
+      "lum": 145.2,
+      "sd": 2.64,
+      "grain": 1.0
+    },
+    {
+      "id": "wl05_concrete",
+      "cn": "",
+      "group": "accent",
+      "lum": 133.3,
+      "sd": 2.72,
+      "grain": 1.0
+    },
+    {
+      "id": "wl06_scorch",
+      "cn": "",
+      "group": "accent",
+      "lum": 103.3,
+      "sd": 3.29,
+      "grain": 1.0
+    },
+    {
+      "id": "wl07_redrock",
+      "cn": "",
+      "group": "accent",
+      "lum": 120.5,
+      "sd": 2.84,
+      "grain": 1.0
+    },
+    {
+      "id": "wl08_rustsand",
+      "cn": "",
+      "group": "accent",
+      "lum": 129.2,
+      "sd": 2.79,
+      "grain": 1.0
+    }
+  ]
+}

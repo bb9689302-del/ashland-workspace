@@ -1,0 +1,170 @@
+{
+  "source": "art\\raw\\ref_gemini_20261229\\Gemini_Generated_Image_97b958403a913c5b.jpeg",
+  "source_size": [
+    1344,
+    756
+  ],
+  "items": [
+    {
+      "id": "wl_ruin_arch_rebar",
+      "cn": "岩拱残墙",
+      "native_px": [
+        170,
+        170
+      ],
+      "target_px": [
+        72,
+        72
+      ],
+      "scale": 0.4235,
+      "target_h_cells": 3.0,
+      "footprint_cells": "2x2",
+      "holes_filled_px": 143,
+      "src_bbox": [
+        36,
+        529,
+        211,
+        704
+      ],
+      "anchor": "bottom_center (脚底=物件原点)"
+    },
+    {
+      "id": "wl_pump_generator",
+      "cn": "泵机发电机",
+      "native_px": [
+        170,
+        134
+      ],
+      "target_px": [
+        46,
+        36
+      ],
+      "scale": 0.2687,
+      "target_h_cells": 1.5,
+      "footprint_cells": "1x1",
+      "holes_filled_px": 214,
+      "src_bbox": [
+        218,
+        565,
+        393,
+        704
+      ],
+      "anchor": "bottom_center (脚底=物件原点)"
+    },
+    {
+      "id": "wl_dead_tree",
+      "cn": "枯树",
+      "native_px": [
+        169,
+        195
+      ],
+      "target_px": [
+        83,
+        96
+      ],
+      "scale": 0.4923,
+      "target_h_cells": 4.0,
+      "footprint_cells": "1x1",
+      "holes_filled_px": 0,
+      "src_bbox": [
+        401,
+        504,
+        575,
+        704
+      ],
+      "anchor": "bottom_center (脚底=物件原点)"
+    },
+    {
+      "id": "wl_tarp_shack",
+      "cn": "篷布棚屋",
+      "native_px": [
+        171,
+        144
+      ],
+      "target_px": [
+        114,
+        96
+      ],
+      "scale": 0.6667,
+      "target_h_cells": 4.0,
+      "footprint_cells": "2x2",
+      "holes_filled_px": 197,
+      "src_bbox": [
+        583,
+        555,
+        759,
+        704
+      ],
+      "anchor": "bottom_center (脚底=物件原点)"
+    },
+    {
+      "id": "wl_pickup_truck",
+      "cn": "皮卡车",
+      "native_px": [
+        170,
+        118
+      ],
+      "target_px": [
+        69,
+        48
+      ],
+      "scale": 0.4068,
+      "target_h_cells": 2.0,
+      "footprint_cells": "2x1",
+      "holes_filled_px": 40,
+      "src_bbox": [
+        767,
+        581,
+        942,
+        704
+      ],
+      "anchor": "bottom_center (脚底=物件原点)"
+    },
+    {
+      "id": "wl_rock_pile",
+      "cn": "石堆",
+      "native_px": [
+        171,
+        140
+      ],
+      "target_px": [
+        44,
+        36
+      ],
+      "scale": 0.2571,
+      "target_h_cells": 1.5,
+      "footprint_cells": "1x1",
+      "holes_filled_px": 0,
+      "src_bbox": [
+        948,
+        559,
+        1124,
+        704
+      ],
+      "anchor": "bottom_center (脚底=物件原点)"
+    },
+    {
+      "id": "wl_watchtower_scaffold",
+      "cn": "瞭望架",
+      "native_px": [
+        171,
+        166
+      ],
+      "target_px": [
+        124,
+        120
+      ],
+      "scale": 0.7229,
+      "target_h_cells": 5.0,
+      "footprint_cells": "2x2",
+      "holes_filled_px": 174,
+      "src_bbox": [
+        1131,
+        533,
+        1307,
+        704
+      ],
+      "anchor": "bottom_center (脚底=物件原点)"
+    }
+  ]
+}
